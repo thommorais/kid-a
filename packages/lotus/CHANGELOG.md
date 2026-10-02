@@ -1,0 +1,6 @@
+## 0.1.0 (2026-10-02)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.1.0
+- Updated @journ/nude to 0.1.0
