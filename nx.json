@@ -59,5 +59,6 @@
 			"commitMessage": "chore(release): publish",
 			"push": true
 		}
-	}
+	},
+	"analytics": false
 }
