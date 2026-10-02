@@ -40,7 +40,7 @@
 		}
 	},
 	"release": {
-		"projects": ["packages/*"],
+		"projects": ["packages/*", "!packages/bloom"],
 		"projectsRelationship": "independent",
 		"releaseTag": {
 			"pattern": "{projectName}@{version}"
