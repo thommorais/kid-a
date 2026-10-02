@@ -50,6 +50,8 @@ jobs:
 
       - run: pnpm nx release ${VERSION:+"$VERSION"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run}
         env:
+          # The commit-msg hook needs cog, which the runner does not have.
+          LEFTHOOK: 0
           VERSION: ${{ inputs.version }}
           FIRST_RELEASE: ${{ inputs.first-release && 'true' || '' }}
           DRY_RUN: ${{ inputs.dry-run && 'true' || '' }}
