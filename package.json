@@ -19,7 +19,8 @@
 		"check-boundaries": "node tools/check-boundaries.ts",
 		"check-design": "node tools/check-design.ts packages/lotus/src",
 		"graph": "nx graph",
-		"playground": "nx run @journ/playground:dev",
+		"playground:dev": "nx run @journ/playground:dev",
+		"playground:build": "nx run @journ/playground:dev",
 		"prepare": "lefthook install"
 	},
 	"devDependencies": {
