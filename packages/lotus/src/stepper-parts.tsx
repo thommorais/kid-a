@@ -17,7 +17,6 @@ const Item = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Item>) 
 	/>
 )
 
-/** Shows a check for completed steps and the step number otherwise. */
 const Indicator = ({ className, children, ...props }: ComponentPropsWithRef<'span'>) => {
 	const { status } = Nude.useStepperItem()
 
@@ -44,4 +43,4 @@ const Description = ({ className, ...props }: ComponentPropsWithRef<'span'>) => 
 	<Nude.Description {...props} className={cn('block', mutedText, className)} />
 )
 
-export { Root, Item, Indicator, Label, Description }
+export { Description, Indicator, Item, Label, Root }

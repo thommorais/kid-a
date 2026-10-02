@@ -3,10 +3,9 @@ import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { fieldText } from './lib/text-styles'
 
-/** The look of the composer shell and of its input. Shared with QuantityInput and TagInput. */
 const composerRoot = (className?: string) =>
 	cn(
-		'flex items-center gap-2 rounded-full bg-current/10 p-1.5 has-[:disabled]:opacity-50 sm:focus-within:outline-2 sm:focus-within:outline-journ-sky',
+		'flex items-center gap-2 rounded-full bg-current/10 p-1.5 has-disabled:opacity-50 sm:focus-within:outline-2 sm:focus-within:outline-journ-sky',
 		className,
 	)
 

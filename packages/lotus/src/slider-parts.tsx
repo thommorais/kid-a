@@ -3,13 +3,13 @@
 import * as Nude from '@journ/nude/slider-parts'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
-import { TouchTarget } from './touch-target'
 import { neutralFill } from './lib/theme'
+import { TouchTarget } from './touch-target'
 
 const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
 	<Nude.Root
 		{...props}
-		className={cn('relative flex h-6 w-full touch-none items-center select-none data-[disabled]:opacity-50', className)}
+		className={cn('relative flex h-6 w-full touch-none items-center select-none data-disabled:opacity-50', className)}
 	/>
 )
 
@@ -21,7 +21,6 @@ const Range = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Range>
 	<Nude.Range {...props} className={cn('absolute h-full rounded-full bg-journ-coral', className)} />
 )
 
-/** Render one thumb per value. */
 const Thumb = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Thumb>) => (
 	<Nude.Thumb
 		{...props}
@@ -35,4 +34,4 @@ const Thumb = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Thumb>
 	</Nude.Thumb>
 )
 
-export { Root, Track, Range, Thumb }
+export { Range, Root, Thumb, Track }

@@ -2,12 +2,12 @@ import { Button as NudeButton, type ButtonProps as NudeButtonProps } from '@jour
 import type { ReactNode } from 'react'
 import { cn } from './lib/cn'
 import { interactive } from './lib/interactive'
-import { tv, type VariantProps } from './lib/tv'
-import { Spinner } from './spinner'
-import { TouchTarget } from './touch-target'
 import { controlSize } from './lib/text-styles'
 import { control } from './lib/theme'
 import { inkTone, solidTones } from './lib/tones'
+import { tv, type VariantProps } from './lib/tv'
+import { Spinner } from './spinner'
+import { TouchTarget } from './touch-target'
 
 const button = tv({
 	base: [
@@ -32,7 +32,6 @@ const button = tv({
 
 type ButtonProps = VariantProps<typeof button> & NudeButtonProps
 
-/** What every button holds: the touch area, a spinner while pending, then the label. */
 const buttonContent = (children: ReactNode, pending = false) => (
 	<TouchTarget>
 		{pending && <Spinner aria-hidden />}

@@ -1,15 +1,15 @@
 'use client'
 
-import * as Nude from '@journ/nude/data-table-parts'
 import type { RowData } from '@journ/nude/data-table-parts'
+import * as Nude from '@journ/nude/data-table-parts'
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Columns3 } from 'lucide-react'
 import type { ComponentPropsWithRef } from 'react'
 import { BulkBar } from './bulk-bar'
 import { Button, type ButtonProps } from './button'
 import { Indicator as CheckboxIndicator, Root as CheckboxRoot } from './checkbox-parts'
 import { cn } from './lib/cn'
-import { Content as PopoverContent, Root as PopoverRoot, Trigger as PopoverTrigger } from './popover-parts'
 import { Pagination } from './pagination'
+import { Content as PopoverContent, Root as PopoverRoot, Trigger as PopoverTrigger } from './popover-parts'
 import { Table } from './table'
 
 const { dataTableColumns, selectColumn, useDataTable, ColumnPicker, View, Pager, SelectionBar } = Nude
@@ -48,7 +48,6 @@ const icons: Nude.DataTableIcons = {
 
 type RootProps<TData extends RowData> = Omit<Nude.RootProps<TData>, 'components' | 'classNames' | 'icons'>
 
-/** Owns sorting, selection, column visibility and paging, and shares the table with its parts. */
 const Root = <TData extends RowData>(props: RootProps<TData>) => (
 	<Nude.Root {...props} components={components} classNames={classNames} icons={icons} />
 )
@@ -57,6 +56,6 @@ const Toolbar = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 	<Nude.Toolbar {...props} className={cn('flex flex-wrap items-center gap-2', className)} />
 )
 
-export { Root, Toolbar, ColumnPicker, View, Pager, SelectionBar, dataTableColumns, selectColumn, useDataTable }
-export type { RootProps }
 export type { DataTableColumn, TableViewProps } from '@journ/nude/data-table-parts'
+export { ColumnPicker, dataTableColumns, Pager, Root, selectColumn, SelectionBar, Toolbar, useDataTable, View }
+export type { RootProps }

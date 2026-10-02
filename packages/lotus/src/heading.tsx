@@ -17,7 +17,6 @@ const heading = tv({
 
 type HeadingProps = ComponentPropsWithRef<'h1'> & VariantProps<typeof heading> & { level?: 1 | 2 | 3 | 4 | 5 | 6 }
 
-/** `level` sets the document outline, `size` sets how big it looks. */
 const Heading = ({ level = 1, size, className, ...props }: HeadingProps) => {
 	return <NudeHeading level={level} {...props} className={heading({ size, class: className })} />
 }

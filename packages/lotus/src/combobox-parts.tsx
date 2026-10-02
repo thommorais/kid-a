@@ -40,13 +40,12 @@ const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>
 	<Nude.Group
 		{...props}
 		className={cn(
-			'[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:opacity-70',
+			'**:[[cmdk-group-heading]]:px-4 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:opacity-70',
 			className,
 		)}
 	/>
 )
 
-/** The look of an option. Shared with the items that MultipleSelector builds. */
 const option = (className?: string) =>
 	cn(
 		controlSize,
@@ -57,7 +56,6 @@ const option = (className?: string) =>
 		className,
 	)
 
-/** An option that knows nothing about the picker around it. Combobox, MultipleSelector and others build their items from it. */
 const Option = ({ className, ...props }: Nude.OptionProps) => <Nude.Option {...props} className={option(className)} />
 
 const Item = ({ className, ...props }: Nude.ItemProps) => <Nude.Item {...props} className={option(className)} />
@@ -68,21 +66,21 @@ const ItemIndicator = ({ className, children, ...props }: ComponentPropsWithRef<
 	</Nude.ItemIndicator>
 )
 
+export type { ComboboxActions, ComboboxContextValue, ComboboxState, RootProps } from '@journ/nude/combobox-parts'
 export {
 	ContextProvider,
+	Empty,
+	Frame,
+	Group,
+	Input,
+	Item,
+	ItemIndicator,
+	List,
+	Option,
+	option,
 	Provider,
 	Root,
 	Trigger,
-	Value,
-	Frame,
-	Input,
-	List,
-	Empty,
-	Group,
-	Item,
-	ItemIndicator,
-	Option,
-	option,
 	useCombobox,
+	Value,
 }
-export type { ComboboxActions, ComboboxContextValue, ComboboxState, RootProps } from '@journ/nude/combobox-parts'

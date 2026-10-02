@@ -12,5 +12,5 @@ import {
 
 const DataTable = { Root, Toolbar, ColumnPicker, Table: View, Pager, SelectionBar }
 
-export { DataTable, dataTableColumns, selectColumn, useDataTable }
 export type { DataTableColumn, RootProps as DataTableProps } from './data-table-parts'
+export { DataTable, dataTableColumns, selectColumn, useDataTable }

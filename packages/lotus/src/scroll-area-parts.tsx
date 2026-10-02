@@ -19,7 +19,6 @@ const Viewport = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Vie
 	/>
 )
 
-/** Draws its own thumb, so it needs no child. */
 const Scrollbar = ({
 	className,
 	...props
@@ -39,4 +38,4 @@ const Scrollbar = ({
 
 const Corner = Nude.Corner
 
-export { Root, Viewport, Scrollbar, Corner }
+export { Corner, Root, Scrollbar, Viewport }

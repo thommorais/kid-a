@@ -2,9 +2,9 @@ import { Chip as Nude } from '@journ/nude/chip'
 import { X } from 'lucide-react'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
-import { tv, type VariantProps } from './lib/tv'
-import { inkTone, solidTones } from './lib/tones'
 import { accentText, dim } from './lib/theme'
+import { inkTone, solidTones } from './lib/tones'
+import { tv, type VariantProps } from './lib/tv'
 
 const chipRoot = tv({
 	base: 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs',
@@ -29,7 +29,6 @@ const Dot = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
 	<Nude.Dot aria-hidden {...props} className={cn('size-2.5 rounded-full bg-current', className)} />
 )
 
-/** A small close button for chips that can be dismissed. `label` is the accessible name. */
 const Remove = ({ label, className, ...props }: ComponentPropsWithRef<'button'> & { label: string }) => (
 	<Nude.Remove
 		type='button'
@@ -50,7 +49,6 @@ type TagProps = ComponentPropsWithRef<typeof Root> & {
 	removeLabel?: string
 }
 
-/** A chip with a remove button: the shape of a selected value. */
 const Tag = ({ onRemove, removeLabel = 'Remove', tone = 'dim', className, children, ...props }: TagProps) => (
 	<Root data-slot='chip-tag' tone={tone} {...props} className={cn(onRemove && 'gap-1 py-1 pr-1 pl-2.5', className)}>
 		{children}

@@ -50,4 +50,4 @@ const Link = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Link>) 
 	<Nude.Link {...props} className={pill(cn(selectedWhenCurrent, className))} />
 )
 
-export { Root, List, Item, Trigger, Content, Link }
+export { Content, Item, Link, List, Root, Trigger }

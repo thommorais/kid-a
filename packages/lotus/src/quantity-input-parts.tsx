@@ -10,7 +10,6 @@ import { stepButton } from './step-button'
 
 type RootProps = Nude.RootProps
 
-/** A number with minus and plus. Typing is free until blur or Enter, then it snaps to the bounds. */
 const Root = ({ className, ...props }: RootProps) => <Nude.Root {...props} className={composerRoot(className)} />
 
 const Decrement = ({ tone, size, className, children, ...props }: IconButtonProps) => (
@@ -25,5 +24,5 @@ const Field = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Field>
 	<Nude.Field {...props} className={composerInput(cn('text-center tabular-nums', className))} />
 )
 
-export { Root, Decrement, Field, Increment }
+export { Decrement, Field, Increment, Root }
 export type { RootProps }

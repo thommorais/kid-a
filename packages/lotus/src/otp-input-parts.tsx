@@ -9,7 +9,6 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) 
 	<Nude.Root {...props} className={cn('flex items-center gap-2', className)} />
 )
 
-/** One box per character. Render as many as the code is long. */
 const Slot = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Slot>) => (
 	<Nude.Slot
 		{...props}
@@ -22,7 +21,6 @@ const Slot = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Slot>) 
 	/>
 )
 
-/** Submits the whole code with a surrounding form. Render it once, after the slots. */
 const Hidden = Nude.Hidden
 
-export { Root, Slot, Hidden }
+export { Hidden, Root, Slot }

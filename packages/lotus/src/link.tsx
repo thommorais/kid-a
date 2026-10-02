@@ -4,7 +4,6 @@ import { cn } from './lib/cn'
 
 type LinkProps = ComponentPropsWithRef<'a'> & { asChild?: boolean }
 
-/** Pass `asChild` to style your router's link component instead of a plain anchor. */
 const Link = ({ asChild, className, ...props }: LinkProps) => {
 	return (
 		<NudeLink

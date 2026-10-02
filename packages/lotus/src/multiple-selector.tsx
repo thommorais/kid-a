@@ -33,5 +33,5 @@ const MultipleSelector = {
 	Create,
 }
 
-export { MultipleSelector, useMultipleSelector }
 export type { RootProps as MultipleSelectorProps } from './multiple-selector-parts'
+export { MultipleSelector, useMultipleSelector }

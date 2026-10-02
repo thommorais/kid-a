@@ -7,7 +7,6 @@ import { useDropEnter } from './lib/use-enter'
 
 const Provider = Nude.Provider
 
-/** Includes its own provider so a tooltip works without extra setup. */
 const Root = Nude.Root
 
 const Trigger = Nude.Trigger
@@ -28,4 +27,4 @@ const Content = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Cont
 	)
 }
 
-export { Provider, Root, Trigger, Content }
+export { Content, Provider, Root, Trigger }

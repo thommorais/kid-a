@@ -4,15 +4,10 @@ import * as Nude from '@journ/nude/stack-parts'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
+import { displayTitle } from './lib/text-styles'
 import { surfaceTones } from './lib/tones'
 import { tv, type VariantProps } from './lib/tv'
-import { displayTitle } from './lib/text-styles'
 
-/**
- * Activating an item moves it to the end of the stack (the front) and the
- * remaining items keep their relative order. Positions are animated with a FLIP
- * transition so every item glides to its new place.
- */
 const Root = ({ className, ...props }: Nude.RootProps) => (
 	<Nude.Root {...props} className={cn('flex flex-col pt-6', className)} />
 )
@@ -45,4 +40,4 @@ const Content = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 	<Nude.Content {...props} className={cn('flex flex-col gap-3 data-[active=false]:hidden', className)} />
 )
 
-export { Root, Item, Trigger, Content }
+export { Content, Item, Root, Trigger }

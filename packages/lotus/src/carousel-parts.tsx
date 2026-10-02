@@ -11,7 +11,6 @@ const { useCarousel } = Nude
 
 type RootProps = Nude.RootProps
 
-/** Slides with Embla. Arrow keys move between slides. */
 const Root = ({ className, ...props }: RootProps) => <Nude.Root {...props} className={cn('relative', className)} />
 
 const Content = ({ className, ...props }: ComponentPropsWithRef<'div'>) => {
@@ -69,5 +68,5 @@ const Next = ({ tone, size, className, children, ...props }: IconButtonProps) =>
 	)
 }
 
-export { Root, Content, Item, Previous, Next, useCarousel }
+export { Content, Item, Next, Previous, Root, useCarousel }
 export type { RootProps }

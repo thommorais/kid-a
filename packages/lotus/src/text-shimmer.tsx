@@ -8,7 +8,6 @@ type TextShimmerProps = ComponentPropsWithRef<'span'> & {
 	as?: ElementType
 }
 
-/** Text with a light sweeping across it, for loading states. Still in reduced motion. */
 const TextShimmer = ({ as: Component = 'span', className, ...props }: TextShimmerProps) => (
 	<NudeTextShimmer
 		as={Component}

@@ -21,7 +21,6 @@ const FieldError = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
 	<Nude.Error {...props} className={cn('text-sm/5 font-medium text-journ-coral', className)} />
 )
 
-/** Passes the id and aria wiring to its single child, which is usually the input. */
 const Control = Nude.Control
 
-export { Root, Label, Description, FieldError as Error, Control }
+export { Control, Description, FieldError as Error, Label, Root }

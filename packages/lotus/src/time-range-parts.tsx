@@ -16,10 +16,9 @@ const Stop = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Stop>) 
 	<Nude.Stop {...props} className={input(cn('tabular-nums', className))} />
 )
 
-/** The time between start and stop. A stop before the start means the next day. */
 const Duration = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Duration>) => (
 	<Nude.Duration {...props} className={cn(mutedText, 'tabular-nums', className)} />
 )
 
-export { Root, Start, Stop, Duration }
 export type { RootProps, TimeRangeValue } from '@journ/nude/time-range-parts'
+export { Duration, Root, Start, Stop }

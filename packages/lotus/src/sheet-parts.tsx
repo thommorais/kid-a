@@ -22,7 +22,6 @@ const sheetContent = tv({
 	defaultVariants: { side: 'right' },
 })
 
-/** Where the panel starts, so it slides in from its own edge. */
 const slideFrom: Record<Side, { translateX?: string[]; translateY?: string[] }> = {
 	right: { translateX: ['100%', '0%'] },
 	left: { translateX: ['-100%', '0%'] },
@@ -43,5 +42,5 @@ const Content = ({ side = 'right', className, ...props }: ContentProps) => (
 	/>
 )
 
-export { Root, Trigger, Close, Content, Title, Description, Body, Actions }
+export { Actions, Body, Close, Content, Description, Root, Title, Trigger }
 export type { ContentProps as SheetContentProps, Side as SheetSide }

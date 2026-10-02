@@ -6,8 +6,8 @@ import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { floatingItem, floatingLabel, floatingSeparator, floatingSurface } from './lib/overlay'
-import { usePopEnter } from './lib/use-enter'
 import { control } from './lib/theme'
+import { usePopEnter } from './lib/use-enter'
 
 const Root = Nude.Root
 const Group = Nude.Group
@@ -21,7 +21,7 @@ const Trigger = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude
 			pressReset,
 			control,
 			'inline-flex items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-4 text-base/6 outline-none sm:py-1.5 sm:text-sm/6',
-			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky data-[disabled]:opacity-50 data-[placeholder]:opacity-60',
+			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky data-disabled:opacity-50 data-placeholder:opacity-60',
 			className,
 		)}
 	/>
@@ -53,4 +53,4 @@ const Separator = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Se
 	<Nude.Separator {...props} className={cn(floatingSeparator, className)} />
 )
 
-export { Root, Group, Value, Trigger, Content, Item, Label, Separator }
+export { Content, Group, Item, Label, Root, Separator, Trigger, Value }
