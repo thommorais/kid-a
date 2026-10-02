@@ -26,7 +26,7 @@
 		},
 		"lint": {
 			"cache": true,
-			"inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+			"inputs": ["default", "{workspaceRoot}/.oxlintrc.json", "{workspaceRoot}/tools/check-design.ts"]
 		},
 		"format:check": {
 			"cache": true,

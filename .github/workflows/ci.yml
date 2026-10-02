@@ -47,3 +47,4 @@ jobs:
           pnpm format:check
           pnpm exec oxlint tools
           pnpm exec tsc -p tools/tsconfig.json
+          node --test tools/*.test.ts

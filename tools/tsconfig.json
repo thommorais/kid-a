@@ -9,7 +9,8 @@
 		"emitDeclarationOnly": false,
 		"isolatedDeclarations": false,
 		"noEmit": true,
-		"erasableSyntaxOnly": true
+		"erasableSyntaxOnly": true,
+		"allowImportingTsExtensions": true
 	},
 	"include": ["*.ts"]
 }

@@ -11,12 +11,13 @@
 	"type": "module",
 	"scripts": {
 		"build": "nx run-many -t build",
-		"test": "nx run-many -t test",
+		"test": "nx run-many -t test && node --test tools/*.test.ts",
 		"lint": "nx run-many -t lint && oxlint tools",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
 		"typecheck": "nx run-many -t typecheck && tsc -p tools/tsconfig.json",
 		"check-boundaries": "node tools/check-boundaries.ts",
+		"check-design": "node tools/check-design.ts packages/lotus/src",
 		"graph": "nx graph",
 		"playground": "nx run @journ/playground:dev",
 		"prepare": "lefthook install"
