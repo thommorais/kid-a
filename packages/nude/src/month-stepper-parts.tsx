@@ -1,0 +1,69 @@
+'use client'
+
+import { addMonths, formatMonthYear, startOfMonth } from '@journ/fitter-happier'
+import { createRequiredContext, useControllableState } from '@journ/lift'
+import type { ComponentPropsWithRef } from 'react'
+import type { IconButtonProps } from './icon-button'
+import { StepButton } from './step-button'
+
+type MonthStepperContextValue = {
+	month: Date
+	locale: string
+	step: (months: number) => void
+}
+
+const [MonthStepperContext, useMonthStepper] = createRequiredContext<MonthStepperContextValue>('MonthStepper.Root')
+
+type RootProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> & {
+	value?: Date
+	defaultValue?: Date
+	onValueChange?: (month: Date) => void
+	locale?: string
+}
+
+/** Always reports the first day of the month. */
+const Root = ({ value, defaultValue, onValueChange, locale = 'en', ...props }: RootProps) => {
+	const [selected, setSelected] = useControllableState(
+		value ? startOfMonth(value) : undefined,
+		startOfMonth(defaultValue ?? new Date()),
+		onValueChange,
+	)
+	const month = selected ?? startOfMonth(new Date())
+
+	return (
+		<MonthStepperContext
+			value={{
+				month,
+				locale,
+				step: months => setSelected(addMonths(month, months)),
+			}}
+		>
+			<div data-slot='month-stepper' {...props} />
+		</MonthStepperContext>
+	)
+}
+
+const Previous = (props: IconButtonProps) => {
+	const { step } = useMonthStepper()
+	return (
+		<StepButton data-slot='month-stepper-previous' aria-label='Previous month' {...props} onStep={() => step(-1)} />
+	)
+}
+
+const Next = (props: IconButtonProps) => {
+	const { step } = useMonthStepper()
+	return <StepButton data-slot='month-stepper-next' aria-label='Next month' {...props} onStep={() => step(1)} />
+}
+
+const Label = (props: ComponentPropsWithRef<'span'>) => {
+	const { month, locale } = useMonthStepper()
+
+	return (
+		<span data-slot='month-stepper-label' aria-live='polite' {...props}>
+			{props.children ?? formatMonthYear(month, locale)}
+		</span>
+	)
+}
+
+export { Root, Previous, Label, Next }
+export type { RootProps }

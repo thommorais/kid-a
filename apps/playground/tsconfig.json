@@ -1,0 +1,12 @@
+{
+	"extends": "../../config/tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"isolatedDeclarations": false,
+		"composite": false,
+		"declaration": false,
+		"emitDeclarationOnly": false,
+		"noEmit": true
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx", ".ladle/*.tsx"]
+}

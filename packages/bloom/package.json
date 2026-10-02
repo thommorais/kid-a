@@ -1,0 +1,56 @@
+{
+	"name": "@journ/bloom",
+	"version": "0.0.0",
+	"description": "Styled UI library A. Wraps nude primitives with a Tailwind style layer and ships precompiled, prefixed CSS. Sibling of lotus, web only.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/bloom"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./styles.css": {
+			"@journ/source": "./src/styles.css",
+			"default": "./dist/styles.css"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/nude": "workspace:*"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "catalog:",
+		"tailwindcss": "catalog:"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer",
+		"react-dom": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:ui"
+		]
+	}
+}

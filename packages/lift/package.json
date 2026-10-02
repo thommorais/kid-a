@@ -1,0 +1,70 @@
+{
+	"name": "@journ/lift",
+	"version": "0.0.0",
+	"description": "React hooks for state and timing, built on fitter-happier. No DOM access, so they work in PWAs, React Native and Wails desktop apps alike.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lift"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./prefers-reduced-motion": {
+			"@journ/source": "./src/prefers-reduced-motion.ts",
+			"types": "./dist/prefers-reduced-motion.d.ts",
+			"default": "./dist/prefers-reduced-motion.js"
+		},
+		"./required-context": {
+			"@journ/source": "./src/required-context.ts",
+			"types": "./dist/required-context.d.ts",
+			"default": "./dist/required-context.js"
+		},
+		"./use-controllable-state": {
+			"@journ/source": "./src/use-controllable-state.ts",
+			"types": "./dist/use-controllable-state.d.ts",
+			"default": "./dist/use-controllable-state.js"
+		},
+		"./use-debounced-value": {
+			"@journ/source": "./src/use-debounced-value.ts",
+			"types": "./dist/use-debounced-value.d.ts",
+			"default": "./dist/use-debounced-value.js"
+		},
+		"./use-draft": {
+			"@journ/source": "./src/use-draft.ts",
+			"types": "./dist/use-draft.d.ts",
+			"default": "./dist/use-draft.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:hooks"
+		]
+	}
+}

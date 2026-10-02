@@ -1,0 +1,83 @@
+{
+	"name": "@journ/nude",
+	"version": "0.0.0",
+	"description": "Unstyled, accessible React primitives for the web. They own behavior, state, focus and ARIA, and leave every visual decision to you.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/nude"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./*": {
+			"@journ/source": "./src/*.tsx",
+			"types": "./dist/*.d.ts",
+			"default": "./dist/*.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
+		"@journ/lift": "workspace:*",
+		"@radix-ui/react-accordion": "catalog:",
+		"@radix-ui/react-alert-dialog": "catalog:",
+		"@radix-ui/react-avatar": "catalog:",
+		"@radix-ui/react-checkbox": "catalog:",
+		"@radix-ui/react-collapsible": "catalog:",
+		"@radix-ui/react-context-menu": "catalog:",
+		"@radix-ui/react-dialog": "catalog:",
+		"@radix-ui/react-dropdown-menu": "catalog:",
+		"@radix-ui/react-hover-card": "catalog:",
+		"@radix-ui/react-label": "catalog:",
+		"@radix-ui/react-navigation-menu": "catalog:",
+		"@radix-ui/react-one-time-password-field": "catalog:",
+		"@radix-ui/react-popover": "catalog:",
+		"@radix-ui/react-progress": "catalog:",
+		"@radix-ui/react-radio-group": "catalog:",
+		"@radix-ui/react-scroll-area": "catalog:",
+		"@radix-ui/react-select": "catalog:",
+		"@radix-ui/react-separator": "catalog:",
+		"@radix-ui/react-slider": "catalog:",
+		"@radix-ui/react-slot": "catalog:",
+		"@radix-ui/react-switch": "catalog:",
+		"@radix-ui/react-tabs": "catalog:",
+		"@radix-ui/react-toggle-group": "catalog:",
+		"@radix-ui/react-tooltip": "catalog:",
+		"@tanstack/react-table": "catalog:",
+		"animejs": "catalog:",
+		"cmdk": "catalog:",
+		"embla-carousel-react": "catalog:",
+		"react-markdown": "catalog:",
+		"sonner": "catalog:",
+		"vaul": "catalog:"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer",
+		"react-dom": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}

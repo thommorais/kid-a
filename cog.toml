@@ -1,0 +1,3 @@
+# Cocogitto only verifies commit messages here.
+# Versioning, tags and changelogs are owned by `nx release`.
+ignore_merge_commits = true

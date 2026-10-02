@@ -1,0 +1,78 @@
+# kid-a
+
+Journ's frontend monorepo. Every package is published to npm under `@journ`. Go backend utilities live in the sibling repo `amnesiac`.
+
+## Packages
+
+| Folder                    | npm name                | Purpose                                                           | Platforms         |
+| ------------------------- | ----------------------- | ----------------------------------------------------------------- | ----------------- |
+| `packages/fitter-happier` | `@journ/fitter-happier` | Pure function utilities. No React, no DOM, zero dependencies.     | web, React Native |
+| `packages/lift`           | `@journ/lift`           | React hooks.                                                      | web, React Native |
+| `packages/nude`           | `@journ/nude`           | Unstyled, accessible UI primitives.                               | web               |
+| `packages/bloom`          | `@journ/bloom`          | Styled UI library A. Wraps nude with a Tailwind style layer.      | web               |
+| `packages/lotus`          | `@journ/lotus`          | Styled UI library B. Same approach, its own visual language.      | web               |
+| `apps/playground`         | private                 | Ladle app to compare bloom and lotus side by side. Not published. | web               |
+
+Web means PWAs and Wails webviews.
+
+## Dependency graph
+
+```
+fitter-happier  <-  lift  <-  nude  <-  bloom  <-  playground
+                                    <-  lotus  <-
+```
+
+nude also uses fitter-happier directly, and lotus uses lift.
+
+| Tag                | Project        | May depend on                |
+| ------------------ | -------------- | ---------------------------- |
+| `scope:utils`      | fitter-happier | nothing                      |
+| `scope:hooks`      | lift           | utils                        |
+| `scope:primitives` | nude           | hooks, utils                 |
+| `scope:ui`         | bloom, lotus   | primitives, hooks, utils     |
+| `scope:app`        | playground     | ui, primitives, hooks, utils |
+
+`pnpm check-boundaries` (`tools/check-boundaries.ts`) reads the Nx project graph and fails when:
+
+- a project depends on a scope it is not allowed to (so bloom and lotus can never import each other, and nude can never import them),
+- `fitter-happier` declares any dependency or imports React,
+- `react`, `react-dom` or `react-native` is a `dependency` of a published package instead of a `peerDependency`,
+- an internal dependency is not `workspace:*`.
+
+## Setup
+
+Requires Node 24 (`.nvmrc`), pnpm 11 and [Cocogitto](https://docs.cocogitto.io/) (`cog`) for the commit-msg hook.
+
+```sh
+pnpm install
+```
+
+## Scripts
+
+| Script                  | What it does                                  |
+| ----------------------- | --------------------------------------------- |
+| `pnpm build`            | tsdown build of every package (ESM + `.d.ts`) |
+| `pnpm test`             | Vitest                                        |
+| `pnpm lint`             | oxlint                                        |
+| `pnpm format`           | oxfmt, write                                  |
+| `pnpm format:check`     | oxfmt, check only                             |
+| `pnpm typecheck`        | `tsc -b` per project                          |
+| `pnpm check-boundaries` | dependency rules above                        |
+| `pnpm playground`       | Ladle dev server                              |
+| `pnpm graph`            | Nx project graph                              |
+
+Inside the workspace, packages resolve each other's `src` through the `@journ/source` export condition, so tests, typecheck and the playground need no build first.
+
+## Commits
+
+Conventional commits, verified by `cog verify` in the commit-msg hook (Lefthook). The pre-commit hook runs oxfmt and oxlint on staged files.
+
+## Releasing
+
+`nx release` with conventional commits, independent versions per package and a `CHANGELOG.md` per package.
+
+- Automatic: every push to `main` runs `.github/workflows/release.yml`. It bumps the packages whose commits require it, writes changelogs, tags (`@journ/<name>@<version>`), pushes, creates GitHub releases and publishes to npm with provenance.
+- Manual: run the Release workflow from the Actions tab. Tick `first-release` for the very first publish, `dry-run` to preview.
+- Local preview: `pnpm nx release --dry-run`.
+
+The workflow needs an `NPM_TOKEN` repository secret.

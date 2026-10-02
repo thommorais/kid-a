@@ -1,0 +1,63 @@
+{
+	"$schema": "./node_modules/nx/schemas/nx-schema.json",
+	"defaultBase": "main",
+	"namedInputs": {
+		"default": ["{projectRoot}/**/*", "sharedGlobals"],
+		"production": [
+			"default",
+			"!{projectRoot}/**/*.test.{ts,tsx}",
+			"!{projectRoot}/**/*.stories.tsx",
+			"!{projectRoot}/vitest.config.ts",
+			"!{projectRoot}/tsconfig.spec.json",
+			"!{projectRoot}/README.md"
+		],
+		"sharedGlobals": ["{workspaceRoot}/config/tsconfig.base.json", "{workspaceRoot}/.nvmrc"]
+	},
+	"targetDefaults": {
+		"build": {
+			"cache": true,
+			"dependsOn": ["^build"],
+			"inputs": ["production", "^production"],
+			"outputs": ["{projectRoot}/dist", "{projectRoot}/build"]
+		},
+		"test": {
+			"cache": true,
+			"inputs": ["default", "^production", "{workspaceRoot}/vitest.shared.ts"]
+		},
+		"lint": {
+			"cache": true,
+			"inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+		},
+		"format:check": {
+			"cache": true,
+			"inputs": ["default", "{workspaceRoot}/.oxfmtrc.json"]
+		},
+		"typecheck": {
+			"cache": true,
+			"dependsOn": ["^typecheck"],
+			"inputs": ["default", "^production"],
+			"outputs": ["{projectRoot}/out-tsc"]
+		}
+	},
+	"release": {
+		"projects": ["packages/*"],
+		"projectsRelationship": "independent",
+		"releaseTag": {
+			"pattern": "{projectName}@{version}"
+		},
+		"version": {
+			"conventionalCommits": true,
+			"preVersionCommand": "pnpm nx run-many -t build --projects='packages/*'"
+		},
+		"changelog": {
+			"workspaceChangelog": false,
+			"projectChangelogs": {
+				"createRelease": "github"
+			}
+		},
+		"git": {
+			"commitMessage": "chore(release): publish",
+			"push": true
+		}
+	}
+}

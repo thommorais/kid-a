@@ -1,0 +1,50 @@
+{
+	"name": "kid-a",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Journ frontend monorepo",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git"
+	},
+	"type": "module",
+	"scripts": {
+		"build": "nx run-many -t build",
+		"test": "nx run-many -t test",
+		"lint": "nx run-many -t lint && oxlint tools",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"typecheck": "nx run-many -t typecheck && tsc -p tools/tsconfig.json",
+		"check-boundaries": "node tools/check-boundaries.ts",
+		"graph": "nx graph",
+		"playground": "nx run @journ/playground:dev",
+		"prepare": "lefthook install"
+	},
+	"devDependencies": {
+		"@nx/devkit": "catalog:",
+		"@nx/js": "catalog:",
+		"@testing-library/dom": "catalog:",
+		"@testing-library/jest-dom": "catalog:",
+		"@testing-library/react": "catalog:",
+		"@testing-library/user-event": "catalog:",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"happy-dom": "catalog:",
+		"jsdom": "catalog:",
+		"lefthook": "catalog:",
+		"nx": "catalog:",
+		"oxfmt": "catalog:",
+		"oxlint": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	},
+	"packageManager": "pnpm@11.5.3"
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+out-tsc
+build
+coverage
+.nx/cache
+.nx/workspace-data
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+*.log

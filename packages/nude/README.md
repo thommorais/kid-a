@@ -1,0 +1,59 @@
+# @journ/nude
+
+Unstyled, accessible React primitives for the web. They own behavior, state, focus and ARIA, and leave every visual decision to you.
+
+Built on Radix UI, vaul, cmdk, sonner, Embla and TanStack Table. Nothing here sets a class, a color or a size. `@journ/lotus` and `@journ/bloom` are style layers over these parts.
+
+## Install
+
+```sh
+pnpm add @journ/nude react react-dom
+```
+
+## Usage
+
+```tsx
+import { Button } from '@journ/nude/button'
+import { Dialog } from '@journ/nude/dialog'
+
+function Example() {
+	return (
+		<Dialog.Root>
+			<Dialog.Trigger asChild>
+				<Button>Delete</Button>
+			</Dialog.Trigger>
+			<Dialog.Content>
+				<Dialog.Title>Delete file</Dialog.Title>
+				<Dialog.Description>This cannot be undone.</Dialog.Description>
+				<Dialog.Close>Cancel</Dialog.Close>
+			</Dialog.Content>
+		</Dialog.Root>
+	)
+}
+```
+
+Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, ...). `@journ/nude` exports all of them. The individual parts behind a namespace live in `@journ/nude/<name>-parts`.
+
+## Styling contract
+
+- Every part sets a `data-slot` and passes `className`, `style` and `ref` to its element. State is exposed as `data-*` and `aria-*` attributes (`data-state`, `data-active`, `data-status`, `aria-pressed`, ...).
+- A part that renders inner elements takes `classNames`, one key per inner element. State-dependent keys are functions:
+
+  ```tsx
+  <Calendar.Days className='grid' classNames={{ day: state => (state === 'selected' ? 'on' : 'off') }} />
+  ```
+
+- A composite that renders other components takes `components` and defaults to the nude ones. `DataTable.Root` takes `components`, `classNames` and `icons` once for all of its parts; `MultipleSelector.Tags` and `TagInput.Tags` take `components={{ Tag }}`.
+- Nude renders no icons. Parts that usually hold one (`Select.Trigger`, `Select.Item`, step buttons, indicators) take it as `icon`, `indicator` or `children`.
+- The only inline styles are the ones a behavior needs: clipping in `AnimatedSize`, the transform in `Progress.Indicator`, `order` and `z-index` in `Stack.Item`, and visually hidden labels.
+
+## Composition rules
+
+- Compound components: `Card.Root`, `Card.Header`, `Card.Title`. Consumers pick the parts they need.
+- Pass `children`, not `renderX` props. No boolean props like `showFooter`.
+- React 19 style: `ref` is a regular prop, no `forwardRef`.
+- Shared state lives in a provider only when parts truly share it. Context is `{ state, actions, meta }`: `X.Provider` takes all three, so the state can come from anywhere, and `X.Root` is the default provider that owns local state with `value`, `defaultValue` and `onValueChange`. Neither renders DOM.
+- A `useX` hook is exported next to the namespace (`useCalendar`, `useCombobox`, `useDataTable`, ...), so custom UI inside the provider can read state and call actions.
+- Parts that must live inside a root throw a clear error when used alone (`createRequiredContext` from `@journ/lift`).
+- Client-only parts live in `*-parts.tsx` with `'use client'`. The sibling file without the directive builds the namespace object.
+- `src/lib/part.tsx`: `part(element, slot, defaults)` builds a part that only tags its element. Use it for every part without logic.

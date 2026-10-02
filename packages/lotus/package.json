@@ -1,0 +1,70 @@
+{
+	"name": "@journ/lotus",
+	"version": "0.0.0",
+	"description": "Styled UI library B. Same nude primitives as bloom under a different visual language, with its own precompiled, prefixed CSS. Web only.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lotus"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./*": {
+			"@journ/source": "./src/*.tsx",
+			"types": "./dist/*.d.ts",
+			"default": "./dist/*.js"
+		},
+		"./styles.css": {
+			"@journ/source": "./src/styles/index.css",
+			"default": "./dist/styles.css"
+		},
+		"./tokens.css": {
+			"@journ/source": "./src/styles/tokens.css",
+			"default": "./dist/tokens.css"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown && tailwindcss -i src/styles/index.css -o dist/styles.css --minify && cp src/styles/tokens.css dist/tokens.css",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/lift": "workspace:*",
+		"@journ/nude": "workspace:*",
+		"animejs": "catalog:",
+		"lucide-react": "catalog:",
+		"tailwind-variants": "catalog:"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "catalog:",
+		"embla-carousel-react": "catalog:",
+		"tailwindcss": "catalog:"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer",
+		"react-dom": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:ui"
+		]
+	}
+}

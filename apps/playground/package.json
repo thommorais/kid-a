@@ -1,0 +1,33 @@
+{
+	"name": "@journ/playground",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Private Ladle app that renders bloom and lotus side by side, to compare the two style layers over the same nude primitives. Not published.",
+	"type": "module",
+	"scripts": {
+		"dev": "ladle serve",
+		"build": "ladle build",
+		"typecheck": "tsc -p tsconfig.json",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@fontsource/barlow-condensed": "catalog:",
+		"@journ/bloom": "workspace:*",
+		"@journ/lotus": "workspace:*",
+		"lucide-react": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	},
+	"devDependencies": {
+		"@ladle/react": "catalog:",
+		"@tailwindcss/vite": "catalog:",
+		"tailwindcss": "catalog:",
+		"vite": "catalog:"
+	},
+	"nx": {
+		"tags": [
+			"scope:app"
+		]
+	}
+}

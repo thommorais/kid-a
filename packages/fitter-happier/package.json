@@ -1,0 +1,69 @@
+{
+	"name": "@journ/fitter-happier",
+	"version": "0.0.0",
+	"description": "Pure TypeScript utilities with zero dependencies. No React, no DOM, so they run anywhere: browser, React Native, Node and Wails webviews.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/fitter-happier"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./clamp": {
+			"@journ/source": "./src/clamp.ts",
+			"types": "./dist/clamp.d.ts",
+			"default": "./dist/clamp.js"
+		},
+		"./debounce": {
+			"@journ/source": "./src/debounce.ts",
+			"types": "./dist/debounce.d.ts",
+			"default": "./dist/debounce.js"
+		},
+		"./month": {
+			"@journ/source": "./src/month.ts",
+			"types": "./dist/month.d.ts",
+			"default": "./dist/month.js"
+		},
+		"./number": {
+			"@journ/source": "./src/number.ts",
+			"types": "./dist/number.d.ts",
+			"default": "./dist/number.js"
+		},
+		"./parse-date": {
+			"@journ/source": "./src/parse-date.ts",
+			"types": "./dist/parse-date.d.ts",
+			"default": "./dist/parse-date.js"
+		},
+		"./time": {
+			"@journ/source": "./src/time.ts",
+			"types": "./dist/time.d.ts",
+			"default": "./dist/time.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"nx": {
+		"tags": [
+			"scope:utils"
+		]
+	}
+}
