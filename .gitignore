@@ -10,3 +10,7 @@ coverage
 .env
 .env.*
 *.log
+
+.nx/polygraph
+.claude/worktrees
+.claude/settings.local.json
