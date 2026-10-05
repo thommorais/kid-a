@@ -7,10 +7,7 @@ import { cn } from './lib/cn'
 const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
 	<Nude.Root
 		{...props}
-		className={cn(
-			'grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-bloom-yellow text-bloom-ink',
-			className,
-		)}
+		className={cn('grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-current/10', className)}
 	/>
 )
 
@@ -19,7 +16,7 @@ const Image = ({ className, alt, ...props }: ComponentPropsWithRef<typeof Nude.I
 )
 
 const Fallback = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Fallback>) => (
-	<Nude.Fallback {...props} className={cn('text-sm font-semibold uppercase', className)} />
+	<Nude.Fallback {...props} className={cn('text-xs font-medium uppercase', className)} />
 )
 
 export { Root, Image, Fallback }

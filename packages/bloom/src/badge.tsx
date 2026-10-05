@@ -1,13 +1,13 @@
 import { Badge as NudeBadge } from '@journ/nude/badge'
 import type { ComponentPropsWithRef } from 'react'
 import { tv, type VariantProps } from './lib/tv'
-import { inkTone, solidTones } from './lib/tones'
+import { inkTone, labelTones } from './lib/tones'
 
 const badge = tv({
-	base: 'inline-flex items-center rounded-full px-2 py-0.5 text-xs/5 font-semibold tabular-nums',
+	base: 'inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-xs/5 tabular-nums',
 	variants: {
 		tone: {
-			...solidTones,
+			...labelTones,
 			ink: inkTone,
 		},
 	},

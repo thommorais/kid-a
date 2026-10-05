@@ -43,9 +43,9 @@ const Previous = ({ tone, size, className, children, ...props }: IconButtonProps
 		<Nude.Previous
 			{...props}
 			{...stepButton(ChevronLeft, {
-				tone,
+				tone: tone ?? 'outline',
 				size,
-				className: cn(orientation === 'vertical' && 'rotate-90', className),
+				className: cn('rounded-full', orientation === 'vertical' && 'rotate-90', className),
 				children,
 			})}
 		/>
@@ -59,9 +59,9 @@ const Next = ({ tone, size, className, children, ...props }: IconButtonProps) =>
 		<Nude.Next
 			{...props}
 			{...stepButton(ChevronRight, {
-				tone,
+				tone: tone ?? 'outline',
 				size,
-				className: cn(orientation === 'vertical' && 'rotate-90', className),
+				className: cn('rounded-full', orientation === 'vertical' && 'rotate-90', className),
 				children,
 			})}
 		/>

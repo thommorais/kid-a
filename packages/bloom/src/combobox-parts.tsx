@@ -17,13 +17,13 @@ const Frame = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Frame>
 const Input = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Input>) => (
 	<div
 		data-slot='combobox-input'
-		className='sm:focus-within:outline-bloom-sky flex items-center gap-2 rounded-full bg-current/10 px-4 sm:focus-within:outline-2'
+		className='sm:focus-within:outline-bloom-sky flex items-center gap-2 border border-current/15 px-3 sm:focus-within:outline-2'
 	>
 		<Search aria-hidden className='size-4 shrink-0 opacity-70' />
 		<Nude.Input
 			data-slot='combobox-input-field'
 			{...props}
-			className={cn(controlSize, 'min-w-0 flex-1 bg-transparent outline-none placeholder:text-current/50', className)}
+			className={cn(controlSize, 'min-w-0 flex-1 bg-transparent outline-none placeholder:text-current/40', className)}
 		/>
 	</div>
 )
@@ -40,7 +40,7 @@ const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>
 	<Nude.Group
 		{...props}
 		className={cn(
-			'**:[[cmdk-group-heading]]:px-4 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:opacity-70',
+			'**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:opacity-60',
 			className,
 		)}
 	/>
@@ -49,9 +49,9 @@ const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>
 const option = (className?: string) =>
 	cn(
 		controlSize,
-		'relative isolate flex items-center gap-3 rounded-full px-4 select-none [&>svg]:size-4 [&>svg]:shrink-0',
-		'after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] data-[selected=true]:after:bg-current/10',
-		'data-[checked=true]:bg-bloom-coral data-[checked=true]:font-medium data-[checked=true]:text-bloom-ink',
+		'relative isolate flex items-center gap-3 px-2 select-none [&>svg]:size-4 [&>svg]:shrink-0',
+		'after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] data-[selected=true]:after:bg-current/8',
+		'data-[checked=true]:font-medium',
 		'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
 		className,
 	)

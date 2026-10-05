@@ -6,7 +6,7 @@ const text = tv({
 	base: 'text-pretty',
 	variants: {
 		size: { sm: 'text-xs/5', md: 'text-sm/6', lg: 'text-base/7' },
-		tone: { default: '', muted: 'opacity-70' },
+		tone: { default: '', muted: 'opacity-60' },
 	},
 	defaultVariants: { size: 'md', tone: 'default' },
 })

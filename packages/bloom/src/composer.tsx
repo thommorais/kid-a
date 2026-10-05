@@ -5,7 +5,7 @@ import { fieldText } from './lib/text-styles'
 
 const composerRoot = (className?: string) =>
 	cn(
-		'flex items-center gap-2 rounded-full bg-current/10 p-1.5 has-disabled:opacity-50 sm:focus-within:outline-2 sm:focus-within:outline-bloom-sky',
+		'flex items-center gap-2 border border-current/15 p-1 has-disabled:opacity-50 sm:focus-within:outline-2 sm:focus-within:outline-bloom-sky',
 		className,
 	)
 

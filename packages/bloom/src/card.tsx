@@ -6,7 +6,7 @@ import { displayTitle, mutedText } from './lib/text-styles'
 import { iconTile } from './lib/icon-tile'
 
 const cardRoot = tv({
-	base: 'rounded-bloom flex flex-col gap-3 p-5',
+	base: 'rounded-bloom flex flex-col gap-3 p-6',
 	variants: {
 		tone: surfaceTones,
 	},
@@ -46,7 +46,7 @@ const Footer = ({ className, ...props }: ComponentPropsWithRef<'footer'>) => (
 )
 
 const Icon = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
-	<Nude.Icon {...props} className={iconTile({ size: 'md', tone: 'yellow', class: className })} />
+	<Nude.Icon {...props} className={iconTile({ size: 'md', tone: 'outline', class: className })} />
 )
 
 const Card = { Root, Icon, Header, Title, Description, Content, Footer }

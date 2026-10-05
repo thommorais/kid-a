@@ -4,19 +4,19 @@ import * as Nude from '@journ/nude/sheet-parts'
 import type { ComponentPropsWithRef } from 'react'
 import { Actions, Body, Close, Description, Root, Title, Trigger } from './dialog-parts'
 import { ModalContent } from './lib/modal-content'
-import { surfaceFill } from './lib/theme'
+import { surface } from './lib/theme'
 import { tv, type VariantProps } from './lib/tv'
 
 type Side = Nude.SheetSide
 
 const sheetContent = tv({
-	base: [surfaceFill, 'fixed flex flex-col gap-4 p-5 outline-none'],
+	base: [surface, 'rounded-bloom fixed flex flex-col gap-4 p-6 outline-none'],
 	variants: {
 		side: {
-			right: 'rounded-l-bloom inset-y-0 right-0 w-[calc(100%-2rem)] max-w-sm',
-			left: 'rounded-r-bloom inset-y-0 left-0 w-[calc(100%-2rem)] max-w-sm',
-			top: 'rounded-b-bloom inset-x-0 top-0 max-h-[85dvh]',
-			bottom: 'rounded-t-bloom inset-x-0 bottom-0 max-h-[85dvh]',
+			right: 'inset-y-0 right-0 w-full max-w-lg md:inset-y-4 md:right-4',
+			left: 'inset-y-0 left-0 w-full max-w-lg md:inset-y-4 md:left-4',
+			top: 'inset-x-0 top-0 max-h-[85dvh] md:inset-x-4 md:top-4',
+			bottom: 'inset-x-0 bottom-0 max-h-[85dvh] md:inset-x-4 md:bottom-4',
 		},
 	},
 	defaultVariants: { side: 'right' },

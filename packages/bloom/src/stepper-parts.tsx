@@ -24,8 +24,8 @@ const Indicator = ({ className, children, ...props }: ComponentPropsWithRef<'spa
 		<Nude.Indicator
 			{...props}
 			className={cn(
-				'grid size-8 shrink-0 place-items-center rounded-full bg-current/15 text-sm font-semibold tabular-nums',
-				'group-data-[status=current]:bg-bloom-sky group-data-[status=current]:text-bloom-ink',
+				'grid size-8 shrink-0 place-items-center rounded-full bg-current/10 font-mono text-xs tabular-nums',
+				'group-data-[status=current]:bg-transparent group-data-[status=current]:ring-1 group-data-[status=current]:ring-current',
 				'group-data-[status=complete]:bg-bloom-mint group-data-[status=complete]:text-bloom-ink [&>svg]:size-4',
 				className,
 			)}

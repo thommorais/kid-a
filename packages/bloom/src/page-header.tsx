@@ -7,10 +7,7 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<'header'>) => (
 )
 
 const Title = ({ className, ...props }: ComponentPropsWithRef<'h1'>) => (
-	<Nude.Title
-		{...props}
-		className={cn('flex-1 font-bloom-display text-4xl/[0.95] font-semibold uppercase', className)}
-	/>
+	<Nude.Title {...props} className={cn('flex-1 text-2xl/8 font-medium tracking-tight', className)} />
 )
 
 const Actions = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (

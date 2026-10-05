@@ -2,7 +2,7 @@ import { Page as Nude } from '@journ/nude/page'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { tv, type VariantProps } from './lib/tv'
-import { canvasTone, inkTone, solidTones } from './lib/tones'
+import { canvasTone, inkTone, pageTints } from './lib/tones'
 
 const pageRoot = tv({
 	base: 'min-h-dvh w-full',
@@ -10,11 +10,11 @@ const pageRoot = tv({
 		tone: {
 			canvas: canvasTone,
 			ink: inkTone,
-			indigo: solidTones.indigo,
-			mint: solidTones.mint,
-			sky: solidTones.sky,
-			yellow: solidTones.yellow,
-			coral: solidTones.coral,
+			indigo: pageTints.indigo,
+			mint: pageTints.mint,
+			sky: pageTints.sky,
+			yellow: pageTints.yellow,
+			coral: pageTints.coral,
 		},
 	},
 	defaultVariants: { tone: 'canvas' },

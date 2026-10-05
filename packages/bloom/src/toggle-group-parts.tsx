@@ -7,7 +7,7 @@ import { pressReset } from './lib/interactive'
 import { controlSize, selectedWhenOn } from './lib/text-styles'
 
 const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
-	<Nude.Root {...props} className={cn('inline-flex items-center gap-1 rounded-full bg-current/10 p-1.5', className)} />
+	<Nude.Root {...props} className={cn('inline-flex items-center bg-current/8 p-1', className)} />
 )
 
 const Item = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Item>) => (
@@ -16,7 +16,7 @@ const Item = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Item>) 
 		className={cn(
 			pressReset,
 			controlSize,
-			'inline-flex cursor-default items-center justify-center gap-1.5 rounded-full px-4 font-medium outline-none transition-colors',
+			'inline-flex cursor-default items-center justify-center gap-1.5 px-3 font-medium outline-none transition-colors data-[state=off]:text-current/60',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky [&>svg]:size-4',
 			selectedWhenOn,
 			'disabled:pointer-events-none disabled:opacity-50',

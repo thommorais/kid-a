@@ -6,7 +6,7 @@ import { cn } from './lib/cn'
 import { fieldRing, fieldText } from './lib/text-styles'
 
 const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
-	<Nude.Root {...props} className={cn('flex items-center gap-2', className)} />
+	<Nude.Root {...props} className={cn('flex items-center', className)} />
 )
 
 const Slot = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Slot>) => (
@@ -15,7 +15,7 @@ const Slot = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Slot>) 
 		className={cn(
 			fieldText,
 			fieldRing,
-			'size-12 rounded-2xl bg-current/10 text-center font-mono text-xl tabular-nums',
+			'relative size-14 border-y border-r border-current/15 bg-transparent text-center font-mono text-2xl tabular-nums first:border-l focus-visible:z-10',
 			className,
 		)}
 	/>

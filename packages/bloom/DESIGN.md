@@ -1,45 +1,47 @@
 # Bloom design system
 
-The design system that `@journ/bloom` implements: token-driven, React 19 and Tailwind v4. It starts as a copy of `@journ/lotus` with the tokens renamed to `bloom-`; the look described below is still the lotus one and changes as bloom is restyled. Behavior, state and accessibility come from `@journ/nude`; everything below is about how things look and move.
+The design system that `@journ/bloom` implements: token-driven, React 19 and Tailwind v4. It has the same components and API as `@journ/lotus`, with tokens named `bloom-`, and a look inspired by Midday's UI. Behavior, state and accessibility come from `@journ/nude`; everything below is about how things look and move.
 
 The rules marked as enforced are checked by `tools/check-design.ts`, which runs with `pnpm lint`. See [Enforced rules](#enforced-rules).
 
 ## Design style
 
-Mobile-first, dark, playful. Flat saturated color blocks on a near-black canvas, big rounded shapes, condensed uppercase display type, and monospace micro-labels.
+Dark-first, monochrome, flat. A near-black canvas, hairline borders in place of fills, square corners, one sans face, and monospace for numbers and status labels. Color appears only as status.
 
 ### Color
 
 Never use raw colors or Tailwind palette colors in components (enforced). Tokens live in `src/styles/tokens.css`.
 
-**Palette tokens** are the same in both themes:
+**Palette tokens** are the same in both themes. They are status colors, used as washes far more than as fills:
 
-| Token          | Role                                                        |
-| -------------- | ----------------------------------------------------------- |
-| `bloom-ink`    | Text on colored fills, the tooltip, dimmed backdrops        |
-| `bloom-paper`  | Text on `ink`, the switch thumb, the dark-theme select fill |
-| `bloom-coral`  | Primary accent, key actions, warm blocks                    |
-| `bloom-yellow` | Highlights, alerts                                          |
-| `bloom-indigo` | Secondary block color                                       |
-| `bloom-mint`   | Calm block color, positive emphasis                         |
-| `bloom-sky`    | Active state (nav item), user message bubbles               |
+| Token          | Role                                            |
+| -------------- | ----------------------------------------------- |
+| `bloom-ink`    | The `ink` tone: always dark                     |
+| `bloom-paper`  | Text on `ink` and on the coral and indigo fills |
+| `bloom-coral`  | Destructive actions, errors, invalid fields     |
+| `bloom-yellow` | Warnings, overdue                               |
+| `bloom-indigo` | A second informational color                    |
+| `bloom-mint`   | Success, paid, complete                         |
+| `bloom-sky`    | The focus ring, informational labels            |
 
 **Role tokens** come in a light/dark pair, `bloom-<role>` and `bloom-<role>-dark`:
 
 | Role         | Used for                                                  |
 | ------------ | --------------------------------------------------------- |
-| `canvas`     | Page background                                           |
-| `surface`    | Cards, drawers, toasts, nav, menus                        |
+| `canvas`     | Page background, the modal backdrop, the switch thumb     |
+| `surface`    | Cards, sheets, drawers, toasts, menus                     |
 | `foreground` | Text and icons on the canvas and on surfaces              |
+| `line`       | Every hairline: card edges, field outlines                |
 | `accent`     | Accent text on a surface (amber in light, yellow in dark) |
 
 Rules:
 
-- Color is applied as whole surfaces ("tones"), not as borders or gradients. Cards have no border; in light mode a faint ring separates them from the canvas.
-- Text on a colored fill is `bloom-ink` in both themes. Text on `canvas` and `surface` is `foreground`.
-- Secondary text is the same color at reduced opacity (`opacity-70`), never a separate gray.
-- Dim layers use the current text color (`bg-current/10`) or the `dim` pair, so they follow the theme.
-- Three kinds of fill that change with the theme: `neutral` (action buttons, thumbs: dark in light, light in dark), `control` (selects and picker triggers: always a light field) and `surface`.
+- Blocks are separated by a 1px border, not by a fill: `surface` has the same value as `canvas` in both themes. `surface` and `raised` in `src/lib/theme.ts` carry the border.
+- Fields, selects and picker triggers have no fill: `control` is a transparent box with a hairline outline.
+- Selected, hovered and highlighted states are a wash of the text color (`bg-current/8`, the `dim` pair), never a color. Tabs and toggles sit in a dim track and the selected one takes the canvas color; the current nav item gets a hairline edge.
+- A colored tone on a card, alert, dialog or page is a 10% wash with the edge in the color (`surfaceTones`, `pageTints` in `src/lib/tones.ts`); the text stays `foreground`. Status labels (`Badge`, `Chip`) use `labelTones`: a wash, with the color as text in dark.
+- Solid color is for buttons only (`solidTones`). The primary button is `neutral`, which inverts with the theme.
+- Secondary text is the same color at reduced opacity (`opacity-60`), never a separate gray.
 
 ### Themes
 
@@ -48,28 +50,28 @@ Components follow Tailwind's `dark:` variant. The package defines it in `tokens.
 - With no class it follows the OS (`prefers-color-scheme`).
 - `.dark` on `<html>` (or any ancestor) forces dark, `.light` forces light. Themes can nest.
 
-The package has no switcher. The playground's `ThemeToggle` (`apps/playground/src/demos/theme-toggle.tsx`) is the reference: a system/light/dark `ToggleGroup` that sets the class on `<html>` and remembers the choice. Portals render on `<body>`, so the class must be on `<html>`.
+The package has no switcher. The playground's `ThemeToggle` (`apps/playground/src/bloom/demos/theme-toggle.tsx`) is the reference: a system/light/dark `ToggleGroup` that sets the class on `<html>` and remembers the choice. Portals render on `<body>`, so the class must be on `<html>`.
 
-- Every light/dark pairing is written once in `src/lib/theme.ts` (`canvas`, `surface`, `raised`, `control`, `neutral`, `dim`, `foreground`, `accentText`). Components import these; do not write `dark:` pairs inline (enforced).
+- Every light/dark pairing is written once in `src/lib/theme.ts` (`canvas`, `surface`, `raised`, `control`, `neutral`, `dim`, `line`, `scrim`, `foreground`, `accentText`). Components import these; do not write `dark:` pairs inline (enforced).
 - To restyle a theme, override the role tokens in your app's `@theme`, for example `--color-bloom-surface-dark`. Light and dark are independent.
 - To follow only a class (never the OS), redefine the variant in your app: `@custom-variant dark (&:where(.dark, .dark *));`.
 
 ### Shape
 
-- Cards and drawers use `--radius-bloom` (1.75rem). Inner tiles (`Card.Icon`) use `rounded-2xl`.
-- Anything pressable or label-like is a full pill (`rounded-full`): buttons, chips, selects, nav, composer.
-- Stacked cards may overlap with negative margin to create layered "folders". Integration cards may tilt a few degrees. Use sparingly.
+- Corners are square. `--radius-bloom` is `0`; buttons, fields, cards, sheets and toasts use `rounded-bloom`, so one token rounds them all.
+- Round is reserved for what is round in Midday: `Badge`, avatars, radios, the switch, the slider, calendar days, carousel arrows and message bubbles. `Chip` is a square tag. The drawer has a rounded top (`rounded-t-xl`).
+- Sheets float from `md` up: inset from the viewport edge, bordered on all sides.
 
 ### Typography
 
-- Display: `font-bloom-display` (Barlow Condensed, weight 500 or 600), uppercase, tight leading (`leading-[0.95]` to `leading-none`). Used for titles, stat labels and values.
-- Body: the host app font, small (`text-sm/5`, `text-sm/6`).
-- Micro labels (chips, counters, tags): `font-mono text-xs`.
+- One face, `font-bloom-display` (Hedvig Letters Sans, weight 400 and 500). `canvas` and `surfaceFill` set it, so pages and portaled overlays both get it. Titles are sentence case, `font-medium`, never uppercase.
+- Numbers that carry meaning (stat values, OTP) and status labels (badges, chips) are `font-mono`.
+- Body is small (`text-sm/5`, `text-sm/6`).
 - Inputs are 16px on mobile and 14px from `sm` up, to prevent iOS focus zoom.
 
 ### Layout
 
-- Every screen is a `Page.Root` with its own `tone`. Each page can pick a different background, as in the references. `canvas` is the default and follows the theme; the colored tones switch text to `bloom-ink`.
+- Every screen is a `Page.Root` with its own `tone`. Each page can pick a different background, as in the references. `canvas` is the default and follows the theme; the colored tones wash the canvas and keep its text.
 - Controls that must adapt to the page (`IconButton` and `Button` with `ghost` or `outline`, `Composer`) inherit the page text color and use `currentColor` for their tint, so they stay legible on any page tone. Cards keep their own tone and do not depend on the page.
 - `Page.Content` is the column (safe-area padding included). `Page.Footer` pins its content, usually the `NavBar`, to the bottom.
 - Single column, content width capped at `max-w-sm`, `px-4` gutters.
@@ -79,7 +81,7 @@ The package has no switcher. The playground's `ThemeToggle` (`apps/playground/sr
 
 ### Interaction
 
-Every pressable thing shares `src/lib/interactive.ts`, ported from Catalyst:
+Every pressable thing shares `src/lib/interactive.ts`:
 
 - Keyboard-only focus ring (`focus-visible`), never on tap.
 - Hover and press overlay using `currentColor` (`/10` hover, `/15` press), layered between background and content.
@@ -93,15 +95,15 @@ Use `Button`, `IconButton` or `NavBar.Item` for anything pressable. Do not hand-
 Before writing a class string or an animation, look in `src/lib` first:
 
 - `theme.ts`: every light/dark pairing written with `dark:`.
-- `tones.ts`: `fills`, `solidTones`, `inkTone`, `surfaceTones`. Every tone map is built from these.
-- `text-styles.ts`: `displayTitle`, `displayHeading`, `displayLabel`, `mutedText`, `controlSize`, `fieldText`, `fieldRing` and the `selectedWhen*` pill classes.
+- `tones.ts`: `fills`, `solidTones`, `labelTones`, `inkTone`, `surfaceTones`, `pageTints`. Every tone map is built from these.
+- `text-styles.ts`: `displayTitle`, `displayHeading`, `displayLabel`, `mutedText`, `controlSize`, `fieldText`, `fieldRing` and the `selectedWhen*` classes.
 - `overlay.ts`: floating surface/item/card styles, the modal overlay and the centered panel (Dialog, AlertDialog).
 - `modal-content.tsx`: `ModalContent` gives a nude modal content (Dialog, AlertDialog, Sheet) its fading overlay and animated panel.
 - `menu-parts.tsx`: `styleMenuParts(parts)` styles the nude `Content`, `Item`, `Label` and `Separator` of a menu. Used by DropdownMenu and ContextMenu.
 - `picker.tsx`: `stylePicker(parts)` styles a nude picker's `Trigger` and `Value`. Used by Combobox, DatePicker, DateRangePicker and MultipleSelector.
 - `step-button.tsx`: `stepButton(Icon, style)` gives the ghost icon button look to a nude previous, next, minus or plus part (Calendar, Carousel, MonthStepper, QuantityInput).
 - `button.tsx`, `input.tsx`, `composer.tsx`, `combobox-parts.tsx`: besides the component, each exports its class builder (`button`, `input`, `composerRoot`, `composerInput`, `option`) for parts that bind a nude element to their own state.
-- `icon-tile.ts`: the rounded icon square used by Card.Icon, EmptyState.Icon and FileDropzone.Icon.
+- `icon-tile.ts`: the bordered icon square used by Card.Icon, EmptyState.Icon and FileDropzone.Icon.
 - `interactive.ts`: `interactive` and `pressReset` for anything pressable.
 - `use-enter.ts`: `useEnter`, `usePopEnter`, `useDropEnter` and `useExpand`.
 - `touch-target.tsx`: the 44px touch area, never re-implement it with classes.
@@ -118,9 +120,9 @@ State and parsing helpers are not here: `useControllableState`, `useDraft`, `cre
 Rules from the design style guide, applied across the package:
 
 - Interactions stay at or under 200ms. Frequent surfaces (menus, popovers, tooltips) are quiet: small scale, short fade.
-- Dialogs scale in from 0.85, pressed controls scale to 0.96. Never animate from 0.
+- Dialogs scale in from 0.97 in 100ms. Nothing moves on press. Never animate from 0.
 - Animate `transform` and `opacity` only. Skip animation when `prefers-reduced-motion` is set.
-- Pressable controls share `interactive`/`pressReset` from `src/lib/interactive.ts`: no text selection, no iOS tap flash, press scale, keyboard-only focus ring.
+- Pressable controls share `interactive`/`pressReset` from `src/lib/interactive.ts`: no text selection, no iOS tap flash, keyboard-only focus ring.
 - Numbers that change or line up (stats, table cells, badges, pagination, calendar days) use `tabular-nums`.
 - Inputs are 16px on mobile. Hover styles come from Tailwind, which already gates them behind `(hover: hover)`.
 - Focus rings use `outline` with an offset. Modern browsers round it to the element radius, so we do not use `box-shadow` rings (enforced).
@@ -183,7 +185,7 @@ Import the tokens, then override any of them in your own `@theme` block after it
 
 Alternatively `import '@journ/bloom/styles.css'` loads the precompiled stylesheet, tokens included, and the app needs no Tailwind. The tokens cannot be overridden through `@theme` that way; override the CSS variables (`--color-bloom-coral`) instead.
 
-The display font is `--font-bloom-display`. Load Barlow Condensed (or your own face) and set that variable. In Next.js, `next/font` with `variable: '--font-bloom-display'` does it.
+The typeface is `--font-bloom-display`. Load Hedvig Letters Sans (or your own face) and set that variable. In Next.js, `next/font` with `variable: '--font-bloom-display'` does it.
 
 ## Components
 
@@ -273,7 +275,7 @@ Card tones: `surface` (default, follows the theme), `coral`, `yellow`, `indigo`,
 
 Page tones: `canvas` (default, follows the theme), `ink` (always dark), `indigo`, `mint`, `sky`, `yellow`, `coral`.
 
-Button, IconButton and Badge tones: `neutral` (default, inverts with the theme), `coral`, `yellow`, `ink`, and for Button also `field`, `ghost` and `outline`. `field` is the light form-control look used by the select and picker triggers. Use it for any trigger that reads as a field, such as a "Search" bar that opens the command palette.
+Button, IconButton and Badge tones: `neutral` (default, inverts with the theme), `coral`, `yellow`, `ink`, and for Button also `field`, `ghost` and `outline`. IconButton has `ghost` (bare, a wash on hover) and `outline` (hairline edge); `outline` is the one addition to the lotus API. `field` is the outlined form-control look used by the select and picker triggers. Use it for any trigger that reads as a field, such as a "Search" bar that opens the command palette.
 
 ## Adding a component
 

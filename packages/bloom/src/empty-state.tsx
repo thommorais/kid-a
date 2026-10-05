@@ -9,7 +9,7 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 )
 
 const Icon = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
-	<Nude.Icon aria-hidden {...props} className={iconTile({ size: 'lg', tone: 'yellow', class: className })} />
+	<Nude.Icon aria-hidden {...props} className={iconTile({ size: 'lg', tone: 'outline', class: className })} />
 )
 
 const Title = ({ className, ...props }: ComponentPropsWithRef<'h3'>) => (

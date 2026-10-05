@@ -29,11 +29,11 @@ const components: Nude.DataTableComponents = {
 
 const classNames: Nude.DataTableClassNames = {
 	sortButton:
-		'focus-visible:outline-bloom-sky inline-flex cursor-default items-center gap-1 uppercase outline-none focus-visible:outline-2',
-	row: 'data-[state=selected]:bg-bloom-sky/15',
+		'focus-visible:outline-bloom-sky inline-flex cursor-default items-center gap-1 outline-none focus-visible:outline-2',
+	row: 'data-[state=selected]:bg-current/5',
 	emptyCell: 'py-10 text-center opacity-70',
 	columnPickerContent: 'w-56 gap-1',
-	columnOption: 'flex items-center gap-3 rounded-xl px-2 py-2 text-sm',
+	columnOption: 'flex items-center gap-3 px-2 py-2 text-sm',
 	pagerStatus: 'text-sm tabular-nums',
 }
 

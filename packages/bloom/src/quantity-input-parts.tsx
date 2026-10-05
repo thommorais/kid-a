@@ -21,7 +21,7 @@ const Increment = ({ tone, size, className, children, ...props }: IconButtonProp
 )
 
 const Field = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Field>) => (
-	<Nude.Field {...props} className={composerInput(cn('text-center tabular-nums', className))} />
+	<Nude.Field {...props} className={composerInput(cn('text-center font-mono tabular-nums', className))} />
 )
 
 export { Decrement, Field, Increment, Root }

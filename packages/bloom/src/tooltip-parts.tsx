@@ -3,6 +3,7 @@
 import * as Nude from '@journ/nude/tooltip-parts'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
+import { raised } from './lib/theme'
 import { useDropEnter } from './lib/use-enter'
 
 const Provider = Nude.Provider
@@ -19,10 +20,7 @@ const Content = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Cont
 			ref={panel}
 			sideOffset={8}
 			{...props}
-			className={cn(
-				'z-50 max-w-60 rounded-full bg-bloom-ink px-3 py-1.5 text-xs/4 text-bloom-paper shadow-lg',
-				className,
-			)}
+			className={cn(raised, 'z-50 max-w-60 px-3 py-1.5 text-sm/5 shadow-md', className)}
 		/>
 	)
 }

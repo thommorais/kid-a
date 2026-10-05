@@ -21,13 +21,13 @@ const Trigger = ({ className, children, ...props }: ComponentPropsWithRef<typeof
 		className={cn(
 			pressReset,
 			displayHeading,
-			'group flex flex-1 cursor-default items-center justify-between gap-4 py-3 text-left outline-none',
+			'group flex flex-1 cursor-default items-center justify-between gap-4 py-4 text-left outline-none',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky disabled:opacity-50',
 			className,
 		)}
 	>
 		{children}
-		<ChevronDown aria-hidden className='size-5 shrink-0 transition-transform group-data-[state=open]:rotate-180' />
+		<ChevronDown aria-hidden className='size-4 shrink-0 transition-transform group-data-[state=open]:rotate-180' />
 	</Nude.Trigger>
 )
 
@@ -36,7 +36,7 @@ const Content = ({ className, children, ...props }: ComponentPropsWithRef<typeof
 
 	return (
 		<Nude.Content ref={element} {...props} className='overflow-hidden'>
-			<div className={cn('pb-3 text-sm/5', className)}>{children}</div>
+			<div className={cn('pb-4 text-sm/5', className)}>{children}</div>
 		</Nude.Content>
 	)
 }

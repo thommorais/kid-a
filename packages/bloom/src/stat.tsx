@@ -12,11 +12,11 @@ const Label = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
 )
 
 const Value = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
-	<Nude.Value {...props} className={cn('font-bloom-display text-5xl/none font-semibold tabular-nums', className)} />
+	<Nude.Value {...props} className={cn('font-mono text-2xl/8 tabular-nums', className)} />
 )
 
 const Hint = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
-	<Nude.Hint {...props} className={cn('text-xs/4 opacity-70', className)} />
+	<Nude.Hint {...props} className={cn('text-xs/5 opacity-60', className)} />
 )
 
 const Stat = { Root, Label, Value, Hint }

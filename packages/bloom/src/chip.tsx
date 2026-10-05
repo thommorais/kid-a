@@ -2,18 +2,18 @@ import { Chip as Nude } from '@journ/nude/chip'
 import { X } from 'lucide-react'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
-import { accentText, dim } from './lib/theme'
-import { inkTone, solidTones } from './lib/tones'
+import { dim } from './lib/theme'
+import { inkTone, labelTones } from './lib/tones'
 import { tv, type VariantProps } from './lib/tv'
 
 const chipRoot = tv({
-	base: 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs',
+	base: 'inline-flex items-center gap-1.5 px-2 py-0.5 text-xs/5',
 	variants: {
 		tone: {
-			light: 'bg-bloom-paper/60 text-bloom-ink',
+			light: 'border border-current/15',
 			ink: inkTone,
-			dim: `${dim} ${accentText}`,
-			sky: solidTones.sky,
+			dim: `${dim} text-current/60`,
+			sky: labelTones.sky,
 		},
 	},
 	defaultVariants: { tone: 'light' },
@@ -35,7 +35,7 @@ const Remove = ({ label, className, ...props }: ComponentPropsWithRef<'button'> 
 		label={label}
 		{...props}
 		className={cn(
-			'grid size-5 cursor-default place-items-center rounded-full outline-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-bloom-sky [&>svg]:size-3',
+			'grid size-5 cursor-default place-items-center outline-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-bloom-sky [&>svg]:size-3',
 			className,
 		)}
 	>

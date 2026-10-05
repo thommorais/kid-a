@@ -25,7 +25,7 @@ const Scrollbar = ({
 }: Omit<ComponentPropsWithRef<typeof Nude.Scrollbar>, 'classNames' | 'children'>) => (
 	<Nude.Scrollbar
 		{...props}
-		classNames={{ thumb: 'relative flex-1 rounded-full bg-current/30 transition-colors hover:bg-current/50' }}
+		classNames={{ thumb: 'relative flex-1 bg-current/20 transition-colors hover:bg-current/40' }}
 		className={cn(
 			'flex touch-none p-0.5 transition-opacity select-none data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100',
 			'data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:w-2.5',

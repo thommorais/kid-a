@@ -31,7 +31,7 @@ const List = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.List>) 
 const Item = Nude.Item
 
 const pill = (className?: string) =>
-	cn(interactive, controlSize, 'inline-flex items-center gap-1.5 rounded-full px-4 font-medium', className)
+	cn(interactive, controlSize, 'inline-flex items-center gap-1.5 px-3 font-medium', className)
 
 const Trigger = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Trigger>) => (
 	<Nude.Trigger {...props} className={pill(cn('group', className))}>

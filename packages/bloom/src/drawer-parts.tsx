@@ -6,7 +6,7 @@ import { cn } from './lib/cn'
 import { Actions, Body } from './lib/modal-parts'
 import { modalOverlay } from './lib/overlay'
 import { displayTitle, mutedText } from './lib/text-styles'
-import { mutedFill, surfaceFill } from './lib/theme'
+import { dim, faintBorder, surfaceFill } from './lib/theme'
 
 const Root = Nude.Root
 const Trigger = Nude.Trigger
@@ -20,11 +20,12 @@ const Content = ({ className, children, ...props }: ContentProps) => (
 		classNames={{ overlay: modalOverlay }}
 		className={cn(
 			surfaceFill,
-			'fixed inset-x-0 bottom-0 mx-auto flex max-h-[90dvh] w-full max-w-sm flex-col gap-4 rounded-t-bloom p-5 outline-none',
+			faintBorder,
+			'fixed inset-x-0 bottom-0 mx-auto flex max-h-[90dvh] w-full max-w-sm flex-col gap-4 rounded-t-xl border-x border-t p-6 outline-none',
 			className,
 		)}
 	>
-		<div data-slot='drawer-handle' className={cn(mutedFill, 'mx-auto h-1.5 w-12 shrink-0 rounded-full')} />
+		<div data-slot='drawer-handle' className={cn(dim, 'mx-auto h-2 w-24 shrink-0 rounded-full')} />
 		{children}
 	</Nude.Content>
 )

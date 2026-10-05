@@ -6,6 +6,7 @@ import type { ComponentPropsWithRef } from 'react'
 import type { IconButtonProps } from './icon-button'
 import { cn } from './lib/cn'
 import { interactive } from './lib/interactive'
+import { neutral } from './lib/theme'
 import { tv } from './lib/tv'
 import { stepButton } from './step-button'
 import { displayHeading } from './lib/text-styles'
@@ -23,7 +24,7 @@ const Header = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 const Heading = ({ className, ...props }: Omit<ComponentPropsWithRef<'button'>, 'children'>) => (
 	<Nude.Heading
 		{...props}
-		className={cn(interactive, displayHeading, 'mr-auto -ml-3 rounded-full px-3 py-1 disabled:opacity-100', className)}
+		className={cn(interactive, displayHeading, 'mr-auto -ml-3 px-3 py-1 disabled:opacity-100', className)}
 	/>
 )
 
@@ -44,9 +45,9 @@ const cell = tv({
 		},
 		state: {
 			idle: '',
-			today: 'bg-current/10 font-semibold',
-			selected: 'bg-bloom-coral text-bloom-ink font-semibold',
-			inRange: 'bg-bloom-coral/25',
+			today: 'font-semibold underline underline-offset-4',
+			selected: `${neutral} font-medium`,
+			inRange: 'bg-current/8',
 		},
 	},
 	defaultVariants: { shape: 'day', state: 'idle' },
@@ -58,7 +59,7 @@ const Weekdays = ({ className, ...props }: GridProps) => (
 	<Nude.Weekdays
 		{...props}
 		className={cn('grid grid-cols-7', className)}
-		classNames={{ weekday: 'py-1 text-center font-mono text-xs uppercase opacity-70' }}
+		classNames={{ weekday: 'py-1 text-center text-xs opacity-50' }}
 	/>
 )
 

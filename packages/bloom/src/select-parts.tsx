@@ -20,7 +20,7 @@ const Trigger = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude
 		className={cn(
 			pressReset,
 			control,
-			'inline-flex items-center justify-between gap-3 rounded-full py-2.5 pr-3 pl-4 text-base/6 outline-none sm:py-1.5 sm:text-sm/6',
+			'inline-flex items-center justify-between gap-3 rounded-bloom py-2.5 pr-3 pl-3 text-base/6 outline-none sm:py-1.5 sm:text-sm/6',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky data-disabled:opacity-50 data-placeholder:opacity-60',
 			className,
 		)}

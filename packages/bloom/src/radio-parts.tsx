@@ -13,12 +13,12 @@ const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>
 const Item = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Item>, 'classNames' | 'children'>) => (
 	<Nude.Item
 		{...props}
-		classNames={{ indicator: 'bg-bloom-coral block size-3 rounded-full' }}
+		classNames={{ indicator: 'bg-current block size-2 rounded-full' }}
 		className={cn(
 			pressReset,
-			'relative grid size-6 shrink-0 cursor-default place-items-center rounded-full border-2 border-current/30 outline-none transition-colors',
+			'relative grid size-4 shrink-0 cursor-default place-items-center rounded-full border border-current outline-none transition-colors',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky',
-			'data-[state=checked]:border-bloom-coral disabled:pointer-events-none disabled:opacity-50',
+			'disabled:pointer-events-none disabled:opacity-50',
 			className,
 		)}
 	>

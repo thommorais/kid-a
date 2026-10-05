@@ -6,17 +6,18 @@ import { TouchTarget } from './touch-target'
 import { inkTone, solidTones } from './lib/tones'
 
 const iconButton = tv({
-	base: [interactive, 'grid shrink-0 place-items-center rounded-full'],
+	base: [interactive, 'rounded-bloom grid shrink-0 place-items-center'],
 	variants: {
 		tone: {
 			neutral: solidTones.neutral,
 			ink: inkTone,
 			coral: solidTones.coral,
-			ghost: 'bg-current/10 text-inherit',
+			ghost: 'bg-transparent text-inherit',
+			outline: 'border border-current/15 bg-transparent text-inherit',
 		},
 		size: {
 			sm: 'size-8 [&>svg]:size-4',
-			md: 'size-10 [&>svg]:size-5',
+			md: 'size-9 [&>svg]:size-4',
 		},
 	},
 	defaultVariants: { tone: 'neutral', size: 'md' },

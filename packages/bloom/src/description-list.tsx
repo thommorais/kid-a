@@ -7,10 +7,7 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<'dl'>) => (
 )
 
 const Term = ({ className, ...props }: ComponentPropsWithRef<'dt'>) => (
-	<Nude.Term
-		{...props}
-		className={cn('border-t border-current/10 pt-3 font-mono text-xs uppercase opacity-60 sm:py-3', className)}
-	/>
+	<Nude.Term {...props} className={cn('border-t border-current/10 pt-3 opacity-60 sm:py-3', className)} />
 )
 
 const Details = ({ className, ...props }: ComponentPropsWithRef<'dd'>) => (

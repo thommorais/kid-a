@@ -74,8 +74,8 @@ describe('DateRangePicker', () => {
 		expect(day(march.five).getAttribute('aria-pressed')).toBe('true')
 		expect(day(march.fifteen).getAttribute('aria-pressed')).toBe('true')
 		expect(day(march.ten).getAttribute('aria-pressed')).toBe('false')
-		expect(day(march.ten).className).toContain('bg-bloom-coral/25')
-		expect(day('Wednesday, March 20, 2024').className).not.toContain('bg-bloom-coral/25')
+		expect(day(march.ten).className).toContain('bg-current/8')
+		expect(day('Wednesday, March 20, 2024').className).not.toContain('bg-current/8')
 	})
 
 	it('shows only the first end while the second is pending', () => {
@@ -86,6 +86,6 @@ describe('DateRangePicker', () => {
 
 		expect(day('Monday, March 18, 2024').getAttribute('aria-pressed')).toBe('true')
 		expect(day(march.five).getAttribute('aria-pressed')).toBe('false')
-		expect(day(march.ten).className).not.toContain('bg-bloom-coral/25')
+		expect(day(march.ten).className).not.toContain('bg-current/8')
 	})
 })

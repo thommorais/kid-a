@@ -6,7 +6,7 @@ const Skeleton = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 	<NudeSkeleton
 		aria-hidden
 		{...props}
-		className={cn('h-4 animate-pulse rounded-xl bg-current/10 motion-reduce:animate-none', className)}
+		className={cn('h-4 animate-pulse bg-current/10 motion-reduce:animate-none', className)}
 	/>
 )
 

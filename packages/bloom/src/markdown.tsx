@@ -7,13 +7,9 @@ import { cn } from './lib/cn'
 import { displayTitle } from './lib/text-styles'
 
 const components: MarkdownComponents = {
-	h1: ({ className, ...props }) => (
-		<h1 {...props} className={cn(displayTitle, 'mt-6 mb-2 text-4xl/[0.95]', className)} />
-	),
+	h1: ({ className, ...props }) => <h1 {...props} className={cn(displayTitle, 'mt-6 mb-2 text-3xl/9', className)} />,
 	h2: ({ className, ...props }) => <h2 {...props} className={cn(displayTitle, 'mt-5 mb-2', className)} />,
-	h3: ({ className, ...props }) => (
-		<h3 {...props} className={cn('font-bloom-display mt-4 mb-1 text-xl/none font-semibold uppercase', className)} />
-	),
+	h3: ({ className, ...props }) => <h3 {...props} className={cn('mt-4 mb-1 text-base/6 font-medium', className)} />,
 	p: ({ className, ...props }) => <p {...props} className={cn('my-3 text-sm/6 text-pretty', className)} />,
 	a: ({ className, ...props }) => (
 		<a
@@ -38,13 +34,13 @@ const components: MarkdownComponents = {
 		<hr {...props} className={cn('my-6 border-0 border-t border-current/15', className)} />
 	),
 	code: ({ className, ...props }) => (
-		<code {...props} className={cn('rounded-md bg-current/10 px-1 py-0.5 font-mono text-xs', className)} />
+		<code {...props} className={cn('bg-current/10 px-1 py-0.5 font-mono text-xs', className)} />
 	),
 	pre: ({ className, ...props }) => (
 		<pre
 			{...props}
 			className={cn(
-				'scrollbar-bloom my-3 overflow-x-auto rounded-2xl bg-current/10 p-4 font-mono text-xs/5 [&_code]:bg-transparent [&_code]:p-0',
+				'scrollbar-bloom my-3 overflow-x-auto border border-current/10 bg-current/5 p-4 font-mono text-xs/5 [&_code]:bg-transparent [&_code]:p-0',
 				className,
 			)}
 		/>

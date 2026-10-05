@@ -24,9 +24,9 @@ const useOverlayEnter = () => useEnter<HTMLDivElement>({ opacity: [0, 1], durati
 
 const modalPanelEnter = {
 	opacity: [0, 1],
-	scale: [0.85, 1],
-	duration: 200,
-	ease: 'outExpo',
+	scale: [0.97, 1],
+	duration: 100,
+	ease: 'outQuad',
 } as const satisfies Parameters<typeof animate>[1]
 
 const useExpand = <T extends HTMLElement>() => {

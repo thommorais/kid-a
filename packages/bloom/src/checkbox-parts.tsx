@@ -12,10 +12,10 @@ const Root = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nu
 		{...props}
 		className={cn(
 			pressReset,
-			'group relative grid size-6 shrink-0 cursor-default place-items-center rounded-lg border-2 border-current/30 outline-none transition-colors',
+			'group relative grid size-4 shrink-0 cursor-default place-items-center border border-current/30 outline-none transition-colors',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky',
-			'data-[state=checked]:border-bloom-coral data-[state=checked]:bg-bloom-coral data-[state=checked]:text-bloom-ink',
-			'data-[state=indeterminate]:border-bloom-coral data-[state=indeterminate]:bg-bloom-coral data-[state=indeterminate]:text-bloom-ink',
+			'data-[state=checked]:bg-current/10',
+			'data-[state=indeterminate]:bg-current/10',
 			'disabled:pointer-events-none disabled:opacity-50',
 			className,
 		)}
@@ -27,7 +27,7 @@ const Root = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nu
 
 /** Shows a check, or a minus when the root is indeterminate. Pass children to use your own icon. */
 const Indicator = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Indicator>) => (
-	<Nude.Indicator {...props} className={cn('grid place-items-center [&>svg]:size-4', className)}>
+	<Nude.Indicator {...props} className={cn('grid place-items-center [&>svg]:size-3', className)}>
 		{children ?? (
 			<>
 				<Check className='group-data-[state=indeterminate]:hidden' />

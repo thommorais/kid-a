@@ -8,7 +8,7 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 	<Nude.Root
 		role='toolbar'
 		{...props}
-		className={cn(raised, 'sticky bottom-4 flex items-center gap-3 rounded-full p-2 pl-5 shadow-lg', className)}
+		className={cn(raised, 'sticky bottom-4 flex h-12 items-center gap-3 pr-2 pl-4 shadow-md', className)}
 	/>
 )
 

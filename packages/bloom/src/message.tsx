@@ -18,14 +18,14 @@ const Bubble = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 		{...props}
 		className={cn(
 			dim,
-			'rounded-3xl p-4 text-sm/6 group-data-[from=user]:rounded-full group-data-[from=user]:bg-bloom-sky group-data-[from=user]:px-4 group-data-[from=user]:py-2 group-data-[from=user]:text-bloom-ink',
+			'rounded-3xl px-4 py-2.5 text-sm/6 group-data-[from=user]:border group-data-[from=user]:border-current/15 group-data-[from=user]:bg-transparent',
 			className,
 		)}
 	/>
 )
 
 const Highlight = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
-	<Nude.Highlight {...props} className={cn(dim, accentText, 'rounded-md px-1 font-mono text-xs', className)} />
+	<Nude.Highlight {...props} className={cn(dim, accentText, 'px-1 font-mono text-xs', className)} />
 )
 
 const Message = { Root, Bubble, Highlight }

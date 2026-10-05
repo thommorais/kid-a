@@ -9,15 +9,15 @@ import { fills } from './lib/tones'
 type RootProps = Nude.ProgressProps
 
 const Root = ({ className, ...props }: RootProps) => (
-	<Nude.Root {...props} className={cn('relative h-3 w-full overflow-hidden rounded-full bg-current/15', className)} />
+	<Nude.Root {...props} className={cn('relative h-4 w-full overflow-hidden bg-current/10', className)} />
 )
 
 const indicator = tv({
-	base: 'size-full rounded-full transition-transform duration-300 ease-out',
+	base: 'size-full transition-transform duration-300 ease-out',
 	variants: {
 		tone: fills,
 	},
-	defaultVariants: { tone: 'coral' },
+	defaultVariants: { tone: 'neutral' },
 })
 
 type IndicatorProps = ComponentPropsWithRef<typeof Nude.Indicator> & VariantProps<typeof indicator>

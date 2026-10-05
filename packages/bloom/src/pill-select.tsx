@@ -11,7 +11,7 @@ const PillSelect = ({ className, children, ...props }: ComponentPropsWithRef<'se
 			{...props}
 			className={cn(
 				control,
-				'appearance-none rounded-full py-2.5 pr-9 pl-4 text-base/6 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky disabled:opacity-50 sm:py-1.5 sm:text-sm/6',
+				'appearance-none rounded-bloom py-2.5 pr-9 pl-3 text-base/6 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky disabled:opacity-50 sm:py-1.5 sm:text-sm/6',
 				className,
 			)}
 		>

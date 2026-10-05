@@ -13,9 +13,9 @@ const Root = ({ className, ...props }: Nude.RootProps) => (
 	<Nude.Root
 		{...props}
 		className={cn(
-			'flex cursor-default flex-col items-center gap-2 rounded-bloom border-2 border-dashed border-current/25 p-8 text-center outline-none transition-colors',
+			'flex cursor-default flex-col items-center gap-2 rounded-bloom border border-dashed border-current/25 p-8 text-center outline-none transition-colors',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky',
-			'data-dragging:border-bloom-sky data-dragging:bg-bloom-sky/15 data-disabled:pointer-events-none data-disabled:opacity-50',
+			'data-dragging:border-current/60 data-dragging:bg-current/5 data-disabled:pointer-events-none data-disabled:opacity-50',
 			className,
 		)}
 	/>

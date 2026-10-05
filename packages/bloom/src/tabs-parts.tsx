@@ -11,7 +11,7 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) 
 )
 
 const List = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.List>) => (
-	<Nude.List {...props} className={cn('flex items-center gap-1 rounded-full bg-current/10 p-1.5', className)} />
+	<Nude.List {...props} className={cn('flex items-center bg-current/8 p-1', className)} />
 )
 
 const Trigger = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Trigger>) => (
@@ -20,7 +20,7 @@ const Trigger = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Trig
 		className={cn(
 			pressReset,
 			controlSize,
-			'flex-1 cursor-default rounded-full px-4 font-medium outline-none transition-colors',
+			'flex-1 cursor-default px-3 font-medium outline-none transition-colors data-[state=inactive]:text-current/60',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky',
 			selectedWhenActive,
 			'disabled:pointer-events-none disabled:opacity-50',

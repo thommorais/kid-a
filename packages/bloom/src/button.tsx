@@ -13,7 +13,7 @@ const button = tv({
 	base: [
 		interactive,
 		controlSize,
-		'inline-flex items-center justify-center gap-x-2 rounded-full px-4 font-medium',
+		'rounded-bloom inline-flex items-center justify-center gap-x-2 px-4 font-medium',
 		'[&>svg]:size-5 [&>svg]:shrink-0 sm:[&>svg]:size-4',
 	],
 	variants: {

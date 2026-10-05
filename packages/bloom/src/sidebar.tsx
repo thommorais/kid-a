@@ -39,7 +39,7 @@ const Section = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 )
 
 const Heading = ({ className, ...props }: ComponentPropsWithRef<'h3'>) => (
-	<Nude.Heading {...props} className={cn('px-3 pb-1 font-mono text-xs uppercase opacity-60', className)} />
+	<Nude.Heading {...props} className={cn('px-3 pb-1 text-xs opacity-50', className)} />
 )
 
 const Item = ({ className, children, ...props }: ComponentPropsWithRef<'a'>) => (
@@ -47,7 +47,7 @@ const Item = ({ className, children, ...props }: ComponentPropsWithRef<'a'>) => 
 		{...props}
 		className={cn(
 			interactive,
-			'flex items-center gap-3 rounded-full px-3 py-2.5 text-sm/6 font-medium [&>svg]:size-4 [&>svg]:shrink-0',
+			'flex items-center gap-3 px-3 py-2 text-sm/6 font-medium [&>svg]:size-4 [&>svg]:shrink-0',
 			selectedWhenCurrent,
 			className,
 		)}

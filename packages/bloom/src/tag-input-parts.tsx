@@ -12,7 +12,7 @@ const components = { Tag: Chip.Tag }
 type RootProps = Nude.RootProps
 
 const Root = ({ className, ...props }: RootProps) => (
-	<Nude.Root {...props} className={composerRoot(cn('flex-wrap rounded-3xl', className))} />
+	<Nude.Root {...props} className={composerRoot(cn('flex-wrap', className))} />
 )
 
 type TagProps = Omit<ComponentPropsWithRef<typeof Chip.Tag>, 'children' | 'onRemove'> & { value: string }

@@ -3,13 +3,13 @@ import type { ComponentPropsWithRef } from 'react'
 import { tv, type VariantProps } from './lib/tv'
 
 const heading = tv({
-	base: 'font-bloom-display font-semibold uppercase',
+	base: 'font-medium tracking-tight',
 	variants: {
 		size: {
-			sm: 'text-xl/none',
-			md: 'text-3xl/[0.95]',
-			lg: 'text-4xl/[0.95]',
-			xl: 'text-6xl/[0.9]',
+			sm: 'text-lg/7',
+			md: 'text-2xl/8',
+			lg: 'text-3xl/9',
+			xl: 'text-5xl/none',
 		},
 	},
 	defaultVariants: { size: 'lg' },
