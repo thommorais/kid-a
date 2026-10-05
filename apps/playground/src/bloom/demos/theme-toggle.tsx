@@ -41,7 +41,7 @@ const ThemeToggle = () => {
 			value={theme}
 			onValueChange={change}
 			aria-label='Theme'
-			className='bg-bloom-surface ring-bloom-foreground/10 dark:bg-bloom-surface-dark dark:ring-bloom-foreground-dark/10 fixed top-3 right-3 z-30 shadow-lg ring-1'
+			className='bg-bloom-surface dark:bg-bloom-surface-dark fixed top-3 right-3 z-30 shadow-md'
 		>
 			<ToggleGroup.Item value='system' aria-label='System theme' className='px-3'>
 				<Monitor />

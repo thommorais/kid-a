@@ -11,7 +11,7 @@ export const Default = ({ defaultOpen }: { defaultOpen: boolean }) => (
 				</Button>
 			</Popover.Trigger>
 			<Popover.Content>
-				<p className='font-bloom-display text-2xl/none font-semibold uppercase'>Prime cost</p>
+				<p className='text-base/6 font-medium'>Prime cost</p>
 				<p className='text-sm/5 opacity-70'>Updated every night from your POS and payroll.</p>
 				<Popover.Close asChild>
 					<Button className='self-end'>Got it</Button>

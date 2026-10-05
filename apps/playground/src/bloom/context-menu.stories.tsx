@@ -5,7 +5,7 @@ export const Default = () => (
 	<Column>
 		<ContextMenu.Root>
 			<ContextMenu.Trigger asChild>
-				<div className='grid h-24 place-items-center rounded-2xl border border-dashed border-current/25 text-sm opacity-80 select-none'>
+				<div className='grid h-24 place-items-center border border-dashed border-current/25 text-sm opacity-80 select-none'>
 					Right click or long press here
 				</div>
 			</ContextMenu.Trigger>

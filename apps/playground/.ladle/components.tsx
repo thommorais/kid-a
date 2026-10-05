@@ -1,5 +1,6 @@
 import '@fontsource/barlow-condensed/500.css'
 import '@fontsource/barlow-condensed/600.css'
+import '@fontsource/hedvig-letters-sans/400.css'
 import { Toast as BloomToast } from '@journ/bloom/toast'
 import { Toast as LotusToast } from '@journ/lotus/toast'
 import type { ReactNode } from 'react'

@@ -23,8 +23,8 @@ pnpm playground
 | Web        | Desktop layout: sidebar, breadcrumbs, form fields, data table, pagination |
 
 - In each folder, `pages` are the screens and `demos` the stateful pieces they use.
-- `.ladle/components.tsx` wraps every story with the theme toggle and toast provider of the story's library, the display font and `src/styles.css`.
+- `.ladle/components.tsx` wraps every story with the theme toggle and toast provider of the story's library, both libraries' fonts and `src/styles.css`.
 - `src/styles.css` runs Tailwind over the lotus and bloom sources and the stories, so class changes in either hot reload.
 - Links between screens point at the other stories (`?story=lotus--<name>`, `?story=bloom--<name>`).
 
-bloom starts as a copy of lotus with `bloom-` tokens, so the two look the same until bloom is restyled.
+bloom has the same components as lotus under a Midday-inspired look, so each story exists once per library.

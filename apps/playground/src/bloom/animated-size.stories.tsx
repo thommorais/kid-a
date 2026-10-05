@@ -10,7 +10,7 @@ export const Height = () => {
 			<Button tone='outline' className='self-start' onClick={() => setOpen(current => !current)}>
 				{open ? 'Show less' : 'Show more'}
 			</Button>
-			<AnimatedSize className='rounded-2xl bg-current/10'>
+			<AnimatedSize className='border border-current/10'>
 				<div className='flex flex-col gap-2 p-4 text-sm/5'>
 					<p>Labor is 28% of revenue this week.</p>
 					{open && (
@@ -32,7 +32,7 @@ export const Width = () => {
 			<Button tone='outline' className='self-start' onClick={() => setLong(current => !current)}>
 				Toggle label
 			</Button>
-			<AnimatedSize width className='self-start rounded-full bg-current/10'>
+			<AnimatedSize width className='self-start border border-current/10'>
 				<span className='block px-4 py-2 text-sm whitespace-nowrap'>
 					{long ? 'Prime cost is over target' : 'On target'}
 				</span>

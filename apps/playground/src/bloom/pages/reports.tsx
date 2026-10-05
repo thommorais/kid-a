@@ -56,7 +56,7 @@ const ReportsPage = (): React.ReactNode => (
 				<Card.Root key={report.id}>
 					<Card.Header>
 						<div className='flex items-start gap-3'>
-							<Card.Icon className='bg-bloom-coral'>
+							<Card.Icon>
 								<FileText />
 							</Card.Icon>
 							<Card.Title>{report.title}</Card.Title>

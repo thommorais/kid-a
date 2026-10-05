@@ -10,7 +10,7 @@ export const Default = () => (
 					Hanna
 				</HoverCard.Trigger>
 				<HoverCard.Content>
-					<p className='font-bloom-display text-2xl/none font-semibold uppercase'>Hanna</p>
+					<p className='text-base/6 font-medium'>Hanna</p>
 					<p className='text-sm/5 opacity-70'>Revenue lead at The Daily Grind, NY.</p>
 				</HoverCard.Content>
 			</HoverCard.Root>

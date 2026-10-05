@@ -9,7 +9,7 @@ export const Default = () => {
 	const [index, setIndex] = useState(0)
 	return (
 		<Column>
-			<TextMorph className='font-bloom-display text-3xl/none font-semibold uppercase'>{lines[index] ?? ''}</TextMorph>
+			<TextMorph className='text-xl/7 font-medium'>{lines[index] ?? ''}</TextMorph>
 			<Button tone='outline' className='self-start' onClick={() => setIndex(current => (current + 1) % lines.length)}>
 				Next status
 			</Button>

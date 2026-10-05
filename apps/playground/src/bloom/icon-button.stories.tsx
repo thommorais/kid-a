@@ -4,7 +4,7 @@ import { Frame } from './frame'
 
 type Args = Pick<IconButtonProps, 'tone' | 'size' | 'disabled'>
 
-const tones = ['neutral', 'ink', 'coral', 'ghost'] as const
+const tones = ['neutral', 'ink', 'coral', 'ghost', 'outline'] as const
 const sizes = ['sm', 'md'] as const
 
 export const Default = (args: Args) => (

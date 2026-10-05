@@ -10,7 +10,7 @@ Default.args = { label: 'Loading your reports' }
 
 export const AsHeading = () => (
 	<Frame>
-		<TextShimmer as='h2' className='font-bloom-display text-4xl/none font-semibold uppercase'>
+		<TextShimmer as='h2' className='text-3xl/9 font-medium'>
 			Syncing your POS
 		</TextShimmer>
 	</Frame>

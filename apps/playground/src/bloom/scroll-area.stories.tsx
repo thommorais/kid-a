@@ -3,11 +3,11 @@ import { Column } from './frame'
 
 export const Default = () => (
 	<Column>
-		<ScrollArea.Root type='always' className='h-40 rounded-2xl bg-current/10'>
+		<ScrollArea.Root type='always' className='h-40 border border-current/10'>
 			<ScrollArea.Viewport>
 				<ul className='flex flex-col gap-2 p-3 text-sm'>
 					{Array.from({ length: 12 }, (_, index) => (
-						<li key={index} className='rounded-xl bg-current/10 px-3 py-2'>
+						<li key={index} className='bg-current/5 px-3 py-2'>
 							Report {index + 1}
 						</li>
 					))}

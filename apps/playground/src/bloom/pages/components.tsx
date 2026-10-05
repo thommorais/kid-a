@@ -79,7 +79,7 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 							<Avatar.Image src='/missing.png' alt='Missing' />
 							<Avatar.Fallback>MS</Avatar.Fallback>
 						</Avatar.Root>
-						<Avatar.Root className='bg-bloom-coral size-14'>
+						<Avatar.Root className='size-14'>
 							<Avatar.Fallback>AI</Avatar.Fallback>
 						</Avatar.Root>
 					</Card.Content>
@@ -292,7 +292,7 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 								<Button tone='outline'>Details</Button>
 							</Popover.Trigger>
 							<Popover.Content>
-								<p className='font-bloom-display text-2xl/none font-semibold uppercase'>Prime cost</p>
+								<p className='text-base/6 font-medium'>Prime cost</p>
 								<p className='text-sm/5 opacity-70'>Updated every night from your POS and payroll.</p>
 								<Popover.Close asChild>
 									<Button className='self-end'>Got it</Button>
@@ -322,11 +322,11 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 
 				<Card.Root>
 					<Card.Title>Scroll area</Card.Title>
-					<ScrollArea.Root type='always' className='h-40 rounded-2xl bg-current/10'>
+					<ScrollArea.Root type='always' className='h-40 border border-current/10'>
 						<ScrollArea.Viewport>
 							<ul className='flex flex-col gap-2 p-3 text-sm'>
 								{Array.from({ length: 12 }, (_, index) => (
-									<li key={index} className='rounded-xl bg-current/10 px-3 py-2'>
+									<li key={index} className='bg-current/5 px-3 py-2'>
 										Report {index + 1}
 									</li>
 								))}
@@ -335,9 +335,9 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 						<ScrollArea.Scrollbar />
 					</ScrollArea.Root>
 					<Card.Description>Native container with the scrollbar-bloom utility:</Card.Description>
-					<ul className='scrollbar-bloom flex h-32 flex-col gap-2 overflow-y-auto rounded-2xl bg-current/10 p-3 text-sm'>
+					<ul className='scrollbar-bloom flex h-32 flex-col gap-2 overflow-y-auto border border-current/10 p-3 text-sm'>
 						{Array.from({ length: 12 }, (_, index) => (
-							<li key={index} className='rounded-xl bg-current/10 px-3 py-2'>
+							<li key={index} className='bg-current/5 px-3 py-2'>
 								Venue {index + 1}
 							</li>
 						))}
@@ -401,7 +401,7 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 								Hanna
 							</HoverCard.Trigger>
 							<HoverCard.Content>
-								<p className='font-bloom-display text-2xl/none font-semibold uppercase'>Hanna</p>
+								<p className='text-base/6 font-medium'>Hanna</p>
 								<p className='text-sm/5 opacity-70'>Revenue lead at The Daily Grind, NY.</p>
 							</HoverCard.Content>
 						</HoverCard.Root>
@@ -417,7 +417,7 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 					<Card.Title>Context menu</Card.Title>
 					<ContextMenu.Root>
 						<ContextMenu.Trigger asChild>
-							<div className='grid h-24 place-items-center rounded-2xl border border-dashed border-current/25 text-sm opacity-80 select-none'>
+							<div className='grid h-24 place-items-center border border-dashed border-current/25 text-sm opacity-80 select-none'>
 								Right click or long press here
 							</div>
 						</ContextMenu.Trigger>
@@ -560,9 +560,7 @@ const ComponentsPage = ({ locale = 'en' }: { locale?: string }): React.ReactNode
 						<Carousel.Content>
 							{['Prime cost', 'Menu mix', 'Labor cost'].map(name => (
 								<Carousel.Item key={name}>
-									<div className='bg-bloom-coral font-bloom-display text-bloom-ink grid h-28 place-items-center rounded-2xl text-2xl font-semibold uppercase'>
-										{name}
-									</div>
+									<div className='grid h-28 place-items-center border border-current/15 font-mono text-2xl'>{name}</div>
 								</Carousel.Item>
 							))}
 						</Carousel.Content>

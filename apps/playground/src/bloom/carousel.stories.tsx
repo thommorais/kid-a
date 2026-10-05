@@ -7,9 +7,7 @@ export const Default = () => (
 			<Carousel.Content>
 				{['Prime cost', 'Menu mix', 'Labor cost'].map(name => (
 					<Carousel.Item key={name}>
-						<div className='bg-bloom-coral font-bloom-display text-bloom-ink grid h-28 place-items-center rounded-2xl text-2xl font-semibold uppercase'>
-							{name}
-						</div>
+						<div className='grid h-28 place-items-center border border-current/15 font-mono text-2xl'>{name}</div>
 					</Carousel.Item>
 				))}
 			</Carousel.Content>

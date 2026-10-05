@@ -13,7 +13,7 @@ const AnimatedSizeDemo = () => {
 			<Button tone='outline' className='self-start' onClick={() => setOpen(current => !current)}>
 				{open ? 'Show less' : 'Show more'}
 			</Button>
-			<AnimatedSize className='rounded-2xl bg-current/10'>
+			<AnimatedSize className='border border-current/10'>
 				<div className='flex flex-col gap-2 p-4 text-sm/5'>
 					<p>Labor is 28% of revenue this week.</p>
 					{open && (
@@ -33,7 +33,7 @@ const TextMorphDemo = () => {
 
 	return (
 		<div className='flex flex-col gap-3'>
-			<TextMorph className='font-bloom-display text-3xl/none font-semibold uppercase'>{lines[index] ?? ''}</TextMorph>
+			<TextMorph className='text-xl/7 font-medium'>{lines[index] ?? ''}</TextMorph>
 			<Button tone='outline' className='self-start' onClick={() => setIndex(current => (current + 1) % lines.length)}>
 				Next status
 			</Button>

@@ -61,7 +61,7 @@ const CategoriesPage = (): React.ReactNode => (
 				</Stack.Item>
 			</Stack.Root>
 
-			<h2 className='font-bloom-display text-3xl/none font-semibold uppercase'>Integrations</h2>
+			<h2 className='text-xl/7 font-medium'>Integrations</h2>
 			<Card.Root tone='coral' className='-rotate-3'>
 				<Card.Title>Quickbooks</Card.Title>
 				<Card.Footer>
