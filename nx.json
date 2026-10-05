@@ -40,16 +40,18 @@
 		}
 	},
 	"release": {
-		"projects": ["packages/*", "!packages/bloom"],
+		"projects": ["packages/*"],
 		"projectsRelationship": "independent",
 		"releaseTag": {
 			"pattern": "{projectName}@{version}"
 		},
 		"version": {
 			"conventionalCommits": true,
+			"fallbackCurrentVersionResolver": "disk",
 			"preVersionCommand": "pnpm nx run-many -t build --projects='packages/*'"
 		},
 		"changelog": {
+			"automaticFromRef": true,
 			"workspaceChangelog": false,
 			"projectChangelogs": {
 				"createRelease": "github"
