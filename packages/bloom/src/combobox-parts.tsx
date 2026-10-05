@@ -1,0 +1,86 @@
+'use client'
+
+import * as Nude from '@journ/nude/combobox-parts'
+import { Check, Search } from 'lucide-react'
+import type { ComponentPropsWithRef } from 'react'
+import { cn } from './lib/cn'
+import { stylePicker } from './lib/picker'
+import { controlSize, mutedText } from './lib/text-styles'
+
+const { ContextProvider, Provider, Root, useCombobox } = Nude
+const { Trigger, Value } = stylePicker(Nude)
+
+const Frame = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Frame>) => (
+	<Nude.Frame {...props} className={cn('flex min-h-0 flex-col gap-3', className)} />
+)
+
+const Input = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Input>) => (
+	<div
+		data-slot='combobox-input'
+		className='sm:focus-within:outline-bloom-sky flex items-center gap-2 border border-current/15 px-3 sm:focus-within:outline-2'
+	>
+		<Search aria-hidden className='size-4 shrink-0 opacity-70' />
+		<Nude.Input
+			data-slot='combobox-input-field'
+			{...props}
+			className={cn(controlSize, 'min-w-0 flex-1 bg-transparent outline-none placeholder:text-current/40', className)}
+		/>
+	</div>
+)
+
+const List = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.List>) => (
+	<Nude.List {...props} className={cn('scrollbar-bloom max-h-72 overflow-y-auto overscroll-contain', className)} />
+)
+
+const Empty = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Empty>) => (
+	<Nude.Empty {...props} className={cn('py-6 text-center', mutedText, className)} />
+)
+
+const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>) => (
+	<Nude.Group
+		{...props}
+		className={cn(
+			'**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:opacity-60',
+			className,
+		)}
+	/>
+)
+
+const option = (className?: string) =>
+	cn(
+		controlSize,
+		'relative isolate flex items-center gap-3 px-2 select-none [&>svg]:size-4 [&>svg]:shrink-0',
+		'after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] data-[selected=true]:after:bg-current/8',
+		'data-[checked=true]:font-medium',
+		'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
+		className,
+	)
+
+const Option = ({ className, ...props }: Nude.OptionProps) => <Nude.Option {...props} className={option(className)} />
+
+const Item = ({ className, ...props }: Nude.ItemProps) => <Nude.Item {...props} className={option(className)} />
+
+const ItemIndicator = ({ className, children, ...props }: ComponentPropsWithRef<'span'>) => (
+	<Nude.ItemIndicator {...props} className={cn('ml-auto grid place-items-center [&>svg]:size-4', className)}>
+		{children ?? <Check />}
+	</Nude.ItemIndicator>
+)
+
+export type { ComboboxActions, ComboboxContextValue, ComboboxState, RootProps } from '@journ/nude/combobox-parts'
+export {
+	ContextProvider,
+	Empty,
+	Frame,
+	Group,
+	Input,
+	Item,
+	ItemIndicator,
+	List,
+	Option,
+	option,
+	Provider,
+	Root,
+	Trigger,
+	useCombobox,
+	Value,
+}

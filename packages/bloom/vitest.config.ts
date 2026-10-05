@@ -5,8 +5,8 @@ export default mergeConfig(
 	shared,
 	defineConfig({
 		test: {
-			environment: 'jsdom',
-			setupFiles: ['../../vitest.setup.ts'],
+			environment: 'happy-dom',
+			setupFiles: ['../../vitest.setup.ts', 'src/test-setup.ts'],
 		},
 	}),
 )

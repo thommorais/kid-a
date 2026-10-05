@@ -149,6 +149,26 @@ describe('findViolations', () => {
 		assert.deepEqual(rulesIn('const x = `${raised} flex ${foreground}`'), [])
 	})
 
+	it('names the scrollbar utility and the messages after the token prefix it is given', () => {
+		const scroller = classes('scrollbar-bloom overflow-y-auto')
+
+		assert.deepEqual(findViolations('src/card.tsx', scroller, 'bloom'), [])
+		assert.deepEqual(
+			findViolations('src/card.tsx', scroller).map(violation => violation.message),
+			['add scrollbar-journ to the same class string'],
+		)
+		assert.deepEqual(
+			findViolations('src/card.tsx', classes('scrollbar-journ overflow-y-auto bg-red-500 font-sans'), 'bloom').map(
+				violation => violation.message,
+			),
+			[
+				'add scrollbar-bloom to the same class string',
+				'use a bloom-* token, current, transparent or inherit',
+				'the only font families are font-bloom-display and font-mono',
+			],
+		)
+	})
+
 	it('ignores prose that only looks like a class', () => {
 		assert.deepEqual(
 			rulesIn("const label = 'Previous slide'\nthrow new Error('Must be rendered inside Stack.Root')"),

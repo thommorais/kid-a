@@ -13,6 +13,7 @@
 	},
 	"dependencies": {
 		"@fontsource/barlow-condensed": "catalog:",
+		"@fontsource/hedvig-letters-sans": "catalog:",
 		"@journ/bloom": "workspace:*",
 		"@journ/lotus": "workspace:*",
 		"lucide-react": "catalog:",

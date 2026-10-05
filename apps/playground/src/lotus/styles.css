@@ -1,5 +1,0 @@
-@import 'tailwindcss';
-@import '@journ/lotus/tokens.css';
-
-@source '../../../../packages/lotus/src/**/*.{ts,tsx}';
-@source './**/*.{ts,tsx}';

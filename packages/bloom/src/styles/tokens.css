@@ -1,0 +1,64 @@
+/*
+ * Design tokens. Override any of them in your own @theme block, imported after
+ * this file. Theme roles come in pairs: `--color-bloom-canvas` is the light
+ * value and `--color-bloom-canvas-dark` the dark one. Components pair them with
+ * Tailwind's `dark:` variant. Without a class it follows the OS; put `.light`
+ * or `.dark` on <html> (or any ancestor) to force a theme.
+ */
+
+/* `dark:` follows the OS unless `.light` is set, and always applies under `.dark`. */
+@custom-variant dark {
+	&:where(.dark, .dark *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:not(.light, .light *)) {
+			@slot;
+		}
+	}
+}
+@theme {
+	/* Palette: the same in both themes. Status colors, used as tints far more than as fills. */
+	--color-bloom-ink: oklch(16% 0 0);
+	--color-bloom-paper: oklch(98.5% 0 0);
+	--color-bloom-coral: oklch(65% 0.24 26);
+	--color-bloom-yellow: oklch(87% 0.17 92);
+	--color-bloom-indigo: oklch(62% 0.19 275);
+	--color-bloom-mint: oklch(74% 0.21 152);
+	--color-bloom-sky: oklch(70% 0.15 245);
+
+	/* Roles, light. */
+	--color-bloom-canvas: oklch(100% 0 0);
+	--color-bloom-surface: oklch(100% 0 0);
+	--color-bloom-foreground: oklch(18% 0 0);
+	--color-bloom-accent: oklch(52% 0.13 75);
+	--color-bloom-line: oklch(88.5% 0.004 95);
+
+	/* Roles, dark. */
+	--color-bloom-canvas-dark: oklch(16% 0 0);
+	--color-bloom-surface-dark: oklch(16% 0 0);
+	--color-bloom-foreground-dark: oklch(98.5% 0 0);
+	--color-bloom-accent-dark: oklch(87% 0.17 92);
+	--color-bloom-line-dark: oklch(22.6% 0 0);
+
+	--font-bloom-display: 'Hedvig Letters Sans', ui-sans-serif, system-ui, sans-serif;
+
+	--radius-bloom: 0rem;
+
+	--animate-bloom-shimmer: bloom-shimmer 2.2s linear infinite;
+
+	@keyframes bloom-shimmer {
+		from {
+			background-position: 100% 0;
+		}
+		to {
+			background-position: -100% 0;
+		}
+	}
+}
+
+/* Thin, quiet scrollbar for native scroll containers. Thumb follows the text color. */
+@utility scrollbar-bloom {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, currentColor 30%, transparent) transparent;
+}

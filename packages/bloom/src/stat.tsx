@@ -1,0 +1,24 @@
+import { Stat as Nude } from '@journ/nude/stat'
+import type { ComponentPropsWithRef } from 'react'
+import { cn } from './lib/cn'
+import { displayLabel } from './lib/text-styles'
+
+const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+	<Nude.Root {...props} className={cn('flex flex-col gap-1', className)} />
+)
+
+const Label = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+	<Nude.Label {...props} className={cn(displayLabel, className)} />
+)
+
+const Value = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+	<Nude.Value {...props} className={cn('font-mono text-2xl/8 tabular-nums', className)} />
+)
+
+const Hint = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+	<Nude.Hint {...props} className={cn('text-xs/5 opacity-60', className)} />
+)
+
+const Stat = { Root, Label, Value, Hint }
+
+export { Stat }

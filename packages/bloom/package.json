@@ -9,7 +9,8 @@
 		"directory": "packages/bloom"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"DESIGN.md"
 	],
 	"type": "module",
 	"sideEffects": [
@@ -21,9 +22,18 @@
 			"types": "./dist/index.d.ts",
 			"default": "./dist/index.js"
 		},
+		"./*": {
+			"@journ/source": "./src/*.tsx",
+			"types": "./dist/*.d.ts",
+			"default": "./dist/*.js"
+		},
 		"./styles.css": {
-			"@journ/source": "./src/styles.css",
+			"@journ/source": "./src/styles/index.css",
 			"default": "./dist/styles.css"
+		},
+		"./tokens.css": {
+			"@journ/source": "./src/styles/tokens.css",
+			"default": "./dist/tokens.css"
 		},
 		"./package.json": "./package.json"
 	},
@@ -31,17 +41,22 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "tsdown && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+		"build": "tsdown && tailwindcss -i src/styles/index.css -o dist/styles.css --minify && cp src/styles/tokens.css dist/tokens.css",
 		"test": "vitest run",
 		"typecheck": "tsc -b",
-		"lint": "oxlint",
+		"lint": "oxlint && node ../../tools/check-design.ts --prefix bloom src",
 		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
-		"@journ/nude": "workspace:*"
+		"@journ/lift": "workspace:*",
+		"@journ/nude": "workspace:*",
+		"animejs": "catalog:",
+		"lucide-react": "catalog:",
+		"tailwind-variants": "catalog:"
 	},
 	"devDependencies": {
 		"@tailwindcss/cli": "catalog:",
+		"embla-carousel-react": "catalog:",
 		"tailwindcss": "catalog:"
 	},
 	"peerDependencies": {

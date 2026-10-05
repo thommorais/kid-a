@@ -10,7 +10,7 @@ pnpm playground
 
 ## Stories
 
-`src/lotus.stories.tsx` holds one story per screen, ported from the journ pages of the reckoner site:
+`src/lotus` and `src/bloom` hold the same stories, one folder per library: a story per component and one per screen, the screens ported from the journ pages of the reckoner site:
 
 | Story      | Shows                                                                     |
 | ---------- | ------------------------------------------------------------------------- |
@@ -22,9 +22,9 @@ pnpm playground
 | Components | Every component, one card each. Has a `locale` control                    |
 | Web        | Desktop layout: sidebar, breadcrumbs, form fields, data table, pagination |
 
-- `src/pages` are the screens, `src/demos` the stateful pieces they use.
-- `.ladle/components.tsx` wraps every story with the theme toggle, the toast provider, the display font and `src/styles.css`.
-- `src/styles.css` runs Tailwind over the lotus sources and the stories, so class changes in lotus hot reload.
-- Links between screens point at the other stories (`?story=lotus--<name>`).
+- In each folder, `pages` are the screens and `demos` the stateful pieces they use.
+- `.ladle/components.tsx` wraps every story with the theme toggle and toast provider of the story's library, both libraries' fonts and `src/styles.css`.
+- `src/styles.css` runs Tailwind over the lotus and bloom sources and the stories, so class changes in either hot reload.
+- Links between screens point at the other stories (`?story=lotus--<name>`, `?story=bloom--<name>`).
 
-bloom has no components yet, so there is nothing to compare side by side.
+bloom has the same components as lotus under a Midday-inspired look, so each story exists once per library.

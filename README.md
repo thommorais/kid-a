@@ -22,7 +22,7 @@ fitter-happier  <-  lift  <-  nude  <-  bloom  <-  playground
                                     <-  lotus  <-
 ```
 
-nude also uses fitter-happier directly, and lotus uses lift.
+nude also uses fitter-happier directly, and bloom and lotus use lift.
 
 | Tag                | Project        | May depend on                |
 | ------------------ | -------------- | ---------------------------- |
@@ -49,18 +49,18 @@ pnpm install
 
 ## Scripts
 
-| Script                  | What it does                                                                  |
-| ----------------------- | ----------------------------------------------------------------------------- |
-| `pnpm build`            | tsdown build of every package (ESM + `.d.ts`)                                 |
-| `pnpm test`             | Vitest                                                                        |
-| `pnpm lint`             | oxlint                                                                        |
-| `pnpm format`           | oxfmt, write                                                                  |
-| `pnpm format:check`     | oxfmt, check only                                                             |
-| `pnpm typecheck`        | `tsc -b` per project                                                          |
-| `pnpm check-boundaries` | dependency rules above                                                        |
-| `pnpm check-design`     | lotus design rules (`packages/lotus/DESIGN.md`); also runs inside `pnpm lint` |
-| `pnpm playground`       | Ladle dev server                                                              |
-| `pnpm graph`            | Nx project graph                                                              |
+| Script                  | What it does                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| `pnpm build`            | tsdown build of every package (ESM + `.d.ts`)                                    |
+| `pnpm test`             | Vitest                                                                           |
+| `pnpm lint`             | oxlint                                                                           |
+| `pnpm format`           | oxfmt, write                                                                     |
+| `pnpm format:check`     | oxfmt, check only                                                                |
+| `pnpm typecheck`        | `tsc -b` per project                                                             |
+| `pnpm check-boundaries` | dependency rules above                                                           |
+| `pnpm check-design`     | lotus and bloom design rules (`DESIGN.md` in each); also runs inside `pnpm lint` |
+| `pnpm playground`       | Ladle dev server                                                                 |
+| `pnpm graph`            | Nx project graph                                                                 |
 
 Inside the workspace, packages resolve each other's `src` through the `@journ/source` export condition, so tests, typecheck and the playground need no build first.
 

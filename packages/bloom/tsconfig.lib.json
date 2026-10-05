@@ -4,9 +4,17 @@
 		"rootDir": "src",
 		"outDir": "out-tsc/lib",
 		"tsBuildInfoFile": "out-tsc/lib/tsconfig.lib.tsbuildinfo",
-		"lib": ["es2022", "dom", "dom.iterable"]
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"isolatedDeclarations": false
 	},
 	"include": ["src/**/*.ts", "src/**/*.tsx"],
-	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"],
-	"references": [{ "path": "../nude/tsconfig.lib.json" }]
+	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test-setup.ts"],
+	"references": [
+		{
+			"path": "../lift/tsconfig.lib.json"
+		},
+		{
+			"path": "../nude/tsconfig.lib.json"
+		}
+	]
 }
