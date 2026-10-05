@@ -1,0 +1,62 @@
+/*
+ * Design tokens. Override any of them in your own @theme block, imported after
+ * this file. Theme roles come in pairs: `--color-bloom-canvas` is the light
+ * value and `--color-bloom-canvas-dark` the dark one. Components pair them with
+ * Tailwind's `dark:` variant. Without a class it follows the OS; put `.light`
+ * or `.dark` on <html> (or any ancestor) to force a theme.
+ */
+
+/* `dark:` follows the OS unless `.light` is set, and always applies under `.dark`. */
+@custom-variant dark {
+	&:where(.dark, .dark *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:not(.light, .light *)) {
+			@slot;
+		}
+	}
+}
+@theme {
+	/* Palette: the same in both themes. */
+	--color-bloom-ink: oklch(22% 0.005 270);
+	--color-bloom-paper: oklch(98% 0.004 100);
+	--color-bloom-coral: oklch(68% 0.19 30);
+	--color-bloom-yellow: oklch(86% 0.15 88);
+	--color-bloom-indigo: oklch(62% 0.2 275);
+	--color-bloom-mint: oklch(82% 0.05 165);
+	--color-bloom-sky: oklch(88% 0.08 205);
+
+	/* Roles, light. */
+	--color-bloom-canvas: oklch(97% 0.004 100);
+	--color-bloom-surface: oklch(100% 0 0);
+	--color-bloom-foreground: oklch(22% 0.005 270);
+	--color-bloom-accent: oklch(52% 0.13 75);
+
+	/* Roles, dark. */
+	--color-bloom-canvas-dark: oklch(22% 0.005 270);
+	--color-bloom-surface-dark: oklch(28% 0.005 270);
+	--color-bloom-foreground-dark: oklch(98% 0.004 100);
+	--color-bloom-accent-dark: oklch(86% 0.15 88);
+
+	--font-bloom-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+	--radius-bloom: 1.75rem;
+
+	--animate-bloom-shimmer: bloom-shimmer 2.2s linear infinite;
+
+	@keyframes bloom-shimmer {
+		from {
+			background-position: 100% 0;
+		}
+		to {
+			background-position: -100% 0;
+		}
+	}
+}
+
+/* Thin, quiet scrollbar for native scroll containers. Thumb follows the text color. */
+@utility scrollbar-bloom {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, currentColor 30%, transparent) transparent;
+}
