@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { parseArgs } from 'node:util'
 
 type Violation = { file: string; line: number; rule: string; token: string; message: string }
 
@@ -59,10 +60,16 @@ const splitVariants = (text: string): { base: string; variants: string[] } => {
 	return { base: text.slice(start), variants: parts }
 }
 
-const tokenRules: Array<{ rule: string; message: string; fails: (token: Token, file: string) => boolean }> = [
+type TokenRule = {
+	rule: string
+	message: (prefix: string) => string
+	fails: (token: Token, file: string) => boolean
+}
+
+const tokenRules: TokenRule[] = [
 	{
 		rule: 'color',
-		message: 'use a journ-* token, current, transparent or inherit',
+		message: prefix => `use a ${prefix}-* token, current, transparent or inherit`,
 		fails: ({ base }) => {
 			if (paletteColor.test(base)) return true
 			const value = arbitraryColor.exec(base)?.[1]
@@ -71,22 +78,22 @@ const tokenRules: Array<{ rule: string; message: string; fails: (token: Token, f
 	},
 	{
 		rule: 'dark',
-		message: 'write light and dark pairings in src/lib/theme.ts and import them',
+		message: () => 'write light and dark pairings in src/lib/theme.ts and import them',
 		fails: ({ variants }, file) => variants.includes('dark') && !/(?:^|\/)lib\//.test(file),
 	},
 	{
 		rule: 'font',
-		message: 'the only font families are font-journ-display and font-mono',
+		message: prefix => `the only font families are font-${prefix}-display and font-mono`,
 		fails: ({ base }) => fontFamily.test(base),
 	},
 	{
 		rule: 'focus',
-		message: 'focus uses outline with an offset, not a ring',
+		message: () => 'focus uses outline with an offset, not a ring',
 		fails: ({ base, variants }) => base.startsWith('ring') && variants.some(variant => variant.includes('focus')),
 	},
 	{
 		rule: 'spacing',
-		message: 'use the spacing scale and gap; only safe-area env() values may be arbitrary',
+		message: () => 'use the spacing scale and gap; only safe-area env() values may be arbitrary',
 		fails: ({ base }) => {
 			if (spaceBetween.test(base)) return true
 			const value = arbitrarySpacing.exec(base)?.[1]
@@ -95,7 +102,7 @@ const tokenRules: Array<{ rule: string; message: string; fails: (token: Token, f
 	},
 	{
 		rule: 'radius',
-		message: 'use rounded-journ, rounded-full or the radius scale',
+		message: prefix => `use rounded-${prefix}, rounded-full or the radius scale`,
 		fails: ({ base }) => {
 			const value = arbitraryRadius.exec(base)?.[1]
 			return value !== undefined && value !== 'inherit'
@@ -110,8 +117,9 @@ const tokensOf = (content: string, offset: number): Token[] =>
 		offset: offset + match.index,
 	}))
 
-/** Every design-rule violation in one source file, in reading order. */
-const findViolations = (file: string, source: string): Violation[] => {
+/** Every design-rule violation in one source file, in reading order. `prefix` is the package's token prefix. */
+const findViolations = (file: string, source: string, prefix = 'journ'): Violation[] => {
+	const scrollbar = `scrollbar-${prefix}`
 	const found: Array<Violation & { offset: number }> = []
 	const lineAt = (offset: number) => source.slice(0, offset).split('\n').length
 	const report = (rule: string, message: string, token: string, offset: number) =>
@@ -129,13 +137,13 @@ const findViolations = (file: string, source: string): Violation[] => {
 
 		for (const token of tokens) {
 			for (const { rule, message, fails } of tokenRules) {
-				if (fails(token, file)) report(rule, message, token.text, token.offset)
+				if (fails(token, file)) report(rule, message(prefix), token.text, token.offset)
 			}
 		}
 
 		const scroller = tokens.find(token => scrollOverflow.test(token.base))
-		if (scroller && !tokens.some(token => token.base === 'scrollbar-journ')) {
-			report('scroll', 'add scrollbar-journ to the same class string', scroller.text, scroller.offset)
+		if (scroller && !tokens.some(token => token.base === scrollbar)) {
+			report('scroll', `add ${scrollbar} to the same class string`, scroller.text, scroller.offset)
 		}
 	}
 
@@ -151,14 +159,19 @@ const sourceFiles = (directory: string): string[] =>
 	})
 
 if (import.meta.main) {
-	const directories = process.argv.slice(2)
+	const { values, positionals: directories } = parseArgs({
+		allowPositionals: true,
+		options: { prefix: { type: 'string', default: 'journ' } },
+	})
 	if (directories.length === 0) {
-		console.error('Usage: node tools/check-design.ts <directory>...')
+		console.error('Usage: node tools/check-design.ts [--prefix <token prefix>] <directory>...')
 		process.exit(2)
 	}
 
 	const files = directories.flatMap(sourceFiles)
-	const violations = files.flatMap(file => findViolations(relative(process.cwd(), file), readFileSync(file, 'utf8')))
+	const violations = files.flatMap(file =>
+		findViolations(relative(process.cwd(), file), readFileSync(file, 'utf8'), values.prefix),
+	)
 
 	if (violations.length > 0) {
 		const lines = violations.map(
