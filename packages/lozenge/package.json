@@ -1,0 +1,50 @@
+{
+	"name": "@journ/lozenge",
+	"version": "0.1.0",
+	"description": "SVG sprite icons for React. A CLI builds one sprite from the Lucide icons you list and types the Icon component with their names.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lozenge"
+	},
+	"bin": {
+		"lozenge": "./dist/cli.js"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"lucide-static": "catalog:",
+		"node-html-parser": "catalog:",
+		"react-inlinesvg": "catalog:"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}

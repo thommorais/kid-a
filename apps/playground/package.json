@@ -7,6 +7,7 @@
 	"scripts": {
 		"dev": "ladle serve",
 		"build": "ladle build",
+		"icons": "node ../../packages/lozenge/src/cli/main.ts",
 		"typecheck": "tsc -p tsconfig.json",
 		"lint": "oxlint",
 		"format:check": "oxfmt --check"
@@ -16,6 +17,7 @@
 		"@fontsource/hedvig-letters-sans": "catalog:",
 		"@journ/bloom": "workspace:*",
 		"@journ/lotus": "workspace:*",
+		"@journ/lozenge": "workspace:*",
 		"lucide-react": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:"
