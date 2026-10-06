@@ -24,7 +24,14 @@
 	},
 	"devDependencies": {
 		"@ladle/react": "catalog:",
+		"@material-design-icons/svg": "catalog:",
+		"@phosphor-icons/core": "catalog:",
+		"@radix-ui/react-icons": "catalog:",
+		"@tabler/icons": "catalog:",
 		"@tailwindcss/vite": "catalog:",
+		"heroicons": "catalog:",
+		"lucide-static": "catalog:",
+		"simple-icons": "catalog:",
 		"tailwindcss": "catalog:",
 		"vite": "catalog:"
 	},

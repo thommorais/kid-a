@@ -15,12 +15,18 @@ catalogs:
     '@ladle/react':
       specifier: ^5.1.1
       version: 5.1.1
+    '@material-design-icons/svg':
+      specifier: ^0.14.15
+      version: 0.14.15
     '@nx/devkit':
       specifier: 23.2.1
       version: 23.2.1
     '@nx/js':
       specifier: 23.2.1
       version: 23.2.1
+    '@phosphor-icons/core':
+      specifier: ^2.1.1
+      version: 2.1.1
     '@radix-ui/react-accordion':
       specifier: ^1.2.20
       version: 1.2.20
@@ -48,6 +54,9 @@ catalogs:
     '@radix-ui/react-hover-card':
       specifier: ^1.1.23
       version: 1.1.23
+    '@radix-ui/react-icons':
+      specifier: ^1.3.2
+      version: 1.3.2
     '@radix-ui/react-label':
       specifier: ^2.1.15
       version: 2.1.15
@@ -93,6 +102,9 @@ catalogs:
     '@radix-ui/react-tooltip':
       specifier: ^1.2.16
       version: 1.2.16
+    '@tabler/icons':
+      specifier: ^3.49.0
+      version: 3.49.0
     '@tailwindcss/cli':
       specifier: ^4.3.3
       version: 4.3.3
@@ -135,6 +147,9 @@ catalogs:
     happy-dom:
       specifier: ^20.14.5
       version: 20.14.5
+    heroicons:
+      specifier: ^2.2.0
+      version: 2.2.0
     jsdom:
       specifier: ^30.1.1
       version: 30.1.1
@@ -171,6 +186,9 @@ catalogs:
     react-markdown:
       specifier: ^10.1.0
       version: 10.1.0
+    simple-icons:
+      specifier: ^16.34.0
+      version: 16.34.0
     sonner:
       specifier: ^2.0.8
       version: 2.0.8
@@ -298,9 +316,30 @@ importers:
       '@ladle/react':
         specifier: 'catalog:'
         version: 5.1.1(@types/node@24.19.0)(@types/react@19.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)(typescript@7.0.2)(yaml@2.9.0)
+      '@material-design-icons/svg':
+        specifier: 'catalog:'
+        version: 0.14.15
+      '@phosphor-icons/core':
+        specifier: 'catalog:'
+        version: 2.1.1
+      '@radix-ui/react-icons':
+        specifier: 'catalog:'
+        version: 1.3.2(react@19.3.0)
+      '@tabler/icons':
+        specifier: 'catalog:'
+        version: 3.49.0
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.3(vite@6.4.3(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.0))
+      heroicons:
+        specifier: 'catalog:'
+        version: 2.2.0
+      lucide-static:
+        specifier: 'catalog:'
+        version: 1.52.0
+      simple-icons:
+        specifier: 'catalog:'
+        version: 16.34.0
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.3
@@ -389,18 +428,40 @@ importers:
 
   packages/lozenge:
     dependencies:
-      lucide-static:
-        specifier: 'catalog:'
-        version: 1.52.0
       node-html-parser:
         specifier: 'catalog:'
         version: 9.0.4
       react:
         specifier: catalog:peer
         version: 19.3.0
+      react-dom:
+        specifier: catalog:peer
+        version: 19.3.0(react@19.3.0)
       react-inlinesvg:
         specifier: 'catalog:'
         version: 4.5.0(react@19.3.0)
+    devDependencies:
+      '@material-design-icons/svg':
+        specifier: 'catalog:'
+        version: 0.14.15
+      '@phosphor-icons/core':
+        specifier: 'catalog:'
+        version: 2.1.1
+      '@radix-ui/react-icons':
+        specifier: 'catalog:'
+        version: 1.3.2(react@19.3.0)
+      '@tabler/icons':
+        specifier: 'catalog:'
+        version: 3.49.0
+      heroicons:
+        specifier: 'catalog:'
+        version: 2.2.0
+      lucide-static:
+        specifier: 'catalog:'
+        version: 1.52.0
+      simple-icons:
+        specifier: 'catalog:'
+        version: 16.34.0
 
   packages/nude:
     dependencies:
@@ -1390,6 +1451,9 @@ packages:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
 
+  '@material-design-icons/svg@0.14.15':
+    resolution: {integrity: sha512-6nbjwGwyJnphwQUscJAYqw1Tk6+W8KvsgOAeyVgzIFXVsHfgX5XyplTUcZ29wbcTUysMMyCUi1LYpmFKA/e61g==}
+
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
 
@@ -1845,6 +1909,9 @@ packages:
     resolution: {integrity: sha512-dfUnCxiN9H4ap84DvD2ubjw+3vUNpstxa0TneY/Paat8a3R4uQZDLSvWjmznAY/DoahqTHl9V46HF/Zs3F29pg==}
     engines: {node: '>= 10.0.0'}
 
+  '@phosphor-icons/core@2.1.1':
+    resolution: {integrity: sha512-v4ARvrip4qBCImOE5rmPUylOEK4iiED9ZyKjcvzuezqMaiRASCHKcRIuvvxL/twvLpkfnEODCOJp5dM4eZilxQ==}
+
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
 
@@ -2058,6 +2125,11 @@ packages:
         optional: true
       '@types/react-dom':
         optional: true
+
+  '@radix-ui/react-icons@1.3.2':
+    resolution: {integrity: sha512-fyQIhGDhzfc9pK2kH6Pl9c4BDJGfMkPqkyIgYDthyNYoNg3wVhoJMMh19WS4Up/1KMPFVpNsT2q3WmXn2N1m6g==}
+    peerDependencies:
+      react: ^16.x || ^17.x || ^18.x || ^19.0.0 || ^19.0.0-rc
 
   '@radix-ui/react-id@1.1.4':
     resolution: {integrity: sha512-TMQp2llA+RYn7JcjnrMnz7wN4pcVttPZnRZo52PLQsoLVKzNlVwUeHmfePgTgRluXFvlD3GD5g5MOVVTJCO0qA==}
@@ -2774,6 +2846,9 @@ packages:
 
   '@swc/types@0.1.28':
     resolution: {integrity: sha512-V6Mnml8v09QALx6K0elJ7o9K/MkVDtW3t6L+7Ou/JcWtb3xwId2AH4FeOceySd2JaO87IMw4+6vSZxLm34LPbw==}
+
+  '@tabler/icons@3.49.0':
+    resolution: {integrity: sha512-l+GnSkFETx0U26icxv1VUFnxxiTqXfCcVRiRAnyMwibupM2S2L/hSaZ9gmSgz01rkrsH/93NvLsxykqdanc6lw==}
 
   '@tailwindcss/cli@4.3.3':
     resolution: {integrity: sha512-ZvS/n1ZHOBKcVlhkt8l5NNr1EDXk1NboYO5CYDOs6NUmvT9z6bzkwsosaJftY57T/3gWNzWMJzIXLodZC8ssdw==}
@@ -4146,6 +4221,9 @@ packages:
   headers-polyfill@5.0.1:
     resolution: {integrity: sha512-1TJ6Fih/b8h5TIcv+1+Hw0PDQWJTKDKzFZzcKOiW1wJza3XoAQlkCuXLbymPYB8+ZQyw8mHvdw560e8zVFIWyA==}
 
+  heroicons@2.2.0:
+    resolution: {integrity: sha512-yOwvztmNiBWqR946t+JdgZmyzEmnRMC2nxvHFC90bF1SUttwB6yJKYeme1JeEcBfobdOs827nCyiWBS2z/brog==}
+
   history@5.3.0:
     resolution: {integrity: sha512-ZqaKwjjrAYUYfLG+htGaIIZ4nioX2L70ZUMIFysS3xvBsSG4x/n1V6TXV3N8ZYNuFGlDirFg32T7B6WOUPDYcQ==}
 
@@ -5267,6 +5345,10 @@ packages:
   signal-exit@4.1.0:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
+
+  simple-icons@16.34.0:
+    resolution: {integrity: sha512-UTxKn0PVspk84B2hHF3Dqiqht1yDjJmDc/t4cO7PyCQxCMk6OjEu95pnpGjhLaGeQ4qBrGASbefTIe/+czrX7g==}
+    engines: {node: '>=0.12.18'}
 
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
@@ -6929,6 +7011,8 @@ snapshots:
       - typescript
       - yaml
 
+  '@material-design-icons/svg@0.14.15': {}
+
   '@mdx-js/mdx@3.1.1':
     dependencies:
       '@types/estree': 1.0.9
@@ -7273,6 +7357,8 @@ snapshots:
       '@parcel/watcher-win32-ia32': 2.5.1
       '@parcel/watcher-win32-x64': 2.5.1
 
+  '@phosphor-icons/core@2.1.1': {}
+
   '@quansync/fs@1.1.0':
     dependencies:
       quansync: 1.0.0
@@ -7492,6 +7578,10 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
       '@types/react-dom': 19.3.0(@types/react@19.3.0)
+
+  '@radix-ui/react-icons@1.3.2(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
 
   '@radix-ui/react-id@1.1.4(@types/react@19.3.0)(react@19.3.0)':
     dependencies:
@@ -8101,6 +8191,8 @@ snapshots:
   '@swc/types@0.1.28':
     dependencies:
       '@swc/counter': 0.1.3
+
+  '@tabler/icons@3.49.0': {}
 
   '@tailwindcss/cli@4.3.3':
     dependencies:
@@ -9372,6 +9464,8 @@ snapshots:
     dependencies:
       '@types/set-cookie-parser': 2.4.10
       set-cookie-parser: 3.1.2
+
+  heroicons@2.2.0: {}
 
   history@5.3.0:
     dependencies:
@@ -10920,6 +11014,8 @@ snapshots:
   signal-exit@3.0.7: {}
 
   signal-exit@4.1.0: {}
+
+  simple-icons@16.34.0: {}
 
   sisteransi@1.0.5: {}
 

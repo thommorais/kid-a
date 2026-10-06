@@ -1,7 +1,7 @@
 {
 	"name": "@journ/lozenge",
 	"version": "0.1.0",
-	"description": "SVG sprite icons for React. A CLI builds one sprite from the Lucide icons you list and types the Icon component with their names.",
+	"description": "SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of seven icon libraries and your own SVG files, and types the Icon component with their names.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -35,12 +35,54 @@
 		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
-		"lucide-static": "catalog:",
 		"node-html-parser": "catalog:",
 		"react-inlinesvg": "catalog:"
 	},
+	"devDependencies": {
+		"@material-design-icons/svg": "catalog:",
+		"@phosphor-icons/core": "catalog:",
+		"@radix-ui/react-icons": "catalog:",
+		"@tabler/icons": "catalog:",
+		"heroicons": "catalog:",
+		"lucide-static": "catalog:",
+		"simple-icons": "catalog:"
+	},
 	"peerDependencies": {
-		"react": "catalog:peer"
+		"@material-design-icons/svg": "catalog:peer",
+		"@phosphor-icons/core": "catalog:peer",
+		"@radix-ui/react-icons": "catalog:peer",
+		"@tabler/icons": "catalog:peer",
+		"heroicons": "catalog:peer",
+		"lucide-static": "catalog:peer",
+		"react": "catalog:peer",
+		"react-dom": "catalog:peer",
+		"simple-icons": "catalog:peer"
+	},
+	"peerDependenciesMeta": {
+		"@material-design-icons/svg": {
+			"optional": true
+		},
+		"@phosphor-icons/core": {
+			"optional": true
+		},
+		"@radix-ui/react-icons": {
+			"optional": true
+		},
+		"@tabler/icons": {
+			"optional": true
+		},
+		"heroicons": {
+			"optional": true
+		},
+		"lucide-static": {
+			"optional": true
+		},
+		"react-dom": {
+			"optional": true
+		},
+		"simple-icons": {
+			"optional": true
+		}
 	},
 	"nx": {
 		"tags": [

@@ -3,6 +3,6 @@ export {}
 
 declare module '@journ/lozenge' {
 	interface Register {
-		iconName: 'bell' | 'calendar' | 'check' | 'power' | 'search' | 'settings' | 'share' | 'star' | 'trash' | 'x'
+		iconName: 'hero:bell' | 'hero:calendar' | 'hero:cog-6-tooth' | 'hero:magnifying-glass' | 'hero:star' | 'hero:trash' | 'hero:trash-micro' | 'hero:trash-mini' | 'hero:trash-solid' | 'lucide:bell' | 'lucide:calendar' | 'lucide:search' | 'lucide:settings' | 'lucide:star' | 'lucide:trash' | 'material:calendar-today' | 'material:delete' | 'material:delete-outlined' | 'material:delete-round' | 'material:delete-sharp' | 'material:delete-two-tone' | 'material:notifications' | 'material:search' | 'material:settings' | 'material:star' | 'ph:bell' | 'ph:calendar-blank' | 'ph:gear' | 'ph:magnifying-glass' | 'ph:star' | 'ph:trash' | 'ph:trash-bold' | 'ph:trash-duotone' | 'ph:trash-fill' | 'ph:trash-light' | 'ph:trash-thin' | 'radix:bell' | 'radix:calendar' | 'radix:gear' | 'radix:magnifying-glass' | 'radix:star' | 'radix:trash' | 'si:github' | 'si:npm' | 'si:pnpm' | 'si:react' | 'si:typescript' | 'si:vite' | 'tabler:bell' | 'tabler:calendar' | 'tabler:search' | 'tabler:settings' | 'tabler:star' | 'tabler:trash' | 'tabler:trash-filled' | 'local:lozenge'
 	}
 }

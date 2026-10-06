@@ -3,7 +3,8 @@ import { relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { loadConfig } from './config.ts'
 import { generate } from './generate.ts'
-import { lucideIconsDir } from './lucide.ts'
+import { sources } from './sources/index.ts'
+import { locate } from './sources/locate.ts'
 
 const HELP = `Usage: lozenge [--config <path>]
 
@@ -26,7 +27,7 @@ try {
 		process.stdout.write(HELP)
 	} else {
 		const config = await loadConfig(resolve(values.config))
-		const result = await generate(config, lucideIconsDir())
+		const result = await generate(config, { sources, locate })
 		const written = [result.spriteChanged && config.sprite, result.typesChanged && config.types]
 			.filter(path => path !== false)
 			.map(path => relative(process.cwd(), path))
