@@ -1,20 +1,14 @@
-import { defineConfig } from 'tsdown'
+import { defineConfig, type UserConfig } from 'tsdown'
 
-export default defineConfig([
-	{
-		entry: { index: 'src/index.ts' },
-		format: 'esm',
-		platform: 'neutral',
-		tsconfig: 'tsconfig.lib.json',
-		dts: true,
-		fixedExtension: false,
-	},
-	{
-		entry: { cli: 'src/cli/main.ts' },
-		format: 'esm',
-		platform: 'node',
-		tsconfig: 'tsconfig.lib.json',
-		dts: false,
-		fixedExtension: false,
-	},
+const shared: UserConfig = {
+	format: 'esm',
+	tsconfig: 'tsconfig.lib.json',
+	fixedExtension: false,
+}
+
+const config: UserConfig[] = defineConfig([
+	{ ...shared, entry: { index: 'src/index.ts' }, platform: 'neutral', dts: true },
+	{ ...shared, entry: { cli: 'src/cli/main.ts' }, platform: 'node', dts: false },
 ])
+
+export { config as default }

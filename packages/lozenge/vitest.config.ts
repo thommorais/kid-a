@@ -1,7 +1,7 @@
 import { defineConfig, mergeConfig } from 'vitest/config'
 import shared from '../../vitest.shared.ts'
 
-export default mergeConfig(
+const config = mergeConfig(
 	shared,
 	defineConfig({
 		test: {
@@ -10,3 +10,5 @@ export default mergeConfig(
 		},
 	}),
 )
+
+export { config as default }

@@ -6,7 +6,6 @@ type IconProps = Omit<SVGProps<SVGSVGElement>, 'name'> & {
 	size?: number | string
 }
 
-/** Draws one symbol of the sprite that IconSprites put on the page. */
 const Icon = ({ name, size = 16, ...props }: IconProps): ReactElement => (
 	<svg height={size} width={size} {...props} aria-hidden data-slot='icon'>
 		<use href={`#${name}`} />
