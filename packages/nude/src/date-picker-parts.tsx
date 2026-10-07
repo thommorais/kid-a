@@ -1,21 +1,20 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { JSX, ReactNode } from 'react'
 import { Root as CalendarRoot, type RootProps as CalendarRootProps } from './calendar-parts'
-import { createPicker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
+import { createPicker, type Picker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
 
 type DatePickerMeta = { locale?: string }
 type DatePickerState = PickerState<Date>
 type DatePickerActions = PickerActions<Date>
 type DatePickerContextValue = PickerContextValue<Date, DatePickerMeta>
 
-const {
-	Provider,
-	Trigger,
-	Value: PickerValue,
-	usePicker: useDatePicker,
-	usePickerState,
-} = createPicker<Date, DatePickerMeta>('DatePicker', 'date-picker')
+const picker: Picker<Date, DatePickerMeta> = createPicker<Date, DatePickerMeta>('DatePicker', 'date-picker')
+const Provider: Picker<Date, DatePickerMeta>['Provider'] = picker.Provider
+const Trigger: Picker<Date, DatePickerMeta>['Trigger'] = picker.Trigger
+const PickerValue: Picker<Date, DatePickerMeta>['Value'] = picker.Value
+const useDatePicker: Picker<Date, DatePickerMeta>['usePicker'] = picker.usePicker
+const usePickerState: Picker<Date, DatePickerMeta>['usePickerState'] = picker.usePickerState
 
 type RootProps = {
 	value?: Date | null
@@ -25,7 +24,7 @@ type RootProps = {
 	children?: ReactNode
 }
 
-const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps) => {
+const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps): JSX.Element => {
 	const { state, actions } = usePickerState(value, defaultValue, onValueChange)
 
 	return (
@@ -39,7 +38,7 @@ type ValueProps = Omit<React.ComponentProps<typeof PickerValue>, 'children'> & {
 	format?: Intl.DateTimeFormatOptions
 }
 
-const Value = ({ format = { dateStyle: 'medium' }, ...props }: ValueProps) => {
+const Value = ({ format = { dateStyle: 'medium' }, ...props }: ValueProps): JSX.Element => {
 	const { state, meta } = useDatePicker()
 
 	return (
@@ -51,7 +50,7 @@ const Value = ({ format = { dateStyle: 'medium' }, ...props }: ValueProps) => {
 
 type CalendarProps = Omit<CalendarRootProps, 'value' | 'defaultValue' | 'onValueChange' | 'locale'>
 
-const Calendar = (props: CalendarProps) => {
+const Calendar = (props: CalendarProps): JSX.Element => {
 	const { state, actions, meta } = useDatePicker()
 	return <CalendarRoot {...props} value={state.value} onValueChange={actions.select} locale={meta.locale} />
 }

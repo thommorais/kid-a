@@ -2,11 +2,12 @@
 
 import { clamp, parseNumber } from '@journ/fitter-happier'
 import { createRequiredContext, useControllableState, useDraft } from '@journ/lift'
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { Composer } from './composer'
 import type { IconButtonProps } from './icon-button'
 import { commitOn } from './lib/commit-on'
 import { StepButton } from './step-button'
+import type { Styled } from './styled'
 
 type QuantityContextValue = {
 	value: number
@@ -43,7 +44,7 @@ const Root = ({
 	disabled = false,
 	children,
 	...props
-}: RootProps) => {
+}: RootProps): JSX.Element => {
 	const [stored, setStored] = useControllableState(value, defaultValue, onValueChange)
 	const current = clamp(stored ?? 0, min, max)
 	const { text, edit, discard, commit } = useDraft({
@@ -76,7 +77,7 @@ const Root = ({
 	)
 }
 
-const Decrement = (props: IconButtonProps) => {
+const Decrement = (props: IconButtonProps): JSX.Element => {
 	const { value, min, disabled, step } = useQuantity()
 	return (
 		<StepButton
@@ -89,7 +90,7 @@ const Decrement = (props: IconButtonProps) => {
 	)
 }
 
-const Increment = (props: IconButtonProps) => {
+const Increment = (props: IconButtonProps): JSX.Element => {
 	const { value, max, disabled, step } = useQuantity()
 	return (
 		<StepButton
@@ -102,7 +103,7 @@ const Increment = (props: IconButtonProps) => {
 	)
 }
 
-const Field = ({ onBlur, onKeyDown, ...props }: ComponentPropsWithRef<typeof Composer.Input>) => {
+const Field: Styled<typeof Composer.Input> = ({ onBlur, onKeyDown, ...props }) => {
 	const { value, min, max, disabled, text, edit, step, commit } = useQuantity()
 
 	return (

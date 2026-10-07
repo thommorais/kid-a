@@ -2,9 +2,10 @@
 
 import { datePlaceholder, formatDate, parseDate } from '@journ/fitter-happier'
 import { createRequiredContext, useControllableState } from '@journ/lift'
-import { useState, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { useState, type ReactNode, type JSX } from 'react'
 import { Input } from './input'
 import { commitOn } from './lib/commit-on'
+import type { Styled } from './styled'
 
 type DateInputContextValue = {
 	text: string
@@ -25,7 +26,7 @@ type RootProps = {
 }
 
 /** Holds the typed text and commits a real date on blur or Enter. */
-const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps) => {
+const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps): JSX.Element => {
 	const [date, setDate] = useControllableState<Date | null>(value, defaultValue, onValueChange)
 	const [text, setText] = useState(date ? formatDate(date, locale) : '')
 	const [invalid, setInvalid] = useState(false)
@@ -48,7 +49,7 @@ const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', childr
 	)
 }
 
-const Field = ({ onBlur, onKeyDown, ...props }: ComponentPropsWithRef<typeof Input>) => {
+const Field: Styled<typeof Input> = ({ onBlur, onKeyDown, ...props }) => {
 	const { text, invalid, locale, setText, commit } = useDateInput()
 
 	return (

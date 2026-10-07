@@ -21,7 +21,19 @@ import {
 	type Weekday,
 } from './calendar-parts'
 
-const Calendar = { Provider, Root, Frame, Header, Heading, Previous, Next, Weekdays, Days, Months, Years }
+const Calendar: {
+	Provider: typeof Provider
+	Root: typeof Root
+	Frame: typeof Frame
+	Header: typeof Header
+	Heading: typeof Heading
+	Previous: typeof Previous
+	Next: typeof Next
+	Weekdays: typeof Weekdays
+	Days: typeof Days
+	Months: typeof Months
+	Years: typeof Years
+} = { Provider, Root, Frame, Header, Heading, Previous, Next, Weekdays, Days, Months, Years }
 
 export { Calendar, useCalendar }
 export type {

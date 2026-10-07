@@ -2,22 +2,22 @@
 
 import { createRequiredContext } from '@journ/lift'
 import { Command } from 'cmdk'
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { part } from './lib/part'
-import { createPicker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
+import { createPicker, type Picker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
+import type { Styled } from './styled'
 
 type ComboboxState = PickerState<string>
 type ComboboxActions = PickerActions<string>
 type ComboboxContextValue = Omit<PickerContextValue<string, object>, 'meta'>
 
-const {
-	ContextProvider,
-	Provider,
-	Trigger,
-	Value,
-	usePicker: useCombobox,
-	usePickerState,
-} = createPicker<string>('Combobox', 'combobox')
+const picker: Picker<string> = createPicker<string>('Combobox', 'combobox')
+const ContextProvider: Picker<string>['ContextProvider'] = picker.ContextProvider
+const Provider: Picker<string>['Provider'] = picker.Provider
+const Trigger: Picker<string>['Trigger'] = picker.Trigger
+const Value: Picker<string>['Value'] = picker.Value
+const useCombobox: Picker<string>['usePicker'] = picker.usePicker
+const usePickerState: Picker<string>['usePickerState'] = picker.usePickerState
 const [ItemContext, useComboboxItem] = createRequiredContext<{ checked: boolean }>('Combobox.Item')
 
 const normalize = (text: string) =>
@@ -36,7 +36,7 @@ type RootProps = {
 	children?: ReactNode
 }
 
-const Root = ({ value, defaultValue = null, onValueChange, children }: RootProps) => {
+const Root = ({ value, defaultValue = null, onValueChange, children }: RootProps): JSX.Element => {
 	const { state, actions } = usePickerState(value, defaultValue, onValueChange)
 	return (
 		<Provider state={state} actions={actions}>
@@ -46,11 +46,11 @@ const Root = ({ value, defaultValue = null, onValueChange, children }: RootProps
 }
 
 /** Matches without accents or case, against the item's keywords when it has any. */
-const Frame = part(Command, 'combobox', { loop: true, filter: matchKeywords })
-const Input = part(Command.Input, 'combobox-input')
-const List = part(Command.List, 'combobox-list')
-const Empty = part(Command.Empty, 'combobox-empty')
-const Group = part(Command.Group, 'combobox-group')
+const Frame: Styled<typeof Command> = part(Command, 'combobox', { loop: true, filter: matchKeywords })
+const Input: Styled<typeof Command.Input> = part(Command.Input, 'combobox-input')
+const List: Styled<typeof Command.List> = part(Command.List, 'combobox-list')
+const Empty: Styled<typeof Command.Empty> = part(Command.Empty, 'combobox-empty')
+const Group: Styled<typeof Command.Group> = part(Command.Group, 'combobox-group')
 
 type ItemProps = Omit<ComponentPropsWithRef<typeof Command.Item>, 'value'> & {
 	value: string
@@ -63,7 +63,7 @@ type OptionProps = ItemProps & {
 }
 
 /** An option that knows nothing about the picker around it. Combobox, MultipleSelector and others build their items from it. */
-const Option = ({ value, checked, onPick, onSelect, ...props }: OptionProps) => (
+const Option = ({ value, checked, onPick, onSelect, ...props }: OptionProps): JSX.Element => (
 	<ItemContext value={{ checked }}>
 		<Command.Item
 			data-slot='combobox-item'
@@ -78,13 +78,13 @@ const Option = ({ value, checked, onPick, onSelect, ...props }: OptionProps) => 
 	</ItemContext>
 )
 
-const Item = (props: ItemProps) => {
+const Item = (props: ItemProps): JSX.Element => {
 	const { state, actions } = useCombobox()
 	return <Option {...props} checked={state.value === props.value} onPick={actions.select} />
 }
 
 /** Rendered only inside the checked item. */
-const ItemIndicator = (props: ComponentPropsWithRef<'span'>) => {
+const ItemIndicator = (props: ComponentPropsWithRef<'span'>): ReactNode => {
 	const item = useComboboxItem()
 	if (!item.checked) return null
 

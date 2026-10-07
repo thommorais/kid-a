@@ -1,5 +1,6 @@
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
-const Text = part('p', 'text')
+const Text: Styled<'p'> = part('p', 'text')
 
 export { Text }

@@ -2,7 +2,7 @@
 
 import { prefersReducedMotion } from '@journ/lift'
 import { animate } from 'animejs'
-import { useLayoutEffect, useRef, type ComponentPropsWithRef, type ElementType } from 'react'
+import { useLayoutEffect, useRef, type ComponentPropsWithRef, type ElementType, type JSX } from 'react'
 import { visuallyHidden } from './lib/visually-hidden'
 
 type TextMorphProps = Omit<ComponentPropsWithRef<'span'>, 'children'> & {
@@ -15,7 +15,13 @@ type TextMorphProps = Omit<ComponentPropsWithRef<'span'>, 'children'> & {
  * Plays text one character at a time. When the text changes, only the characters
  * that differ drop in again. Screen readers get the whole string once.
  */
-const TextMorph = ({ children: text, as: Component = 'span', classNames, style, ...props }: TextMorphProps) => {
+const TextMorph = ({
+	children: text,
+	as: Component = 'span',
+	classNames,
+	style,
+	...props
+}: TextMorphProps): JSX.Element => {
 	const root = useRef<HTMLElement>(null)
 	const previous = useRef(text)
 

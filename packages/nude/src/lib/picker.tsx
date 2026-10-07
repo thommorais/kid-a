@@ -1,7 +1,8 @@
 import { createRequiredContext, useControllableState } from '@journ/lift'
-import { useState, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { useState, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { Button } from '../button'
 import { Root as DrawerRoot, Trigger as DrawerTrigger } from '../drawer-parts'
+import type { Styled } from '../styled'
 
 type PickerState<V> = { value: V | null; open: boolean }
 type PickerActions<V> = { select: (value: V) => void; setOpen: (open: boolean) => void }
@@ -15,6 +16,21 @@ type PickerOptions<V> = {
 	isEmpty?: (value: V | null) => boolean
 }
 
+type PickerValueProps = ComponentPropsWithRef<'span'> & { placeholder?: string }
+
+type Picker<V, M extends object = object> = {
+	ContextProvider: (props: PickerProviderProps<V, M>) => JSX.Element
+	Provider: (props: PickerProviderProps<V, M>) => JSX.Element
+	Trigger: Styled<'button'>
+	Value: (props: PickerValueProps) => JSX.Element
+	usePicker: () => PickerContextValue<V, M>
+	usePickerState: (
+		value: V | null | undefined,
+		defaultValue: V | null,
+		onValueChange?: (value: V) => void,
+	) => { state: PickerState<V>; actions: PickerActions<V> }
+}
+
 /**
  * The state, trigger and value shared by every picker that opens in a drawer
  * (combobox, date picker, date range picker). `slot` prefixes each `data-slot`.
@@ -23,15 +39,15 @@ const createPicker = <V, M extends object = object>(
 	name: string,
 	slot: string,
 	{ closeOnSelect = true, isEmpty = value => value === null }: PickerOptions<V> = {},
-) => {
+): Picker<V, M> => {
 	const [Context, usePicker] = createRequiredContext<PickerContextValue<V, M>>(`${name}.Provider or ${name}.Root`)
 
 	/** Shares state and actions without opening a drawer, for pickers hosted elsewhere. */
-	const ContextProvider = ({ state, actions, meta = {} as M, children }: PickerProviderProps<V, M>) => (
+	const ContextProvider: Picker<V, M>['ContextProvider'] = ({ state, actions, meta = {} as M, children }) => (
 		<Context value={{ state, actions, meta }}>{children}</Context>
 	)
 
-	const Provider = ({ children, ...props }: PickerProviderProps<V, M>) => (
+	const Provider: Picker<V, M>['Provider'] = ({ children, ...props }) => (
 		<ContextProvider {...props}>
 			<DrawerRoot open={props.state.open} onOpenChange={props.actions.setOpen}>
 				{children}
@@ -40,7 +56,7 @@ const createPicker = <V, M extends object = object>(
 	)
 
 	/** Controllable value plus open state. Picking a value closes the drawer. */
-	const usePickerState = (value: V | null | undefined, defaultValue: V | null, onValueChange?: (value: V) => void) => {
+	const usePickerState: Picker<V, M>['usePickerState'] = (value, defaultValue, onValueChange) => {
 		const [current, setCurrent] = useControllableState(value, defaultValue, onValueChange)
 		const [open, setOpen] = useState(false)
 
@@ -56,14 +72,14 @@ const createPicker = <V, M extends object = object>(
 		return { state, actions }
 	}
 
-	const Trigger = (props: ComponentPropsWithRef<'button'>) => (
+	const Trigger: Styled<'button'> = props => (
 		<DrawerTrigger asChild>
 			<Button data-slot={`${slot}-trigger`} {...props} />
 		</DrawerTrigger>
 	)
 
 	/** Shows `placeholder` until a value exists, then its children. */
-	const Value = ({ placeholder, children, ...props }: ComponentPropsWithRef<'span'> & { placeholder?: string }) => {
+	const Value: Picker<V, M>['Value'] = ({ placeholder, children, ...props }) => {
 		const { state } = usePicker()
 
 		return (
@@ -77,4 +93,4 @@ const createPicker = <V, M extends object = object>(
 }
 
 export { createPicker }
-export type { PickerActions, PickerContextValue, PickerProviderProps, PickerState }
+export type { Picker, PickerActions, PickerContextValue, PickerProviderProps, PickerState, PickerValueProps }

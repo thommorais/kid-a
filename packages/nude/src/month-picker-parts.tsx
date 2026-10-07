@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { JSX, ReactNode } from 'react'
 import { Provider as CalendarProvider, useCalendarNavigation, type CalendarActions } from './calendar-parts'
 import { startOfMonth } from '@journ/fitter-happier'
 import { useControllableState } from '@journ/lift'
@@ -20,7 +20,14 @@ type RootProps = {
  * A calendar that stops at months: it reuses the Calendar parts (Frame, Header,
  * Heading, Previous, Next, Months, Years) and never shows days.
  */
-const Root = ({ value, defaultValue = null, onValueChange, defaultMonth, locale = 'en', children }: RootProps) => {
+const Root = ({
+	value,
+	defaultValue = null,
+	onValueChange,
+	defaultMonth,
+	locale = 'en',
+	children,
+}: RootProps): JSX.Element => {
 	const [selected, setSelected] = useControllableState(
 		value ? startOfMonth(value) : value,
 		defaultValue && startOfMonth(defaultValue),

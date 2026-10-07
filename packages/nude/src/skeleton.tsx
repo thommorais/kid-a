@@ -1,5 +1,6 @@
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
-const Skeleton = part('div', 'skeleton', { 'aria-hidden': true })
+const Skeleton: Styled<'div'> = part('div', 'skeleton', { 'aria-hidden': true })
 
 export { Skeleton }

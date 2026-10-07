@@ -2,7 +2,7 @@
 
 import { formatDuration, minutesBetween } from '@journ/fitter-happier'
 import { createRequiredContext, useControllableState } from '@journ/lift'
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { Input } from './input'
 
 type TimeRangeValue = { start: string; stop: string }
@@ -24,7 +24,7 @@ type RootProps = {
 
 const empty: TimeRangeValue = { start: '', stop: '' }
 
-const Root = ({ value, defaultValue = empty, onValueChange, children }: RootProps) => {
+const Root = ({ value, defaultValue = empty, onValueChange, children }: RootProps): JSX.Element => {
 	const [stored, setStored] = useControllableState(value, defaultValue, onValueChange)
 	const current = stored ?? empty
 
@@ -38,7 +38,7 @@ const Root = ({ value, defaultValue = empty, onValueChange, children }: RootProp
 type TimeFieldProps = Omit<ComponentPropsWithRef<typeof Input>, 'type' | 'value'>
 
 /** Start and stop are the same field bound to a different edge of the range. */
-const TimeField = ({ edge, ...props }: TimeFieldProps & { edge: keyof TimeRangeValue }) => {
+const TimeField = ({ edge, ...props }: TimeFieldProps & { edge: keyof TimeRangeValue }): JSX.Element => {
 	const { value, change } = useTimeRange()
 
 	return (
@@ -52,11 +52,11 @@ const TimeField = ({ edge, ...props }: TimeFieldProps & { edge: keyof TimeRangeV
 	)
 }
 
-const Start = (props: TimeFieldProps) => <TimeField edge='start' {...props} />
-const Stop = (props: TimeFieldProps) => <TimeField edge='stop' {...props} />
+const Start = (props: TimeFieldProps): JSX.Element => <TimeField edge='start' {...props} />
+const Stop = (props: TimeFieldProps): JSX.Element => <TimeField edge='stop' {...props} />
 
 /** The time between start and stop. A stop before the start means the next day. */
-const Duration = (props: Omit<ComponentPropsWithRef<'output'>, 'children'>) => {
+const Duration = (props: Omit<ComponentPropsWithRef<'output'>, 'children'>): JSX.Element => {
 	const { value } = useTimeRange()
 	const minutes = minutesBetween(value.start, value.stop)
 

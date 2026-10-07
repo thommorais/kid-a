@@ -1,17 +1,18 @@
 'use client'
 
 import * as RadixRadio from '@radix-ui/react-radio-group'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
-const Group = part(RadixRadio.Root, 'radio-group')
+const Group: Styled<typeof RadixRadio.Root> = part(RadixRadio.Root, 'radio-group')
 
 type ItemProps = ComponentPropsWithRef<typeof RadixRadio.Item> & {
 	classNames?: { indicator?: string }
 }
 
 /** Renders its own indicator after any children. */
-const Item = ({ classNames, children, ...props }: ItemProps) => (
+const Item = ({ classNames, children, ...props }: ItemProps): JSX.Element => (
 	<RadixRadio.Item data-slot='radio' {...props}>
 		{children}
 		<RadixRadio.Indicator data-slot='radio-indicator' className={classNames?.indicator} />

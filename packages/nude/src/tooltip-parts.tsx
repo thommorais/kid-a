@@ -1,20 +1,20 @@
 'use client'
 
 import * as RadixTooltip from '@radix-ui/react-tooltip'
-import type { ComponentPropsWithRef } from 'react'
+import type { Styled } from './styled'
 
-const Provider = RadixTooltip.Provider
+const Provider: typeof RadixTooltip.Provider = RadixTooltip.Provider
 
 /** Includes its own provider so a tooltip works without extra setup. */
-const Root = ({ delayDuration = 300, ...props }: ComponentPropsWithRef<typeof RadixTooltip.Root>) => (
+const Root: Styled<typeof RadixTooltip.Root> = ({ delayDuration = 300, ...props }) => (
 	<RadixTooltip.Provider delayDuration={delayDuration}>
 		<RadixTooltip.Root {...props} />
 	</RadixTooltip.Provider>
 )
 
-const Trigger = RadixTooltip.Trigger
+const Trigger: typeof RadixTooltip.Trigger = RadixTooltip.Trigger
 
-const Content = (props: ComponentPropsWithRef<typeof RadixTooltip.Content>) => (
+const Content: Styled<typeof RadixTooltip.Content> = props => (
 	<RadixTooltip.Portal>
 		<RadixTooltip.Content data-slot='tooltip-content' {...props} />
 	</RadixTooltip.Portal>

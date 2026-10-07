@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, type ComponentProps, type ReactNode } from 'react'
+import { useState, type ComponentProps, type ReactNode, type JSX } from 'react'
 import {
 	Provider as CalendarProvider,
 	useCalendarNavigation,
 	type CalendarActions,
 	type RootProps as CalendarRootProps,
 } from './calendar-parts'
-import { createPicker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
+import { createPicker, type Picker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
 
 type DateRange = { from: Date; to: Date }
 type DateRangePickerMeta = { locale?: string }
@@ -15,13 +15,15 @@ type DateRangePickerState = PickerState<DateRange>
 type DateRangePickerActions = PickerActions<DateRange>
 type DateRangePickerContextValue = PickerContextValue<DateRange, DateRangePickerMeta>
 
-const {
-	Provider,
-	Trigger,
-	Value: PickerValue,
-	usePicker: useDateRangePicker,
-	usePickerState,
-} = createPicker<DateRange, DateRangePickerMeta>('DateRangePicker', 'date-range-picker')
+const picker: Picker<DateRange, DateRangePickerMeta> = createPicker<DateRange, DateRangePickerMeta>(
+	'DateRangePicker',
+	'date-range-picker',
+)
+const Provider: Picker<DateRange, DateRangePickerMeta>['Provider'] = picker.Provider
+const Trigger: Picker<DateRange, DateRangePickerMeta>['Trigger'] = picker.Trigger
+const PickerValue: Picker<DateRange, DateRangePickerMeta>['Value'] = picker.Value
+const useDateRangePicker: Picker<DateRange, DateRangePickerMeta>['usePicker'] = picker.usePicker
+const usePickerState: Picker<DateRange, DateRangePickerMeta>['usePickerState'] = picker.usePickerState
 
 type RootProps = {
 	value?: DateRange | null
@@ -31,7 +33,7 @@ type RootProps = {
 	children?: ReactNode
 }
 
-const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps) => {
+const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps): JSX.Element => {
 	const { state, actions } = usePickerState(value, defaultValue, onValueChange)
 
 	return (
@@ -45,7 +47,7 @@ type ValueProps = Omit<ComponentProps<typeof PickerValue>, 'children'> & {
 	format?: Intl.DateTimeFormatOptions
 }
 
-const Value = ({ format = { dateStyle: 'medium' }, ...props }: ValueProps) => {
+const Value = ({ format = { dateStyle: 'medium' }, ...props }: ValueProps): JSX.Element => {
 	const { state, meta } = useDateRangePicker()
 
 	return (
@@ -61,7 +63,7 @@ type CalendarProps = Pick<CalendarRootProps, 'defaultMonth' | 'weekStartsOn' | '
  * The first click sets one end, the second completes the range (in either
  * order) and closes the picker. A third click on a finished range starts over.
  */
-const Calendar = ({ defaultMonth, weekStartsOn = 0, children }: CalendarProps) => {
+const Calendar = ({ defaultMonth, weekStartsOn = 0, children }: CalendarProps): JSX.Element => {
 	const { state, actions, meta } = useDateRangePicker()
 	const [anchor, setAnchor] = useState<Date | null>(null)
 	const { month, view, navigation } = useCalendarNavigation(defaultMonth ?? state.value?.from ?? new Date())

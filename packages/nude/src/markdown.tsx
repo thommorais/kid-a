@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, JSX } from 'react'
 import ReactMarkdown from 'react-markdown'
 
 type MarkdownProps = ComponentProps<typeof ReactMarkdown> & {
@@ -6,7 +6,7 @@ type MarkdownProps = ComponentProps<typeof ReactMarkdown> & {
 	className?: string
 }
 
-const Markdown = ({ className, ...props }: MarkdownProps) => (
+const Markdown = ({ className, ...props }: MarkdownProps): JSX.Element => (
 	<div data-slot='markdown' className={className}>
 		<ReactMarkdown {...props} />
 	</div>

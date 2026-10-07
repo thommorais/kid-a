@@ -1,8 +1,9 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
 type StepStatus = 'complete' | 'current' | 'upcoming'
 
@@ -10,14 +11,15 @@ type StepperContextValue = { value: number }
 type ItemContextValue = { step: number; status: StepStatus }
 
 const [StepperContext, useStepper] = createRequiredContext<StepperContextValue>('Stepper.Root')
-const [ItemContext, useStepperItem] = createRequiredContext<ItemContextValue>('Stepper.Item')
+const [ItemContext, useStepperItemContext] = createRequiredContext<ItemContextValue>('Stepper.Item')
+const useStepperItem: () => ItemContextValue = useStepperItemContext
 
 type RootProps = ComponentPropsWithRef<'ol'> & {
 	/** The step the user is on, starting at 1. */
 	value: number
 }
 
-const Root = ({ value, ...props }: RootProps) => (
+const Root = ({ value, ...props }: RootProps): JSX.Element => (
 	<StepperContext value={{ value }}>
 		<ol data-slot='stepper' {...props} />
 	</StepperContext>
@@ -25,7 +27,7 @@ const Root = ({ value, ...props }: RootProps) => (
 
 type ItemProps = ComponentPropsWithRef<'li'> & { step: number }
 
-const Item = ({ step, ...props }: ItemProps) => {
+const Item = ({ step, ...props }: ItemProps): JSX.Element => {
 	const context = useStepper()
 	const status: StepStatus = step < context.value ? 'complete' : step === context.value ? 'current' : 'upcoming'
 
@@ -42,7 +44,7 @@ const Item = ({ step, ...props }: ItemProps) => {
 }
 
 /** Shows the step number unless children are given. */
-const Indicator = ({ children, ...props }: ComponentPropsWithRef<'span'>) => {
+const Indicator: Styled<'span'> = ({ children, ...props }) => {
 	const { step } = useStepperItem()
 
 	return (
@@ -52,8 +54,8 @@ const Indicator = ({ children, ...props }: ComponentPropsWithRef<'span'>) => {
 	)
 }
 
-const Label = part('span', 'stepper-label')
-const Description = part('span', 'stepper-description')
+const Label: Styled<'span'> = part('span', 'stepper-label')
+const Description: Styled<'span'> = part('span', 'stepper-description')
 
 export { Root, Item, Indicator, Label, Description, useStepperItem }
 export type { StepStatus }
