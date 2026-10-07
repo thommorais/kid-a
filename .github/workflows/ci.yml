@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -15,6 +16,7 @@ permissions:
 
 jobs:
   plan:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     outputs:
       projects: ${{ steps.affected.outputs.projects }}
@@ -68,6 +70,7 @@ jobs:
       - run: pnpm nx run-many -t lint format:check typecheck test build --projects=${{ matrix.project }}
 
   workspace:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -111,7 +114,7 @@ jobs:
 
   ci:
     needs: [plan, project, workspace]
-    if: always()
+    if: always() && github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job passed or was skipped
