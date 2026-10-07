@@ -1,8 +1,12 @@
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
-const Root = part('nav', 'nav-bar')
-const Item = part('a', 'nav-bar-item')
+const Root: Styled<'nav'> = part('nav', 'nav-bar')
+const Item: Styled<'a'> = part('a', 'nav-bar-item')
 
-const NavBar = { Root, Item }
+const NavBar: {
+	Root: typeof Root
+	Item: typeof Item
+} = { Root, Item }
 
 export { NavBar }

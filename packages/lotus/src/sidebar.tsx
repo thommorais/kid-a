@@ -1,20 +1,20 @@
 import { Sidebar as Nude } from '@journ/nude/sidebar'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { interactive } from './lib/interactive'
 import { TouchTarget } from './touch-target'
 import { selectedWhenCurrent } from './lib/text-styles'
 import { faintBorder, surfaceFill } from './lib/theme'
+import type { Styled } from '@journ/nude/styled'
 
-const Layout = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Layout: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Layout {...props} className={cn('flex min-h-dvh w-full', className)} />
 )
 
-const Content = ({ className, ...props }: ComponentPropsWithRef<'main'>) => (
+const Content: Styled<'main'> = ({ className, ...props }) => (
 	<Nude.Content {...props} className={cn('min-w-0 flex-1 p-6 lg:p-10', className)} />
 )
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'aside'>) => (
+const Root: Styled<'aside'> = ({ className, ...props }) => (
 	<Nude.Root
 		{...props}
 		className={cn(
@@ -26,23 +26,23 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<'aside'>) => (
 	/>
 )
 
-const Header = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Header: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Header {...props} className={cn('flex items-center gap-3 px-2 pt-2', className)} />
 )
 
-const Body = ({ className, ...props }: ComponentPropsWithRef<'nav'>) => (
+const Body: Styled<'nav'> = ({ className, ...props }) => (
 	<Nude.Body {...props} className={cn('scrollbar-journ flex flex-1 flex-col gap-6 overflow-y-auto', className)} />
 )
 
-const Section = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Section: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Section {...props} className={cn('flex flex-col gap-1', className)} />
 )
 
-const Heading = ({ className, ...props }: ComponentPropsWithRef<'h3'>) => (
+const Heading: Styled<'h3'> = ({ className, ...props }) => (
 	<Nude.Heading {...props} className={cn('px-3 pb-1 font-mono text-xs uppercase opacity-60', className)} />
 )
 
-const Item = ({ className, children, ...props }: ComponentPropsWithRef<'a'>) => (
+const Item: Styled<'a'> = ({ className, children, ...props }) => (
 	<Nude.Item
 		{...props}
 		className={cn(
@@ -56,10 +56,20 @@ const Item = ({ className, children, ...props }: ComponentPropsWithRef<'a'>) => 
 	</Nude.Item>
 )
 
-const Footer = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Footer: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Footer {...props} className={cn('flex items-center gap-3 border-t border-current/10 px-2 pt-4', className)} />
 )
 
-const Sidebar = { Layout, Root, Header, Body, Section, Heading, Item, Footer, Content }
+const Sidebar: {
+	Layout: typeof Layout
+	Root: typeof Root
+	Header: typeof Header
+	Body: typeof Body
+	Section: typeof Section
+	Heading: typeof Heading
+	Item: typeof Item
+	Footer: typeof Footer
+	Content: typeof Content
+} = { Layout, Root, Header, Body, Section, Heading, Item, Footer, Content }
 
 export { Sidebar }

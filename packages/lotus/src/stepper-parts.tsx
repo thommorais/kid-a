@@ -2,22 +2,22 @@
 
 import * as Nude from '@journ/nude/stepper-parts'
 import { Check } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { mutedText } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn('flex flex-col gap-4 sm:flex-row sm:gap-6', className)} />
 )
 
-const Item = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Item>) => (
+const Item: Styled<typeof Nude.Item> = ({ className, ...props }) => (
 	<Nude.Item
 		{...props}
 		className={cn('group flex flex-1 items-start gap-3 data-[status=upcoming]:opacity-60', className)}
 	/>
 )
 
-const Indicator = ({ className, children, ...props }: ComponentPropsWithRef<'span'>) => {
+const Indicator: Styled<'span'> = ({ className, children, ...props }) => {
 	const { status } = Nude.useStepperItem()
 
 	return (
@@ -35,11 +35,11 @@ const Indicator = ({ className, children, ...props }: ComponentPropsWithRef<'spa
 	)
 }
 
-const Label = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
+const Label: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Label {...props} className={cn('block text-sm/6 font-medium', className)} />
 )
 
-const Description = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
+const Description: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Description {...props} className={cn('block', mutedText, className)} />
 )
 

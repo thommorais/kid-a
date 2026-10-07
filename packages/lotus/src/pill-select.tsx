@@ -1,10 +1,10 @@
 import { PillSelect as NudePillSelect } from '@journ/nude/pill-select'
 import { ChevronDown } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { control, controlText } from './lib/theme'
+import type { Styled } from '@journ/nude/styled'
 
-const PillSelect = ({ className, children, ...props }: ComponentPropsWithRef<'select'>) => (
+const PillSelect: Styled<'select'> = ({ className, children, ...props }) => (
 	<span data-slot='pill-select' className='relative inline-block'>
 		<NudePillSelect
 			data-slot='pill-select-control'

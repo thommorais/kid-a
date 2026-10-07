@@ -2,9 +2,10 @@
 
 import { createRequiredContext } from '@journ/lift'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
-import { useEffect, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode, type JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
 import { StepButton } from './step-button'
+import type { Styled } from './styled'
 
 type Orientation = 'horizontal' | 'vertical'
 type Options = Parameters<typeof useEmblaCarousel>[0]
@@ -19,7 +20,8 @@ type CarouselContextValue = {
 	next: () => void
 }
 
-const [CarouselContext, useCarousel] = createRequiredContext<CarouselContextValue>('Carousel.Root')
+const [CarouselContext, useCarouselContext] = createRequiredContext<CarouselContextValue>('Carousel.Root')
+const useCarousel: () => CarouselContextValue = useCarouselContext
 
 type RootProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
 	/** Embla options such as `loop` and `align`. */
@@ -30,7 +32,14 @@ type RootProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
 }
 
 /** Slides with Embla. Arrow keys move between slides. */
-const Root = ({ opts, plugins, orientation = 'horizontal', children, onKeyDownCapture, ...props }: RootProps) => {
+const Root = ({
+	opts,
+	plugins,
+	orientation = 'horizontal',
+	children,
+	onKeyDownCapture,
+	...props
+}: RootProps): JSX.Element => {
 	const [viewport, api] = useEmblaCarousel({ ...opts, axis: orientation === 'horizontal' ? 'x' : 'y' }, plugins)
 	const [canPrevious, setCanPrevious] = useState(false)
 	const [canNext, setCanNext] = useState(false)
@@ -79,7 +88,7 @@ type ContentProps = ComponentPropsWithRef<'div'> & {
 }
 
 /** The track of slides, inside the viewport Embla scrolls. Embla needs the viewport to clip and the track to be a flex row or column. */
-const Content = ({ classNames, ...props }: ContentProps) => {
+const Content = ({ classNames, ...props }: ContentProps): JSX.Element => {
 	const { viewport } = useCarousel()
 
 	return (
@@ -89,11 +98,11 @@ const Content = ({ classNames, ...props }: ContentProps) => {
 	)
 }
 
-const Item = (props: ComponentPropsWithRef<'div'>) => (
+const Item: Styled<'div'> = props => (
 	<div data-slot='carousel-item' role='group' aria-roledescription='slide' {...props} />
 )
 
-const Previous = (props: IconButtonProps) => {
+const Previous = (props: IconButtonProps): JSX.Element => {
 	const { canPrevious, previous } = useCarousel()
 
 	return (
@@ -107,7 +116,7 @@ const Previous = (props: IconButtonProps) => {
 	)
 }
 
-const Next = (props: IconButtonProps) => {
+const Next = (props: IconButtonProps): JSX.Element => {
 	const { canNext, next } = useCarousel()
 
 	return <StepButton data-slot='carousel-next' aria-label='Next slide' disabled={!canNext} {...props} onStep={next} />

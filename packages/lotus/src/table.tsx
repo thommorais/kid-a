@@ -1,39 +1,47 @@
 import { Table as Nude } from '@journ/nude/table'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { mutedText } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'table'>) => (
+const Root: Styled<'table'> = ({ className, ...props }) => (
 	<div data-slot='table-container' className='scrollbar-journ w-full overflow-x-auto'>
 		<Nude.Root {...props} className={cn('w-full border-collapse text-left text-sm/6', className)} />
 	</div>
 )
 
-const Caption = ({ className, ...props }: ComponentPropsWithRef<'caption'>) => (
+const Caption: Styled<'caption'> = ({ className, ...props }) => (
 	<Nude.Caption {...props} className={cn('pb-3 text-left', mutedText, className)} />
 )
 
-const Head = (props: ComponentPropsWithRef<'thead'>) => <Nude.Head {...props} />
+const Head: Styled<'thead'> = props => <Nude.Head {...props} />
 
-const Body = ({ className, ...props }: ComponentPropsWithRef<'tbody'>) => (
+const Body: Styled<'tbody'> = ({ className, ...props }) => (
 	<Nude.Body {...props} className={cn('[&>tr:last-child]:border-b-0', className)} />
 )
 
-const Row = ({ className, ...props }: ComponentPropsWithRef<'tr'>) => (
+const Row: Styled<'tr'> = ({ className, ...props }) => (
 	<Nude.Row {...props} className={cn('border-b border-current/10 hover:bg-current/5', className)} />
 )
 
-const Header = ({ className, ...props }: ComponentPropsWithRef<'th'>) => (
+const Header: Styled<'th'> = ({ className, ...props }) => (
 	<Nude.Header
 		{...props}
 		className={cn('border-b border-current/15 px-3 py-2 font-mono text-xs font-normal uppercase opacity-60', className)}
 	/>
 )
 
-const Cell = ({ className, ...props }: ComponentPropsWithRef<'td'>) => (
+const Cell: Styled<'td'> = ({ className, ...props }) => (
 	<Nude.Cell {...props} className={cn('px-3 py-3 tabular-nums', className)} />
 )
 
-const Table = { Root, Caption, Head, Body, Row, Header, Cell }
+const Table: {
+	Root: typeof Root
+	Caption: typeof Caption
+	Head: typeof Head
+	Body: typeof Body
+	Row: typeof Row
+	Header: typeof Header
+	Cell: typeof Cell
+} = { Root, Caption, Head, Body, Row, Header, Cell }
 
 export { Table }

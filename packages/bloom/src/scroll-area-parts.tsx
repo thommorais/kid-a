@@ -1,15 +1,16 @@
 'use client'
 
 import * as Nude from '@journ/nude/scroll-area-parts'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 import { TouchTarget } from './touch-target'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn('relative overflow-hidden', className)} />
 )
 
-const Viewport = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Viewport>) => (
+const Viewport: Styled<typeof Nude.Viewport> = ({ className, ...props }) => (
 	<Nude.Viewport
 		{...props}
 		className={cn(
@@ -22,7 +23,7 @@ const Viewport = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Vie
 const Scrollbar = ({
 	className,
 	...props
-}: Omit<ComponentPropsWithRef<typeof Nude.Scrollbar>, 'classNames' | 'children'>) => (
+}: Omit<ComponentPropsWithRef<typeof Nude.Scrollbar>, 'classNames' | 'children'>): JSX.Element => (
 	<Nude.Scrollbar
 		{...props}
 		classNames={{ thumb: 'relative flex-1 bg-current/20 transition-colors hover:bg-current/40' }}
@@ -36,6 +37,6 @@ const Scrollbar = ({
 	</Nude.Scrollbar>
 )
 
-const Corner = Nude.Corner
+const Corner: typeof Nude.Corner = Nude.Corner
 
 export { Corner, Root, Scrollbar, Viewport }

@@ -1,12 +1,12 @@
 'use client'
 
 import * as Nude from '@journ/nude/switch-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { TouchTarget } from './touch-target'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, children, ...props }) => (
 	<Nude.Root
 		{...props}
 		className={cn(
@@ -22,7 +22,7 @@ const Root = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nu
 	</Nude.Root>
 )
 
-const Thumb = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Thumb>) => (
+const Thumb: Styled<typeof Nude.Thumb> = ({ className, ...props }) => (
 	<Nude.Thumb
 		{...props}
 		className={cn(

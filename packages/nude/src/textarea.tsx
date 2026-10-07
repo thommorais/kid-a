@@ -1,5 +1,6 @@
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
-const Textarea = part('textarea', 'textarea')
+const Textarea: Styled<'textarea'> = part('textarea', 'textarea')
 
 export { Textarea }

@@ -1,10 +1,11 @@
 import { Chip as Nude } from '@journ/nude/chip'
 import { X } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 import { accentText, dim } from './lib/theme'
 import { inkTone, solidTones } from './lib/tones'
-import { tv, type VariantProps } from './lib/tv'
+import { tv } from './lib/tv'
+import type { Styled } from '@journ/nude/styled'
 
 const chipRoot = tv({
 	base: 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs',
@@ -19,17 +20,19 @@ const chipRoot = tv({
 	defaultVariants: { tone: 'light' },
 })
 
-type RootProps = ComponentPropsWithRef<'span'> & VariantProps<typeof chipRoot>
+type ChipTone = 'light' | 'ink' | 'dim' | 'sky'
 
-const Root = ({ tone, className, ...props }: RootProps) => (
+type RootProps = ComponentPropsWithRef<'span'> & { tone?: ChipTone }
+
+const Root = ({ tone, className, ...props }: RootProps): JSX.Element => (
 	<Nude.Root {...props} className={chipRoot({ tone, class: className })} />
 )
 
-const Dot = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
+const Dot: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Dot aria-hidden {...props} className={cn('size-2.5 rounded-full bg-current', className)} />
 )
 
-const Remove = ({ label, className, ...props }: ComponentPropsWithRef<'button'> & { label: string }) => (
+const Remove = ({ label, className, ...props }: ComponentPropsWithRef<'button'> & { label: string }): JSX.Element => (
 	<Nude.Remove
 		type='button'
 		label={label}
@@ -49,14 +52,26 @@ type TagProps = ComponentPropsWithRef<typeof Root> & {
 	removeLabel?: string
 }
 
-const Tag = ({ onRemove, removeLabel = 'Remove', tone = 'dim', className, children, ...props }: TagProps) => (
+const Tag = ({
+	onRemove,
+	removeLabel = 'Remove',
+	tone = 'dim',
+	className,
+	children,
+	...props
+}: TagProps): JSX.Element => (
 	<Root data-slot='chip-tag' tone={tone} {...props} className={cn(onRemove && 'gap-1 py-1 pr-1 pl-2.5', className)}>
 		{children}
 		{onRemove && <Remove label={removeLabel} onClick={onRemove} />}
 	</Root>
 )
 
-const Chip = { Root, Dot, Remove, Tag }
+const Chip: {
+	Root: typeof Root
+	Dot: typeof Dot
+	Remove: typeof Remove
+	Tag: typeof Tag
+} = { Root, Dot, Remove, Tag }
 
 export { Chip }
 export type { RootProps as ChipProps }

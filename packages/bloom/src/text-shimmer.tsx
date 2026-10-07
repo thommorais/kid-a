@@ -1,5 +1,5 @@
 import { TextShimmer as NudeTextShimmer } from '@journ/nude/text-shimmer'
-import type { ComponentPropsWithRef, ElementType } from 'react'
+import type { ComponentPropsWithRef, ElementType, JSX } from 'react'
 import { cn } from './lib/cn'
 import { shimmer } from './lib/theme'
 
@@ -8,7 +8,7 @@ type TextShimmerProps = ComponentPropsWithRef<'span'> & {
 	as?: ElementType
 }
 
-const TextShimmer = ({ as: Component = 'span', className, ...props }: TextShimmerProps) => (
+const TextShimmer = ({ as: Component = 'span', className, ...props }: TextShimmerProps): JSX.Element => (
 	<NudeTextShimmer
 		as={Component}
 		{...props}

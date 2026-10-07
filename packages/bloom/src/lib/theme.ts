@@ -12,21 +12,21 @@ const foreground = 'text-bloom-foreground dark:text-bloom-foreground-dark'
 const typeface = 'font-bloom-display'
 
 /** The page background with its text and native control scheme. */
-const canvas = `bg-bloom-canvas scheme-light dark:bg-bloom-canvas-dark dark:scheme-dark ${typeface} ${foreground}`
+const canvas: string = `bg-bloom-canvas scheme-light dark:bg-bloom-canvas-dark dark:scheme-dark ${typeface} ${foreground}`
 
 /** A raised block's fill and text, no edge. */
-const surfaceFill = `bg-bloom-surface dark:bg-bloom-surface-dark ${typeface} ${foreground}`
+const surfaceFill: string = `bg-bloom-surface dark:bg-bloom-surface-dark ${typeface} ${foreground}`
 
 /** The color of every hairline: card edges, field outlines, dividers. */
 const line = 'border-bloom-line dark:border-bloom-line-dark'
 
 /** Cards and panels: the canvas color by default, set apart by a hairline edge only. */
-const surface = `${surfaceFill} border ${line}`
+const surface: string = `${surfaceFill} border ${line}`
 
 /** Floating blocks: menus, toasts, the nav bar. Same edge as a card; the shadow is added where they float. */
-const raised = surface
+const raised: string = surface
 
-const faintBorder = line
+const faintBorder: string = line
 
 /** The canvas color as a fill, for marks that sit on a solid: the switch thumb. */
 const canvasFill = 'bg-bloom-canvas dark:bg-bloom-canvas-dark'
@@ -43,13 +43,13 @@ const mutedFill = 'bg-bloom-foreground/30 dark:bg-bloom-foreground-dark/30'
 /** A solid fill that inverts with the theme, for primary buttons and thumbs. */
 const neutralFill = 'bg-bloom-foreground dark:bg-bloom-foreground-dark'
 const neutralText = 'text-bloom-canvas dark:text-bloom-canvas-dark'
-const neutral = `${neutralFill} ${neutralText}`
+const neutral: string = `${neutralFill} ${neutralText}`
 
 /** Text on a form control that opens something. */
-const controlText = foreground
+const controlText: string = foreground
 
 /** Text fields, selects and pickers: no fill, a hairline outline. */
-const control = `border ${line} bg-transparent ${controlText}`
+const control: string = `border ${line} bg-transparent ${controlText}`
 
 /** The backdrop behind modals: the canvas, mostly opaque. */
 const scrim = 'bg-bloom-canvas/60 dark:bg-bloom-canvas-dark/80'

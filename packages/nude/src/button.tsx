@@ -1,11 +1,11 @@
-import type { ComponentPropsWithRef, MouseEvent } from 'react'
+import type { ComponentPropsWithRef, JSX, MouseEvent } from 'react'
 
 type ButtonProps = {
 	/** Marks the button busy and ignores presses until the work is done. */
 	pending?: boolean
 } & (({ href?: never } & ComponentPropsWithRef<'button'>) | ({ href: string } & ComponentPropsWithRef<'a'>))
 
-const Button = ({ pending = false, ...props }: ButtonProps) => {
+const Button = ({ pending = false, ...props }: ButtonProps): JSX.Element => {
 	const busy = {
 		'aria-busy': pending || undefined,
 		'data-pending': pending || undefined,

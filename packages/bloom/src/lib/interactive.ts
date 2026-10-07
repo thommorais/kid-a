@@ -6,7 +6,7 @@
 /** Stops text selection and the iOS tap flash on controls that are pressed, not read. */
 const pressReset = 'select-none [-webkit-tap-highlight-color:transparent]'
 
-const interactive = [
+const interactive: string = [
 	pressReset,
 	'relative isolate cursor-default outline-none',
 	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky',

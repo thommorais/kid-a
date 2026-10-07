@@ -1,7 +1,7 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { Styled } from './styled'
 
 /** Announces itself as "Loading" unless `aria-hidden` says another element already does. */
-const Spinner = ({ 'aria-hidden': hidden, ...props }: ComponentPropsWithRef<'svg'>) => (
+const Spinner: Styled<'svg'> = ({ 'aria-hidden': hidden, ...props }) => (
 	<svg
 		data-slot='spinner'
 		role={hidden ? undefined : 'status'}

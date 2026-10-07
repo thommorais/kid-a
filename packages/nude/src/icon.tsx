@@ -1,9 +1,9 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 
 type IconProps = ComponentPropsWithRef<'span'>
 
 /** Wraps any svg child and hides it from assistive tech unless a label is given. */
-const Icon = ({ 'aria-label': label, ...props }: IconProps) => (
+const Icon = ({ 'aria-label': label, ...props }: IconProps): JSX.Element => (
 	<span
 		data-slot='icon'
 		role={label ? 'img' : undefined}

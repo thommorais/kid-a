@@ -1,9 +1,9 @@
 import { Textarea as NudeTextarea } from '@journ/nude/textarea'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { field } from './input'
+import type { Styled } from '@journ/nude/styled'
 
-const Textarea = ({ className, rows = 4, ...props }: ComponentPropsWithRef<'textarea'>) => (
+const Textarea: Styled<'textarea'> = ({ className, rows = 4, ...props }) => (
 	<NudeTextarea rows={rows} {...props} className={cn(field, 'resize-y', className)} />
 )
 

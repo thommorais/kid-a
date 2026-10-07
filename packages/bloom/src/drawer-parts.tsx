@@ -1,20 +1,21 @@
 'use client'
 
 import * as Nude from '@journ/nude/drawer-parts'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 import { Actions, Body } from './lib/modal-parts'
 import { modalOverlay } from './lib/overlay'
 import { displayTitle, mutedText } from './lib/text-styles'
 import { dim, faintBorder, surfaceFill } from './lib/theme'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = Nude.Root
-const Trigger = Nude.Trigger
-const Close = Nude.Close
+const Root: typeof Nude.Root = Nude.Root
+const Trigger: typeof Nude.Trigger = Nude.Trigger
+const Close: typeof Nude.Close = Nude.Close
 
 type ContentProps = Omit<ComponentPropsWithRef<typeof Nude.Content>, 'classNames' | 'overlayRef'>
 
-const Content = ({ className, children, ...props }: ContentProps) => (
+const Content = ({ className, children, ...props }: ContentProps): JSX.Element => (
 	<Nude.Content
 		{...props}
 		classNames={{ overlay: modalOverlay }}
@@ -30,11 +31,11 @@ const Content = ({ className, children, ...props }: ContentProps) => (
 	</Nude.Content>
 )
 
-const Title = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Title>) => (
+const Title: Styled<typeof Nude.Title> = ({ className, ...props }) => (
 	<Nude.Title {...props} className={cn(displayTitle, className)} />
 )
 
-const Description = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Description>) => (
+const Description: Styled<typeof Nude.Description> = ({ className, ...props }) => (
 	<Nude.Description {...props} className={cn(mutedText, className)} />
 )
 

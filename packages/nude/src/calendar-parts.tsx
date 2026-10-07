@@ -2,9 +2,10 @@
 
 import { addMonths, formatMonthYear, startOfMonth } from '@journ/fitter-happier'
 import { createRequiredContext, useControllableState } from '@journ/lift'
-import { useState, useSyncExternalStore, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { useState, useSyncExternalStore, type ComponentPropsWithRef, type ReactNode, type JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
 import { StepButton } from './step-button'
+import type { Styled } from './styled'
 
 type CalendarView = 'days' | 'months' | 'years'
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
@@ -68,16 +69,25 @@ const useToday = (): Date | null => {
 	return new Date(year ?? 0, month ?? 0, date ?? 1)
 }
 
-const [CalendarContext, useCalendar] = createRequiredContext<CalendarContextValue>('Calendar.Provider or Calendar.Root')
+const [CalendarContext, useCalendarContext] = createRequiredContext<CalendarContextValue>(
+	'Calendar.Provider or Calendar.Root',
+)
+const useCalendar: () => CalendarContextValue = useCalendarContext
 
 type ProviderProps = CalendarContextValue & { children?: ReactNode }
 
-const Provider = ({ state, actions, meta, children }: ProviderProps) => (
+const Provider = ({ state, actions, meta, children }: ProviderProps): JSX.Element => (
 	<CalendarContext value={{ state, actions, meta }}>{children}</CalendarContext>
 )
 
+type CalendarNavigation = {
+	month: Date
+	view: CalendarView
+	navigation: Pick<CalendarActions, 'showMonth' | 'showView' | 'previous' | 'next'>
+}
+
 /** Month, view and paging shared by every calendar-based picker. */
-const useCalendarNavigation = (initialMonth: Date, initialView: CalendarView = 'days') => {
+const useCalendarNavigation = (initialMonth: Date, initialView: CalendarView = 'days'): CalendarNavigation => {
 	const [month, setMonth] = useState(() => startOfMonth(initialMonth))
 	const [view, setView] = useState<CalendarView>(initialView)
 	const step = view === 'days' ? 1 : view === 'months' ? 12 : 12 * YEAR_PAGE_SIZE
@@ -113,7 +123,7 @@ const Root = ({
 	locale = DEFAULT_LOCALE,
 	weekStartsOn = 0,
 	children,
-}: RootProps) => {
+}: RootProps): JSX.Element => {
 	const [selected, setSelected] = useControllableState(value, defaultValue, onValueChange)
 	const { month, view, navigation } = useCalendarNavigation(defaultMonth ?? selected ?? new Date())
 
@@ -132,11 +142,11 @@ const Root = ({
 	)
 }
 
-const Frame = (props: ComponentPropsWithRef<'div'>) => <div data-slot='calendar' {...props} />
+const Frame: Styled<'div'> = props => <div data-slot='calendar' {...props} />
 
-const Header = (props: ComponentPropsWithRef<'div'>) => <div data-slot='calendar-header' {...props} />
+const Header: Styled<'div'> = props => <div data-slot='calendar-header' {...props} />
 
-const Heading = ({ onClick, ...props }: Omit<ComponentPropsWithRef<'button'>, 'children'>) => {
+const Heading = ({ onClick, ...props }: Omit<ComponentPropsWithRef<'button'>, 'children'>): JSX.Element => {
 	const { state, actions, meta } = useCalendar()
 	const start = yearPageStart(state.month)
 
@@ -164,12 +174,12 @@ const Heading = ({ onClick, ...props }: Omit<ComponentPropsWithRef<'button'>, 'c
 	)
 }
 
-const Previous = (props: IconButtonProps) => {
+const Previous = (props: IconButtonProps): JSX.Element => {
 	const { actions } = useCalendar()
 	return <StepButton data-slot='calendar-previous' aria-label='Previous' {...props} onStep={actions.previous} />
 }
 
-const Next = (props: IconButtonProps) => {
+const Next = (props: IconButtonProps): JSX.Element => {
 	const { actions } = useCalendar()
 	return <StepButton data-slot='calendar-next' aria-label='Next' {...props} onStep={actions.next} />
 }
@@ -188,7 +198,7 @@ type WeekdaysProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
 	classNames?: { weekday?: string }
 }
 
-const Weekdays = ({ classNames, ...props }: WeekdaysProps) => {
+const Weekdays = ({ classNames, ...props }: WeekdaysProps): ReactNode => {
 	const { state, meta } = useCalendar()
 	if (state.view !== 'days') return null
 	const format = new Intl.DateTimeFormat(meta.locale, { weekday: 'short' })
@@ -206,7 +216,7 @@ const Weekdays = ({ classNames, ...props }: WeekdaysProps) => {
 	)
 }
 
-const Days = ({ classNames, ...props }: GridProps<'day'>) => {
+const Days = ({ classNames, ...props }: GridProps<'day'>): ReactNode => {
 	const { state, actions, meta } = useCalendar()
 	const today = useToday()
 	if (state.view !== 'days') return null
@@ -240,7 +250,7 @@ const Days = ({ classNames, ...props }: GridProps<'day'>) => {
 	)
 }
 
-const Months = ({ classNames, ...props }: GridProps<'month'>) => {
+const Months = ({ classNames, ...props }: GridProps<'month'>): ReactNode => {
 	const { state, actions, meta } = useCalendar()
 	const today = useToday()
 	if (state.view !== 'months') return null
@@ -273,7 +283,7 @@ const Months = ({ classNames, ...props }: GridProps<'month'>) => {
 	)
 }
 
-const Years = ({ classNames, ...props }: GridProps<'year'>) => {
+const Years = ({ classNames, ...props }: GridProps<'year'>): ReactNode => {
 	const { state, actions } = useCalendar()
 	const today = useToday()
 	if (state.view !== 'years') return null

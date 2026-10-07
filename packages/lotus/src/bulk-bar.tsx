@@ -1,10 +1,10 @@
 import { BulkBar as Nude } from '@journ/nude/bulk-bar'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { raised } from './lib/theme'
+import type { Styled } from '@journ/nude/styled'
 
 /** Render it while something is selected; it floats at the bottom of the page. */
-const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Root: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Root
 		role='toolbar'
 		{...props}
@@ -12,14 +12,18 @@ const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 	/>
 )
 
-const Count = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+const Count: Styled<'p'> = ({ className, ...props }) => (
 	<Nude.Count aria-live='polite' {...props} className={cn('text-sm/6 font-medium tabular-nums', className)} />
 )
 
-const Actions = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Actions: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Actions {...props} className={cn('ml-auto flex items-center gap-1', className)} />
 )
 
-const BulkBar = { Root, Count, Actions }
+const BulkBar: {
+	Root: typeof Root
+	Count: typeof Count
+	Actions: typeof Actions
+} = { Root, Count, Actions }
 
 export { BulkBar }

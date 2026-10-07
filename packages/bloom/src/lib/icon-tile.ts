@@ -1,8 +1,8 @@
 import { line } from './theme'
-import { tv } from './tv'
+import { tv, type Recipe } from './tv'
 
 /** A bordered square that holds an icon: card icons, empty states, dropzones. */
-const iconTile = tv({
+const iconTile: Recipe<{ size?: 'md' | 'lg'; tone?: 'outline' | 'soft' }> = tv({
 	base: 'grid shrink-0 place-items-center',
 	variants: {
 		size: {

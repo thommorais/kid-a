@@ -1,7 +1,8 @@
 'use client'
 
-import { useRef, useState, type ComponentPropsWithRef, type DragEvent, type KeyboardEvent } from 'react'
+import { useRef, useState, type ComponentPropsWithRef, type DragEvent, type KeyboardEvent, type JSX } from 'react'
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
 type RejectionReason = 'type' | 'size' | 'count'
 type FileRejection = { file: File; reason: RejectionReason }
@@ -58,7 +59,7 @@ const Root = ({
 	onFilesRejected,
 	children,
 	...props
-}: RootProps) => {
+}: RootProps): JSX.Element => {
 	const input = useRef<HTMLInputElement>(null)
 	const depth = useRef(0)
 	const [dragging, setDragging] = useState(false)
@@ -132,9 +133,9 @@ const Root = ({
 	)
 }
 
-const Icon = part('span', 'file-dropzone-icon', { 'aria-hidden': true })
-const Title = part('p', 'file-dropzone-title')
-const Description = part('p', 'file-dropzone-description')
+const Icon: Styled<'span'> = part('span', 'file-dropzone-icon', { 'aria-hidden': true })
+const Title: Styled<'p'> = part('p', 'file-dropzone-title')
+const Description: Styled<'p'> = part('p', 'file-dropzone-description')
 
 export { Root, Icon, Title, Description, matchesAccept, sortFiles }
 export type { FileRejection, RejectionReason, RootProps }

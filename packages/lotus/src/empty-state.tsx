@@ -1,29 +1,35 @@
 import { EmptyState as Nude } from '@journ/nude/empty-state'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { displayTitle, mutedText } from './lib/text-styles'
 import { iconTile } from './lib/icon-tile'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Root: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn('flex flex-col items-center gap-3 px-6 py-10 text-center', className)} />
 )
 
-const Icon = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
+const Icon: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Icon aria-hidden {...props} className={iconTile({ size: 'lg', tone: 'yellow', class: className })} />
 )
 
-const Title = ({ className, ...props }: ComponentPropsWithRef<'h3'>) => (
+const Title: Styled<'h3'> = ({ className, ...props }) => (
 	<Nude.Title {...props} className={cn(displayTitle, className)} />
 )
 
-const Description = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+const Description: Styled<'p'> = ({ className, ...props }) => (
 	<Nude.Description {...props} className={cn('max-w-xs', mutedText, className)} />
 )
 
-const Actions = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Actions: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Actions {...props} className={cn('mt-2 flex items-center gap-2', className)} />
 )
 
-const EmptyState = { Root, Icon, Title, Description, Actions }
+const EmptyState: {
+	Root: typeof Root
+	Icon: typeof Icon
+	Title: typeof Title
+	Description: typeof Description
+	Actions: typeof Actions
+} = { Root, Icon, Title, Description, Actions }
 
 export { EmptyState }

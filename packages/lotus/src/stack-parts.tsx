@@ -1,14 +1,15 @@
 'use client'
 
 import * as Nude from '@journ/nude/stack-parts'
-import type { ComponentPropsWithRef } from 'react'
+import type { JSX } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { displayTitle } from './lib/text-styles'
-import { surfaceTones } from './lib/tones'
-import { tv, type VariantProps } from './lib/tv'
+import { surfaceTones, type SurfaceTone } from './lib/tones'
+import { tv } from './lib/tv'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: Nude.RootProps) => (
+const Root = ({ className, ...props }: Nude.RootProps): JSX.Element => (
 	<Nude.Root {...props} className={cn('flex flex-col pt-6', className)} />
 )
 
@@ -18,13 +19,13 @@ const stackItem = tv({
 	defaultVariants: { tone: 'surface' },
 })
 
-type ItemProps = Nude.ItemProps & VariantProps<typeof stackItem>
+type ItemProps = Nude.ItemProps & { tone?: SurfaceTone }
 
-const Item = ({ tone, className, ...props }: ItemProps) => (
+const Item = ({ tone, className, ...props }: ItemProps): JSX.Element => (
 	<Nude.Item {...props} className={stackItem({ tone, class: className })} />
 )
 
-const Trigger = ({ className, ...props }: ComponentPropsWithRef<'button'>) => (
+const Trigger: Styled<'button'> = ({ className, ...props }) => (
 	<Nude.Trigger
 		{...props}
 		className={cn(
@@ -36,7 +37,7 @@ const Trigger = ({ className, ...props }: ComponentPropsWithRef<'button'>) => (
 	/>
 )
 
-const Content = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Content: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Content {...props} className={cn('flex flex-col gap-3 data-[active=false]:hidden', className)} />
 )
 

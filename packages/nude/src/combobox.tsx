@@ -18,7 +18,22 @@ import {
 } from './combobox-parts'
 import { Content, Description, Title } from './drawer-parts'
 
-const Combobox = {
+const Combobox: {
+	Provider: typeof Provider
+	Root: typeof Root
+	Trigger: typeof Trigger
+	Value: typeof Value
+	Content: typeof Content
+	Title: typeof Title
+	Description: typeof Description
+	Frame: typeof Frame
+	Input: typeof Input
+	List: typeof List
+	Empty: typeof Empty
+	Group: typeof Group
+	Item: typeof Item
+	ItemIndicator: typeof ItemIndicator
+} = {
 	Provider,
 	Root,
 	Trigger,

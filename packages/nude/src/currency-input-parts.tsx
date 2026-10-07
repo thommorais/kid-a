@@ -2,9 +2,10 @@
 
 import { clamp, formatPlain, parseLocalizedNumber } from '@journ/fitter-happier'
 import { createRequiredContext, useControllableState, useDraft } from '@journ/lift'
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import type { JSX, ReactNode } from 'react'
 import { Input } from './input'
 import { commitOn } from './lib/commit-on'
+import type { Styled } from './styled'
 
 type CurrencyContextValue = {
 	text: string
@@ -41,7 +42,7 @@ const Root = ({
 	min,
 	max,
 	children,
-}: RootProps) => {
+}: RootProps): JSX.Element => {
 	const [stored, setStored] = useControllableState<number | null>(value, defaultValue, onValueChange)
 	const amount = stored ?? null
 	const money = new Intl.NumberFormat(locale, { style: 'currency', currency })
@@ -68,7 +69,7 @@ const Root = ({
 	)
 }
 
-const Field = ({ onBlur, onKeyDown, onFocus, ...props }: ComponentPropsWithRef<typeof Input>) => {
+const Field: Styled<typeof Input> = ({ onBlur, onKeyDown, onFocus, ...props }) => {
 	const { text, edit, commit, focus } = useCurrency()
 
 	return (

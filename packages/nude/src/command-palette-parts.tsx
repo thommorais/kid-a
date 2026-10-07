@@ -1,7 +1,7 @@
 'use client'
 
 import { useControllableState } from '@journ/lift'
-import { useEffect, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { useEffect, type ComponentPropsWithRef, type ReactNode, type JSX } from 'react'
 import { ContextProvider } from './combobox-parts'
 import { Content as DialogContent, Root as DialogRoot, Title as DialogTitle, Trigger } from './dialog-parts'
 import { visuallyHidden } from './lib/visually-hidden'
@@ -18,7 +18,14 @@ type RootProps = {
 }
 
 /** A dialog that hosts the combobox list parts, opened globally with a keyboard shortcut. */
-const Root = ({ open, defaultOpen = false, onOpenChange, onSelect, shortcut = 'k', children }: RootProps) => {
+const Root = ({
+	open,
+	defaultOpen = false,
+	onOpenChange,
+	onSelect,
+	shortcut = 'k',
+	children,
+}: RootProps): JSX.Element => {
 	const [current, setOpen] = useControllableState<boolean>(open, defaultOpen, onOpenChange)
 	const isOpen = current ?? false
 
@@ -57,7 +64,7 @@ type ContentProps = ComponentPropsWithRef<typeof DialogContent> & {
 	title?: string
 }
 
-const Content = ({ title = 'Command palette', children, ...props }: ContentProps) => (
+const Content = ({ title = 'Command palette', children, ...props }: ContentProps): JSX.Element => (
 	<DialogContent aria-describedby={undefined} {...props}>
 		<DialogTitle style={visuallyHidden}>{title}</DialogTitle>
 		{children}

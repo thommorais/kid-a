@@ -1,9 +1,17 @@
 'use client'
 
 import { createRequiredContext, useControllableState } from '@journ/lift'
-import { useState, type ClipboardEvent, type ComponentPropsWithRef, type ElementType, type ReactNode } from 'react'
+import {
+	useState,
+	type ClipboardEvent,
+	type ComponentPropsWithRef,
+	type ElementType,
+	type ReactNode,
+	type JSX,
+} from 'react'
 import { Chip, type ChipTagProps } from './chip'
 import { Composer } from './composer'
+import type { Styled } from './styled'
 
 type TagInputContextValue = {
 	tags: string[]
@@ -15,7 +23,8 @@ type TagInputContextValue = {
 	removeLast: () => void
 }
 
-const [TagInputContext, useTagInput] = createRequiredContext<TagInputContextValue>('TagInput.Root')
+const [TagInputContext, useTagInputContext] = createRequiredContext<TagInputContextValue>('TagInput.Root')
+const useTagInput: () => TagInputContextValue = useTagInputContext
 
 type RootProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue' | 'onChange'> & {
 	value?: string[]
@@ -29,7 +38,7 @@ type RootProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue' | 'onChange'>
 const none: string[] = []
 
 /** Tags are trimmed, unique (ignoring case) and never empty. */
-const Root = ({ value, defaultValue = none, onValueChange, validate, children, ...props }: RootProps) => {
+const Root = ({ value, defaultValue = none, onValueChange, validate, children, ...props }: RootProps): JSX.Element => {
 	const [stored, setStored] = useControllableState(value, defaultValue, onValueChange)
 	const tags = stored ?? none
 	const [text, setText] = useState('')
@@ -78,7 +87,7 @@ type TagComponents = {
 
 type TagProps = Omit<ChipTagProps, 'children' | 'onRemove'> & TagComponents & { value: string }
 
-const Tag = ({ value, components, ...props }: TagProps) => {
+const Tag = ({ value, components, ...props }: TagProps): JSX.Element => {
 	const { remove } = useTagInput()
 	const ChipTag = components?.Tag ?? Chip.Tag
 
@@ -90,12 +99,12 @@ const Tag = ({ value, components, ...props }: TagProps) => {
 }
 
 /** One `Tag` per value. Use `useTagInput` and `Tag` yourself for a custom list. */
-const Tags = ({ components }: TagComponents) => {
+const Tags = ({ components }: TagComponents): ReactNode => {
 	const { tags } = useTagInput()
 	return tags.map(tag => <Tag key={tag} value={tag} components={components} />)
 }
 
-const Field = ({ onKeyDown, onBlur, onPaste, ...props }: ComponentPropsWithRef<typeof Composer.Input>) => {
+const Field: Styled<typeof Composer.Input> = ({ onKeyDown, onBlur, onPaste, ...props }) => {
 	const { text, invalid, setText, add, removeLast } = useTagInput()
 
 	return (

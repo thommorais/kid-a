@@ -2,18 +2,21 @@
 
 import * as Nude from '@journ/nude/carousel-parts'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
+import type { JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
 import { cn } from './lib/cn'
 import { stepButton } from './step-button'
+import type { Styled } from '@journ/nude/styled'
 
-const { useCarousel } = Nude
+const useCarousel: typeof Nude.useCarousel = Nude.useCarousel
 
 type RootProps = Nude.RootProps
 
-const Root = ({ className, ...props }: RootProps) => <Nude.Root {...props} className={cn('relative', className)} />
+const Root = ({ className, ...props }: RootProps): JSX.Element => (
+	<Nude.Root {...props} className={cn('relative', className)} />
+)
 
-const Content = ({ className, ...props }: ComponentPropsWithRef<'div'>) => {
+const Content: Styled<'div'> = ({ className, ...props }) => {
 	const { orientation } = useCarousel()
 
 	return (
@@ -25,7 +28,7 @@ const Content = ({ className, ...props }: ComponentPropsWithRef<'div'>) => {
 	)
 }
 
-const Item = ({ className, ...props }: ComponentPropsWithRef<'div'>) => {
+const Item: Styled<'div'> = ({ className, ...props }) => {
 	const { orientation } = useCarousel()
 
 	return (
@@ -36,7 +39,7 @@ const Item = ({ className, ...props }: ComponentPropsWithRef<'div'>) => {
 	)
 }
 
-const Previous = ({ tone, size, className, children, ...props }: IconButtonProps) => {
+const Previous = ({ tone, size, className, children, ...props }: IconButtonProps): JSX.Element => {
 	const { orientation } = useCarousel()
 
 	return (
@@ -52,7 +55,7 @@ const Previous = ({ tone, size, className, children, ...props }: IconButtonProps
 	)
 }
 
-const Next = ({ tone, size, className, children, ...props }: IconButtonProps) => {
+const Next = ({ tone, size, className, children, ...props }: IconButtonProps): JSX.Element => {
 	const { orientation } = useCarousel()
 
 	return (

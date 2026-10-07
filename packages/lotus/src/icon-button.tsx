@@ -1,11 +1,15 @@
 import { IconButton as NudeIconButton } from '@journ/nude/icon-button'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { interactive } from './lib/interactive'
-import { tv, type VariantProps } from './lib/tv'
+import { tv, type Recipe } from './lib/tv'
 import { TouchTarget } from './touch-target'
 import { inkTone, solidTones } from './lib/tones'
 
-const iconButton = tv({
+type IconButtonTone = 'neutral' | 'ink' | 'coral' | 'ghost'
+type IconButtonSize = 'sm' | 'md'
+type IconButtonVariants = { tone?: IconButtonTone; size?: IconButtonSize }
+
+const iconButton: Recipe<IconButtonVariants> = tv({
 	base: [interactive, 'grid shrink-0 place-items-center rounded-full'],
 	variants: {
 		tone: {
@@ -22,9 +26,9 @@ const iconButton = tv({
 	defaultVariants: { tone: 'neutral', size: 'md' },
 })
 
-type IconButtonProps = ComponentPropsWithRef<'button'> & VariantProps<typeof iconButton>
+type IconButtonProps = ComponentPropsWithRef<'button'> & IconButtonVariants
 
-const IconButton = ({ tone, size, className, children, type = 'button', ...props }: IconButtonProps) => (
+const IconButton = ({ tone, size, className, children, type = 'button', ...props }: IconButtonProps): JSX.Element => (
 	<NudeIconButton type={type} {...props} className={iconButton({ tone, size, class: className })}>
 		<TouchTarget>{children}</TouchTarget>
 	</NudeIconButton>

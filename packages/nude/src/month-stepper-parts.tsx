@@ -2,9 +2,10 @@
 
 import { addMonths, formatMonthYear, startOfMonth } from '@journ/fitter-happier'
 import { createRequiredContext, useControllableState } from '@journ/lift'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
 import { StepButton } from './step-button'
+import type { Styled } from './styled'
 
 type MonthStepperContextValue = {
 	month: Date
@@ -22,7 +23,7 @@ type RootProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> & {
 }
 
 /** Always reports the first day of the month. */
-const Root = ({ value, defaultValue, onValueChange, locale = 'en', ...props }: RootProps) => {
+const Root = ({ value, defaultValue, onValueChange, locale = 'en', ...props }: RootProps): JSX.Element => {
 	const [selected, setSelected] = useControllableState(
 		value ? startOfMonth(value) : undefined,
 		startOfMonth(defaultValue ?? new Date()),
@@ -43,19 +44,19 @@ const Root = ({ value, defaultValue, onValueChange, locale = 'en', ...props }: R
 	)
 }
 
-const Previous = (props: IconButtonProps) => {
+const Previous = (props: IconButtonProps): JSX.Element => {
 	const { step } = useMonthStepper()
 	return (
 		<StepButton data-slot='month-stepper-previous' aria-label='Previous month' {...props} onStep={() => step(-1)} />
 	)
 }
 
-const Next = (props: IconButtonProps) => {
+const Next = (props: IconButtonProps): JSX.Element => {
 	const { step } = useMonthStepper()
 	return <StepButton data-slot='month-stepper-next' aria-label='Next month' {...props} onStep={() => step(1)} />
 }
 
-const Label = (props: ComponentPropsWithRef<'span'>) => {
+const Label: Styled<'span'> = props => {
 	const { month, locale } = useMonthStepper()
 
 	return (

@@ -1,8 +1,9 @@
 import { Page as Nude } from '@journ/nude/page'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
-import { tv, type VariantProps } from './lib/tv'
-import { canvasTone, inkTone, pageTints } from './lib/tones'
+import { tv } from './lib/tv'
+import { canvasTone, inkTone, pageTints, type PageTint } from './lib/tones'
+import type { Styled } from '@journ/nude/styled'
 
 const pageRoot = tv({
 	base: 'min-h-dvh w-full',
@@ -20,13 +21,15 @@ const pageRoot = tv({
 	defaultVariants: { tone: 'canvas' },
 })
 
-type RootProps = ComponentPropsWithRef<'div'> & VariantProps<typeof pageRoot>
+type PageTone = 'canvas' | 'ink' | PageTint
 
-const Root = ({ tone, className, ...props }: RootProps) => (
+type RootProps = ComponentPropsWithRef<'div'> & { tone?: PageTone }
+
+const Root = ({ tone, className, ...props }: RootProps): JSX.Element => (
 	<Nude.Root {...props} className={pageRoot({ tone, class: className })} />
 )
 
-const Content = ({ className, ...props }: ComponentPropsWithRef<'main'>) => (
+const Content: Styled<'main'> = ({ className, ...props }) => (
 	<Nude.Content
 		{...props}
 		className={cn(
@@ -36,11 +39,15 @@ const Content = ({ className, ...props }: ComponentPropsWithRef<'main'>) => (
 	/>
 )
 
-const Footer = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Footer: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Footer {...props} className={cn('sticky bottom-4 mt-auto', className)} />
 )
 
-const Page = { Root, Content, Footer }
+const Page: {
+	Root: typeof Root
+	Content: typeof Content
+	Footer: typeof Footer
+} = { Root, Content, Footer }
 
 export { Page }
 export type { RootProps as PageProps }

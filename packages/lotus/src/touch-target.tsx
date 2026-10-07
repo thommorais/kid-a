@@ -1,5 +1,7 @@
+import type { JSX } from 'react'
+
 /** Grows the hit area to at least 44x44px on touch devices without changing layout. */
-const TouchTarget = ({ children }: { children?: React.ReactNode }) => (
+const TouchTarget = ({ children }: { children?: React.ReactNode }): JSX.Element => (
 	<>
 		<span
 			aria-hidden

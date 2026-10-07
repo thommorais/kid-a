@@ -9,16 +9,16 @@
 const foreground = 'text-journ-foreground dark:text-journ-foreground-dark'
 
 /** The page background with its text and native control scheme. */
-const canvas = `bg-journ-canvas scheme-light dark:bg-journ-canvas-dark dark:scheme-dark ${foreground}`
+const canvas: string = `bg-journ-canvas scheme-light dark:bg-journ-canvas-dark dark:scheme-dark ${foreground}`
 
 /** A raised block's fill and text, no edge. */
-const surfaceFill = `bg-journ-surface dark:bg-journ-surface-dark ${foreground}`
+const surfaceFill: string = `bg-journ-surface dark:bg-journ-surface-dark ${foreground}`
 
 /** Cards: a faint edge in light, none in dark where the fill already separates. */
-const surface = `${surfaceFill} ring-1 ring-journ-foreground/5 dark:ring-0`
+const surface: string = `${surfaceFill} ring-1 ring-journ-foreground/5 dark:ring-0`
 
 /** Floating blocks that need an edge in both themes: menus, toasts, the nav bar. */
-const raised = `${surfaceFill} ring-1 ring-journ-foreground/10 dark:ring-journ-foreground-dark/10`
+const raised: string = `${surfaceFill} ring-1 ring-journ-foreground/10 dark:ring-journ-foreground-dark/10`
 
 const faintBorder = 'border-journ-foreground/10 dark:border-journ-foreground-dark/10'
 
@@ -31,13 +31,13 @@ const mutedFill = 'bg-journ-foreground/30 dark:bg-journ-foreground-dark/30'
 /** A solid fill that inverts with the theme, for neutral buttons and thumbs. */
 const neutralFill = 'bg-journ-foreground dark:bg-journ-foreground-dark'
 const neutralText = 'text-journ-canvas dark:text-journ-canvas-dark'
-const neutral = `${neutralFill} ${neutralText}`
+const neutral: string = `${neutralFill} ${neutralText}`
 
 /** Text on a form control that opens something. */
 const controlText = 'text-journ-foreground dark:text-journ-ink'
 
 /** Selects and pickers read as light fields in both themes, never as buttons. */
-const control = `bg-journ-surface ${controlText} ring-1 ring-journ-foreground/15 dark:bg-journ-paper dark:ring-0`
+const control: string = `bg-journ-surface ${controlText} ring-1 ring-journ-foreground/15 dark:bg-journ-paper dark:ring-0`
 
 /** A gradient of the text color that the shimmer animation slides across the letters. */
 const shimmer =

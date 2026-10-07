@@ -2,7 +2,16 @@
 
 import { createRequiredContext, prefersReducedMotion } from '@journ/lift'
 import { animate } from 'animejs'
-import { useCallback, useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type CSSProperties } from 'react'
+import {
+	useCallback,
+	useLayoutEffect,
+	useRef,
+	useState,
+	type ComponentPropsWithRef,
+	type CSSProperties,
+	type JSX,
+} from 'react'
+import type { Styled } from './styled'
 
 type StackContextValue = {
 	active: string
@@ -24,7 +33,7 @@ type RootProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> & {
  * remaining items keep their relative order. Positions are animated with a FLIP
  * transition so every item glides to its new place.
  */
-const Root = ({ defaultValue, onValueChange, ...props }: RootProps) => {
+const Root = ({ defaultValue, onValueChange, ...props }: RootProps): JSX.Element => {
 	const [history, setHistory] = useState([defaultValue])
 	const elements = useRef(new Map<string, HTMLElement>())
 	const firstRects = useRef<Map<string, number> | null>(null)
@@ -72,7 +81,7 @@ type ItemProps = Omit<ComponentPropsWithRef<'div'>, 'ref'> & {
 }
 
 /** Sets `order` and `z-index` inline, so the stack only reorders inside a flex or grid root. */
-const Item = ({ value, style, ...props }: ItemProps) => {
+const Item = ({ value, style, ...props }: ItemProps): JSX.Element => {
 	const { active, history, register } = useStack()
 	const position = history.indexOf(value) + 1
 	const itemStyle: CSSProperties = { ...style, order: position, zIndex: position }
@@ -94,7 +103,7 @@ const Item = ({ value, style, ...props }: ItemProps) => {
 	)
 }
 
-const Trigger = ({ onClick, ...props }: ComponentPropsWithRef<'button'>) => {
+const Trigger: Styled<'button'> = ({ onClick, ...props }) => {
 	const { active, activate } = useStack()
 	const value = useItemValue()
 
@@ -113,7 +122,7 @@ const Trigger = ({ onClick, ...props }: ComponentPropsWithRef<'button'>) => {
 }
 
 /** Inert and hidden while its item is not the active one. */
-const Content = (props: ComponentPropsWithRef<'div'>) => {
+const Content: Styled<'div'> = props => {
 	const { active } = useStack()
 	const value = useItemValue()
 	const isActive = active === value

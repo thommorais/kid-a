@@ -1,8 +1,10 @@
 import { prefersReducedMotion } from '@journ/lift'
 import { animate } from 'animejs'
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type RefObject } from 'react'
 
-const useEnter = <T extends HTMLElement>(keyframes: Parameters<typeof animate>[1]) => {
+type Keyframes = Parameters<typeof animate>[1]
+
+const useEnter = <T extends HTMLElement>(keyframes: Keyframes): RefObject<T | null> => {
 	const element = useRef<T>(null)
 
 	useLayoutEffect(() => {
@@ -14,22 +16,23 @@ const useEnter = <T extends HTMLElement>(keyframes: Parameters<typeof animate>[1
 	return element
 }
 
-const usePopEnter = (duration = 200) =>
+const usePopEnter = (duration = 200): RefObject<HTMLDivElement | null> =>
 	useEnter<HTMLDivElement>({ opacity: [0, 1], scale: [0.96, 1], duration, ease: 'outQuad' })
 
-const useDropEnter = () =>
+const useDropEnter = (): RefObject<HTMLDivElement | null> =>
 	useEnter<HTMLDivElement>({ opacity: [0, 1], translateY: [4, 0], duration: 180, ease: 'outQuad' })
 
-const useOverlayEnter = () => useEnter<HTMLDivElement>({ opacity: [0, 1], duration: 200, ease: 'outQuad' })
+const useOverlayEnter = (): RefObject<HTMLDivElement | null> =>
+	useEnter<HTMLDivElement>({ opacity: [0, 1], duration: 200, ease: 'outQuad' })
 
-const modalPanelEnter = {
+const modalPanelEnter: Keyframes = {
 	opacity: [0, 1],
 	scale: [0.85, 1],
 	duration: 200,
 	ease: 'outExpo',
-} as const satisfies Parameters<typeof animate>[1]
+}
 
-const useExpand = <T extends HTMLElement>() => {
+const useExpand = <T extends HTMLElement>(): RefObject<T | null> => {
 	const element = useRef<T>(null)
 
 	useLayoutEffect(() => {

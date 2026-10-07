@@ -1,14 +1,14 @@
 'use client'
 
 import * as Nude from '@journ/nude/collapsible-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { useExpand } from './lib/use-enter'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = Nude.Root
-const Trigger = Nude.Trigger
+const Root: typeof Nude.Root = Nude.Root
+const Trigger: typeof Nude.Trigger = Nude.Trigger
 
-const Content = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Content>) => {
+const Content: Styled<typeof Nude.Content> = ({ className, children, ...props }) => {
 	const element = useExpand<HTMLDivElement>()
 
 	return (

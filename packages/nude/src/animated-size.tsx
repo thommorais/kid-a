@@ -2,7 +2,7 @@
 
 import { prefersReducedMotion } from '@journ/lift'
 import { animate } from 'animejs'
-import { useLayoutEffect, useRef, type ComponentPropsWithRef } from 'react'
+import { useLayoutEffect, useRef, type ComponentPropsWithRef, type JSX } from 'react'
 
 type AnimatedSizeProps = ComponentPropsWithRef<'div'> & {
 	/** Animate the width as the content's width changes. */
@@ -16,7 +16,14 @@ type AnimatedSizeProps = ComponentPropsWithRef<'div'> & {
  * Follows the size of its content: when the children grow or shrink, the box
  * glides to the new size. The first measure and reduced motion jump straight there.
  */
-const AnimatedSize = ({ width = false, height = true, classNames, style, children, ...props }: AnimatedSizeProps) => {
+const AnimatedSize = ({
+	width = false,
+	height = true,
+	classNames,
+	style,
+	children,
+	...props
+}: AnimatedSizeProps): JSX.Element => {
 	const outer = useRef<HTMLDivElement>(null)
 	const inner = useRef<HTMLDivElement>(null)
 	const measured = useRef(false)

@@ -1,12 +1,12 @@
 'use client'
 
 import * as Nude from '@journ/nude/toast-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { dim, neutral, raised } from './lib/theme'
 import { displayLabel, mutedText } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const Provider = (props: ComponentPropsWithRef<typeof Nude.Provider>) => (
+const Provider: Styled<typeof Nude.Provider> = props => (
 	<Nude.Provider
 		position='top-center'
 		{...props}
@@ -24,22 +24,22 @@ const Provider = (props: ComponentPropsWithRef<typeof Nude.Provider>) => (
 
 const show: typeof Nude.show = Nude.show
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Root: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Root
 		{...props}
 		className={cn(raised, 'flex w-full max-w-sm items-center gap-3 rounded-journ p-4 shadow-lg', className)}
 	/>
 )
 
-const Title = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+const Title: Styled<'p'> = ({ className, ...props }) => (
 	<Nude.Title {...props} className={cn(displayLabel, className)} />
 )
 
-const Description = ({ className, ...props }: ComponentPropsWithRef<'p'>) => (
+const Description: Styled<'p'> = ({ className, ...props }) => (
 	<Nude.Description {...props} className={cn(mutedText, className)} />
 )
 
-const Action = ({ className, ...props }: ComponentPropsWithRef<'button'>) => (
+const Action: Styled<'button'> = ({ className, ...props }) => (
 	<Nude.Action
 		type='button'
 		{...props}

@@ -1,20 +1,20 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift'
-import { useState, type ComponentPropsWithRef, type ElementType, type ReactNode } from 'react'
+import { useState, type ComponentPropsWithRef, type ElementType, type ReactNode, type JSX } from 'react'
 import { Chip } from './chip'
 import { Empty, Frame, Group, Input as ComboboxInput, ItemIndicator, List, Option } from './combobox-parts'
-import { createPicker } from './lib/picker'
+import { createPicker, type Picker } from './lib/picker'
+import type { Styled } from './styled'
 
-const {
-	Provider,
-	Trigger,
-	Value: PickerValue,
-	usePickerState,
-} = createPicker<string[]>('MultipleSelector', 'multiple-selector', {
+const picker: Picker<string[]> = createPicker<string[]>('MultipleSelector', 'multiple-selector', {
 	closeOnSelect: false,
 	isEmpty: value => !value || value.length === 0,
 })
+const Provider: Picker<string[]>['Provider'] = picker.Provider
+const Trigger: Picker<string[]>['Trigger'] = picker.Trigger
+const PickerValue: Picker<string[]>['Value'] = picker.Value
+const usePickerState: Picker<string[]>['usePickerState'] = picker.usePickerState
 
 type SelectionContextValue = {
 	selected: string[]
@@ -28,7 +28,9 @@ type SelectionContextValue = {
 	create: (text: string) => void
 }
 
-const [SelectionContext, useMultipleSelector] = createRequiredContext<SelectionContextValue>('MultipleSelector.Root')
+const [SelectionContext, useMultipleSelectorContext] =
+	createRequiredContext<SelectionContextValue>('MultipleSelector.Root')
+const useMultipleSelector: () => SelectionContextValue = useMultipleSelectorContext
 
 type RootProps = {
 	value?: string[]
@@ -47,7 +49,7 @@ const none: string[] = []
  * A combobox that keeps its drawer open and collects values. A value is also its
  * label. Build the list from Combobox's parts, plus `Create` to allow new values.
  */
-const Root = ({ value, defaultValue = none, onValueChange, fixed = none, max, children }: RootProps) => {
+const Root = ({ value, defaultValue = none, onValueChange, fixed = none, max, children }: RootProps): JSX.Element => {
 	const { state, actions } = usePickerState(value, defaultValue, onValueChange)
 	const [search, setSearch] = useState('')
 
@@ -93,7 +95,7 @@ const Root = ({ value, defaultValue = none, onValueChange, fixed = none, max, ch
 }
 
 /** The count of chosen values, or `children` when given. */
-const Value = ({ placeholder, children, ...props }: ComponentPropsWithRef<typeof PickerValue>) => {
+const Value: Styled<typeof PickerValue> = ({ placeholder, children, ...props }) => {
 	const { selected } = useMultipleSelector()
 
 	return (
@@ -109,7 +111,7 @@ type TagsProps = {
 }
 
 /** One chip per chosen value, with a remove button unless the value is fixed. */
-const Tags = ({ components }: TagsProps) => {
+const Tags = ({ components }: TagsProps): ReactNode => {
 	const { selected, fixed, remove } = useMultipleSelector()
 	const Tag = components?.Tag ?? Chip.Tag
 
@@ -120,13 +122,17 @@ const Tags = ({ components }: TagsProps) => {
 	))
 }
 
-const Input = (props: ComponentPropsWithRef<typeof ComboboxInput>) => {
+const Input: Styled<typeof ComboboxInput> = props => {
 	const { search, setSearch } = useMultipleSelector()
 	return <ComboboxInput {...props} value={search} onValueChange={setSearch} />
 }
 
 /** Toggles its value. Fixed values are locked, and unchosen values lock once `max` is reached. */
-const Item = ({ value, disabled, ...props }: Omit<ComponentPropsWithRef<typeof Option>, 'checked' | 'onPick'>) => {
+const Item = ({
+	value,
+	disabled,
+	...props
+}: Omit<ComponentPropsWithRef<typeof Option>, 'checked' | 'onPick'>): JSX.Element => {
 	const { selected, fixed, full, toggle } = useMultipleSelector()
 	const checked = selected.includes(value)
 
@@ -145,7 +151,7 @@ const Item = ({ value, disabled, ...props }: Omit<ComponentPropsWithRef<typeof O
 const Create = ({
 	children = 'Create',
 	...props
-}: Omit<ComponentPropsWithRef<typeof Option>, 'value' | 'checked' | 'onPick'>) => {
+}: Omit<ComponentPropsWithRef<typeof Option>, 'value' | 'checked' | 'onPick'>): ReactNode => {
 	const { selected, full, search, create } = useMultipleSelector()
 	const typed = search.trim()
 	if (!typed || full || selected.some(existing => existing.toLowerCase() === typed.toLowerCase())) return null

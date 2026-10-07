@@ -1,6 +1,11 @@
 import { Field, Root, Tag, Tags, useTagInput } from './tag-input-parts'
 
-const TagInput = { Root, Tags, Tag, Field }
+const TagInput: {
+	Root: typeof Root
+	Tags: typeof Tags
+	Tag: typeof Tag
+	Field: typeof Field
+} = { Root, Tags, Tag, Field }
 
 export type { RootProps as TagInputProps } from './tag-input-parts'
 export { TagInput, useTagInput }

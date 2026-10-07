@@ -5,6 +5,7 @@ import {
 } from '@journ/nude/markdown'
 import { cn } from './lib/cn'
 import { displayTitle } from './lib/text-styles'
+import type { JSX } from 'react'
 
 const components: MarkdownComponents = {
 	h1: ({ className, ...props }) => (
@@ -58,7 +59,7 @@ type MarkdownProps = Omit<NudeMarkdownProps, 'components'> & {
 }
 
 /** `className` goes to the wrapper, which keeps the element margins from stacking with a parent's gap. */
-const Markdown = ({ components: overrides, className, ...props }: MarkdownProps) => (
+const Markdown = ({ components: overrides, className, ...props }: MarkdownProps): JSX.Element => (
 	<NudeMarkdown
 		{...props}
 		components={{ ...components, ...overrides }}

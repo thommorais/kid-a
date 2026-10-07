@@ -1,12 +1,12 @@
 'use client'
 
 import * as Nude from '@journ/nude/date-input-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { input } from './input'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = Nude.Root
+const Root: typeof Nude.Root = Nude.Root
 
-const Field = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Field>) => (
+const Field: Styled<typeof Nude.Field> = ({ className, ...props }) => (
 	<Nude.Field {...props} className={input(className)} />
 )
 

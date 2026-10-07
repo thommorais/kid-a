@@ -3,7 +3,8 @@
 import { createRequiredContext } from '@journ/lift'
 import * as RadixLabel from '@radix-ui/react-label'
 import { Slot } from '@radix-ui/react-slot'
-import { useId, type ComponentPropsWithRef } from 'react'
+import { useId, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
+import type { Styled } from './styled'
 
 type FieldContextValue = {
 	id: string
@@ -16,7 +17,7 @@ const [FieldContext, useField] = createRequiredContext<FieldContextValue>('Field
 
 type RootProps = ComponentPropsWithRef<'div'> & { invalid?: boolean }
 
-const Root = ({ invalid = false, ...props }: RootProps) => {
+const Root = ({ invalid = false, ...props }: RootProps): JSX.Element => {
 	const id = useId()
 
 	return (
@@ -26,19 +27,19 @@ const Root = ({ invalid = false, ...props }: RootProps) => {
 	)
 }
 
-const Label = (props: ComponentPropsWithRef<typeof RadixLabel.Root>) => {
+const Label: Styled<typeof RadixLabel.Root> = props => {
 	const { id } = useField()
 
 	return <RadixLabel.Root data-slot='field-label' htmlFor={id} {...props} />
 }
 
-const Description = (props: ComponentPropsWithRef<'p'>) => {
+const Description: Styled<'p'> = props => {
 	const { descriptionId } = useField()
 
 	return <p data-slot='field-description' id={descriptionId} {...props} />
 }
 
-const FieldError = (props: ComponentPropsWithRef<'p'>) => {
+const FieldError = (props: ComponentPropsWithRef<'p'>): ReactNode => {
 	const { errorId, invalid } = useField()
 	if (!invalid) return null
 
@@ -46,7 +47,7 @@ const FieldError = (props: ComponentPropsWithRef<'p'>) => {
 }
 
 /** Passes the id and aria wiring to its single child, which is usually the input. */
-const Control = (props: ComponentPropsWithRef<typeof Slot>) => {
+const Control: Styled<typeof Slot> = props => {
 	const { id, descriptionId, errorId, invalid } = useField()
 
 	return (

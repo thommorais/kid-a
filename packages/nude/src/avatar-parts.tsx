@@ -1,13 +1,14 @@
 'use client'
 
 import * as RadixAvatar from '@radix-ui/react-avatar'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
+import type { Styled } from './styled'
 
-const Root = part(RadixAvatar.Root, 'avatar')
-const Fallback = part(RadixAvatar.Fallback, 'avatar-fallback')
+const Root: Styled<typeof RadixAvatar.Root> = part(RadixAvatar.Root, 'avatar')
+const Fallback: Styled<typeof RadixAvatar.Fallback> = part(RadixAvatar.Fallback, 'avatar-fallback')
 
-const Image = ({ alt, ...props }: ComponentPropsWithRef<typeof RadixAvatar.Image> & { alt: string }) => (
+const Image = ({ alt, ...props }: ComponentPropsWithRef<typeof RadixAvatar.Image> & { alt: string }): JSX.Element => (
 	<RadixAvatar.Image data-slot='avatar-image' alt={alt} {...props} />
 )
 

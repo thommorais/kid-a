@@ -1,14 +1,12 @@
 import { Input as NudeInput } from '@journ/nude/input'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { controlSize, fieldRing, fieldText } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const field = `block w-full bg-current/10 px-4 ${controlSize} ${fieldText} ${fieldRing}`
+const field: string = `block w-full bg-current/10 px-4 ${controlSize} ${fieldText} ${fieldRing}`
 
-const input = (className?: string) => cn(field, 'rounded-full', className)
+const input = (className?: string): string => cn(field, 'rounded-full', className)
 
-const Input = ({ className, ...props }: ComponentPropsWithRef<'input'>) => (
-	<NudeInput {...props} className={input(className)} />
-)
+const Input: Styled<'input'> = ({ className, ...props }) => <NudeInput {...props} className={input(className)} />
 
 export { field, Input, input }

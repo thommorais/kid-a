@@ -2,19 +2,19 @@
 
 import * as Nude from '@journ/nude/accordion-parts'
 import { ChevronDown } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { useExpand } from './lib/use-enter'
 import { displayHeading } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = Nude.Root
+const Root: typeof Nude.Root = Nude.Root
 
-const Item = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Item>) => (
+const Item: Styled<typeof Nude.Item> = ({ className, ...props }) => (
 	<Nude.Item {...props} className={cn('border-b border-current/15 last:border-b-0', className)} />
 )
 
-const Trigger = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Trigger>) => (
+const Trigger: Styled<typeof Nude.Trigger> = ({ className, children, ...props }) => (
 	<Nude.Trigger
 		{...props}
 		classNames={{ header: 'flex' }}
@@ -31,7 +31,7 @@ const Trigger = ({ className, children, ...props }: ComponentPropsWithRef<typeof
 	</Nude.Trigger>
 )
 
-const Content = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Content>) => {
+const Content: Styled<typeof Nude.Content> = ({ className, children, ...props }) => {
 	const element = useExpand<HTMLDivElement>()
 
 	return (

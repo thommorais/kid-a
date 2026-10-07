@@ -13,12 +13,13 @@ import {
 	useTable,
 	type Column,
 	type ColumnDef,
+	type ColumnHelper,
 	type Header,
 	type ReactTable,
 	type RowData,
 	type SortingState,
 } from '@tanstack/react-table'
-import { useEffect, useRef, type ComponentPropsWithRef, type ElementType, type ReactNode } from 'react'
+import { useEffect, useRef, type ComponentPropsWithRef, type ElementType, type ReactNode, type JSX } from 'react'
 import { BulkBar } from './bulk-bar'
 import { Button } from './button'
 import { Indicator as CheckboxIndicator, Root as CheckboxRoot } from './checkbox-parts'
@@ -27,7 +28,16 @@ import { Content as PopoverContent, Root as PopoverRoot, Trigger as PopoverTrigg
 import { Table } from './table'
 
 /** The table features journ turns on. Declared once so every part sees the same types. */
-const features = tableFeatures({
+type Features = {
+	rowSortingFeature: typeof rowSortingFeature
+	sortedRowModel: ReturnType<typeof createSortedRowModel>
+	rowSelectionFeature: typeof rowSelectionFeature
+	columnVisibilityFeature: typeof columnVisibilityFeature
+	rowPaginationFeature: typeof rowPaginationFeature
+	paginatedRowModel: ReturnType<typeof createPaginatedRowModel>
+}
+
+const features: Features = tableFeatures({
 	rowSortingFeature,
 	sortedRowModel: createSortedRowModel(),
 	rowSelectionFeature,
@@ -35,12 +45,12 @@ const features = tableFeatures({
 	rowPaginationFeature,
 	paginatedRowModel: createPaginatedRowModel(),
 })
-type Features = typeof features
 
 type DataTableColumn<TData extends RowData> = ColumnDef<Features, TData>
 
 /** Typed helper for building columns: `const column = dataTableColumns<Row>()`. */
-const dataTableColumns = <TData extends RowData>() => createColumnHelper<Features, TData>()
+const dataTableColumns = <TData extends RowData>(): ColumnHelper<Features, TData> =>
+	createColumnHelper<Features, TData>()
 
 /** The components the parts render. A style layer swaps in its own; each receives the same props as the default. */
 type DataTableComponents = {
@@ -127,7 +137,7 @@ const Root = <TData extends RowData>({
 	classNames = noClassNames,
 	icons = noIcons,
 	children,
-}: RootProps<TData>) => {
+}: RootProps<TData>): JSX.Element => {
 	const table = useTable(
 		{
 			features,
@@ -165,11 +175,11 @@ const Root = <TData extends RowData>({
 	)
 }
 
-const Toolbar = (props: ComponentPropsWithRef<'div'>) => <div data-slot='data-table-toolbar' {...props} />
+const Toolbar: Styled<'div'> = props => <div data-slot='data-table-toolbar' {...props} />
 
 const sortLabel = { asc: 'ascending', desc: 'descending' } as const
 
-const HeaderCell = <TData extends RowData>({ header }: { header: Header<Features, TData, unknown> }) => {
+const HeaderCell = <TData extends RowData>({ header }: { header: Header<Features, TData, unknown> }): JSX.Element => {
 	const { table, components, classNames, icons } = useShared()
 	const { column } = header
 	const sorted = column.getIsSorted()
@@ -200,7 +210,7 @@ type TableViewProps = ComponentPropsWithRef<'table'> & {
 }
 
 /** Renders the header, rows and cells from the table state with the Table parts. */
-const View = ({ empty = 'No results', ...props }: TableViewProps) => {
+const View = ({ empty = 'No results', ...props }: TableViewProps): JSX.Element => {
 	const { table, components, classNames } = useShared()
 	const { Table: Parts } = components
 	const rows = table.getRowModel().rows
@@ -250,7 +260,7 @@ type CheckboxProps = {
 }
 
 /** A checkbox built from whichever Checkbox parts the root was given. */
-const TableCheckbox = ({ onCheckedChange, ...props }: CheckboxProps) => {
+const TableCheckbox = ({ onCheckedChange, ...props }: CheckboxProps): JSX.Element => {
 	const { Checkbox } = useShared().components
 
 	return (
@@ -288,7 +298,7 @@ const columnLabel = <TData extends RowData>(column: Column<Features, TData, unkn
 	typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id
 
 /** A popover with one checkbox per hideable column. Children replace the default trigger label. */
-const ColumnPicker = ({ children = 'Columns' }: { children?: ReactNode }) => {
+const ColumnPicker = ({ children = 'Columns' }: { children?: ReactNode }): JSX.Element => {
 	const { table, components, classNames, icons } = useShared()
 	const { Popover, TriggerButton } = components
 	const columns = table.getAllLeafColumns().filter(column => column.getCanHide())
@@ -317,7 +327,7 @@ const ColumnPicker = ({ children = 'Columns' }: { children?: ReactNode }) => {
 }
 
 /** Previous and next with the current page. Uses buttons, since paging stays on the page. */
-const Pager = (props: ComponentPropsWithRef<'nav'>) => {
+const Pager: Styled<'nav'> = props => {
 	const { table, components, classNames, icons } = useShared()
 	const { ActionButton } = components
 	const { pageIndex } = table.state.pagination
@@ -340,7 +350,7 @@ const Pager = (props: ComponentPropsWithRef<'nav'>) => {
 }
 
 /** Appears while rows are selected. Children are the bulk actions. */
-const SelectionBar = ({ children, ...props }: ComponentPropsWithRef<'div'>) => {
+const SelectionBar = ({ children, ...props }: ComponentPropsWithRef<'div'>): ReactNode => {
 	const { table, components } = useShared()
 	const { BulkBar: Bar, ActionButton } = components
 	const count = table.getSelectedRowModel().rows.length
@@ -359,4 +369,5 @@ const SelectionBar = ({ children, ...props }: ComponentPropsWithRef<'div'>) => {
 
 export { Root, Toolbar, ColumnPicker, View, Pager, SelectionBar, dataTableColumns, selectColumn, useDataTable }
 export type { RowData } from '@tanstack/react-table'
+import type { Styled } from './styled'
 export type { DataTableClassNames, DataTableColumn, DataTableComponents, DataTableIcons, RootProps, TableViewProps }

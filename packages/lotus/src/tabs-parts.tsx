@@ -1,20 +1,20 @@
 'use client'
 
 import * as Nude from '@journ/nude/tabs-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { controlSize, selectedWhenActive } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn('flex flex-col gap-4', className)} />
 )
 
-const List = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.List>) => (
+const List: Styled<typeof Nude.List> = ({ className, ...props }) => (
 	<Nude.List {...props} className={cn('flex items-center gap-1 rounded-full bg-current/10 p-1.5', className)} />
 )
 
-const Trigger = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Trigger>) => (
+const Trigger: Styled<typeof Nude.Trigger> = ({ className, ...props }) => (
 	<Nude.Trigger
 		{...props}
 		className={cn(
@@ -29,7 +29,7 @@ const Trigger = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Trig
 	/>
 )
 
-const Content = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Content>) => (
+const Content: Styled<typeof Nude.Content> = ({ className, ...props }) => (
 	<Nude.Content
 		{...props}
 		className={cn('outline-none focus-visible:outline-2 focus-visible:outline-journ-sky', className)}

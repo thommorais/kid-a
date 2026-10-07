@@ -1,27 +1,27 @@
 'use client'
 
 import * as Nude from '@journ/nude/slider-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { canvasFill } from './lib/theme'
 import { TouchTarget } from './touch-target'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
 	<Nude.Root
 		{...props}
 		className={cn('relative flex h-6 w-full touch-none items-center select-none data-disabled:opacity-50', className)}
 	/>
 )
 
-const Track = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Track>) => (
+const Track: Styled<typeof Nude.Track> = ({ className, ...props }) => (
 	<Nude.Track {...props} className={cn('relative h-2 grow overflow-hidden rounded-full bg-current/10', className)} />
 )
 
-const Range = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Range>) => (
+const Range: Styled<typeof Nude.Range> = ({ className, ...props }) => (
 	<Nude.Range {...props} className={cn('absolute h-full bg-current', className)} />
 )
 
-const Thumb = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Thumb>) => (
+const Thumb: Styled<typeof Nude.Thumb> = ({ className, ...props }) => (
 	<Nude.Thumb
 		{...props}
 		className={cn(
