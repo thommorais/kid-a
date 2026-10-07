@@ -1,3 +1,13 @@
+## 0.1.2 (2026-10-07)
+
+### 🩹 Fixes
+
+- emit portable type declarations, re-bound nude parts are no longer `any` ([#7](https://github.com/thommorais/kid-a/pull/7))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/nude to 0.1.2
+
 ## 0.1.1 (2026-10-07)
 
 ### 🚀 Features

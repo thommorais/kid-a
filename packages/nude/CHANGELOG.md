@@ -1,3 +1,13 @@
+## 0.1.2 (2026-10-07)
+
+### 🚀 Features
+
+- add the `Styled` type at `@journ/nude/styled` ([#7](https://github.com/thommorais/kid-a/pull/7))
+
+### 🩹 Fixes
+
+- enable isolated declarations so every export has an explicit type ([#7](https://github.com/thommorais/kid-a/pull/7))
+
 ## 0.1.1 (2026-10-07)
 
 ### 🧱 Updated Dependencies
