@@ -1,6 +1,6 @@
 import { Icon as NudeIcon } from '@journ/nude/icon'
-import type { ComponentPropsWithRef } from 'react'
-import { tv, type VariantProps } from './lib/tv'
+import type { ComponentPropsWithRef, JSX } from 'react'
+import { tv } from './lib/tv'
 
 const icon = tv({
 	base: 'inline-flex shrink-0 items-center justify-center',
@@ -15,10 +15,12 @@ const icon = tv({
 	defaultVariants: { size: 'md' },
 })
 
-type IconProps = ComponentPropsWithRef<'span'> & VariantProps<typeof icon>
+type IconSize = 'sm' | 'md' | 'lg' | 'xl'
+
+type IconProps = ComponentPropsWithRef<'span'> & { size?: IconSize }
 
 /** Sizes any svg child and hides it from assistive tech unless a label is given. */
-const Icon = ({ size, className, 'aria-label': label, ...props }: IconProps) => (
+const Icon = ({ size, className, 'aria-label': label, ...props }: IconProps): JSX.Element => (
 	<NudeIcon
 		role={label ? 'img' : undefined}
 		aria-label={label}

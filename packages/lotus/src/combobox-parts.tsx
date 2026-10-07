@@ -2,19 +2,24 @@
 
 import * as Nude from '@journ/nude/combobox-parts'
 import { Check, Search } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
-import { stylePicker } from './lib/picker'
+import { stylePicker, type PickerTrigger, type PickerValue } from './lib/picker'
 import { controlSize, mutedText } from './lib/text-styles'
 
-const { ContextProvider, Provider, Root, useCombobox } = Nude
-const { Trigger, Value } = stylePicker(Nude)
+const ContextProvider: typeof Nude.ContextProvider = Nude.ContextProvider
+const Provider: typeof Nude.Provider = Nude.Provider
+const Root: typeof Nude.Root = Nude.Root
+const useCombobox: typeof Nude.useCombobox = Nude.useCombobox
+const picker = stylePicker(Nude)
+const Trigger: PickerTrigger = picker.Trigger
+const Value: PickerValue<ComponentPropsWithRef<typeof Nude.Value>> = picker.Value
 
-const Frame = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Frame>) => (
+const Frame: Styled<typeof Nude.Frame> = ({ className, ...props }) => (
 	<Nude.Frame {...props} className={cn('flex min-h-0 flex-col gap-3', className)} />
 )
 
-const Input = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Input>) => (
+const Input: Styled<typeof Nude.Input> = ({ className, ...props }) => (
 	<div
 		data-slot='combobox-input'
 		className='sm:focus-within:outline-journ-sky flex items-center gap-2 rounded-full bg-current/10 px-4 sm:focus-within:outline-2'
@@ -28,15 +33,15 @@ const Input = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Input>
 	</div>
 )
 
-const List = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.List>) => (
+const List: Styled<typeof Nude.List> = ({ className, ...props }) => (
 	<Nude.List {...props} className={cn('scrollbar-journ max-h-72 overflow-y-auto overscroll-contain', className)} />
 )
 
-const Empty = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Empty>) => (
+const Empty: Styled<typeof Nude.Empty> = ({ className, ...props }) => (
 	<Nude.Empty {...props} className={cn('py-6 text-center', mutedText, className)} />
 )
 
-const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>) => (
+const Group: Styled<typeof Nude.Group> = ({ className, ...props }) => (
 	<Nude.Group
 		{...props}
 		className={cn(
@@ -46,7 +51,7 @@ const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>
 	/>
 )
 
-const option = (className?: string) =>
+const option = (className?: string): string =>
 	cn(
 		controlSize,
 		'relative isolate flex items-center gap-3 rounded-full px-4 select-none [&>svg]:size-4 [&>svg]:shrink-0',
@@ -56,17 +61,22 @@ const option = (className?: string) =>
 		className,
 	)
 
-const Option = ({ className, ...props }: Nude.OptionProps) => <Nude.Option {...props} className={option(className)} />
+const Option = ({ className, ...props }: Nude.OptionProps): JSX.Element => (
+	<Nude.Option {...props} className={option(className)} />
+)
 
-const Item = ({ className, ...props }: Nude.ItemProps) => <Nude.Item {...props} className={option(className)} />
+const Item = ({ className, ...props }: Nude.ItemProps): JSX.Element => (
+	<Nude.Item {...props} className={option(className)} />
+)
 
-const ItemIndicator = ({ className, children, ...props }: ComponentPropsWithRef<'span'>) => (
+const ItemIndicator: Styled<'span'> = ({ className, children, ...props }) => (
 	<Nude.ItemIndicator {...props} className={cn('ml-auto grid place-items-center [&>svg]:size-4', className)}>
 		{children ?? <Check />}
 	</Nude.ItemIndicator>
 )
 
 export type { ComboboxActions, ComboboxContextValue, ComboboxState, RootProps } from '@journ/nude/combobox-parts'
+import type { Styled } from '@journ/nude/styled'
 export {
 	ContextProvider,
 	Empty,

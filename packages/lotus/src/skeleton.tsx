@@ -1,8 +1,8 @@
 import { Skeleton as NudeSkeleton } from '@journ/nude/skeleton'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
+import type { Styled } from '@journ/nude/styled'
 
-const Skeleton = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Skeleton: Styled<'div'> = ({ className, ...props }) => (
 	<NudeSkeleton
 		aria-hidden
 		{...props}

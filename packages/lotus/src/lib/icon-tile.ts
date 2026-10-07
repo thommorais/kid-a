@@ -1,8 +1,8 @@
 import { solidTones } from './tones'
-import { tv } from './tv'
+import { tv, type Recipe } from './tv'
 
 /** A rounded square that holds an icon: card icons, empty states, dropzones. */
-const iconTile = tv({
+const iconTile: Recipe<{ size?: 'md' | 'lg'; tone?: 'yellow' | 'soft' }> = tv({
 	base: 'grid shrink-0 place-items-center',
 	variants: {
 		size: {

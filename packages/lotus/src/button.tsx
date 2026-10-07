@@ -1,15 +1,17 @@
 import { Button as NudeButton, type ButtonProps as NudeButtonProps } from '@journ/nude/button'
-import type { ReactNode } from 'react'
+import type { JSX, ReactNode } from 'react'
 import { cn } from './lib/cn'
 import { interactive } from './lib/interactive'
 import { controlSize } from './lib/text-styles'
 import { control } from './lib/theme'
 import { inkTone, solidTones } from './lib/tones'
-import { tv, type VariantProps } from './lib/tv'
+import { tv, type Recipe } from './lib/tv'
 import { Spinner } from './spinner'
 import { TouchTarget } from './touch-target'
 
-const button = tv({
+type ButtonTone = 'neutral' | 'field' | 'coral' | 'yellow' | 'ink' | 'ghost' | 'outline'
+
+const button: Recipe<{ tone?: ButtonTone }> = tv({
 	base: [
 		interactive,
 		controlSize,
@@ -30,16 +32,16 @@ const button = tv({
 	defaultVariants: { tone: 'neutral' },
 })
 
-type ButtonProps = VariantProps<typeof button> & NudeButtonProps
+type ButtonProps = { tone?: ButtonTone } & NudeButtonProps
 
-const buttonContent = (children: ReactNode, pending = false) => (
+const buttonContent = (children: ReactNode, pending = false): JSX.Element => (
 	<TouchTarget>
 		{pending && <Spinner aria-hidden />}
 		{children}
 	</TouchTarget>
 )
 
-const Button = ({ tone, pending = false, className, children, ...props }: ButtonProps) => (
+const Button = ({ tone, pending = false, className, children, ...props }: ButtonProps): JSX.Element => (
 	<NudeButton
 		{...(props as NudeButtonProps)}
 		pending={pending}

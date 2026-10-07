@@ -1,11 +1,12 @@
 import { Message as Nude } from '@journ/nude/message'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 import { accentText, dim } from './lib/theme'
+import type { Styled } from '@journ/nude/styled'
 
 type RootProps = ComponentPropsWithRef<'div'> & { from?: 'agent' | 'user' }
 
-const Root = ({ from = 'agent', className, ...props }: RootProps) => (
+const Root = ({ from = 'agent', className, ...props }: RootProps): JSX.Element => (
 	<Nude.Root
 		from={from}
 		{...props}
@@ -13,7 +14,7 @@ const Root = ({ from = 'agent', className, ...props }: RootProps) => (
 	/>
 )
 
-const Bubble = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Bubble: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Bubble
 		{...props}
 		className={cn(
@@ -24,10 +25,14 @@ const Bubble = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
 	/>
 )
 
-const Highlight = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
+const Highlight: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Highlight {...props} className={cn(dim, accentText, 'rounded-md px-1 font-mono text-xs', className)} />
 )
 
-const Message = { Root, Bubble, Highlight }
+const Message: {
+	Root: typeof Root
+	Bubble: typeof Bubble
+	Highlight: typeof Highlight
+} = { Root, Bubble, Highlight }
 
 export { Message }
