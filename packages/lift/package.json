@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lift",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "React hooks for state and timing, built on fitter-happier. No DOM access, so they work in PWAs, React Native and Wails desktop apps alike.",
 	"license": "MIT",
 	"repository": {
