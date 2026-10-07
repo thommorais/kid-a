@@ -14,8 +14,10 @@ permissions:
   actions: read
 
 jobs:
-  main:
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.affected.outputs.projects }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,13 +34,60 @@ jobs:
 
       - uses: nrwl/nx-set-shas@v5
 
+      - id: affected
+        run: echo "projects=$(pnpm --silent nx show projects --affected --json)" >> "$GITHUB_OUTPUT"
+
+  project:
+    needs: plan
+    if: needs.plan.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: ${{ fromJSON(needs.plan.outputs.projects) }}
+    name: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
       - uses: actions/cache@v6
         with:
           path: .nx/cache
-          key: nx-${{ runner.os }}-${{ github.sha }}
-          restore-keys: nx-${{ runner.os }}-
+          key: nx-${{ runner.os }}-${{ matrix.project }}-${{ github.sha }}
+          restore-keys: nx-${{ runner.os }}-${{ matrix.project }}-
 
-      - run: pnpm nx affected -t lint format:check typecheck test build
+      - run: pnpm nx run-many -t lint format:check typecheck test build --projects=${{ matrix.project }}
+
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/cache@v6
+        with:
+          path: .nx/cache
+          key: nx-${{ runner.os }}-workspace-${{ github.sha }}
+          restore-keys: nx-${{ runner.os }}-workspace-
 
       - run: pnpm check-boundaries
 
@@ -59,3 +108,12 @@ jobs:
           pnpm exec oxlint tools
           pnpm exec tsc -p tools/tsconfig.json
           node --test tools/*.test.ts
+
+  ci:
+    needs: [plan, project, workspace]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every job passed or was skipped
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
