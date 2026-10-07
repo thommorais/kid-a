@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      projects:
+        description: Packages to release, comma separated (@journ/lozenge,@journ/bloom). Empty releases every package with changes
+        type: string
+        default: ''
       version:
         description: Version or bump for every package (0.1.0, patch, minor). Empty derives it from the commits
         type: string
@@ -48,11 +52,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - run: pnpm nx release ${VERSION:+"$VERSION"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run}
+      - name: Publish versions not yet on npm
+        if: github.event_name == 'push'
+        run: pnpm nx run-many -t build --projects='packages/*' && pnpm nx release publish --yes
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - if: github.event_name == 'workflow_dispatch'
+        run: pnpm nx release ${VERSION:+"$VERSION"} ${PROJECTS:+--projects="$PROJECTS"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run}
         env:
           # The commit-msg hook needs cog, which the runner does not have.
           LEFTHOOK: 0
           VERSION: ${{ inputs.version }}
+          PROJECTS: ${{ inputs.projects }}
           FIRST_RELEASE: ${{ inputs.first-release && 'true' || '' }}
           DRY_RUN: ${{ inputs.dry-run && 'true' || '' }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
