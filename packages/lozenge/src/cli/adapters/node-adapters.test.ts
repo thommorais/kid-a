@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { generate } from '../application/generate.ts'
 import type { Project } from '../domain/config.ts'
 import { libraries } from '../domain/libraries/index.ts'
+import { STARTER_ICONS } from '../domain/starter.ts'
 import { nodeFileSystem } from './node-file-system.ts'
 import { locateNodePackage } from './node-package-locator.ts'
 
@@ -86,6 +87,21 @@ describe('the installed icon libraries', () => {
 			})(project)
 
 			expect(result).toEqual({ ok: true, value: { icons: 27, spriteChanged: true, typesChanged: true } })
+		}),
+	)
+
+	it(
+		'hold every starter icon the wizard writes',
+		inTemporaryDirectory(async root => {
+			const result = await generate({ fileSystem: nodeFileSystem, locatePackage: locateNodePackage, libraries })({
+				root: projectDirectory,
+				icons: STARTER_ICONS,
+				local: undefined,
+				sprite: join(root, 'sprite.svg'),
+				types: join(root, 'icons.gen.ts'),
+			})
+
+			expect(result).toMatchObject({ ok: true })
 		}),
 	)
 })

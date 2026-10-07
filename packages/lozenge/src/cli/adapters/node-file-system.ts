@@ -1,5 +1,5 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
 import type { FileSystem } from '../ports/file-system.ts'
 
 const isMissing = (error: unknown): boolean => (error as NodeJS.ErrnoException).code === 'ENOENT'
@@ -22,6 +22,7 @@ const nodeFileSystem: FileSystem = {
 	listFiles: directory => orUndefinedWhenMissing(() => readdir(directory)),
 	resolve,
 	directoryOf: dirname,
+	relative,
 }
 
 export { nodeFileSystem }

@@ -1,42 +1,40 @@
 #!/usr/bin/env node
-import { relative, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
+import { clackPrompter } from './adapters/clack-prompter.ts'
+import { runNodeCommand } from './adapters/node-command-runner.ts'
 import { nodeFileSystem } from './adapters/node-file-system.ts'
 import { locateNodePackage } from './adapters/node-package-locator.ts'
-import { generate, type GenerateResult } from './application/generate.ts'
-import { loadConfig } from './application/load-config.ts'
-import type { Project } from './domain/config.ts'
+import { runCli } from './application/cli.ts'
 import { libraries } from './domain/libraries/index.ts'
 import { fail, ok, type Result } from './domain/result.ts'
 
-const HELP = `Usage: lozenge [--config <path>]
+const HELP = `Usage: lozenge [init] [--config <path>]
 
-Builds the SVG sprite and the icon name types described by the config file.
+  lozenge       Builds the SVG sprite and the icon name types described by the config file.
+  lozenge init  Asks which icon libraries you want, writes a starter config, installs them and builds.
 
 Options:
   -c, --config <path>  Config file (default: lozenge.config.json)
-  -h, --help           Show this help
-`
+  -h, --help           Show this help`
 
-const loadProject = loadConfig(nodeFileSystem)
+const COMMANDS = { generate: 'generate', init: 'init' } as const
 
-const generateIcons = generate({
+const run = runCli({
 	fileSystem: nodeFileSystem,
 	locatePackage: locateNodePackage,
 	libraries,
+	prompter: clackPrompter,
+	runCommand: runNodeCommand,
+	userAgent: process.env.npm_config_user_agent,
 })
 
-const describe = (project: Project, result: GenerateResult): string => {
-	const written = [
-		...(result.spriteChanged ? [project.sprite] : []),
-		...(result.typesChanged ? [project.types] : []),
-	].map(path => relative(process.cwd(), path))
-	const outcome = written.length > 0 ? `wrote ${written.join(', ')}` : 'up to date'
-	return `lozenge: ${result.icons} icons, ${outcome}\n`
-}
+const isInteractive = (): boolean =>
+	process.stdin.isTTY === true && process.stdout.isTTY === true && process.env.CI === undefined
 
-const run = async (): Promise<Result<string>> => {
-	const { values } = parseArgs({
+const start = async (): Promise<Result<string>> => {
+	const { values, positionals } = parseArgs({
+		allowPositionals: true,
 		options: {
 			config: { type: 'string', short: 'c', default: 'lozenge.config.json' },
 			help: { type: 'boolean', short: 'h', default: false },
@@ -44,21 +42,25 @@ const run = async (): Promise<Result<string>> => {
 	})
 	if (values.help) return ok(HELP)
 
-	const project = await loadProject(resolve(values.config))
-	if (!project.ok) return project
-	const result = await generateIcons(project.value)
-	return result.ok ? ok(describe(project.value, result.value)) : result
+	const [name = COMMANDS.generate, ...extra] = positionals
+	if (extra.length > 0 || !(name in COMMANDS)) return fail(`unknown command ${positionals.join(' ')}, see --help`)
+
+	return run({
+		command: COMMANDS[name as keyof typeof COMMANDS],
+		configPath: resolve(values.config),
+		interactive: isInteractive(),
+	})
 }
 
 const report = (result: Result<string>): void => {
-	if (result.ok) {
-		process.stdout.write(result.value)
+	if (!result.ok) {
+		process.stderr.write(`lozenge: ${result.error}\n`)
+		process.exitCode = 1
 		return
 	}
-	process.stderr.write(`lozenge: ${result.error}\n`)
-	process.exitCode = 1
+	if (result.value !== '') process.stdout.write(`${result.value}\n`)
 }
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 
-report(await run().catch((error: unknown) => fail(messageOf(error))))
+report(await start().catch((error: unknown) => fail(messageOf(error))))

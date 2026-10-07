@@ -10,6 +10,7 @@ const svg = '<svg viewBox="0 0 24 24"><path d="M0 0" /></svg>'
 const lucide: FileLibrary = {
 	kind: 'files',
 	key: 'lucide',
+	name: 'lucide name',
 	prefix: 'lucide',
 	packageName: 'lucide-package',
 	credit: 'lucide credit',
@@ -20,6 +21,7 @@ const lucide: FileLibrary = {
 const phosphor: FileLibrary = {
 	kind: 'files',
 	key: 'phosphor',
+	name: 'phosphor name',
 	prefix: 'ph',
 	packageName: 'phosphor-package',
 	credit: 'phosphor credit',
@@ -30,6 +32,7 @@ const phosphor: FileLibrary = {
 const radix: CollectionLibrary = {
 	kind: 'collection',
 	key: 'radix',
+	name: 'radix name',
 	prefix: 'radix',
 	packageName: 'radix-package',
 	credit: 'radix credit',

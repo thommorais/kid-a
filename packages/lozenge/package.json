@@ -35,6 +35,7 @@
 		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
+		"@clack/prompts": "catalog:",
 		"node-html-parser": "catalog:",
 		"react-inlinesvg": "catalog:"
 	},

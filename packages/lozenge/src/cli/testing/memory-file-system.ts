@@ -22,6 +22,7 @@ const memoryFileSystem = (initial: Record<string, string>): MemoryFileSystem => 
 			},
 			resolve: (...segments) => segments.join('/'),
 			directoryOf,
+			relative: (from, to) => (to.startsWith(`${from}/`) ? to.slice(from.length + 1) : to),
 		},
 	}
 }

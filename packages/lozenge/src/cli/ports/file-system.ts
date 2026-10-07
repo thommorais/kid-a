@@ -4,6 +4,7 @@ type FileSystem = {
 	listFiles: (directory: string) => Promise<string[] | undefined>
 	resolve: (...segments: string[]) => string
 	directoryOf: (path: string) => string
+	relative: (from: string, to: string) => string
 }
 
 export type { FileSystem }

@@ -9,6 +9,7 @@ const stylePaths: VariantPaths = Object.fromEntries(
 const material: FileLibrary = {
 	kind: 'files',
 	key: 'material',
+	name: 'Material Icons',
 	prefix: 'material',
 	packageName: '@material-design-icons/svg',
 	credit: 'Material Icons, Apache License 2.0',

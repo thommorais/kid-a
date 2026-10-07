@@ -7,6 +7,7 @@ const variantPaths: VariantPaths = {
 const tabler: FileLibrary = {
 	kind: 'files',
 	key: 'tabler',
+	name: 'Tabler',
 	prefix: 'tabler',
 	packageName: '@tabler/icons',
 	credit: 'Tabler Icons, MIT License',

@@ -4,6 +4,7 @@ type LibraryKey = (typeof LIBRARY_KEYS)[number]
 
 type LibraryIdentity = {
 	key: LibraryKey
+	name: string
 	prefix: string
 	packageName: string
 	credit: string

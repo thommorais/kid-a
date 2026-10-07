@@ -2,13 +2,19 @@
 
 SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of seven icon libraries and your own SVG files, and types the `Icon` component with their names.
 
-## Install
+## Set up
 
 ```sh
-pnpm add @journ/lozenge react
+npx @journ/lozenge init
 ```
 
-Then add, as dev dependencies, the packages of the libraries you use. The CLI names the missing one when a listed library is not installed.
+Or `pnpm dlx`, `bunx`, `deno run -A npm:@journ/lozenge`. The wizard asks which icon libraries you want and where the sprite and the types go, then:
+
+- writes `lozenge.config.json` with a few starter icons per library,
+- installs `@journ/lozenge`, `react` if the project lacks it, and the chosen libraries, with the project's own package manager (npm, pnpm, yarn, bun or deno, read from the lockfile),
+- builds the sprite and the types.
+
+It shows each install command and waits for a yes before running it. After that, `lozenge` rebuilds from the config.
 
 | Config key     | Package                                 | Name prefix |
 | -------------- | --------------------------------------- | ----------- |
@@ -61,7 +67,9 @@ Every library key and `local` are optional. Any other key is an error.
 pnpm exec lozenge
 ```
 
-Or `npx @journ/lozenge`. `--config <path>` points at a config file elsewhere. The run fails on a name its library does not have, and leaves both files untouched when nothing changed. Run it again after every change to the lists.
+Or `npx lozenge`, `bunx lozenge`. `--config <path>` points at a config file elsewhere. The run fails on a name its library does not have, and leaves both files untouched when nothing changed. Run it again after every change to the lists.
+
+In a terminal, a library that the config lists but the project has not installed is offered for install, and a missing config offers the wizard. Outside one, in CI or a script, both fail with exit code 1 and nothing is installed.
 
 ## Usage
 

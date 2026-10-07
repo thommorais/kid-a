@@ -5,6 +5,7 @@ const withoutTitle = (svg: string): string => svg.replace(/<title>.*?<\/title>/,
 const simpleIcons: FileLibrary = {
 	kind: 'files',
 	key: 'simple-icons',
+	name: 'Simple Icons',
 	prefix: 'si',
 	packageName: 'simple-icons',
 	credit: 'Simple Icons, CC0 1.0',

@@ -9,6 +9,7 @@ const variantPaths: VariantPaths = {
 const heroicons: FileLibrary = {
 	kind: 'files',
 	key: 'heroicons',
+	name: 'Heroicons',
 	prefix: 'hero',
 	packageName: 'heroicons',
 	credit: 'Heroicons, MIT License',

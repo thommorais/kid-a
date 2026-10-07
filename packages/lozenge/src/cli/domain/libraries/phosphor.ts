@@ -9,6 +9,7 @@ const weightPaths: VariantPaths = Object.fromEntries(
 const phosphor: FileLibrary = {
 	kind: 'files',
 	key: 'phosphor',
+	name: 'Phosphor',
 	prefix: 'ph',
 	packageName: '@phosphor-icons/core',
 	credit: 'Phosphor, MIT License',
