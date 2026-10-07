@@ -42,6 +42,17 @@ jobs:
 
       - run: pnpm check-boundaries
 
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: denoland/setup-deno@v2
+
+      - name: Run the lozenge CLI on Bun and Deno
+        run: |
+          pnpm nx build @journ/lozenge
+          bun packages/lozenge/dist/cli.js --config apps/playground/lozenge.config.json
+          deno run -A packages/lozenge/dist/cli.js --config apps/playground/lozenge.config.json
+          git diff --exit-code apps/playground
+
       - name: Check files outside Nx projects
         run: |
           pnpm format:check

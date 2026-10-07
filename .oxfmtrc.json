@@ -11,7 +11,7 @@
 	"arrowParens": "avoid",
 	"bracketSameLine": false,
 	"bracketSpacing": true,
-	"ignorePatterns": ["**/pocketbase-types.ts", "**/CHANGELOG.md"],
+	"ignorePatterns": ["**/pocketbase-types.ts", "**/CHANGELOG.md", "**/*.gen.ts"],
 	"sortTailwindcss": {
 		"functions": ["clsx", "cva", "tv"],
 		"preserveWhitespace": true

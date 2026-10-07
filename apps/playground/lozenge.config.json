@@ -1,0 +1,45 @@
+{
+	"lucide": ["bell", "calendar", "search", "settings", "star", "trash"],
+	"phosphor": [
+		"bell",
+		"calendar-blank",
+		"gear",
+		"magnifying-glass",
+		"star",
+		"trash",
+		"trash-bold",
+		"trash-duotone",
+		"trash-fill",
+		"trash-light",
+		"trash-thin"
+	],
+	"material": [
+		"calendar-today",
+		"delete",
+		"delete-outlined",
+		"delete-round",
+		"delete-sharp",
+		"delete-two-tone",
+		"notifications",
+		"search",
+		"settings",
+		"star"
+	],
+	"radix": ["bell", "calendar", "gear", "magnifying-glass", "star", "trash"],
+	"heroicons": [
+		"bell",
+		"calendar",
+		"cog-6-tooth",
+		"magnifying-glass",
+		"star",
+		"trash",
+		"trash-solid",
+		"trash-mini",
+		"trash-micro"
+	],
+	"tabler": ["bell", "calendar", "search", "settings", "star", "trash", "trash-filled"],
+	"simple-icons": ["github", "npm", "pnpm", "react", "typescript", "vite"],
+	"local": "icons",
+	"sprite": "public/icons/sprite.svg",
+	"types": "src/lozenge.gen.ts"
+}

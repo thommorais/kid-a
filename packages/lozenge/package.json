@@ -1,0 +1,89 @@
+{
+	"name": "@journ/lozenge",
+	"version": "0.1.0",
+	"description": "SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of seven icon libraries and your own SVG files, and types the Icon component with their names.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lozenge"
+	},
+	"bin": {
+		"lozenge": "./dist/cli.js"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@clack/prompts": "catalog:",
+		"node-html-parser": "catalog:",
+		"react-inlinesvg": "catalog:"
+	},
+	"devDependencies": {
+		"@iconify-json/radix-icons": "catalog:",
+		"@material-design-icons/svg": "catalog:",
+		"@phosphor-icons/core": "catalog:",
+		"@tabler/icons": "catalog:",
+		"heroicons": "catalog:",
+		"lucide-static": "catalog:",
+		"simple-icons": "catalog:"
+	},
+	"peerDependencies": {
+		"@iconify-json/radix-icons": "catalog:peer",
+		"@material-design-icons/svg": "catalog:peer",
+		"@phosphor-icons/core": "catalog:peer",
+		"@tabler/icons": "catalog:peer",
+		"heroicons": "catalog:peer",
+		"lucide-static": "catalog:peer",
+		"react": "catalog:peer",
+		"simple-icons": "catalog:peer"
+	},
+	"peerDependenciesMeta": {
+		"@iconify-json/radix-icons": {
+			"optional": true
+		},
+		"@material-design-icons/svg": {
+			"optional": true
+		},
+		"@phosphor-icons/core": {
+			"optional": true
+		},
+		"@tabler/icons": {
+			"optional": true
+		},
+		"heroicons": {
+			"optional": true
+		},
+		"lucide-static": {
+			"optional": true
+		},
+		"simple-icons": {
+			"optional": true
+		}
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}

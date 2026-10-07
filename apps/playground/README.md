@@ -27,4 +27,6 @@ pnpm playground
 - `src/styles.css` runs Tailwind over the lotus and bloom sources and the stories, so class changes in either hot reload.
 - Links between screens point at the other stories (`?story=lotus--<name>`, `?story=bloom--<name>`).
 
+- `src/lozenge` holds the `@journ/lozenge` icon story. `pnpm --filter @journ/playground icons` rebuilds `public/icons/sprite.svg` and `src/lozenge.gen.ts` from `lozenge.config.json` and the SVG files in `icons`.
+
 bloom has the same components as lotus under a Midday-inspired look, so each story exists once per library.

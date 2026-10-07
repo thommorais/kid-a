@@ -9,6 +9,7 @@ Journ's frontend monorepo. Every package is published to npm under `@journ`. Go 
 | `packages/fitter-happier` | `@journ/fitter-happier` | Pure function utilities. No React, no DOM, zero dependencies.     | web, React Native |
 | `packages/lift`           | `@journ/lift`           | React hooks.                                                      | web, React Native |
 | `packages/nude`           | `@journ/nude`           | Unstyled, accessible UI primitives.                               | web               |
+| `packages/lozenge`        | `@journ/lozenge`        | SVG sprite icons: a CLI that builds the sprite, plus `Icon`.      | web               |
 | `packages/bloom`          | `@journ/bloom`          | Styled UI library A. Wraps nude with a Tailwind style layer.      | web               |
 | `packages/lotus`          | `@journ/lotus`          | Styled UI library B. Same approach, its own visual language.      | web               |
 | `apps/playground`         | private                 | Ladle app to compare bloom and lotus side by side. Not published. | web               |
@@ -22,13 +23,13 @@ fitter-happier  <-  lift  <-  nude  <-  bloom  <-  playground
                                     <-  lotus  <-
 ```
 
-nude also uses fitter-happier directly, and bloom and lotus use lift.
+nude also uses fitter-happier directly, and bloom and lotus use lift. lozenge depends on no other package here; the playground uses it.
 
 | Tag                | Project        | May depend on                |
 | ------------------ | -------------- | ---------------------------- |
 | `scope:utils`      | fitter-happier | nothing                      |
 | `scope:hooks`      | lift           | utils                        |
-| `scope:primitives` | nude           | hooks, utils                 |
+| `scope:primitives` | nude, lozenge  | hooks, utils                 |
 | `scope:ui`         | bloom, lotus   | primitives, hooks, utils     |
 | `scope:app`        | playground     | ui, primitives, hooks, utils |
 
