@@ -1,19 +1,23 @@
 import { PageHeader as Nude } from '@journ/nude/page-header'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'header'>) => (
+const Root: Styled<'header'> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn('flex items-center gap-3', className)} />
 )
 
-const Title = ({ className, ...props }: ComponentPropsWithRef<'h1'>) => (
+const Title: Styled<'h1'> = ({ className, ...props }) => (
 	<Nude.Title {...props} className={cn('flex-1 text-2xl/8 font-medium tracking-tight', className)} />
 )
 
-const Actions = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Actions: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Actions {...props} className={cn('ml-auto flex items-center gap-2', className)} />
 )
 
-const PageHeader = { Root, Title, Actions }
+const PageHeader: {
+	Root: typeof Root
+	Title: typeof Title
+	Actions: typeof Actions
+} = { Root, Title, Actions }
 
 export { PageHeader }

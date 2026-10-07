@@ -1,16 +1,16 @@
 import { NavBar as Nude } from '@journ/nude/nav-bar'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { interactive } from './lib/interactive'
 import { selectedWhenCurrent } from './lib/text-styles'
 import { foreground, raised } from './lib/theme'
 import { TouchTarget } from './touch-target'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'nav'>) => (
+const Root: Styled<'nav'> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn(raised, 'flex items-center justify-between p-1', className)} />
 )
 
-const Item = ({ className, children, ...props }: ComponentPropsWithRef<'a'>) => (
+const Item: Styled<'a'> = ({ className, children, ...props }) => (
 	<Nude.Item
 		{...props}
 		className={cn(
@@ -25,6 +25,9 @@ const Item = ({ className, children, ...props }: ComponentPropsWithRef<'a'>) => 
 	</Nude.Item>
 )
 
-const NavBar = { Root, Item }
+const NavBar: {
+	Root: typeof Root
+	Item: typeof Item
+} = { Root, Item }
 
 export { NavBar }

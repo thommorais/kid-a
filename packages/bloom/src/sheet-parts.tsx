@@ -1,11 +1,11 @@
 'use client'
 
 import * as Nude from '@journ/nude/sheet-parts'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { Actions, Body, Close, Description, Root, Title, Trigger } from './dialog-parts'
 import { ModalContent } from './lib/modal-content'
 import { surface } from './lib/theme'
-import { tv, type VariantProps } from './lib/tv'
+import { tv } from './lib/tv'
 
 type Side = Nude.SheetSide
 
@@ -29,10 +29,11 @@ const slideFrom: Record<Side, { translateX?: string[]; translateY?: string[] }> 
 	bottom: { translateY: ['100%', '0%'] },
 }
 
-type ContentProps = Omit<ComponentPropsWithRef<typeof Nude.Content>, 'classNames' | 'overlayRef' | 'side'> &
-	VariantProps<typeof sheetContent>
+type ContentProps = Omit<ComponentPropsWithRef<typeof Nude.Content>, 'classNames' | 'overlayRef' | 'side'> & {
+	side?: Side
+}
 
-const Content = ({ side = 'right', className, ...props }: ContentProps) => (
+const Content = ({ side = 'right', className, ...props }: ContentProps): JSX.Element => (
 	<ModalContent
 		content={Nude.Content}
 		enter={{ ...slideFrom[side ?? 'right'], duration: 300, ease: 'outExpo' }}

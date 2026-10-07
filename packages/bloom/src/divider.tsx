@@ -1,13 +1,13 @@
 import { Divider as NudeDivider } from '@journ/nude/divider'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
+import type { Styled } from '@journ/nude/styled'
 
-const Divider = ({
+const Divider: Styled<typeof NudeDivider> = ({
 	orientation = 'horizontal',
 	decorative = true,
 	className,
 	...props
-}: ComponentPropsWithRef<typeof NudeDivider>) => (
+}) => (
 	<NudeDivider
 		orientation={orientation}
 		decorative={decorative}

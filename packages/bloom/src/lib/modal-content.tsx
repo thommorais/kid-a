@@ -1,5 +1,5 @@
 import type { animate } from 'animejs'
-import type { ComponentPropsWithRef, ElementType } from 'react'
+import type { ComponentPropsWithRef, ElementType, JSX } from 'react'
 import { modalOverlay } from './overlay'
 import { useEnter, useOverlayEnter } from './use-enter'
 
@@ -11,7 +11,7 @@ const ModalContent = <C extends ElementType>({
 }: ComponentPropsWithRef<C> & {
 	content: C
 	enter: Parameters<typeof animate>[1]
-}) => {
+}): JSX.Element => {
 	const overlay = useOverlayEnter()
 	const panel = useEnter<HTMLDivElement>(enter)
 	const Panel = Content as ElementType

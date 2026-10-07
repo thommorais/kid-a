@@ -2,12 +2,12 @@
 
 import * as Nude from '@journ/nude/checkbox-parts'
 import { Check, Minus } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { TouchTarget } from './touch-target'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, children, ...props }) => (
 	<Nude.Root
 		{...props}
 		className={cn(
@@ -26,7 +26,7 @@ const Root = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nu
 )
 
 /** Shows a check, or a minus when the root is indeterminate. Pass children to use your own icon. */
-const Indicator = ({ className, children, ...props }: ComponentPropsWithRef<typeof Nude.Indicator>) => (
+const Indicator: Styled<typeof Nude.Indicator> = ({ className, children, ...props }) => (
 	<Nude.Indicator {...props} className={cn('grid place-items-center [&>svg]:size-3', className)}>
 		{children ?? (
 			<>

@@ -1,6 +1,6 @@
 import { Text as NudeText } from '@journ/nude/text'
-import type { ComponentPropsWithRef } from 'react'
-import { tv, type VariantProps } from './lib/tv'
+import type { ComponentPropsWithRef, JSX } from 'react'
+import { tv } from './lib/tv'
 
 const text = tv({
 	base: 'text-pretty',
@@ -11,9 +11,12 @@ const text = tv({
 	defaultVariants: { size: 'md', tone: 'default' },
 })
 
-type TextProps = ComponentPropsWithRef<'p'> & VariantProps<typeof text>
+type TextSize = 'sm' | 'md' | 'lg'
+type TextTone = 'default' | 'muted'
 
-const Text = ({ size, tone, className, ...props }: TextProps) => (
+type TextProps = ComponentPropsWithRef<'p'> & { size?: TextSize; tone?: TextTone }
+
+const Text = ({ size, tone, className, ...props }: TextProps): JSX.Element => (
 	<NudeText {...props} className={text({ size, tone, class: className })} />
 )
 

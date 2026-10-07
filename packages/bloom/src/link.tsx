@@ -1,10 +1,10 @@
 import { Link as NudeLink } from '@journ/nude/link'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 
 type LinkProps = ComponentPropsWithRef<'a'> & { asChild?: boolean }
 
-const Link = ({ asChild, className, ...props }: LinkProps) => {
+const Link = ({ asChild, className, ...props }: LinkProps): JSX.Element => {
 	return (
 		<NudeLink
 			asChild={asChild}

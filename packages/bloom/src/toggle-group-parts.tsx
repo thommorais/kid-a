@@ -1,16 +1,16 @@
 'use client'
 
 import * as Nude from '@journ/nude/toggle-group-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { controlSize, selectedWhenOn } from './lib/text-styles'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>) => (
+const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
 	<Nude.Root {...props} className={cn('inline-flex items-center bg-current/8 p-1', className)} />
 )
 
-const Item = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Item>) => (
+const Item: Styled<typeof Nude.Item> = ({ className, ...props }) => (
 	<Nude.Item
 		{...props}
 		className={cn(

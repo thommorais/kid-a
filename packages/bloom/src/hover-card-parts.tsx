@@ -1,15 +1,15 @@
 'use client'
 
 import * as Nude from '@journ/nude/hover-card-parts'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
 import { floatingCard } from './lib/overlay'
 import { usePopEnter } from './lib/use-enter'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = Nude.Root
-const Trigger = Nude.Trigger
+const Root: typeof Nude.Root = Nude.Root
+const Trigger: typeof Nude.Trigger = Nude.Trigger
 
-const Content = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Content>) => {
+const Content: Styled<typeof Nude.Content> = ({ className, ...props }) => {
 	const panel = usePopEnter(160)
 
 	return <Nude.Content ref={panel} sideOffset={8} {...props} className={cn(floatingCard, className)} />

@@ -1,21 +1,21 @@
 import { Breadcrumbs as Nude } from '@journ/nude/breadcrumbs'
 import { ChevronRight } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = ({ className, ...props }: ComponentPropsWithRef<'nav'>) => (
+const Root: Styled<'nav'> = ({ className, ...props }) => (
 	<Nude.Root aria-label='Breadcrumb' {...props} className={className} />
 )
 
-const List = ({ className, ...props }: ComponentPropsWithRef<'ol'>) => (
+const List: Styled<'ol'> = ({ className, ...props }) => (
 	<Nude.List {...props} className={cn('flex flex-wrap items-center gap-1.5 text-sm/6', className)} />
 )
 
-const Item = ({ className, ...props }: ComponentPropsWithRef<'li'>) => (
+const Item: Styled<'li'> = ({ className, ...props }) => (
 	<Nude.Item {...props} className={cn('inline-flex items-center gap-1.5', className)} />
 )
 
-const Link = ({ className, ...props }: ComponentPropsWithRef<'a'>) => (
+const Link: Styled<'a'> = ({ className, ...props }) => (
 	<Nude.Link
 		{...props}
 		className={cn(
@@ -25,16 +25,23 @@ const Link = ({ className, ...props }: ComponentPropsWithRef<'a'>) => (
 	/>
 )
 
-const Page = ({ className, ...props }: ComponentPropsWithRef<'span'>) => (
+const Page: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Page aria-current='page' {...props} className={cn('font-medium', className)} />
 )
 
-const Separator = ({ className, ...props }: ComponentPropsWithRef<'li'>) => (
+const Separator: Styled<'li'> = ({ className, ...props }) => (
 	<Nude.Separator role='presentation' aria-hidden {...props} className={cn('opacity-40 [&>svg]:size-4', className)}>
 		<ChevronRight />
 	</Nude.Separator>
 )
 
-const Breadcrumbs = { Root, List, Item, Link, Page, Separator }
+const Breadcrumbs: {
+	Root: typeof Root
+	List: typeof List
+	Item: typeof Item
+	Link: typeof Link
+	Page: typeof Page
+	Separator: typeof Separator
+} = { Root, List, Item, Link, Page, Separator }
 
 export { Breadcrumbs }

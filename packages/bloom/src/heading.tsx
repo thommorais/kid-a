@@ -1,6 +1,6 @@
 import { Heading as NudeHeading } from '@journ/nude/heading'
-import type { ComponentPropsWithRef } from 'react'
-import { tv, type VariantProps } from './lib/tv'
+import type { ComponentPropsWithRef, JSX } from 'react'
+import { tv } from './lib/tv'
 
 const heading = tv({
 	base: 'font-medium tracking-tight',
@@ -15,9 +15,11 @@ const heading = tv({
 	defaultVariants: { size: 'lg' },
 })
 
-type HeadingProps = ComponentPropsWithRef<'h1'> & VariantProps<typeof heading> & { level?: 1 | 2 | 3 | 4 | 5 | 6 }
+type HeadingSize = 'sm' | 'md' | 'lg' | 'xl'
 
-const Heading = ({ level = 1, size, className, ...props }: HeadingProps) => {
+type HeadingProps = ComponentPropsWithRef<'h1'> & { size?: HeadingSize; level?: 1 | 2 | 3 | 4 | 5 | 6 }
+
+const Heading = ({ level = 1, size, className, ...props }: HeadingProps): JSX.Element => {
 	return <NudeHeading level={level} {...props} className={heading({ size, class: className })} />
 }
 

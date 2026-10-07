@@ -2,18 +2,19 @@
 
 import * as Nude from '@journ/nude/select-parts'
 import { Check, ChevronDown } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { floatingItem, floatingLabel, floatingSeparator, floatingSurface } from './lib/overlay'
 import { control } from './lib/theme'
 import { usePopEnter } from './lib/use-enter'
+import type { Styled } from '@journ/nude/styled'
 
-const Root = Nude.Root
-const Group = Nude.Group
-const Value = Nude.Value
+const Root: typeof Nude.Root = Nude.Root
+const Group: typeof Nude.Group = Nude.Group
+const Value: typeof Nude.Value = Nude.Value
 
-const Trigger = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Trigger>, 'icon'>) => (
+const Trigger = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Trigger>, 'icon'>): JSX.Element => (
 	<Nude.Trigger
 		{...props}
 		icon={<ChevronDown aria-hidden className='size-4' />}
@@ -27,7 +28,10 @@ const Trigger = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude
 	/>
 )
 
-const Content = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Content>, 'classNames'>) => {
+const Content = ({
+	className,
+	...props
+}: Omit<ComponentPropsWithRef<typeof Nude.Content>, 'classNames'>): JSX.Element => {
 	const panel = usePopEnter()
 
 	return (
@@ -41,15 +45,15 @@ const Content = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude
 	)
 }
 
-const Item = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Item>, 'indicator'>) => (
+const Item = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Item>, 'indicator'>): JSX.Element => (
 	<Nude.Item {...props} indicator={<Check />} className={cn(floatingItem, 'justify-between', className)} />
 )
 
-const Label = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Label>) => (
+const Label: Styled<typeof Nude.Label> = ({ className, ...props }) => (
 	<Nude.Label {...props} className={cn(floatingLabel, className)} />
 )
 
-const Separator = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Separator>) => (
+const Separator: Styled<typeof Nude.Separator> = ({ className, ...props }) => (
 	<Nude.Separator {...props} className={cn(floatingSeparator, className)} />
 )
 

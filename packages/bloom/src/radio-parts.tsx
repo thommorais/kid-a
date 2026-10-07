@@ -1,16 +1,20 @@
 'use client'
 
 import * as Nude from '@journ/nude/radio-parts'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
 import { pressReset } from './lib/interactive'
 import { TouchTarget } from './touch-target'
+import type { Styled } from '@journ/nude/styled'
 
-const Group = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Group>) => (
+const Group: Styled<typeof Nude.Group> = ({ className, ...props }) => (
 	<Nude.Group {...props} className={cn('flex flex-col gap-3', className)} />
 )
 
-const Item = ({ className, ...props }: Omit<ComponentPropsWithRef<typeof Nude.Item>, 'classNames' | 'children'>) => (
+const Item = ({
+	className,
+	...props
+}: Omit<ComponentPropsWithRef<typeof Nude.Item>, 'classNames' | 'children'>): JSX.Element => (
 	<Nude.Item
 		{...props}
 		classNames={{ indicator: 'bg-current block size-2 rounded-full' }}

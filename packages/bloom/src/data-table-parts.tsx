@@ -3,7 +3,7 @@
 import type { RowData } from '@journ/nude/data-table-parts'
 import * as Nude from '@journ/nude/data-table-parts'
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Columns3 } from 'lucide-react'
-import type { ComponentPropsWithRef } from 'react'
+import type { JSX } from 'react'
 import { BulkBar } from './bulk-bar'
 import { Button, type ButtonProps } from './button'
 import { Indicator as CheckboxIndicator, Root as CheckboxRoot } from './checkbox-parts'
@@ -12,10 +12,16 @@ import { Pagination } from './pagination'
 import { Content as PopoverContent, Root as PopoverRoot, Trigger as PopoverTrigger } from './popover-parts'
 import { Table } from './table'
 
-const { dataTableColumns, selectColumn, useDataTable, ColumnPicker, View, Pager, SelectionBar } = Nude
+const dataTableColumns: typeof Nude.dataTableColumns = Nude.dataTableColumns
+const selectColumn: typeof Nude.selectColumn = Nude.selectColumn
+const useDataTable: typeof Nude.useDataTable = Nude.useDataTable
+const ColumnPicker: typeof Nude.ColumnPicker = Nude.ColumnPicker
+const View: typeof Nude.View = Nude.View
+const Pager: typeof Nude.Pager = Nude.Pager
+const SelectionBar: typeof Nude.SelectionBar = Nude.SelectionBar
 
-const OutlineButton = (props: ButtonProps) => <Button tone='outline' {...props} />
-const GhostButton = (props: ButtonProps) => <Button tone='ghost' {...props} />
+const OutlineButton = (props: ButtonProps): JSX.Element => <Button tone='outline' {...props} />
+const GhostButton = (props: ButtonProps): JSX.Element => <Button tone='ghost' {...props} />
 
 const components: Nude.DataTableComponents = {
 	Table,
@@ -48,14 +54,15 @@ const icons: Nude.DataTableIcons = {
 
 type RootProps<TData extends RowData> = Omit<Nude.RootProps<TData>, 'components' | 'classNames' | 'icons'>
 
-const Root = <TData extends RowData>(props: RootProps<TData>) => (
+const Root = <TData extends RowData>(props: RootProps<TData>): JSX.Element => (
 	<Nude.Root {...props} components={components} classNames={classNames} icons={icons} />
 )
 
-const Toolbar = ({ className, ...props }: ComponentPropsWithRef<'div'>) => (
+const Toolbar: Styled<'div'> = ({ className, ...props }) => (
 	<Nude.Toolbar {...props} className={cn('flex flex-wrap items-center gap-2', className)} />
 )
 
 export type { DataTableColumn, TableViewProps } from '@journ/nude/data-table-parts'
+import type { Styled } from '@journ/nude/styled'
 export { ColumnPicker, dataTableColumns, Pager, Root, selectColumn, SelectionBar, Toolbar, useDataTable, View }
 export type { RootProps }
