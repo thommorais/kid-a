@@ -42,7 +42,6 @@ jobs:
     if: needs.plan.outputs.projects != '[]'
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
       matrix:
         project: ${{ fromJSON(needs.plan.outputs.projects) }}
     name: ${{ matrix.project }}
@@ -109,3 +108,12 @@ jobs:
           pnpm exec oxlint tools
           pnpm exec tsc -p tools/tsconfig.json
           node --test tools/*.test.ts
+
+  ci:
+    needs: [plan, project, workspace]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every job passed or was skipped
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
