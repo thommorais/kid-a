@@ -1,8 +1,6 @@
 name: Release
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       projects:
@@ -52,14 +50,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Publish versions not yet on npm
-        if: github.event_name == 'push'
-        run: pnpm nx run-many -t build --projects='packages/*' && pnpm nx release publish --yes
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - if: github.event_name == 'workflow_dispatch'
-        run: pnpm nx release ${VERSION:+"$VERSION"} ${PROJECTS:+--projects="$PROJECTS"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run}
+      - run: pnpm nx release ${VERSION:+"$VERSION"} ${PROJECTS:+--projects="$PROJECTS"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run}
         env:
           # The commit-msg hook needs cog, which the runner does not have.
           LEFTHOOK: 0
