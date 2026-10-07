@@ -10,16 +10,16 @@ pnpm add @journ/lozenge react
 
 Then add, as dev dependencies, the packages of the libraries you use. The CLI names the missing one when a listed library is not installed.
 
-| Config key     | Package                                                | Name prefix |
-| -------------- | ------------------------------------------------------ | ----------- |
-| `lucide`       | `lucide-static`                                        | `lucide:`   |
-| `phosphor`     | `@phosphor-icons/core`                                 | `ph:`       |
-| `material`     | `@material-design-icons/svg`                           | `material:` |
-| `radix`        | `@radix-ui/react-icons`, plus `react-dom` to render it | `radix:`    |
-| `heroicons`    | `heroicons`                                            | `hero:`     |
-| `tabler`       | `@tabler/icons`                                        | `tabler:`   |
-| `simple-icons` | `simple-icons`                                         | `si:`       |
-| `local`        | none, a directory of your own SVG files                | `local:`    |
+| Config key     | Package                                 | Name prefix |
+| -------------- | --------------------------------------- | ----------- |
+| `lucide`       | `lucide-static`                         | `lucide:`   |
+| `phosphor`     | `@phosphor-icons/core`                  | `ph:`       |
+| `material`     | `@material-design-icons/svg`            | `material:` |
+| `radix`        | `@iconify-json/radix-icons`             | `radix:`    |
+| `heroicons`    | `heroicons`                             | `hero:`     |
+| `tabler`       | `@tabler/icons`                         | `tabler:`   |
+| `simple-icons` | `simple-icons`                          | `si:`       |
+| `local`        | none, a directory of your own SVG files | `local:`    |
 
 ## Configure
 

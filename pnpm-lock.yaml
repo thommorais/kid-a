@@ -12,6 +12,9 @@ catalogs:
     '@fontsource/hedvig-letters-sans':
       specifier: ^5.3.0
       version: 5.3.0
+    '@iconify-json/radix-icons':
+      specifier: ^1.2.6
+      version: 1.2.6
     '@ladle/react':
       specifier: ^5.1.1
       version: 5.1.1
@@ -54,9 +57,6 @@ catalogs:
     '@radix-ui/react-hover-card':
       specifier: ^1.1.23
       version: 1.1.23
-    '@radix-ui/react-icons':
-      specifier: ^1.3.2
-      version: 1.3.2
     '@radix-ui/react-label':
       specifier: ^2.1.15
       version: 2.1.15
@@ -313,6 +313,9 @@ importers:
         specifier: 'catalog:'
         version: 19.3.0(react@19.3.0)
     devDependencies:
+      '@iconify-json/radix-icons':
+        specifier: 'catalog:'
+        version: 1.2.6
       '@ladle/react':
         specifier: 'catalog:'
         version: 5.1.1(@types/node@24.19.0)(@types/react@19.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)(typescript@7.0.2)(yaml@2.9.0)
@@ -322,9 +325,6 @@ importers:
       '@phosphor-icons/core':
         specifier: 'catalog:'
         version: 2.1.1
-      '@radix-ui/react-icons':
-        specifier: 'catalog:'
-        version: 1.3.2(react@19.3.0)
       '@tabler/icons':
         specifier: 'catalog:'
         version: 3.49.0
@@ -434,22 +434,19 @@ importers:
       react:
         specifier: catalog:peer
         version: 19.3.0
-      react-dom:
-        specifier: catalog:peer
-        version: 19.3.0(react@19.3.0)
       react-inlinesvg:
         specifier: 'catalog:'
         version: 4.5.0(react@19.3.0)
     devDependencies:
+      '@iconify-json/radix-icons':
+        specifier: 'catalog:'
+        version: 1.2.6
       '@material-design-icons/svg':
         specifier: 'catalog:'
         version: 0.14.15
       '@phosphor-icons/core':
         specifier: 'catalog:'
         version: 2.1.1
-      '@radix-ui/react-icons':
-        specifier: 'catalog:'
-        version: 1.3.2(react@19.3.0)
       '@tabler/icons':
         specifier: 'catalog:'
         version: 3.49.0
@@ -1382,6 +1379,12 @@ packages:
   '@fontsource/hedvig-letters-sans@5.3.0':
     resolution: {integrity: sha512-ebRnKcG9sGUOelyLqMwmzKwn8Uhlu4gM5KPKe09VDcR1AVTH5CCX3wED0NvQiv9Ka22/46xgikC4Q1+KjWMlOQ==}
 
+  '@iconify-json/radix-icons@1.2.6':
+    resolution: {integrity: sha512-izgVBJwk37dSvsma1QsRMfCWQ4FIImbBmJId1WUURzRZA5fFyKlCcG/nZC8se0KhOBWszo2mYgLmhKJv/DFPoA==}
+
+  '@iconify/types@2.0.0':
+    resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
+
   '@inquirer/ansi@2.0.8':
     resolution: {integrity: sha512-WpQM+Ti6Z40EFwwt+uL2p4UabT+W179zHp6HhLVOzfbwnVn05IPO/eXIZXGNqcT1jbQ15SujNLzQ39k4QPPxBQ==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
@@ -2125,11 +2128,6 @@ packages:
         optional: true
       '@types/react-dom':
         optional: true
-
-  '@radix-ui/react-icons@1.3.2':
-    resolution: {integrity: sha512-fyQIhGDhzfc9pK2kH6Pl9c4BDJGfMkPqkyIgYDthyNYoNg3wVhoJMMh19WS4Up/1KMPFVpNsT2q3WmXn2N1m6g==}
-    peerDependencies:
-      react: ^16.x || ^17.x || ^18.x || ^19.0.0 || ^19.0.0-rc
 
   '@radix-ui/react-id@1.1.4':
     resolution: {integrity: sha512-TMQp2llA+RYn7JcjnrMnz7wN4pcVttPZnRZo52PLQsoLVKzNlVwUeHmfePgTgRluXFvlD3GD5g5MOVVTJCO0qA==}
@@ -6899,6 +6897,12 @@ snapshots:
 
   '@fontsource/hedvig-letters-sans@5.3.0': {}
 
+  '@iconify-json/radix-icons@1.2.6':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify/types@2.0.0': {}
+
   '@inquirer/ansi@2.0.8': {}
 
   '@inquirer/confirm@6.3.2(@types/node@24.19.0)':
@@ -7578,10 +7582,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.0
       '@types/react-dom': 19.3.0(@types/react@19.3.0)
-
-  '@radix-ui/react-icons@1.3.2(react@19.3.0)':
-    dependencies:
-      react: 19.3.0
 
   '@radix-ui/react-id@1.1.4(@types/react@19.3.0)(react@19.3.0)':
     dependencies:

@@ -1,18 +1,18 @@
+import { collectionIcon, parseCollection } from '../domain/collection.ts'
 import type { Project } from '../domain/config.ts'
 import { iconId, type Icon } from '../domain/icon.ts'
-import type { Library } from '../domain/library.ts'
+import { parseJson } from '../domain/json.ts'
+import type { CollectionLibrary, FileLibrary, Library } from '../domain/library.ts'
 import { localFiles } from '../domain/local.ts'
 import { all, fail, ok, type Result } from '../domain/result.ts'
 import { buildSprite } from '../domain/sprite.ts'
 import { buildTypesFile } from '../domain/types-file.ts'
-import type { OpenComponents } from '../ports/component-renderer.ts'
 import type { FileSystem } from '../ports/file-system.ts'
 import type { LocatePackage } from '../ports/package-locator.ts'
 
 type Ports = {
 	fileSystem: FileSystem
 	locatePackage: LocatePackage
-	openComponents: OpenComponents
 	libraries: Library[]
 }
 
@@ -37,26 +37,43 @@ const readFirst = async (fileSystem: FileSystem, paths: string[]): Promise<strin
 	return (await fileSystem.readText(path)) ?? readFirst(fileSystem, rest)
 }
 
-const openLibrary = (ports: Ports, library: Library, project: Project): Result<ReadIcon> => {
+const openFiles = (fileSystem: FileSystem, library: FileLibrary, packageDirectory: string): ReadIcon => {
+	return async name => {
+		const paths = library.candidates(name).map(candidate => fileSystem.resolve(packageDirectory, candidate))
+		const svg = await readFirst(fileSystem, paths)
+		return svg === undefined ? undefined : library.prepare(svg)
+	}
+}
+
+const openCollection = async (
+	fileSystem: FileSystem,
+	library: CollectionLibrary,
+	packageDirectory: string,
+): Promise<Result<ReadIcon>> => {
+	const path = fileSystem.resolve(packageDirectory, library.file)
+	const content = await fileSystem.readText(path)
+	if (content === undefined) return fail(`${path}: collection file not found`)
+
+	const raw = parseJson(content)
+	if (!raw.ok) return fail(`${path}: ${raw.error}`)
+	const collection = parseCollection(raw.value)
+	if (!collection.ok) return fail(`${path}: ${collection.error}`)
+
+	return ok(async name => collectionIcon(collection.value, name))
+}
+
+const openLibrary = async (ports: Ports, library: Library, project: Project): Promise<Result<ReadIcon>> => {
 	const packageDirectory = ports.locatePackage(library.packageName, project.root)
 	if (packageDirectory === undefined) {
 		return fail(`"${library.key}" icons need ${library.packageName} installed, add it as a dev dependency`)
 	}
-
-	if (library.kind === 'components') {
-		const render = ports.openComponents(packageDirectory, project.root)
-		return render.ok ? ok(async name => render.value(library.componentName(name))) : render
-	}
-
-	return ok(async name => {
-		const paths = library.candidates(name).map(candidate => ports.fileSystem.resolve(packageDirectory, candidate))
-		const svg = await readFirst(ports.fileSystem, paths)
-		return svg === undefined ? undefined : library.prepare(svg)
-	})
+	return library.kind === 'collection'
+		? openCollection(ports.fileSystem, library, packageDirectory)
+		: ok(openFiles(ports.fileSystem, library, packageDirectory))
 }
 
 const readLibrary = async (ports: Ports, library: Library, project: Project): Promise<Result<Found>> => {
-	const readIcon = openLibrary(ports, library, project)
+	const readIcon = await openLibrary(ports, library, project)
 	if (!readIcon.ok) return readIcon
 
 	const names = project.icons[library.key]

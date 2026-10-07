@@ -23,10 +23,10 @@
 		"react-dom": "catalog:"
 	},
 	"devDependencies": {
+		"@iconify-json/radix-icons": "catalog:",
 		"@ladle/react": "catalog:",
 		"@material-design-icons/svg": "catalog:",
 		"@phosphor-icons/core": "catalog:",
-		"@radix-ui/react-icons": "catalog:",
 		"@tabler/icons": "catalog:",
 		"@tailwindcss/vite": "catalog:",
 		"heroicons": "catalog:",

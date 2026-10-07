@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Project } from '../domain/config.ts'
-import type { ComponentLibrary, FileLibrary } from '../domain/library.ts'
+import type { CollectionLibrary, FileLibrary } from '../domain/library.ts'
 import { fail, ok } from '../domain/result.ts'
-import type { OpenComponents } from '../ports/component-renderer.ts'
 import { memoryFileSystem } from '../testing/memory-file-system.ts'
 import { generate, type Ports } from './generate.ts'
 
@@ -28,13 +27,13 @@ const phosphor: FileLibrary = {
 	prepare: icon => icon.replace('<svg ', '<svg data-prepared '),
 }
 
-const radix: ComponentLibrary = {
-	kind: 'components',
+const radix: CollectionLibrary = {
+	kind: 'collection',
 	key: 'radix',
 	prefix: 'radix',
 	packageName: 'radix-package',
 	credit: 'radix credit',
-	componentName: name => `${name}Icon`,
+	file: 'icons.json',
 }
 
 const installed = {
@@ -42,6 +41,11 @@ const installed = {
 	'/modules/lucide-package/icons/trash.svg': svg,
 	'/modules/phosphor-package/regular/trash.svg': svg,
 	'/modules/phosphor-package/bold/trash-bold.svg': svg,
+	'/modules/radix-package/icons.json': JSON.stringify({
+		width: 15,
+		height: 15,
+		icons: { trash: { body: '<path d="M1 1"/>' } },
+	}),
 }
 
 const project = (icons: Partial<Project['icons']>, local?: string): Project => ({
@@ -52,14 +56,11 @@ const project = (icons: Partial<Project['icons']>, local?: string): Project => (
 	types: '/app/src/icons.gen.ts',
 })
 
-const openComponents: OpenComponents = () => ok(exportName => (exportName === 'trashIcon' ? svg : undefined))
-
 const setup = (files: Record<string, string> = {}, overrides: Partial<Ports> = {}) => {
 	const memory = memoryFileSystem({ ...installed, ...files })
 	const ports: Ports = {
 		fileSystem: memory.fileSystem,
 		locatePackage: packageName => `/modules/${packageName}`,
-		openComponents,
 		libraries: [lucide, phosphor, radix],
 		...overrides,
 	}
@@ -92,18 +93,25 @@ describe('generate', () => {
 		expect(sprite()).toContain('data-prepared')
 	})
 
-	it('renders the icons of a component library', async () => {
+	it('reads the icons of a collection library out of its file', async () => {
 		const { run, sprite } = setup()
 
 		await run(project({ radix: ['trash'] }))
 
 		expect(sprite()).toContain('id="radix:trash"')
+		expect(sprite()).toContain('viewBox="0 0 15 15"')
+		expect(sprite()).toContain('<path d="M1 1"')
 	})
 
-	it('fails when the components of a library cannot be opened', async () => {
-		const { run } = setup({}, { openComponents: () => fail('react-dom is missing') })
+	it.each([
+		['is not valid JSON', '{'],
+		['is not a collection', '{"width":15}'],
+	])('fails when the collection file %s, naming the file', async (_label, content) => {
+		const { run } = setup({ '/modules/radix-package/icons.json': content })
 
-		expect(await run(project({ radix: ['trash'] }))).toEqual(fail('react-dom is missing'))
+		const result = await run(project({ radix: ['trash'] }))
+
+		expect(!result.ok && result.error).toContain('/modules/radix-package/icons.json')
 	})
 
 	it('credits only the libraries in use', async () => {

@@ -15,12 +15,12 @@ type FileLibrary = LibraryIdentity & {
 	prepare: (svg: string) => string
 }
 
-type ComponentLibrary = LibraryIdentity & {
-	kind: 'components'
-	componentName: (name: string) => string
+type CollectionLibrary = LibraryIdentity & {
+	kind: 'collection'
+	file: string
 }
 
-type Library = FileLibrary | ComponentLibrary
+type Library = FileLibrary | CollectionLibrary
 
 type VariantPaths = Record<string, (base: string) => string>
 
@@ -42,4 +42,4 @@ const paintWithTextColor = (svg: string): string => svg.replace('<svg ', '<svg f
 const snakeCase = (name: string): string => name.replaceAll('-', '_')
 
 export { asIs, LIBRARY_KEYS, paintWithTextColor, snakeCase, variantCandidates }
-export type { ComponentLibrary, FileLibrary, Library, LibraryKey, VariantPaths }
+export type { CollectionLibrary, FileLibrary, Library, LibraryKey, VariantPaths }

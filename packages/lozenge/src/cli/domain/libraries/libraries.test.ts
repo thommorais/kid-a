@@ -91,11 +91,7 @@ describe('simple-icons', () => {
 })
 
 describe('radix', () => {
-	it.each([
-		['trash', 'TrashIcon'],
-		['hamburger-menu', 'HamburgerMenuIcon'],
-		['cross-1', 'Cross1Icon'],
-	])('names the component of %s', (name, component) => {
-		expect(radix.componentName(name)).toBe(component)
+	it('reads the Iconify collection of Radix icons', () => {
+		expect(radix).toMatchObject({ kind: 'collection', packageName: '@iconify-json/radix-icons', file: 'icons.json' })
 	})
 })

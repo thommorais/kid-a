@@ -39,33 +39,32 @@
 		"react-inlinesvg": "catalog:"
 	},
 	"devDependencies": {
+		"@iconify-json/radix-icons": "catalog:",
 		"@material-design-icons/svg": "catalog:",
 		"@phosphor-icons/core": "catalog:",
-		"@radix-ui/react-icons": "catalog:",
 		"@tabler/icons": "catalog:",
 		"heroicons": "catalog:",
 		"lucide-static": "catalog:",
 		"simple-icons": "catalog:"
 	},
 	"peerDependencies": {
+		"@iconify-json/radix-icons": "catalog:peer",
 		"@material-design-icons/svg": "catalog:peer",
 		"@phosphor-icons/core": "catalog:peer",
-		"@radix-ui/react-icons": "catalog:peer",
 		"@tabler/icons": "catalog:peer",
 		"heroicons": "catalog:peer",
 		"lucide-static": "catalog:peer",
 		"react": "catalog:peer",
-		"react-dom": "catalog:peer",
 		"simple-icons": "catalog:peer"
 	},
 	"peerDependenciesMeta": {
+		"@iconify-json/radix-icons": {
+			"optional": true
+		},
 		"@material-design-icons/svg": {
 			"optional": true
 		},
 		"@phosphor-icons/core": {
-			"optional": true
-		},
-		"@radix-ui/react-icons": {
 			"optional": true
 		},
 		"@tabler/icons": {
@@ -75,9 +74,6 @@
 			"optional": true
 		},
 		"lucide-static": {
-			"optional": true
-		},
-		"react-dom": {
 			"optional": true
 		},
 		"simple-icons": {

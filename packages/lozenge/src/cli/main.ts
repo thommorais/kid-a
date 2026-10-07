@@ -3,7 +3,6 @@ import { relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { nodeFileSystem } from './adapters/node-file-system.ts'
 import { locateNodePackage } from './adapters/node-package-locator.ts'
-import { openReactComponents } from './adapters/react-component-renderer.ts'
 import { generate, type GenerateResult } from './application/generate.ts'
 import { loadConfig } from './application/load-config.ts'
 import type { Project } from './domain/config.ts'
@@ -24,7 +23,6 @@ const loadProject = loadConfig(nodeFileSystem)
 const generateIcons = generate({
 	fileSystem: nodeFileSystem,
 	locatePackage: locateNodePackage,
-	openComponents: openReactComponents,
 	libraries,
 })
 
