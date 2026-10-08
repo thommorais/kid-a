@@ -86,7 +86,7 @@ Every pressable thing shares `src/lib/interactive.ts`, ported from Catalyst:
 - Disabled and `aria-disabled` dim to 50% and ignore pointer events.
 - `TouchTarget` expands the hit area to at least 44x44px on touch devices only.
 
-Use `Button`, `IconButton` or `NavBar.Item` for anything pressable. Do not hand-roll pressable elements.
+Use `Button`, `IconButton`, `NavBar.Item`, `ListRow.Button` or `ListRow.Link` for anything pressable. Do not hand-roll pressable elements.
 
 ### Shared building blocks
 
@@ -164,7 +164,7 @@ Follow the composable pattern (`folio kb get react-composition-patterns`).
 | `radius`  | An arbitrary radius. Use `rounded-journ`, `rounded-full` or the scale; `rounded-[inherit]` is allowed                                                                |
 | `import`  | A direct import of a library that belongs to nude                                                                                                                    |
 
-The check cannot judge intent, so these stay review rules: `gap-4` between blocks and `gap-3` inside cards, `journ-ink` text on colored fills, `tabular-nums` on numbers, the 200ms motion budget, and using `Button`, `IconButton` or `NavBar.Item` for anything pressable.
+The check cannot judge intent, so these stay review rules: `gap-4` between blocks and `gap-3` inside cards, `journ-ink` text on colored fills, `tabular-nums` on numbers, the 200ms motion budget, and using `Button`, `IconButton`, `NavBar.Item`, `ListRow.Button` or `ListRow.Link` for anything pressable.
 
 ## Theming
 
@@ -229,6 +229,7 @@ Import from `@journ/lotus` or per file (`@journ/lotus/card`). The library named 
 | `IconButton`                    | single element, `tone`, `size`                                                                                                                                                        |
 | `Input`                         | single element, native `<input>`                                                                                                                                                      |
 | `Link`                          | single element, `asChild` styles a router link                                                                                                                                        |
+| `ListRow`                       | `Root` (static), `Button` or `Link` (pressable), each with `tone`; `Leading`, `Content`, `Title`, `Subtitle`, `Trailing`                                                              |
 | `Markdown` (react-markdown)     | single element, `components` overrides                                                                                                                                                |
 | `MonthStepper`                  | `Root` (`value`, `locale`), `Previous`, `Label`, `Next`                                                                                                                               |
 | `Message`                       | `Root` (`from`), `Bubble`, `Highlight`                                                                                                                                                |
