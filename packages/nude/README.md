@@ -45,7 +45,7 @@ Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, .
 
 - A composite that renders other components takes `components` and defaults to the nude ones. `DataTable.Root` takes `components`, `classNames` and `icons` once for all of its parts; `MultipleSelector.Tags` and `TagInput.Tags` take `components={{ Tag }}`.
 - Nude renders no icons. Parts that usually hold one (`Select.Trigger`, `Select.Item`, step buttons, indicators) take it as `icon`, `indicator` or `children`.
-- The only inline styles are the ones a behavior needs: clipping in `AnimatedSize`, the transform in `Progress.Indicator`, `order` and `z-index` in `Stack.Item`, and visually hidden labels.
+- The only inline styles are the ones a behavior needs: clipping in `AnimatedSize`, the transform in `Progress.Indicator`, the bar height (`block-size`) in `BarChart.Bar` and `Waveform.Bar`, `order` and `z-index` in `Stack.Item`, and visually hidden labels.
 
 ## Composition rules
 
