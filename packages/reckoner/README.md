@@ -20,20 +20,21 @@ function Background() {
 
 The canvas is unstyled and takes its size from CSS, so give it a width and a height. It is `aria-hidden`, it takes every `canvas` prop, and it draws one still frame when the user prefers reduced motion.
 
-| Entry                                   | Exports                                             |
-| --------------------------------------- | --------------------------------------------------- |
-| `@journ/reckoner/chaotic-circles`       | `ChaoticCircles`, `ChaoticCirclesProps`             |
-| `@journ/reckoner/chaotic-circles-wgsl`  | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps`     |
-| `@journ/reckoner/triangles`             | `Triangles`, `TrianglesProps`                       |
-| `@journ/reckoner/strands`               | `Strands`, `StrandsProps`                           |
-| `@journ/reckoner/sticks`                | `Sticks`, `SticksProps`                             |
-| `@journ/reckoner/hidden-squares`        | `HiddenSquares`, `HiddenSquaresProps`               |
-| `@journ/reckoner/molnar-interruptions`  | `MolnarInterruptions`, `MolnarInterruptionsProps`   |
-| `@journ/reckoner/molnar-quadrilaterals` | `MolnarQuadrilaterals`, `MolnarQuadrilateralsProps` |
-| `@journ/reckoner/noise-circle`          | `NoiseCircle`, `NoiseCircleProps`                   |
-| `@journ/reckoner/topographic`           | `Topographic`, `TopographicProps`                   |
-| `@journ/reckoner/painted-strata`        | `PaintedStrata`, `PaintedStrataProps`               |
-| `@journ/reckoner/hologram-glitch`       | `HologramGlitch`, `HologramGlitchProps`             |
+| Entry                                    | Exports                                             |
+| ---------------------------------------- | --------------------------------------------------- |
+| `@journ/reckoner/chaotic-circles`        | `ChaoticCircles`, `ChaoticCirclesProps`             |
+| `@journ/reckoner/chaotic-circles-wgsl`   | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps`     |
+| `@journ/reckoner/triangles`              | `Triangles`, `TrianglesProps`                       |
+| `@journ/reckoner/strands`                | `Strands`, `StrandsProps`                           |
+| `@journ/reckoner/sticks`                 | `Sticks`, `SticksProps`                             |
+| `@journ/reckoner/hidden-squares`         | `HiddenSquares`, `HiddenSquaresProps`               |
+| `@journ/reckoner/molnar-interruptions`   | `MolnarInterruptions`, `MolnarInterruptionsProps`   |
+| `@journ/reckoner/molnar-quadrilaterals`  | `MolnarQuadrilaterals`, `MolnarQuadrilateralsProps` |
+| `@journ/reckoner/molnar-hommage-a-durer` | `MolnarHommageADurer`, `MolnarHommageADurerProps`   |
+| `@journ/reckoner/noise-circle`           | `NoiseCircle`, `NoiseCircleProps`                   |
+| `@journ/reckoner/topographic`            | `Topographic`, `TopographicProps`                   |
+| `@journ/reckoner/painted-strata`         | `PaintedStrata`, `PaintedStrataProps`               |
+| `@journ/reckoner/hologram-glitch`        | `HologramGlitch`, `HologramGlitchProps`             |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -48,6 +49,8 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `MolnarInterruptions` props: `columns` (48), `rows` (48), `interruptions` (0.22, from 0 to 1, the share of segments left out), `tilt` (0.08, from 0 to 1, how far each segment strays from horizontal), `seed` and `appearance`. Rows of horizontal line segments with random gaps and a slight tilt per segment, after Vera Molnár's _Interruptions_. This is my reading of the piece, not a reproduction of its exact rules.
 
 `MolnarQuadrilaterals` props: `columns` (5), `rows` (5), `levels` (4, how many nested quadrilaterals per cell), `disorder` (0.12, how far each corner strays from its square, as a share of the cell), `seed` and `appearance`. Nested quadrilaterals shrinking toward the center of each cell with every corner displaced at random, after Vera Molnár's _Structures de quadrilatères_. This is my reading of the piece, not a reproduction of its exact rules.
+
+`MolnarHommageADurer` props: `columns` (14), `rows` (16), `points` (12, vertices of each cell's polyline), `spread` (0.8, how far the points stray from the cell center, as a share of the cell), `seed` and `appearance`. A grid in which every cell holds one scribbled polyline through random points, after Vera Molnár's _Hommage à Dürer_. Modelled on one reference image of the piece, drawn in ink instead of red.
 
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
 
