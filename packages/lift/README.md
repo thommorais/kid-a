@@ -44,7 +44,6 @@ function Search({ query }: { query: string }) {
 | `@journ/lift/use-disclosure`         | `useDisclosure(initial, options)`                     | Open, close and toggle state with `onOpen` and `onClose` |
 | `@journ/lift/use-draft`              | `useDraft`                                            | Text typed freely that becomes a value on commit         |
 | `@journ/lift/use-logger`             | `useLogger(name, props)`                              | Logs mount, update and unmount                           |
-| `@journ/lift/use-long-press`         | `useLongPress(onLongPress, disabled)`                 | Pointer handlers that fire after a 500 ms hold           |
 | `@journ/lift/use-map`                | `useMap(entries)`                                     | A `Map` that re-renders on change                        |
 | `@journ/lift/use-pagination`         | `usePagination(options)`, `DOTS`                      | Page ranges with siblings and boundaries                 |
 | `@journ/lift/use-uncontrolled`       | `useUncontrolled(options)`                            | Controlled or uncontrolled value with a change handler   |

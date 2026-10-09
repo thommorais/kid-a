@@ -9,6 +9,7 @@ export default defineConfig({
 		'use-idle-queue': 'src/use-idle-queue.ts',
 		'use-intersection-observer': 'src/use-intersection-observer.ts',
 		'use-isomorphic-effect': 'src/use-isomorphic-effect.ts',
+		'use-long-press': 'src/use-long-press.ts',
 		'use-keybindings': 'src/use-keybindings.ts',
 		'use-local-storage': 'src/use-local-storage.ts',
 		'use-measure': 'src/use-measure.ts',

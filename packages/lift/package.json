@@ -74,11 +74,6 @@
 			"types": "./dist/use-logger.d.ts",
 			"default": "./dist/use-logger.js"
 		},
-		"./use-long-press": {
-			"@journ/source": "./src/use-long-press.ts",
-			"types": "./dist/use-long-press.d.ts",
-			"default": "./dist/use-long-press.js"
-		},
 		"./use-map": {
 			"@journ/source": "./src/use-map.ts",
 			"types": "./dist/use-map.d.ts",

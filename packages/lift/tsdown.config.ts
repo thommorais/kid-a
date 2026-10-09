@@ -14,7 +14,6 @@ export default defineConfig({
 		'use-disclosure': 'src/use-disclosure.ts',
 		'use-draft': 'src/use-draft.ts',
 		'use-logger': 'src/use-logger.ts',
-		'use-long-press': 'src/use-long-press.ts',
 		'use-map': 'src/use-map.ts',
 		'use-pagination': 'src/use-pagination.ts',
 		'use-uncontrolled': 'src/use-uncontrolled.ts',
