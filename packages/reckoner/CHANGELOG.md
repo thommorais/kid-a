@@ -1,3 +1,9 @@
+## 0.1.2 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.2.1
+
 ## 0.1.1 (2026-10-09)
 
 ### 🚀 Features

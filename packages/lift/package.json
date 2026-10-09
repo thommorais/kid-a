@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lift",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "React hooks for state and timing, built on fitter-happier. No DOM access, so they run in browsers, React Native and Wails webviews. Hooks that need window, document or navigator are in @journ/lift-dom.",
 	"license": "MIT",
 	"repository": {
