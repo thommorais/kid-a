@@ -26,6 +26,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/triangles`       | `Triangles`, `TrianglesProps`           |
 | `@journ/reckoner/strands`         | `Strands`, `StrandsProps`               |
 | `@journ/reckoner/sticks`          | `Sticks`, `SticksProps`                 |
+| `@journ/reckoner/hidden-squares`  | `HiddenSquares`, `HiddenSquaresProps`   |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -34,3 +35,5 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `Strands` props: `columns` (44), `rows` (63), `chaos` (0.8, how far the columns bend), `seed` (1), `fadeFrom` (0.8, the share of the height where dots start to fade out; 1 turns the fade off) and `appearance`. A dot grid whose columns bend into strands toward the bottom.
 
 `Sticks` props: `columns` (33), `rows` (33), `radius` (6, in cells, how far the pointer reaches), `pull` (1, from 0 to 1), `scatter` (0.5, from 0 to 1, how far each stick's start angle strays from the field), `seed` and `appearance`. A grid of short lines that follow a vector field and turn and lean toward the pointer. It draws only while the pointer is over it, and the sticks stay pulled toward where the pointer last left.
+
+`HiddenSquares` props: `columns` (17), `rows` (17), `smallest` (0.25, the smallest square as a share of its cell), `seed` and `appearance`. A grid of squares whose sizes follow a slowly drifting smooth field.
