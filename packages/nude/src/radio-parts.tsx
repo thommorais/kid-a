@@ -19,4 +19,8 @@ const Item = ({ classNames, children, ...props }: ItemProps): JSX.Element => (
 	</RadixRadio.Item>
 )
 
-export { Group, Item }
+const Card: Styled<typeof RadixRadio.Item> = part(RadixRadio.Item, 'radio-card')
+
+const CardIndicator: Styled<typeof RadixRadio.Indicator> = part(RadixRadio.Indicator, 'radio-card-indicator')
+
+export { Card, CardIndicator, Group, Item }

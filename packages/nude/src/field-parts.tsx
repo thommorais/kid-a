@@ -4,6 +4,7 @@ import { createRequiredContext } from '@journ/lift/required-context'
 import * as RadixLabel from '@radix-ui/react-label'
 import { Slot } from '@radix-ui/react-slot'
 import { useId, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
+import { part } from './lib/part'
 import type { Styled } from './styled'
 
 type FieldContextValue = {
@@ -61,5 +62,11 @@ const Control: Styled<typeof Slot> = props => {
 	)
 }
 
-export { Root, Label, Description, FieldError as Error, Control }
+const Frame: Styled<'div'> = props => (
+	<div data-slot='field-frame' data-invalid={useField().invalid || undefined} {...props} />
+)
+
+const Action: Styled<'div'> = part('div', 'field-action')
+
+export { Root, Label, Description, FieldError as Error, Control, Frame, Action }
 export type { RootProps as FieldProps }

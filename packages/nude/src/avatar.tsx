@@ -1,9 +1,10 @@
-import { Fallback, Image, Root } from './avatar-parts'
+import { Fallback, Group, Image, Root } from './avatar-parts'
 
 const Avatar: {
 	Root: typeof Root
 	Image: typeof Image
 	Fallback: typeof Fallback
-} = { Root, Image, Fallback }
+	Group: typeof Group
+} = { Root, Image, Fallback, Group }
 
 export { Avatar }

@@ -112,4 +112,18 @@ describe('QuantityInput', () => {
 		expect(field().disabled).toBe(true)
 		expect(onValueChange).not.toHaveBeenCalled()
 	})
+
+	it('has a unit part next to the field', () => {
+		render(
+			<QuantityInput.Root defaultValue={12}>
+				<QuantityInput.Field aria-label='Weight' />
+				<QuantityInput.Unit data-testid='unit'>kg</QuantityInput.Unit>
+			</QuantityInput.Root>,
+		)
+		const unit = screen.getByTestId('unit')
+
+		expect(unit.tagName).toBe('SPAN')
+		expect(unit.dataset.slot).toBe('quantity-input-unit')
+		expect(unit.textContent).toBe('kg')
+	})
 })

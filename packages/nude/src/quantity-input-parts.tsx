@@ -9,6 +9,7 @@ import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { Composer } from './composer'
 import type { IconButtonProps } from './icon-button'
 import { commitOn } from './lib/commit-on'
+import { part } from './lib/part'
 import { StepButton } from './step-button'
 import type { Styled } from './styled'
 
@@ -133,5 +134,7 @@ const Field: Styled<typeof Composer.Input> = ({ onBlur, onKeyDown, ...props }) =
 	)
 }
 
-export { Root, Decrement, Field, Increment }
+const Unit: Styled<'span'> = part('span', 'quantity-input-unit')
+
+export { Root, Decrement, Field, Increment, Unit }
 export type { RootProps }

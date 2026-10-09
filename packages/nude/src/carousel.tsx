@@ -1,4 +1,4 @@
-import { Content, Item, Next, Previous, Root, useCarousel } from './carousel-parts'
+import { Content, Dots, Item, Next, Previous, Root, useCarousel } from './carousel-parts'
 
 const Carousel: {
 	Root: typeof Root
@@ -6,7 +6,8 @@ const Carousel: {
 	Item: typeof Item
 	Previous: typeof Previous
 	Next: typeof Next
-} = { Root, Content, Item, Previous, Next }
+	Dots: typeof Dots
+} = { Root, Content, Item, Previous, Next, Dots }
 
 export { Carousel, useCarousel }
 export type { RootProps as CarouselProps } from './carousel-parts'

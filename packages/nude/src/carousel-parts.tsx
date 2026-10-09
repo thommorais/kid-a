@@ -16,8 +16,11 @@ type CarouselContextValue = {
 	orientation: Orientation
 	canPrevious: boolean
 	canNext: boolean
+	selected: number
+	count: number
 	previous: () => void
 	next: () => void
+	goTo: (index: number) => void
 }
 
 const [CarouselContext, useCarouselContext] = createRequiredContext<CarouselContextValue>('Carousel.Root')
@@ -43,12 +46,16 @@ const Root = ({
 	const [viewport, api] = useEmblaCarousel({ ...opts, axis: orientation === 'horizontal' ? 'x' : 'y' }, plugins)
 	const [canPrevious, setCanPrevious] = useState(false)
 	const [canNext, setCanNext] = useState(false)
+	const [selected, setSelected] = useState(0)
+	const [count, setCount] = useState(0)
 
 	useEffect(() => {
 		if (!api) return
 		const update = () => {
 			setCanPrevious(api.canScrollPrev())
 			setCanNext(api.canScrollNext())
+			setSelected(api.selectedScrollSnap())
+			setCount(api.scrollSnapList().length)
 		}
 		update()
 		api.on('select', update)
@@ -61,10 +68,11 @@ const Root = ({
 
 	const previous = () => api?.scrollPrev()
 	const next = () => api?.scrollNext()
+	const goTo = (index: number) => api?.scrollTo(index)
 	const [back, forward] = orientation === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
 
 	return (
-		<CarouselContext value={{ viewport, orientation, canPrevious, canNext, previous, next }}>
+		<CarouselContext value={{ viewport, orientation, canPrevious, canNext, selected, count, previous, next, goTo }}>
 			<div
 				data-slot='carousel'
 				data-orientation={orientation}
@@ -122,5 +130,30 @@ const Next = (props: IconButtonProps): JSX.Element => {
 	return <StepButton data-slot='carousel-next' aria-label='Next slide' disabled={!canNext} {...props} onStep={next} />
 }
 
-export { Root, Content, Item, Previous, Next, useCarousel }
+type DotsProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
+	classNames?: { dot?: string }
+}
+
+const Dots = ({ classNames, ...props }: DotsProps): JSX.Element => {
+	const { selected, count, goTo } = useCarousel()
+
+	return (
+		<div data-slot='carousel-dots' role='group' {...props}>
+			{Array.from({ length: count }, (_, index) => (
+				<button
+					key={index}
+					data-slot='carousel-dot'
+					data-state={index === selected ? 'active' : 'inactive'}
+					type='button'
+					aria-label={`Go to slide ${index + 1}`}
+					aria-current={index === selected ? 'true' : undefined}
+					className={classNames?.dot}
+					onClick={() => goTo(index)}
+				/>
+			))}
+		</div>
+	)
+}
+
+export { Root, Content, Item, Previous, Next, Dots, useCarousel }
 export type { RootProps }

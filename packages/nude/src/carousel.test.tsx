@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { Carousel } from './carousel'
+import { Carousel, useCarousel } from './carousel'
 
 const embla = vi.hoisted(() => {
 	const handlers: Record<string, () => void> = {}
@@ -10,6 +10,9 @@ const embla = vi.hoisted(() => {
 		scrollNext: vi.fn(),
 		canScrollPrev: vi.fn(() => false),
 		canScrollNext: vi.fn(() => true),
+		scrollTo: vi.fn(),
+		scrollSnapList: vi.fn(() => [0, 0.5, 1]),
+		selectedScrollSnap: vi.fn(() => 0),
 		on: vi.fn((event: string, handler: () => void) => {
 			handlers[event] = handler
 		}),
@@ -40,6 +43,8 @@ describe('Carousel', () => {
 		vi.clearAllMocks()
 		embla.api.canScrollPrev.mockReturnValue(false)
 		embla.api.canScrollNext.mockReturnValue(true)
+		embla.api.scrollSnapList.mockReturnValue([0, 0.5, 1])
+		embla.api.selectedScrollSnap.mockReturnValue(0)
 	})
 
 	it('renders an accessible region of slides', () => {
@@ -106,5 +111,66 @@ describe('Carousel', () => {
 		unmount()
 
 		expect(embla.api.off).toHaveBeenCalledWith('select', expect.any(Function))
+	})
+
+	const renderDots = () =>
+		render(
+			<Carousel.Root aria-label='Steps'>
+				<Carousel.Content>
+					<Carousel.Item>One</Carousel.Item>
+				</Carousel.Content>
+				<Carousel.Dots aria-label='Choose a step' classNames={{ dot: 'dot' }} />
+			</Carousel.Root>,
+		)
+
+	const dots = () => screen.getAllByRole('button', { name: /^Go to slide/ })
+
+	it('renders a dot for each stop and marks the selected one', () => {
+		renderDots()
+
+		expect(screen.getByRole('group', { name: 'Choose a step' }).dataset.slot).toBe('carousel-dots')
+		expect(dots().map(dot => dot.getAttribute('aria-label'))).toEqual([
+			'Go to slide 1',
+			'Go to slide 2',
+			'Go to slide 3',
+		])
+		expect(dots().map(dot => dot.getAttribute('aria-current'))).toEqual(['true', null, null])
+		expect(dots().map(dot => dot.dataset.state)).toEqual(['active', 'inactive', 'inactive'])
+		expect(dots().every(dot => dot.className === 'dot' && dot.dataset.slot === 'carousel-dot')).toBe(true)
+	})
+
+	it('scrolls to the stop of the pressed dot', () => {
+		renderDots()
+
+		fireEvent.click(dots()[2] as HTMLElement)
+
+		expect(embla.api.scrollTo).toHaveBeenCalledWith(2)
+	})
+
+	it('moves the mark when the selected slide changes', () => {
+		renderDots()
+		embla.api.selectedScrollSnap.mockReturnValue(1)
+
+		act(() => embla.handlers.select?.())
+
+		expect(dots().map(dot => dot.getAttribute('aria-current'))).toEqual([null, 'true', null])
+	})
+
+	it('exposes the selected stop and the count through the hook', () => {
+		const Position = () => {
+			const { selected, count } = useCarousel()
+			return (
+				<output>
+					{selected + 1} of {count}
+				</output>
+			)
+		}
+		render(
+			<Carousel.Root aria-label='Steps'>
+				<Position />
+			</Carousel.Root>,
+		)
+
+		expect(screen.getByRole('status').textContent).toBe('1 of 3')
 	})
 })

@@ -12,4 +12,6 @@ const Image = ({ alt, ...props }: ComponentPropsWithRef<typeof RadixAvatar.Image
 	<RadixAvatar.Image data-slot='avatar-image' alt={alt} {...props} />
 )
 
-export { Root, Image, Fallback }
+const Group: Styled<'div'> = part('div', 'avatar-group', { role: 'group' })
+
+export { Root, Image, Fallback, Group }
