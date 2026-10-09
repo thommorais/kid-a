@@ -67,7 +67,7 @@ jobs:
           key: nx-${{ runner.os }}-${{ matrix.project }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-${{ matrix.project }}-
 
-      - run: pnpm nx run-many -t lint format:check typecheck test build --projects=${{ matrix.project }}
+      - run: pnpm nx run-many -t lint format:check typecheck test build --projects=${{ matrix.project }} --outputStyle=stream
 
   workspace:
     if: github.event.pull_request.draft != true
