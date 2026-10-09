@@ -3,6 +3,7 @@ import type { Art } from '../art'
 import { chaoticCircles } from './chaotic-circles'
 import { hiddenSquares } from './hidden-squares'
 import { hologramGlitch } from './hologram-glitch'
+import { molnarParallelStrokes } from './molnar-parallel-strokes'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -15,6 +16,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['chaotic circles', chaoticCircles as never],
 	['hidden squares', hiddenSquares as never],
 	['hologram glitch', hologramGlitch as never],
+	['molnar parallel strokes', molnarParallelStrokes as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -77,5 +79,19 @@ describe('uniform clamping', () => {
 
 	it('turns the wave flag into a number', () => {
 		expect(hiddenSquares.uniforms({ ...hiddenSquares.defaults, wave: true }).wave).toBe(1)
+	})
+})
+
+describe('molnarParallelStrokes', () => {
+	it('draws one instance per edge for 4 columns x 3 rows x 5 strokes', () => {
+		expect(
+			molnarParallelStrokes.draw(({
+	...molnarParallelStrokes.defaults,
+	columns: 4,
+	rows: 3,
+	strokes: 5
+}))
+				.instances,
+		).toBe(60)
 	})
 })
