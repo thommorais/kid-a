@@ -4,14 +4,13 @@ import { edge, edgeFragment } from '../glsl/edge'
 import { grid } from '../glsl/grid'
 import { hash } from '../glsl/hash'
 import { math } from '../glsl/math'
-import { cellsOf, gridOf, toneOf, unit, atLeast } from '../settings'
+import { atLeast, cellsOf, gridOf, toneOf } from '../settings'
 import type { Appearance } from '../shader'
 
-type MolnarArrowsSettings = {
+type MolnarSquarePuzzleSettings = {
 	readonly columns: number
 	readonly rows: number
-	readonly scatter: number
-	readonly head: number
+	readonly shift: number
 	readonly seed: number
 	readonly appearance: Appearance
 }
@@ -19,8 +18,7 @@ type MolnarArrowsSettings = {
 const vertex = `#version 300 es
 uniform vec2 resolution;
 uniform vec2 grid;
-uniform float scatter;
-uniform float head;
+uniform float shift;
 uniform float seed;
 out float across;
 out float halfWidth;
@@ -34,36 +32,37 @@ void main() {
 	float side = gridSide(resolution, grid);
 	vec2 origin = gridOrigin(resolution, grid, side);
 	float id = float(gl_InstanceID);
-	float cellIndex = floor(id / 3.0);
-	float part = mod(id, 3.0);
+	float cellIndex = floor(id / 16.0);
+	float piece = floor(mod(id, 16.0) / 4.0);
+	float k = mod(id, 4.0);
 	vec2 center = origin + (cellOf(cellIndex, grid) + 0.5) * side;
-	vec2 dir = heading((hash21(vec2(cellIndex * 3.7, seed * 9.1)) - 0.5) * TAU * scatter);
-	vec2 tip = center + dir * 0.4 * side;
-	float wing = part == 1.0 ? 0.5 : -0.5;
-	vec2 from = part == 0.0 ? center - dir * 0.4 * side : tip;
-	vec2 to = part == 0.0 ? tip : tip - turn(dir, wing) * head * side;
+	vec2 quarter = vec2(piece == 1.0 || piece == 2.0 ? 1.0 : -1.0, piece >= 2.0 ? 1.0 : -1.0) * 0.2 * side;
+	vec2 key = vec2(cellIndex * 5.3 + piece, seed * 7.7);
+	vec2 stray = vec2(hash21(key), hash21(key + 41.7)) - 0.5;
+	vec2 piecePos = center + quarter + stray * 2.0 * shift * side;
+	vec2 from = piecePos + squareCorner(k) * 0.19 * side;
+	vec2 to = piecePos + squareCorner(mod(k + 1.0, 4.0)) * 0.19 * side;
 	halfWidth = max(0.5, side * 0.012);
 	gl_Position = edgeVertex(from, to, halfWidth, resolution, across);
 }`
 
-const molnarArrows: Art<MolnarArrowsSettings> = {
-	name: 'MolnarArrows',
+const molnarSquarePuzzle: Art<MolnarSquarePuzzleSettings> = {
+	name: 'MolnarSquarePuzzle',
 	shader: { vertex, fragment: edgeFragment, blend: true, animated: false },
-	defaults: { columns: 12, rows: 12, scatter: 1, head: 0.3, seed: 1, appearance: 'light' },
-	uniforms: ({ columns, rows, scatter, head, seed, appearance }) => ({
+	defaults: { columns: 8, rows: 8, shift: 0.1, seed: 1, appearance: 'light' },
+	uniforms: ({ columns, rows, shift, seed, appearance }) => ({
 		grid: gridOf(columns, rows),
-		scatter: unit(scatter),
-		head: atLeast(head, 0),
+		shift: atLeast(shift, 0),
 		seed,
 		tone: toneOf(appearance),
 	}),
 	draw: ({ columns, rows }) => ({
 		primitive: 'triangle-strip',
 		vertices: 4,
-		instances: cellsOf(gridOf(columns, rows)) * 3,
+		instances: cellsOf(gridOf(columns, rows)) * 16,
 	}),
 }
 
-export { molnarArrows }
+export { molnarSquarePuzzle }
 
-export type { MolnarArrowsSettings }
+export type { MolnarSquarePuzzleSettings }

@@ -4,7 +4,7 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 type PlaygroundProps = Required<
 	Pick<
 		ComponentProps<typeof MolnarSquaresInTwoPositions>,
-		'appearance' | 'columns' | 'rows' | 'angle' | 'share' | 'seed'
+		'appearance' | 'columns' | 'rows' | 'size' | 'angle' | 'share' | 'seed'
 	>
 >
 
@@ -16,12 +16,13 @@ const Stage = ({ dark = false, children }: { dark?: boolean; children: ReactNode
 	</div>
 )
 
-export const Playground = ({ appearance, columns, rows, angle, share, seed }: PlaygroundProps) => (
+export const Playground = ({ appearance, columns, rows, size, angle, share, seed }: PlaygroundProps) => (
 	<Stage dark={appearance === 'dark'}>
 		<MolnarSquaresInTwoPositions
 			appearance={appearance}
 			columns={columns}
 			rows={rows}
+			size={size}
 			angle={angle}
 			share={share}
 			seed={seed}
@@ -32,17 +33,19 @@ export const Playground = ({ appearance, columns, rows, angle, share, seed }: Pl
 
 Playground.args = {
 	appearance: 'light',
-	columns: 12,
-	rows: 12,
-	angle: 20,
+	columns: 25,
+	rows: 25,
+	size: 0.62,
+	angle: 45,
 	share: 0.5,
 	seed: 1,
 }
 
 Playground.argTypes = {
 	appearance: { control: { type: 'radio' }, options: ['light', 'dark'] },
-	columns: { control: { type: 'range', min: 1, max: 40, step: 1 } },
-	rows: { control: { type: 'range', min: 1, max: 40, step: 1 } },
+	columns: { control: { type: 'range', min: 1, max: 60, step: 1 } },
+	rows: { control: { type: 'range', min: 1, max: 60, step: 1 } },
+	size: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
 	angle: { control: { type: 'range', min: 0, max: 90, step: 1 } },
 	share: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
 	seed: { control: { type: 'range', min: 0, max: 20, step: 1 } },

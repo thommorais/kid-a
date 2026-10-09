@@ -4,7 +4,7 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 type PlaygroundProps = Required<
 	Pick<
 		ComponentProps<typeof MolnarInterruptions>,
-		'appearance' | 'columns' | 'rows' | 'interruptions' | 'tilt' | 'seed'
+		'appearance' | 'columns' | 'rows' | 'interruptions' | 'tilt' | 'length' | 'seed'
 	>
 >
 
@@ -16,7 +16,7 @@ const Stage = ({ dark = false, children }: { dark?: boolean; children: ReactNode
 	</div>
 )
 
-export const Playground = ({ appearance, columns, rows, interruptions, tilt, seed }: PlaygroundProps) => (
+export const Playground = ({ appearance, columns, rows, interruptions, tilt, length, seed }: PlaygroundProps) => (
 	<Stage dark={appearance === 'dark'}>
 		<MolnarInterruptions
 			appearance={appearance}
@@ -24,6 +24,7 @@ export const Playground = ({ appearance, columns, rows, interruptions, tilt, see
 			rows={rows}
 			interruptions={interruptions}
 			tilt={tilt}
+			length={length}
 			seed={seed}
 			style={fill}
 		/>
@@ -32,10 +33,11 @@ export const Playground = ({ appearance, columns, rows, interruptions, tilt, see
 
 Playground.args = {
 	appearance: 'light',
-	columns: 48,
-	rows: 48,
-	interruptions: 0.22,
-	tilt: 0.08,
+	columns: 56,
+	rows: 52,
+	interruptions: 0.08,
+	tilt: 0.7,
+	length: 1.5,
 	seed: 1,
 }
 
@@ -45,6 +47,7 @@ Playground.argTypes = {
 	rows: { control: { type: 'range', min: 2, max: 120, step: 1 } },
 	interruptions: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
 	tilt: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
+	length: { control: { type: 'range', min: 0.2, max: 4, step: 0.05 } },
 	seed: { control: { type: 'range', min: 0, max: 20, step: 1 } },
 }
 

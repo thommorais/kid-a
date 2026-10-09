@@ -3,18 +3,17 @@ import type { Art } from '../art'
 import { chaoticCircles } from './chaotic-circles'
 import { hiddenSquares } from './hidden-squares'
 import { hologramGlitch } from './hologram-glitch'
-import { molnarParallelStrokes } from './molnar-parallel-strokes'
 import { molnarSquaresInTwoPositions } from './molnar-squares-in-two-positions'
 import { molnarDisplacedSquares } from './molnar-displaced-squares'
-import { molnarTrianglePairs } from './molnar-triangle-pairs'
 import { molnarHommageADurer } from './molnar-hommage-a-durer'
 import { molnarInterruptions } from './molnar-interruptions'
 import { molnarQuadrilaterals } from './molnar-quadrilaterals'
 import { molnarDisorderGrid } from './molnar-disorder-grid'
-import { molnarConcentricSpiral } from './molnar-concentric-spiral'
 import { molnarRadialDistribution } from './molnar-radial-distribution'
-import { molnarArrows } from './molnar-arrows'
-import { molnarSquaresGradient } from './molnar-squares-gradient'
+import { molnarGridsOfCircles } from './molnar-grids-of-circles'
+import { molnarSixteenElements } from './molnar-sixteen-elements'
+import { molnarLettresDeMaMere } from './molnar-lettres-de-ma-mere'
+import { molnarSquarePuzzle } from './molnar-square-puzzle'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -27,18 +26,17 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['chaotic circles', chaoticCircles as never],
 	['hidden squares', hiddenSquares as never],
 	['hologram glitch', hologramGlitch as never],
-	['molnar parallel strokes', molnarParallelStrokes as never],
 	['molnar squares in two positions', molnarSquaresInTwoPositions as never],
 	['molnar displaced squares', molnarDisplacedSquares as never],
-	['molnar triangle pairs', molnarTrianglePairs as never],
 	['molnar hommage a durer', molnarHommageADurer as never],
 	['molnar interruptions', molnarInterruptions as never],
 	['molnar quadrilaterals', molnarQuadrilaterals as never],
 	['molnar disorder grid', molnarDisorderGrid as never],
-	['molnar concentric spiral', molnarConcentricSpiral as never],
 	['molnar radial distribution', molnarRadialDistribution as never],
-	['molnar arrows', molnarArrows as never],
-	['molnar squares gradient', molnarSquaresGradient as never],
+	['molnar grids of circles', molnarGridsOfCircles as never],
+	['molnar sixteen elements', molnarSixteenElements as never],
+	['molnar lettres de ma mere', molnarLettresDeMaMere as never],
+	['molnar square puzzle', molnarSquarePuzzle as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -104,28 +102,15 @@ describe('uniform clamping', () => {
 	})
 })
 
-describe('molnarParallelStrokes', () => {
-	it('draws one instance per edge for 4 columns x 3 rows x 5 strokes', () => {
-		expect(
-			molnarParallelStrokes.draw({
-				...molnarParallelStrokes.defaults,
-				columns: 4,
-				rows: 3,
-				strokes: 5,
-			}).instances,
-		).toBe(60)
-	})
-})
-
 describe('molnarSquaresInTwoPositions', () => {
-	it('draws one instance per edge for 4 columns x 3 rows', () => {
+	it('draws one instance per cell for 4 columns x 3 rows', () => {
 		expect(
 			molnarSquaresInTwoPositions.draw({
 				...molnarSquaresInTwoPositions.defaults,
 				columns: 4,
 				rows: 3,
 			}).instances,
-		).toBe(48)
+		).toBe(12)
 	})
 })
 
@@ -138,18 +123,6 @@ describe('molnarDisplacedSquares', () => {
 				rows: 3,
 			}).instances,
 		).toBe(48)
-	})
-})
-
-describe('molnarTrianglePairs', () => {
-	it('draws one instance per edge for 4 columns x 3 rows', () => {
-		expect(
-			molnarTrianglePairs.draw({
-				...molnarTrianglePairs.defaults,
-				columns: 4,
-				rows: 3,
-			}).instances,
-		).toBe(72)
 	})
 })
 
@@ -173,50 +146,66 @@ describe('molnar grid arts', () => {
 
 describe('molnarDisorderGrid', () => {
 	it('draws the expected instance count for 4 columns x 3 rows', () => {
-		expect(molnarDisorderGrid.draw(({
-	...molnarDisorderGrid.defaults,
-	columns: 4,
-	rows: 3
-})).instances).toBe(31)
-	})
-})
-
-describe('molnarConcentricSpiral', () => {
-	it('draws the expected instance count for 2 turns', () => {
-		expect(molnarConcentricSpiral.draw(({
-	...molnarConcentricSpiral.defaults,
-	turns: 2
-})).instances).toBe(96)
+		expect(
+			molnarDisorderGrid.draw({
+				...molnarDisorderGrid.defaults,
+				columns: 4,
+				rows: 3,
+			}).instances,
+		).toBe(31)
 	})
 })
 
 describe('molnarRadialDistribution', () => {
 	it('draws the expected instance count for 7 rays', () => {
-		expect(molnarRadialDistribution.draw(({
-	...molnarRadialDistribution.defaults,
-	rays: 7
-})).instances).toBe(7)
-	})
-})
-
-describe('molnarArrows', () => {
-	it('draws the expected instance count for 4 columns x 3 rows', () => {
-		expect(molnarArrows.draw(({
-	...molnarArrows.defaults,
-	columns: 4,
-	rows: 3
-})).instances).toBe(36)
-	})
-})
-
-describe('molnarSquaresGradient', () => {
-	it('draws the expected instance count for 4 columns x 3 rows', () => {
 		expect(
-			molnarSquaresGradient.draw(({
-	...molnarSquaresGradient.defaults,
+			molnarRadialDistribution.draw({
+				...molnarRadialDistribution.defaults,
+				rays: 7,
+			}).instances,
+		).toBe(7)
+	})
+})
+
+describe('molnarGridsOfCircles', () => {
+	it('draws the expected instance count for 4 columns x 3 rows x 3 rings', () => {
+		expect(
+			molnarGridsOfCircles.draw(({
+	...molnarGridsOfCircles.defaults,
+	columns: 4,
+	rows: 3,
+	rings: 3
+})).instances,
+		).toBe(1728)
+	})
+})
+
+describe('molnarSixteenElements', () => {
+	it('draws the expected instance count for the default 4 x 4 grid', () => {
+		expect(molnarSixteenElements.draw(({ ...molnarSixteenElements.defaults })).instances).toBe(48)
+	})
+})
+
+describe('molnarLettresDeMaMere', () => {
+	it('draws the expected instance count for 4 columns x 3 rows x 6 points', () => {
+		expect(
+			molnarLettresDeMaMere.draw(({
+	...molnarLettresDeMaMere.defaults,
+	columns: 4,
+	rows: 3,
+	points: 6
+}))
+				.instances,
+		).toBe(60)
+	})
+})
+
+describe('molnarSquarePuzzle', () => {
+	it('draws the expected instance count for 4 columns x 3 rows', () => {
+		expect(molnarSquarePuzzle.draw(({
+	...molnarSquarePuzzle.defaults,
 	columns: 4,
 	rows: 3
-})).instances,
-		).toBe(48)
+})).instances).toBe(192)
 	})
 })

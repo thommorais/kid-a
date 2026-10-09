@@ -31,4 +31,17 @@ void main() {
 	color = ink(strokeCover(across, halfWidth), tone);
 }`
 
-export { edge, edgeFragment }
+const edgeFadeFragment: string = `#version 300 es
+precision highp float;
+uniform float tone;
+in float across;
+in float halfWidth;
+in float fade;
+out vec4 color;
+${ink}
+${strokeCover}
+void main() {
+	color = ink(fade * strokeCover(across, halfWidth), tone);
+}`
+
+export { edge, edgeFadeFragment, edgeFragment }
