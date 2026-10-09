@@ -6,7 +6,9 @@ uniform vec2 resolution;
 uniform vec2 grid;
 uniform float chaos;
 uniform float seed;
+uniform float fadeFrom;
 uniform float time;
+out float fade;
 
 void main() {
 	float side = max(1.0, floor(min(resolution.x / grid.x, resolution.y / grid.y)));
@@ -23,16 +25,18 @@ void main() {
 
 	vec2 position = origin + (vec2(column + 0.5 + shift, row + 0.5)) * side;
 	gl_Position = vec4((position / resolution * 2.0 - 1.0) * vec2(1.0, -1.0), 0.0, 1.0);
+	fade = fadeFrom < 1.0 ? 1.0 - smoothstep(fadeFrom, 1.0, depth) : 1.0;
 	gl_PointSize = max(2.0, side * 0.2);
 }`
 
 const fragment = `#version 300 es
 precision highp float;
 uniform float tone;
+in float fade;
 out vec4 color;
 void main() {
 	float distance = length(gl_PointCoord - 0.5) * 2.0;
-	float cover = 1.0 - smoothstep(0.6, 1.0, distance);
+	float cover = fade * (1.0 - smoothstep(0.6, 1.0, distance));
 	color = vec4(vec3(tone * cover), cover);
 }`
 
@@ -51,6 +55,7 @@ type StrandsProps = ComponentProps<'canvas'> & {
 	readonly rows?: number
 	readonly chaos?: number
 	readonly seed?: number
+	readonly fadeFrom?: number
 	readonly appearance?: 'light' | 'dark'
 }
 
@@ -59,6 +64,7 @@ const Strands = ({
 	rows = 63,
 	chaos = 0.8,
 	seed = 1,
+	fadeFrom = 0.8,
 	appearance = 'light',
 	...props
 }: StrandsProps): ReactElement => {
@@ -66,6 +72,7 @@ const Strands = ({
 		grid: [Math.max(1, Math.round(columns)), Math.max(1, Math.round(rows))],
 		chaos,
 		seed,
+		fadeFrom: Math.min(1, Math.max(0, fadeFrom)),
 		tone: appearance === 'dark' ? 1 : 0,
 	})
 
