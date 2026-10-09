@@ -4,7 +4,7 @@ import {
 	type Task,
 	type TaskOptions,
 	type TaskState,
-} from './lib/idle-queue/idle-queue'
+} from '@journ/fitter-happier-dom/idle-queue'
 import { useEffect, useEffectEvent, useMemo, useRef } from 'react'
 
 type UseIdleQueueOptions = {

@@ -4,7 +4,7 @@
 		"rootDir": "src",
 		"outDir": "out-tsc/lib",
 		"tsBuildInfoFile": "out-tsc/lib/tsconfig.lib.tsbuildinfo",
-		"lib": ["ESNext", "DOM"]
+		"lib": ["ESNext"]
 	},
 	"include": ["src/**/*.ts", "src/**/*.tsx"],
 	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"],

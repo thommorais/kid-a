@@ -24,11 +24,6 @@
 			"types": "./dist/debounce.d.ts",
 			"default": "./dist/debounce.js"
 		},
-		"./idle-queue": {
-			"@journ/source": "./src/idle-queue/index.ts",
-			"types": "./dist/idle-queue.d.ts",
-			"default": "./dist/idle-queue.js"
-		},
 		"./month": {
 			"@journ/source": "./src/month.ts",
 			"types": "./dist/month.d.ts",
