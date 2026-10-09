@@ -42,7 +42,7 @@ function Example() {
 }
 ```
 
-Every component has its own entry (`@journ/lotus/button`, `@journ/lotus/dialog`, ...). `@journ/lotus` exports all of them.
+Every component has its own entry (`@journ/lotus/button`, `@journ/lotus/dialog`, ...).
 
 ### With your own Tailwind
 

@@ -32,7 +32,7 @@ function Example() {
 }
 ```
 
-Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, ...). `@journ/nude` exports all of them. The individual parts behind a namespace live in `@journ/nude/<name>-parts`.
+Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, ...). The individual parts behind a namespace live in `@journ/nude/<name>-parts`.
 
 ## Styling contract
 
