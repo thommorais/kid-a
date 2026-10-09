@@ -4,6 +4,7 @@ import { chaoticCircles } from './chaotic-circles'
 import { hiddenSquares } from './hidden-squares'
 import { hologramGlitch } from './hologram-glitch'
 import { molnarParallelStrokes } from './molnar-parallel-strokes'
+import { molnarSquaresInTwoPositions } from './molnar-squares-in-two-positions'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -17,6 +18,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['hidden squares', hiddenSquares as never],
 	['hologram glitch', hologramGlitch as never],
 	['molnar parallel strokes', molnarParallelStrokes as never],
+	['molnar squares in two positions', molnarSquaresInTwoPositions as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -93,5 +95,18 @@ describe('molnarParallelStrokes', () => {
 }))
 				.instances,
 		).toBe(60)
+	})
+})
+
+describe('molnarSquaresInTwoPositions', () => {
+	it('draws one instance per edge for 4 columns x 3 rows', () => {
+		expect(
+			molnarSquaresInTwoPositions.draw(({
+	...molnarSquaresInTwoPositions.defaults,
+	columns: 4,
+	rows: 3
+}))
+				.instances,
+		).toBe(48)
 	})
 })

@@ -20,22 +20,23 @@ function Background() {
 
 The canvas is unstyled and takes its size from CSS, so give it a width and a height. It is `aria-hidden`, it takes every `canvas` prop, and it draws one still frame when the user prefers reduced motion.
 
-| Entry                                     | Exports                                               |
-| ----------------------------------------- | ----------------------------------------------------- |
-| `@journ/reckoner/chaotic-circles`         | `ChaoticCircles`, `ChaoticCirclesProps`               |
-| `@journ/reckoner/chaotic-circles-wgsl`    | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps`       |
-| `@journ/reckoner/triangles`               | `Triangles`, `TrianglesProps`                         |
-| `@journ/reckoner/strands`                 | `Strands`, `StrandsProps`                             |
-| `@journ/reckoner/sticks`                  | `Sticks`, `SticksProps`                               |
-| `@journ/reckoner/hidden-squares`          | `HiddenSquares`, `HiddenSquaresProps`                 |
-| `@journ/reckoner/molnar-interruptions`    | `MolnarInterruptions`, `MolnarInterruptionsProps`     |
-| `@journ/reckoner/molnar-quadrilaterals`   | `MolnarQuadrilaterals`, `MolnarQuadrilateralsProps`   |
-| `@journ/reckoner/molnar-hommage-a-durer`  | `MolnarHommageADurer`, `MolnarHommageADurerProps`     |
-| `@journ/reckoner/molnar-parallel-strokes` | `MolnarParallelStrokes`, `MolnarParallelStrokesProps` |
-| `@journ/reckoner/noise-circle`            | `NoiseCircle`, `NoiseCircleProps`                     |
-| `@journ/reckoner/topographic`             | `Topographic`, `TopographicProps`                     |
-| `@journ/reckoner/painted-strata`          | `PaintedStrata`, `PaintedStrataProps`                 |
-| `@journ/reckoner/hologram-glitch`         | `HologramGlitch`, `HologramGlitchProps`               |
+| Entry                                             | Exports                                                           |
+| ------------------------------------------------- | ----------------------------------------------------------------- |
+| `@journ/reckoner/chaotic-circles`                 | `ChaoticCircles`, `ChaoticCirclesProps`                           |
+| `@journ/reckoner/chaotic-circles-wgsl`            | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps`                   |
+| `@journ/reckoner/triangles`                       | `Triangles`, `TrianglesProps`                                     |
+| `@journ/reckoner/strands`                         | `Strands`, `StrandsProps`                                         |
+| `@journ/reckoner/sticks`                          | `Sticks`, `SticksProps`                                           |
+| `@journ/reckoner/hidden-squares`                  | `HiddenSquares`, `HiddenSquaresProps`                             |
+| `@journ/reckoner/molnar-interruptions`            | `MolnarInterruptions`, `MolnarInterruptionsProps`                 |
+| `@journ/reckoner/molnar-quadrilaterals`           | `MolnarQuadrilaterals`, `MolnarQuadrilateralsProps`               |
+| `@journ/reckoner/molnar-hommage-a-durer`          | `MolnarHommageADurer`, `MolnarHommageADurerProps`                 |
+| `@journ/reckoner/molnar-parallel-strokes`         | `MolnarParallelStrokes`, `MolnarParallelStrokesProps`             |
+| `@journ/reckoner/molnar-squares-in-two-positions` | `MolnarSquaresInTwoPositions`, `MolnarSquaresInTwoPositionsProps` |
+| `@journ/reckoner/noise-circle`                    | `NoiseCircle`, `NoiseCircleProps`                                 |
+| `@journ/reckoner/topographic`                     | `Topographic`, `TopographicProps`                                 |
+| `@journ/reckoner/painted-strata`                  | `PaintedStrata`, `PaintedStrataProps`                             |
+| `@journ/reckoner/hologram-glitch`                 | `HologramGlitch`, `HologramGlitchProps`                           |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -54,6 +55,8 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `MolnarHommageADurer` props: `columns` (14), `rows` (16), `points` (12, vertices of each cell's polyline), `spread` (0.8, how far the points stray from the cell center, as a share of the cell), `seed` and `appearance`. A grid in which every cell holds one scribbled polyline through random points, after Vera Molnár's _Hommage à Dürer_. Modelled on one reference image of the piece, drawn in ink instead of red.
 
 `MolnarParallelStrokes` props: `columns` (8), `rows` (8), `strokes` (7, parallel lines per cell) and `seed` and `appearance`. A grid in which each cell holds a bundle of evenly spaced parallel strokes, and the bundle's direction is random per cell. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
+
+`MolnarSquaresInTwoPositions` props: `columns` (12), `rows` (12), `angle` (20, in degrees, the turn of the second position), `share` (0.5, from 0 to 1, the share of squares in that second position), `seed` and `appearance`. A grid of square outlines where each square sits in one of two positions, upright or turned. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
 
