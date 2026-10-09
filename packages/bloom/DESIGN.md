@@ -189,7 +189,7 @@ The typeface is `--font-bloom-display`. Load Hedvig Letters Sans (or your own fa
 
 ## Components
 
-Import from `@journ/bloom` or per file (`@journ/bloom/card`). The library named in parentheses is what the nude part is built on.
+Import per file (`@journ/bloom/card`). The library named in parentheses is what the nude part is built on.
 
 | Component                       | Parts                                                                                                                                                                                 |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -284,5 +284,5 @@ Button, IconButton and Badge tones: `neutral` (default, inverts with the theme),
 2. Create `packages/bloom/src/<name>.tsx`: wrap each nude part and add classes through `cn` or `tv`.
 3. Use only `bloom-*` tokens. Add a token before adding a raw value.
 4. Reuse `interactive` and `TouchTarget` for anything pressable.
-5. Export at the end of the file, then add it to `src/index.ts`. Any `src/*.tsx` is also exposed as `@journ/bloom/<name>`.
+5. Export at the end of the file. Any `src/*.tsx` is exposed as `@journ/bloom/<name>`.
 6. Add a usage to a story in `apps/playground/src` and check it on a phone-width viewport.

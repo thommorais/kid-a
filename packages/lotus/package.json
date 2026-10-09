@@ -17,11 +17,6 @@
 		"**/*.css"
 	],
 	"exports": {
-		".": {
-			"@journ/source": "./src/index.ts",
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
 		"./*": {
 			"@journ/source": "./src/*.tsx",
 			"types": "./dist/*.d.ts",
