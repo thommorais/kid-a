@@ -7,6 +7,9 @@ import { molnarParallelStrokes } from './molnar-parallel-strokes'
 import { molnarSquaresInTwoPositions } from './molnar-squares-in-two-positions'
 import { molnarDisplacedSquares } from './molnar-displaced-squares'
 import { molnarTrianglePairs } from './molnar-triangle-pairs'
+import { molnarHommageADurer } from './molnar-hommage-a-durer'
+import { molnarInterruptions } from './molnar-interruptions'
+import { molnarQuadrilaterals } from './molnar-quadrilaterals'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -23,6 +26,9 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['molnar squares in two positions', molnarSquaresInTwoPositions as never],
 	['molnar displaced squares', molnarDisplacedSquares as never],
 	['molnar triangle pairs', molnarTrianglePairs as never],
+	['molnar hommage a durer', molnarHommageADurer as never],
+	['molnar interruptions', molnarInterruptions as never],
+	['molnar quadrilaterals', molnarQuadrilaterals as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -91,13 +97,12 @@ describe('uniform clamping', () => {
 describe('molnarParallelStrokes', () => {
 	it('draws one instance per edge for 4 columns x 3 rows x 5 strokes', () => {
 		expect(
-			molnarParallelStrokes.draw(({
-	...molnarParallelStrokes.defaults,
-	columns: 4,
-	rows: 3,
-	strokes: 5
-}))
-				.instances,
+			molnarParallelStrokes.draw({
+				...molnarParallelStrokes.defaults,
+				columns: 4,
+				rows: 3,
+				strokes: 5,
+			}).instances,
 		).toBe(60)
 	})
 })
@@ -105,12 +110,11 @@ describe('molnarParallelStrokes', () => {
 describe('molnarSquaresInTwoPositions', () => {
 	it('draws one instance per edge for 4 columns x 3 rows', () => {
 		expect(
-			molnarSquaresInTwoPositions.draw(({
-	...molnarSquaresInTwoPositions.defaults,
-	columns: 4,
-	rows: 3
-}))
-				.instances,
+			molnarSquaresInTwoPositions.draw({
+				...molnarSquaresInTwoPositions.defaults,
+				columns: 4,
+				rows: 3,
+			}).instances,
 		).toBe(48)
 	})
 })
@@ -118,21 +122,41 @@ describe('molnarSquaresInTwoPositions', () => {
 describe('molnarDisplacedSquares', () => {
 	it('draws one instance per edge for 4 columns x 3 rows', () => {
 		expect(
-			molnarDisplacedSquares.draw(({
-	...molnarDisplacedSquares.defaults,
-	columns: 4,
-	rows: 3
-})).instances,
+			molnarDisplacedSquares.draw({
+				...molnarDisplacedSquares.defaults,
+				columns: 4,
+				rows: 3,
+			}).instances,
 		).toBe(48)
 	})
 })
 
 describe('molnarTrianglePairs', () => {
 	it('draws one instance per edge for 4 columns x 3 rows', () => {
-		expect(molnarTrianglePairs.draw(({
-	...molnarTrianglePairs.defaults,
-	columns: 4,
-	rows: 3
-})).instances).toBe(72)
+		expect(
+			molnarTrianglePairs.draw({
+				...molnarTrianglePairs.defaults,
+				columns: 4,
+				rows: 3,
+			}).instances,
+		).toBe(72)
+	})
+})
+
+describe('molnar grid arts', () => {
+	it('draws one instance per cell for interruptions', () => {
+		expect(molnarInterruptions.draw({ ...molnarInterruptions.defaults, columns: 4, rows: 3 }).instances).toBe(12)
+	})
+
+	it('draws one instance per quadrilateral edge', () => {
+		expect(
+			molnarQuadrilaterals.draw({ ...molnarQuadrilaterals.defaults, columns: 4, rows: 3, levels: 2 }).instances,
+		).toBe(96)
+	})
+
+	it('draws one instance per polyline segment in the scribble grid', () => {
+		expect(
+			molnarHommageADurer.draw({ ...molnarHommageADurer.defaults, columns: 4, rows: 3, points: 5 }).instances,
+		).toBe(48)
 	})
 })
