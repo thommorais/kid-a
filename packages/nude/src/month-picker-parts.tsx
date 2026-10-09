@@ -2,8 +2,8 @@
 
 import type { JSX, ReactNode } from 'react'
 import { Provider as CalendarProvider, useCalendarNavigation, type CalendarActions } from './calendar-parts'
-import { startOfMonth } from '@journ/fitter-happier'
-import { useControllableState } from '@journ/lift'
+import { startOfMonth } from '@journ/fitter-happier/month'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 
 type RootProps = {
 	/** Any day in the selected month. Reported back as the first of the month. */

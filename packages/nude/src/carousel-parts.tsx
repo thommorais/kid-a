@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
 import { useEffect, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode, type JSX } from 'react'
 import type { IconButtonProps } from './icon-button'

@@ -1,6 +1,6 @@
 {
 	"name": "@journ/fitter-happier",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "Pure TypeScript utilities with zero dependencies. No React, no DOM, so they run anywhere: browser, React Native, Node and Wails webviews.",
 	"license": "MIT",
 	"repository": {
@@ -14,11 +14,6 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": {
-			"@journ/source": "./src/index.ts",
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
 		"./clamp": {
 			"@journ/source": "./src/clamp.ts",
 			"types": "./dist/clamp.d.ts",
@@ -28,6 +23,11 @@
 			"@journ/source": "./src/debounce.ts",
 			"types": "./dist/debounce.d.ts",
 			"default": "./dist/debounce.js"
+		},
+		"./idle-queue": {
+			"@journ/source": "./src/idle-queue/index.ts",
+			"types": "./dist/idle-queue.d.ts",
+			"default": "./dist/idle-queue.js"
 		},
 		"./month": {
 			"@journ/source": "./src/month.ts",
@@ -44,10 +44,20 @@
 			"types": "./dist/parse-date.d.ts",
 			"default": "./dist/parse-date.js"
 		},
+		"./safe-return": {
+			"@journ/source": "./src/safe-return.ts",
+			"types": "./dist/safe-return.d.ts",
+			"default": "./dist/safe-return.js"
+		},
 		"./time": {
 			"@journ/source": "./src/time.ts",
 			"types": "./dist/time.d.ts",
 			"default": "./dist/time.js"
+		},
+		"./try-catch": {
+			"@journ/source": "./src/try-catch.ts",
+			"types": "./dist/try-catch.d.ts",
+			"default": "./dist/try-catch.js"
 		},
 		"./package.json": "./package.json"
 	},

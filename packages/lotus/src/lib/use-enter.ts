@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from '@journ/lift'
+import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
 import { animate } from 'animejs'
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 

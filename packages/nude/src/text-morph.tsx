@@ -1,6 +1,6 @@
 'use client'
 
-import { prefersReducedMotion } from '@journ/lift'
+import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
 import { animate } from 'animejs'
 import { useLayoutEffect, useRef, type ComponentPropsWithRef, type ElementType, type JSX } from 'react'
 import { visuallyHidden } from './lib/visually-hidden'

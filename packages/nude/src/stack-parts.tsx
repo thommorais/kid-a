@@ -1,6 +1,7 @@
 'use client'
 
-import { createRequiredContext, prefersReducedMotion } from '@journ/lift'
+import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
+import { createRequiredContext } from '@journ/lift/required-context'
 import { animate } from 'animejs'
 import {
 	useCallback,

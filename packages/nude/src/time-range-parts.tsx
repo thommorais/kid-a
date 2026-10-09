@@ -1,7 +1,8 @@
 'use client'
 
-import { formatDuration, minutesBetween } from '@journ/fitter-happier'
-import { createRequiredContext, useControllableState } from '@journ/lift'
+import { formatDuration, minutesBetween } from '@journ/fitter-happier/time'
+import { createRequiredContext } from '@journ/lift/required-context'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { Input } from './input'
 

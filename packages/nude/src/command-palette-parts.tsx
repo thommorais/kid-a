@@ -1,6 +1,6 @@
 'use client'
 
-import { useControllableState } from '@journ/lift'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 import { useEffect, type ComponentPropsWithRef, type ReactNode, type JSX } from 'react'
 import { ContextProvider } from './combobox-parts'
 import { Content as DialogContent, Root as DialogRoot, Title as DialogTitle, Trigger } from './dialog-parts'

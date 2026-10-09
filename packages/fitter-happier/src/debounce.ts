@@ -1,9 +1,9 @@
-export interface Debounced<Args extends unknown[]> {
+type Debounced<Args extends unknown[]> = {
 	(...args: Args): void
 	cancel(): void
 }
 
-export function debounce<Args extends unknown[]>(fn: (...args: Args) => void, wait: number): Debounced<Args> {
+const debounce = <Args extends unknown[]>(fn: (...args: Args) => void, wait: number): Debounced<Args> => {
 	let timer: ReturnType<typeof setTimeout> | undefined
 
 	const debounced = (...args: Args): void => {
@@ -16,3 +16,7 @@ export function debounce<Args extends unknown[]>(fn: (...args: Args) => void, wa
 
 	return debounced
 }
+
+export { debounce }
+
+export type { Debounced }

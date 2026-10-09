@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import { useState, type ComponentPropsWithRef, type ElementType, type ReactNode, type JSX } from 'react'
 import { Chip } from './chip'
 import { Empty, Frame, Group, Input as ComboboxInput, ItemIndicator, List, Option } from './combobox-parts'
