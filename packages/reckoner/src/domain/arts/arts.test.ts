@@ -14,6 +14,7 @@ import { molnarDisorderGrid } from './molnar-disorder-grid'
 import { molnarConcentricSpiral } from './molnar-concentric-spiral'
 import { molnarRadialDistribution } from './molnar-radial-distribution'
 import { molnarArrows } from './molnar-arrows'
+import { molnarSquaresGradient } from './molnar-squares-gradient'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -37,6 +38,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['molnar concentric spiral', molnarConcentricSpiral as never],
 	['molnar radial distribution', molnarRadialDistribution as never],
 	['molnar arrows', molnarArrows as never],
+	['molnar squares gradient', molnarSquaresGradient as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -204,5 +206,17 @@ describe('molnarArrows', () => {
 	columns: 4,
 	rows: 3
 })).instances).toBe(36)
+	})
+})
+
+describe('molnarSquaresGradient', () => {
+	it('draws the expected instance count for 4 columns x 3 rows', () => {
+		expect(
+			molnarSquaresGradient.draw(({
+	...molnarSquaresGradient.defaults,
+	columns: 4,
+	rows: 3
+})).instances,
+		).toBe(48)
 	})
 })

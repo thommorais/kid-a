@@ -39,6 +39,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/molnar-concentric-spiral`        | `MolnarConcentricSpiral`, `MolnarConcentricSpiralProps`           |
 | `@journ/reckoner/molnar-radial-distribution`      | `MolnarRadialDistribution`, `MolnarRadialDistributionProps`       |
 | `@journ/reckoner/molnar-arrows`                   | `MolnarArrows`, `MolnarArrowsProps`                               |
+| `@journ/reckoner/molnar-squares-gradient`         | `MolnarSquaresGradient`, `MolnarSquaresGradientProps`             |
 | `@journ/reckoner/noise-circle`                    | `NoiseCircle`, `NoiseCircleProps`                                 |
 | `@journ/reckoner/topographic`                     | `Topographic`, `TopographicProps`                                 |
 | `@journ/reckoner/painted-strata`                  | `PaintedStrata`, `PaintedStrataProps`                             |
@@ -75,6 +76,8 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `MolnarRadialDistribution` props: `rays` (160, how many radial strokes), `inner` (0.12, from 0 to 1, the radius inside which no stroke runs, as a share of the outer radius), `seed` and `appearance`. Radial strokes around the canvas center, each at a random angle and spanning a random stretch of the radius. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `MolnarArrows` props: `columns` (12), `rows` (12), `scatter` (1, from 0 to 1, how far each arrow strays from pointing right; 1 allows any direction), `head` (0.3, the arrow head length as a share of the cell), `seed` and `appearance`. A grid of arrows, each a shaft with a two-stroke head. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
+
+`MolnarSquaresGradient` props: `columns` (16), `rows` (16), `smallest` (0.1, the square side at the right edge as a share of the cell), `largest` (0.9, the square side at the left edge as a share of the cell), `seed` and `appearance`. A grid of square outlines that shrink steadily from left to right. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
 
