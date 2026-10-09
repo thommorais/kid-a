@@ -1,3 +1,9 @@
+## 0.2.0 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/nude to 0.2.0
+
 ## 0.1.3 (2026-10-09)
 
 ### 🧱 Updated Dependencies
