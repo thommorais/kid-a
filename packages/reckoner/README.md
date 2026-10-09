@@ -30,6 +30,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/noise-circle`    | `NoiseCircle`, `NoiseCircleProps`       |
 | `@journ/reckoner/topographic`     | `Topographic`, `TopographicProps`       |
 | `@journ/reckoner/painted-strata`  | `PaintedStrata`, `PaintedStrataProps`   |
+| `@journ/reckoner/hologram-glitch` | `HologramGlitch`, `HologramGlitchProps` |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -46,3 +47,5 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `Topographic` props: `levels` (14, how many contour lines), `scale` (1, zoom of the terrain; higher packs in more hills), `seed` and `appearance`. Contour lines of a drifting four-octave noise terrain, every fifth one heavier and the mid-height ones strongest. The pointer raises a hill under it.
 
 `PaintedStrata` props: `layers` (16, from 1 to 24), `speed` (0.5, how fast the folds move), `seed` and `appearance`. Opaque grayscale sedimentary layers with paper grain, folded by a slowly moving noise warp. `'dark'` inverts the values. The pointer shifts deeper layers further than shallow ones.
+
+`HologramGlitch` props: `glitch` (1, how hard the bursts hit; 0 turns them off), `scanSpeed` (1), `seed` and `appearance`. Opaque grayscale holographic blobs under scanlines, with chromatic separation. Calm stretches alternate with bursts of torn rows, mosaic and negative blocks, jumping frames and static. `'dark'` inverts the values. The glitch is strongest around the pointer. It is the heaviest art here, with about sixty noise lookups per pixel, so size the canvas accordingly.
