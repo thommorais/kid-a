@@ -1,3 +1,9 @@
+## 0.2.0 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.0
+
 ## 0.1.2 (2026-10-09)
 
 ### 🧱 Updated Dependencies
