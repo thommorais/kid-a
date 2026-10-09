@@ -88,6 +88,7 @@ void main() {
 		float h3 = hash11(n * 3.49 + seed * 5.3 + 2.0);
 		float h4 = hash11(n * 4.73 + seed * 2.9 + 3.0);
 		float h5 = hash11(n * 5.91 + seed * 6.1 + 4.0);
+		float h6 = hash11(n * 6.37 + seed * 8.3 + 6.0);
 		float axis = carveGaps(mix(0.3, 0.82, pow(h1, 0.7)));
 		float e = eccentricity * h2 * h2;
 		float scattered = TAU * h3;
@@ -95,11 +96,12 @@ void main() {
 		float periapsis = mix(scattered, ordered, alignment);
 		float tilt = (h5 - 0.5) * 2.0 * thickness;
 		position = orbit(axis, e, periapsis, TAU * h4, tilt);
+		position.z += (h6 - 0.5) * thickness * 0.5 * axis;
 		lift = 0.65 + 0.35 * hash11(n * 7.13 + seed * 1.9 + 5.0);
 	}
 
-	float yaw = 0.25 * sin(time * 0.07);
-	float pitch = 1.0 + 0.08 * sin(time * 0.05);
+	float yaw = 0.4 * sin(time * 0.07);
+	float pitch = 0.7 + 0.08 * sin(time * 0.05);
 	if (pointer.x > -1e4) {
 		yaw += (pointer.x / resolution.x - 0.5) * 1.2;
 		pitch += (pointer.y / resolution.y - 0.5) * 0.6;
@@ -110,12 +112,12 @@ void main() {
 	float perspective = CAMERA / (CAMERA + q.y);
 	float near = clamp(0.5 - q.y / 1.4, 0.0, 1.0);
 	float extent = min(resolution.x, resolution.y);
-	vec2 screen = 0.5 * resolution + vec2(q.x, -q.z) * perspective * 0.42 * extent - vec2(0.0, 0.11 * extent);
+	vec2 screen = 0.5 * resolution + vec2(q.x, -q.z) * perspective * 0.42 * extent - vec2(0.0, 0.08 * extent);
 
 	float spread = 1.6 * aperture * abs(q.y);
 	blur = clamp(spread, 0.0, 1.0);
 	fade = (body > 1.5 ? 1.0 : mix(0.4, 1.0, near) * lift) / (1.0 + spread);
-	gl_PointSize = max(1.5, extent * 0.0036) * mix(0.6, 1.5, near) * body * (1.0 + 2.0 * spread);
+	gl_PointSize = max(1.5, extent * 0.0036) * mix(0.6, 1.5, near) * (body > 1.5 ? body : 0.5) * (1.0 + 2.0 * spread);
 	gl_Position = clipFromPixels(screen, resolution);
 }`
 
@@ -139,7 +141,7 @@ const orrery: Art<OrrerySettings> = {
 		eccentricity: 0.25,
 		alignment: 0.6,
 		gaps: 1,
-		thickness: 0.08,
+		thickness: 0.55,
 		aperture: 1,
 		speed: 1,
 		seed: 1,
