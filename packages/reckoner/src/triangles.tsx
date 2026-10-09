@@ -1,6 +1,5 @@
-import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
-import { type ComponentProps, type ReactElement, useEffect, useRef } from 'react'
-import { createProgram } from './lib/webgl'
+import type { ComponentProps, ReactElement } from 'react'
+import { type Shader, useShaderCanvas } from './lib/use-shader-canvas'
 
 const vertex = `#version 300 es
 void main() {
@@ -52,10 +51,11 @@ void main() {
 	color = vec4(vec3(tone * cover), cover);
 }`
 
-// The motion is slow, so a lower frame rate looks the same and costs less.
-const FRAME_MS = 1000 / 15
-
-const MAX_PIXEL_RATIO = 2
+const shader: Shader = {
+	vertex,
+	fragment,
+	draw: gl => gl.drawArrays(gl.TRIANGLES, 0, 3),
+}
 
 type TrianglesProps = ComponentProps<'canvas'> & {
 	readonly columns?: number
@@ -73,80 +73,12 @@ const Triangles = ({
 	appearance = 'light',
 	...props
 }: TrianglesProps): ReactElement => {
-	const ref = useRef<HTMLCanvasElement>(null)
-
-	useEffect(() => {
-		const canvas = ref.current
-		const gl = canvas?.getContext('webgl2', {
-			alpha: true,
-			antialias: false,
-			depth: false,
-			stencil: false,
-			powerPreference: 'low-power',
-			premultipliedAlpha: true,
-		})
-		if (!canvas || !gl) return
-
-		const compiled = createProgram(gl, vertex, fragment)
-		if (!compiled) return
-
-		const resolution = gl.getUniformLocation(compiled.program, 'resolution')
-		const timeLocation = gl.getUniformLocation(compiled.program, 'time')
-
-		gl.uniform2f(
-			gl.getUniformLocation(compiled.program, 'grid'),
-			Math.max(1, Math.round(columns)),
-			Math.max(1, Math.round(rows)),
-		)
-		gl.uniform1f(gl.getUniformLocation(compiled.program, 'chaos'), chaos)
-		gl.uniform1f(gl.getUniformLocation(compiled.program, 'seed'), seed)
-		gl.uniform1f(gl.getUniformLocation(compiled.program, 'tone'), appearance === 'dark' ? 1 : 0)
-
-		let sized = { width: 0, height: 0 }
-		const draw = (now = 0): void => {
-			const scale = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
-			const width = Math.max(1, Math.round(canvas.clientWidth * scale))
-			const height = Math.max(1, Math.round(canvas.clientHeight * scale))
-			if (width !== sized.width || height !== sized.height) {
-				sized = { width, height }
-				canvas.width = width
-				canvas.height = height
-				gl.viewport(0, 0, width, height)
-				gl.uniform2f(resolution, width, height)
-			}
-			gl.uniform1f(timeLocation, now / 1000)
-			gl.drawArrays(gl.TRIANGLES, 0, 3)
-		}
-
-		let frame = 0
-		let last = -Infinity
-		const tick = (now: number): void => {
-			frame = requestAnimationFrame(tick)
-			if (now - last < FRAME_MS) return
-			last = now
-			draw(now)
-		}
-		const start = (): void => {
-			if (frame === 0 && !prefersReducedMotion()) frame = requestAnimationFrame(tick)
-		}
-		const stop = (): void => {
-			cancelAnimationFrame(frame)
-			frame = 0
-		}
-
-		draw()
-		const resizeObserver = new ResizeObserver(() => draw(performance.now()))
-		resizeObserver.observe(canvas)
-		const visibilityObserver = new IntersectionObserver(([entry]) => (entry?.isIntersecting ? start() : stop()))
-		visibilityObserver.observe(canvas)
-
-		return () => {
-			stop()
-			resizeObserver.disconnect()
-			visibilityObserver.disconnect()
-			compiled.dispose()
-		}
-	}, [columns, rows, chaos, seed, appearance])
+	const ref = useShaderCanvas(shader, {
+		grid: [Math.max(1, Math.round(columns)), Math.max(1, Math.round(rows))],
+		chaos,
+		seed,
+		tone: appearance === 'dark' ? 1 : 0,
+	})
 
 	return <canvas ref={ref} aria-hidden {...props} />
 }
