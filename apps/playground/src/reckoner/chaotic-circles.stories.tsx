@@ -1,5 +1,9 @@
 import { ChaoticCircles } from '@journ/reckoner/chaotic-circles'
-import type { ReactElement, ReactNode } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
+
+type PlaygroundProps = Required<
+	Pick<ComponentProps<typeof ChaoticCircles>, 'appearance' | 'circles' | 'noise' | 'seed'>
+>
 
 const fill = { display: 'block', width: '100%', height: '100%' } as const
 
@@ -9,29 +13,25 @@ const Stage = ({ dark = false, children }: { dark?: boolean; children: ReactNode
 	</div>
 )
 
-export const Light = () => (
-	<Stage>
-		<ChaoticCircles style={fill} />
+export const Playground = ({ appearance, circles, noise, seed }: PlaygroundProps) => (
+	<Stage dark={appearance === 'dark'}>
+		<ChaoticCircles appearance={appearance} circles={circles} noise={noise} seed={seed} style={fill} />
 	</Stage>
 )
 
-export const Dark = () => (
-	<Stage dark>
-		<ChaoticCircles appearance='dark' style={fill} />
-	</Stage>
-)
+Playground.args = {
+	appearance: 'light',
+	circles: 83,
+	noise: 0.205,
+	seed: 1,
+}
 
-export const Dense = () => (
-	<Stage>
-		<ChaoticCircles circles={200} style={fill} />
-	</Stage>
-)
-
-export const Calm = () => (
-	<Stage>
-		<ChaoticCircles noise={0.05} seed={7} style={fill} />
-	</Stage>
-)
+Playground.argTypes = {
+	appearance: { control: { type: 'radio' }, options: ['light', 'dark'] },
+	circles: { control: { type: 'range', min: 1, max: 300, step: 1 } },
+	noise: { control: { type: 'range', min: 0, max: 1, step: 0.005 } },
+	seed: { control: { type: 'range', min: 0, max: 20, step: 1 } },
+}
 
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export
 export default { title: 'Reckoner / Chaotic circles' }
