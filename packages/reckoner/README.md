@@ -37,6 +37,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/molnar-triangle-pairs`           | `MolnarTrianglePairs`, `MolnarTrianglePairsProps`                 |
 | `@journ/reckoner/molnar-disorder-grid`            | `MolnarDisorderGrid`, `MolnarDisorderGridProps`                   |
 | `@journ/reckoner/molnar-concentric-spiral`        | `MolnarConcentricSpiral`, `MolnarConcentricSpiralProps`           |
+| `@journ/reckoner/molnar-radial-distribution`      | `MolnarRadialDistribution`, `MolnarRadialDistributionProps`       |
 | `@journ/reckoner/noise-circle`                    | `NoiseCircle`, `NoiseCircleProps`                                 |
 | `@journ/reckoner/topographic`                     | `Topographic`, `TopographicProps`                                 |
 | `@journ/reckoner/painted-strata`                  | `PaintedStrata`, `PaintedStrataProps`                             |
@@ -69,6 +70,8 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `MolnarDisorderGrid` props: `columns` (14), `rows` (14), `disorder` (1.2, how far the grid nodes stray at the right edge, in cells; it grows linearly from zero at the left edge), `seed` and `appearance`. A square grid whose nodes are displaced more the further right they are, so it passes from order to disorder. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `MolnarConcentricSpiral` props: `turns` (8, revolutions from the center out), `wobble` (0.1, how far each point strays along the radius, as a share of its radius), `seed` and `appearance`. One hairline spiral from the canvas center to the edge. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
+
+`MolnarRadialDistribution` props: `rays` (160, how many radial strokes), `inner` (0.12, from 0 to 1, the radius inside which no stroke runs, as a share of the outer radius), `seed` and `appearance`. Radial strokes around the canvas center, each at a random angle and spanning a random stretch of the radius. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
 
