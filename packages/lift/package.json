@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lift",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "React hooks for state, timing and browser APIs, built on fitter-happier. Hooks that read window, document or navigator are marked in the README.",
 	"license": "MIT",
 	"repository": {
