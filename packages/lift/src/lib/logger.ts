@@ -25,7 +25,11 @@ const isProduction = (): boolean => {
 	return (globalThis as NodeGlobal).process?.env?.NODE_ENV === 'production'
 }
 
+type Console = Record<'error' | 'warn' | 'info' | 'log', LogMethod>
+
 const createLogger = (): Logger => {
+	const { console } = globalThis as unknown as { readonly console: Console }
+
 	const shouldLog = (level: LogLevel) => {
 		if (isProduction()) {
 			return level === 'error'

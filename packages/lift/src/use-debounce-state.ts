@@ -15,7 +15,7 @@ const useDebouncedState = <T = unknown>(
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 	const leadingRef = useRef(true)
 
-	const cancel = useCallback(() => globalThis.clearTimeout(timeoutRef.current), [])
+	const cancel = useCallback(() => clearTimeout(timeoutRef.current), [])
 
 	useEffect(() => cancel, [cancel])
 
@@ -24,11 +24,11 @@ const useDebouncedState = <T = unknown>(
 			cancel()
 			if (leadingRef.current && leading) {
 				setValue(newValue)
-				timeoutRef.current = globalThis.setTimeout(() => {
+				timeoutRef.current = setTimeout(() => {
 					leadingRef.current = true
 				}, wait)
 			} else {
-				timeoutRef.current = globalThis.setTimeout(() => {
+				timeoutRef.current = setTimeout(() => {
 					leadingRef.current = true
 					setValue(newValue)
 				}, wait)
