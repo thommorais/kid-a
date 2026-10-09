@@ -39,6 +39,14 @@
 	"nx": {
 		"tags": [
 			"scope:app"
-		]
+		],
+		"targets": {
+			"typecheck": {
+				"dependsOn": []
+			},
+			"build": {
+				"dependsOn": []
+			}
+		}
 	}
 }

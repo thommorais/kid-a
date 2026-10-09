@@ -14,5 +14,8 @@ export default defineConfig({
 	test: {
 		include: ['src/**/*.test.{ts,tsx}'],
 		passWithNoTests: true,
+		isolate: false,
+		restoreMocks: true,
+		unstubGlobals: true,
 	},
 })
