@@ -18,6 +18,8 @@ type Shader = {
 	readonly blend?: boolean
 	/** Adds a `pointer` uniform: the smoothed pointer in device pixels from the canvas top left. */
 	readonly pointer?: boolean
+	/** Keeps the pointer where it last was over the canvas instead of releasing it when it leaves. */
+	readonly holdPointer?: boolean
 	/** Set to false when the picture only changes with the pointer; it then draws only while the pointer is active. */
 	readonly animated?: boolean
 	readonly draw: (gl: WebGL2RenderingContext, uniforms: Uniforms) => void
@@ -112,7 +114,7 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanv
 			frame = 0
 		}
 
-		const pointer = shader.pointer ? trackPointer(canvas, start) : null
+		const pointer = shader.pointer ? trackPointer(canvas, start, shader.holdPointer) : null
 
 		draw()
 		const resizeObserver = new ResizeObserver(() => draw(performance.now()))

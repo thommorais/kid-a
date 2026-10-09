@@ -64,6 +64,7 @@ const shader: Shader = {
 	fragment,
 	blend: true,
 	pointer: true,
+	holdPointer: true,
 	animated: false,
 	draw: (gl, { grid }) => {
 		const [columns, rows] = grid as readonly [number, number]
