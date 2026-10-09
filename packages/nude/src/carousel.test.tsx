@@ -119,13 +119,17 @@ describe('Carousel', () => {
 				<Carousel.Content>
 					<Carousel.Item>One</Carousel.Item>
 				</Carousel.Content>
-				<Carousel.Dots aria-label='Choose a step' classNames={{ dot: 'dot' }} />
+				<Carousel.Dots aria-label='Choose a step'>
+					<Carousel.Dot index={0} className='dot' />
+					<Carousel.Dot index={1} className='dot' />
+					<Carousel.Dot index={2} className='dot' />
+				</Carousel.Dots>
 			</Carousel.Root>,
 		)
 
 	const dots = () => screen.getAllByRole('button', { name: /^Go to slide/ })
 
-	it('renders a dot for each stop and marks the selected one', () => {
+	it('has a dot part for each stop and marks the selected one', () => {
 		renderDots()
 
 		expect(screen.getByRole('group', { name: 'Choose a step' }).dataset.slot).toBe('carousel-dots')
@@ -172,5 +176,25 @@ describe('Carousel', () => {
 		)
 
 		expect(screen.getByRole('status').textContent).toBe('1 of 3')
+	})
+
+	it('lets a dot hold its own content and keeps its onClick', () => {
+		const onClick = vi.fn()
+		render(
+			<Carousel.Root aria-label='Steps'>
+				<Carousel.Dots>
+					<Carousel.Dot index={1} aria-label='Second step' onClick={onClick}>
+						2
+					</Carousel.Dot>
+				</Carousel.Dots>
+			</Carousel.Root>,
+		)
+		const dot = screen.getByRole('button', { name: 'Second step' })
+
+		fireEvent.click(dot)
+
+		expect(dot.textContent).toBe('2')
+		expect(onClick).toHaveBeenCalledTimes(1)
+		expect(embla.api.scrollTo).toHaveBeenCalledWith(1)
 	})
 })

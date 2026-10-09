@@ -4,6 +4,7 @@ import { createRequiredContext } from '@journ/lift/required-context'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
 import { useEffect, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode, type JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
+import { part } from './lib/part'
 import { StepButton } from './step-button'
 import type { Styled } from './styled'
 
@@ -130,30 +131,28 @@ const Next = (props: IconButtonProps): JSX.Element => {
 	return <StepButton data-slot='carousel-next' aria-label='Next slide' disabled={!canNext} {...props} onStep={next} />
 }
 
-type DotsProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
-	classNames?: { dot?: string }
-}
+const Dots: Styled<'div'> = part('div', 'carousel-dots', { role: 'group' })
 
-const Dots = ({ classNames, ...props }: DotsProps): JSX.Element => {
-	const { selected, count, goTo } = useCarousel()
+type DotProps = ComponentPropsWithRef<'button'> & { index: number }
+
+const Dot = ({ index, onClick, ...props }: DotProps): JSX.Element => {
+	const { selected, goTo } = useCarousel()
 
 	return (
-		<div data-slot='carousel-dots' role='group' {...props}>
-			{Array.from({ length: count }, (_, index) => (
-				<button
-					key={index}
-					data-slot='carousel-dot'
-					data-state={index === selected ? 'active' : 'inactive'}
-					type='button'
-					aria-label={`Go to slide ${index + 1}`}
-					aria-current={index === selected ? 'true' : undefined}
-					className={classNames?.dot}
-					onClick={() => goTo(index)}
-				/>
-			))}
-		</div>
+		<button
+			data-slot='carousel-dot'
+			data-state={index === selected ? 'active' : 'inactive'}
+			type='button'
+			aria-label={`Go to slide ${index + 1}`}
+			aria-current={index === selected ? 'true' : undefined}
+			{...props}
+			onClick={event => {
+				onClick?.(event)
+				if (!event.defaultPrevented) goTo(index)
+			}}
+		/>
 	)
 }
 
-export { Root, Content, Item, Previous, Next, Dots, useCarousel }
+export { Root, Content, Item, Previous, Next, Dots, Dot, useCarousel }
 export type { RootProps }

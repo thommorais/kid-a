@@ -126,4 +126,46 @@ describe('QuantityInput', () => {
 		expect(unit.dataset.slot).toBe('quantity-input-unit')
 		expect(unit.textContent).toBe('kg')
 	})
+
+	const renderWeight = (describedBy?: string) =>
+		render(
+			<QuantityInput.Root defaultValue={12}>
+				<QuantityInput.Field aria-label='Weight' aria-describedby={describedBy} />
+				<QuantityInput.Unit data-testid='unit'>kg</QuantityInput.Unit>
+			</QuantityInput.Root>,
+		)
+
+	const weight = () => screen.getByRole('spinbutton', { name: 'Weight' })
+
+	it('describes the field with its unit part, so the unit is announced with the value', () => {
+		renderWeight()
+		const unit = screen.getByTestId('unit')
+
+		expect(unit.id).not.toBe('')
+		expect(weight().getAttribute('aria-describedby')).toBe(unit.id)
+	})
+
+	it('keeps a description the caller gave and adds the unit after it', () => {
+		renderWeight('hint')
+
+		expect(weight().getAttribute('aria-describedby')).toBe(`hint ${screen.getByTestId('unit').id}`)
+	})
+
+	it('has no description without a unit part', () => {
+		renderInput({ defaultValue: 3 })
+
+		expect(field().hasAttribute('aria-describedby')).toBe(false)
+	})
+
+	it('drops the description when the unit part leaves', () => {
+		const { rerender } = renderWeight()
+
+		rerender(
+			<QuantityInput.Root defaultValue={12}>
+				<QuantityInput.Field aria-label='Weight' />
+			</QuantityInput.Root>,
+		)
+
+		expect(weight().hasAttribute('aria-describedby')).toBe(false)
+	})
 })
