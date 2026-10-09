@@ -14,20 +14,31 @@ type DrawCall = {
 
 type PointerMode = 'follow' | 'hold'
 
-type Shader = {
-	readonly vertex: string
-	readonly fragment: string
+type Playback = {
+	readonly pointer?: PointerMode
+	readonly animated?: boolean
+	readonly frameRate?: number
+}
+
+type Surface = {
 	readonly blend?: boolean
 	readonly antialias?: boolean
 	readonly maxPixelRatio?: number
-	readonly frameRate?: number
-	readonly pointer?: PointerMode
-	readonly animated?: boolean
 }
 
-type ShaderSettings = Required<Shader>
+type Shader = Playback &
+	Surface & {
+		readonly vertex: string
+		readonly fragment: string
+	}
 
-const SHADER_DEFAULTS: Omit<ShaderSettings, 'vertex' | 'fragment' | 'pointer'> = {
+type WgslShader = Playback &
+	Surface & {
+		readonly code: string
+		readonly layout: readonly string[]
+	}
+
+const SHADER_DEFAULTS: Required<Omit<Playback & Surface, 'pointer'>> = {
 	blend: false,
 	antialias: false,
 	maxPixelRatio: 2,
@@ -39,4 +50,4 @@ const fullscreenTriangle: DrawCall = { primitive: 'triangles', vertices: 3 }
 
 export { fullscreenTriangle, SHADER_DEFAULTS }
 
-export type { Appearance, DrawCall, PointerMode, Primitive, Shader, ShaderSettings, Uniform, Uniforms }
+export type { Appearance, DrawCall, Playback, PointerMode, Primitive, Shader, Surface, Uniform, Uniforms, WgslShader }

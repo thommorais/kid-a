@@ -20,17 +20,18 @@ function Background() {
 
 The canvas is unstyled and takes its size from CSS, so give it a width and a height. It is `aria-hidden`, it takes every `canvas` prop, and it draws one still frame when the user prefers reduced motion.
 
-| Entry                             | Exports                                 |
-| --------------------------------- | --------------------------------------- |
-| `@journ/reckoner/chaotic-circles` | `ChaoticCircles`, `ChaoticCirclesProps` |
-| `@journ/reckoner/triangles`       | `Triangles`, `TrianglesProps`           |
-| `@journ/reckoner/strands`         | `Strands`, `StrandsProps`               |
-| `@journ/reckoner/sticks`          | `Sticks`, `SticksProps`                 |
-| `@journ/reckoner/hidden-squares`  | `HiddenSquares`, `HiddenSquaresProps`   |
-| `@journ/reckoner/noise-circle`    | `NoiseCircle`, `NoiseCircleProps`       |
-| `@journ/reckoner/topographic`     | `Topographic`, `TopographicProps`       |
-| `@journ/reckoner/painted-strata`  | `PaintedStrata`, `PaintedStrataProps`   |
-| `@journ/reckoner/hologram-glitch` | `HologramGlitch`, `HologramGlitchProps` |
+| Entry                                  | Exports                                         |
+| -------------------------------------- | ----------------------------------------------- |
+| `@journ/reckoner/chaotic-circles`      | `ChaoticCircles`, `ChaoticCirclesProps`         |
+| `@journ/reckoner/chaotic-circles-wgsl` | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps` |
+| `@journ/reckoner/triangles`            | `Triangles`, `TrianglesProps`                   |
+| `@journ/reckoner/strands`              | `Strands`, `StrandsProps`                       |
+| `@journ/reckoner/sticks`               | `Sticks`, `SticksProps`                         |
+| `@journ/reckoner/hidden-squares`       | `HiddenSquares`, `HiddenSquaresProps`           |
+| `@journ/reckoner/noise-circle`         | `NoiseCircle`, `NoiseCircleProps`               |
+| `@journ/reckoner/topographic`          | `Topographic`, `TopographicProps`               |
+| `@journ/reckoner/painted-strata`       | `PaintedStrata`, `PaintedStrataProps`           |
+| `@journ/reckoner/hologram-glitch`      | `HologramGlitch`, `HologramGlitchProps`         |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -49,3 +50,5 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `PaintedStrata` props: `layers` (16, from 1 to 24), `speed` (0.5, how fast the folds move), `seed` and `appearance`. Opaque grayscale sedimentary layers with paper grain, folded by a slowly moving noise warp. `'dark'` inverts the values. The pointer shifts deeper layers further than shallow ones.
 
 `HologramGlitch` props: `glitch` (1, how hard the bursts hit; 0 turns them off), `scanSpeed` (1), `seed` and `appearance`. Opaque grayscale holographic blobs under scanlines, with chromatic separation. Calm stretches alternate with bursts of torn rows, mosaic and negative blocks, jumping frames and static. `'dark'` inverts the values. The glitch is strongest around the pointer. It is the heaviest art here, with about sixty noise lookups per pixel, so size the canvas accordingly.
+
+`ChaoticCirclesWgsl` takes the same props as `ChaoticCircles` and draws the same picture with a WGSL shader on WebGPU. It draws nothing where WebGPU is unavailable, so it has no WebGL fallback.

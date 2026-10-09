@@ -1,8 +1,8 @@
 import { frameAction, minGapOf } from '../domain/frame-policy'
-import { SHADER_DEFAULTS, type Shader } from '../domain/shader'
+import { type Playback, SHADER_DEFAULTS } from '../domain/shader'
 import type { Environment, PointerSource } from '../ports'
 
-const runShader = (shader: Shader, environment: Environment): (() => void) => {
+const runShader = (shader: Playback, environment: Environment): (() => void) => {
 	const { renderer, frames, now, reducedMotion, openPointer, watchResize, watchVisibility } = environment
 	const { animated, frameRate } = { ...SHADER_DEFAULTS, ...shader }
 	const minGap = minGapOf(frameRate)

@@ -1,9 +1,6 @@
-import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
 import { type RefObject, useEffect, useRef } from 'react'
 import { createRenderer } from '../adapters/webgl/renderer'
-import { browserFrames } from '../adapters/dom/frames'
-import { openPointer } from '../adapters/dom/pointer-source'
-import { watchResize, watchVisibility } from '../adapters/dom/watch-canvas'
+import { browserEnvironment } from '../adapters/dom/environment'
 import { runShader } from '../application/run-shader'
 import type { DrawCall, Shader, Uniforms } from '../domain/shader'
 
@@ -21,15 +18,7 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms, call: DrawCall): Re
 		const renderer = createRenderer(canvas, shader, scene.uniforms, scene.call)
 		if (!renderer) return
 
-		const stop = runShader(shader, {
-			renderer,
-			frames: browserFrames,
-			now: () => performance.now(),
-			reducedMotion: prefersReducedMotion,
-			openPointer: openPointer(canvas),
-			watchResize: watchResize(canvas),
-			watchVisibility: watchVisibility(canvas),
-		})
+		const stop = runShader(shader, { renderer, ...browserEnvironment(canvas) })
 
 		return () => {
 			stop()

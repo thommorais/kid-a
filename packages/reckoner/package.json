@@ -35,6 +35,9 @@
 		"@journ/fitter-happier": "workspace:*",
 		"@journ/lift": "workspace:*"
 	},
+	"devDependencies": {
+		"@webgpu/types": "catalog:"
+	},
 	"peerDependencies": {
 		"react": "catalog:peer"
 	},
