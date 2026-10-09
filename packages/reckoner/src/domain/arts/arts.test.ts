@@ -4,6 +4,7 @@ import { chaoticCircles } from './chaotic-circles'
 import { hiddenSquares } from './hidden-squares'
 import { hologramGlitch } from './hologram-glitch'
 import { noiseCircle } from './noise-circle'
+import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
 import { sticks } from './sticks'
 import { strands } from './strands'
@@ -15,6 +16,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['hidden squares', hiddenSquares as never],
 	['hologram glitch', hologramGlitch as never],
 	['noise circle', noiseCircle as never],
+	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
 	['sticks', sticks as never],
 	['strands', strands as never],
@@ -47,6 +49,16 @@ describe.each(catalog)('%s shader', (_name, art) => {
 })
 
 describe('uniform clamping', () => {
+	it('keeps orbital eccentricity where the Kepler solver converges', () => {
+		expect(orrery.uniforms({ ...orrery.defaults, eccentricity: 5 }).eccentricity).toBe(0.8)
+		expect(orrery.uniforms({ ...orrery.defaults, eccentricity: -1 }).eccentricity).toBe(0)
+	})
+
+	it('adds the star and the planet to the particles', () => {
+		expect(orrery.draw({ ...orrery.defaults, particles: 1000 }).vertices).toBe(1002)
+		expect(orrery.draw({ ...orrery.defaults, particles: -5 }).vertices).toBe(2)
+	})
+
 	it('keeps grid arts at one cell or more', () => {
 		expect(hiddenSquares.uniforms({ ...hiddenSquares.defaults, columns: 0, rows: -2 }).grid).toEqual([1, 1])
 	})
