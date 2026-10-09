@@ -1,9 +1,9 @@
-import { logger } from '@journ/lift/logger'
+import { logger } from './lib/logger'
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useHaptic, useHapticsConfirm, useHapticsError } from './use-haptic'
 
-vi.mock('@journ/lift/logger', () => ({ logger: { error: vi.fn() } }))
+vi.mock('./lib/logger', () => ({ logger: { error: vi.fn() } }))
 
 const setVibrate = (fn: unknown) => {
 	Object.defineProperty(navigator, 'vibrate', { value: fn, configurable: true, writable: true })

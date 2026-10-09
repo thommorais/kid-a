@@ -14,11 +14,6 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		"./logger": {
-			"@journ/source": "./src/lib/logger.ts",
-			"types": "./dist/logger.d.ts",
-			"default": "./dist/logger.js"
-		},
 		"./prefers-reduced-motion": {
 			"@journ/source": "./src/prefers-reduced-motion.ts",
 			"types": "./dist/prefers-reduced-motion.d.ts",
@@ -68,11 +63,6 @@
 			"@journ/source": "./src/use-draft.ts",
 			"types": "./dist/use-draft.d.ts",
 			"default": "./dist/use-draft.js"
-		},
-		"./use-logger": {
-			"@journ/source": "./src/use-logger.ts",
-			"types": "./dist/use-logger.d.ts",
-			"default": "./dist/use-logger.js"
 		},
 		"./use-map": {
 			"@journ/source": "./src/use-map.ts",

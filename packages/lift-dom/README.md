@@ -27,6 +27,7 @@ const Layout = () => (useMediaQuery('(min-width: 768px)') ? <Wide /> : <Narrow /
 | `@journ/lift-dom/use-isomorphic-effect`     | `useIsomorphicEffect`                                                  | `useLayoutEffect` in the browser, `useEffect` on the server             |
 | `@journ/lift-dom/use-keybindings`           | `useKeybindings(map, target, options)`                                 | Keyboard shortcuts and key sequences                                    |
 | `@journ/lift-dom/use-local-storage`         | `useLocalStorage`, `useSessionStorage`                                 | State synced with web storage                                           |
+| `@journ/lift-dom/use-logger`                | `useLogger(name, props)`                                               | Logs mount, update and unmount                                          |
 | `@journ/lift-dom/use-long-press`            | `useLongPress(onLongPress, disabled)`                                  | Pointer handlers that fire after a 500 ms hold                          |
 | `@journ/lift-dom/use-measure`               | `useMeasure()`                                                         | Element width and height                                                |
 | `@journ/lift-dom/use-media-query`           | `useMediaQuery(query)`, `useBreakpoint(name)`, `breakpoints`           | A media query match                                                     |

@@ -1,4 +1,4 @@
-import { logger } from '@journ/lift/logger'
+import { logger } from './lib/logger'
 import { tryCatchSync } from './lib/try-catch'
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 

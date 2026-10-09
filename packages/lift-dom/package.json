@@ -59,6 +59,11 @@
 			"types": "./dist/use-local-storage.d.ts",
 			"default": "./dist/use-local-storage.js"
 		},
+		"./use-logger": {
+			"@journ/source": "./src/use-logger.ts",
+			"types": "./dist/use-logger.d.ts",
+			"default": "./dist/use-logger.js"
+		},
 		"./use-long-press": {
 			"@journ/source": "./src/use-long-press.ts",
 			"types": "./dist/use-long-press.d.ts",
