@@ -11,6 +11,7 @@ import { molnarHommageADurer } from './molnar-hommage-a-durer'
 import { molnarInterruptions } from './molnar-interruptions'
 import { molnarQuadrilaterals } from './molnar-quadrilaterals'
 import { molnarDisorderGrid } from './molnar-disorder-grid'
+import { molnarConcentricSpiral } from './molnar-concentric-spiral'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -31,6 +32,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['molnar interruptions', molnarInterruptions as never],
 	['molnar quadrilaterals', molnarQuadrilaterals as never],
 	['molnar disorder grid', molnarDisorderGrid as never],
+	['molnar concentric spiral', molnarConcentricSpiral as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -170,5 +172,14 @@ describe('molnarDisorderGrid', () => {
 	columns: 4,
 	rows: 3
 })).instances).toBe(31)
+	})
+})
+
+describe('molnarConcentricSpiral', () => {
+	it('draws the expected instance count for 2 turns', () => {
+		expect(molnarConcentricSpiral.draw(({
+	...molnarConcentricSpiral.defaults,
+	turns: 2
+})).instances).toBe(96)
 	})
 })
