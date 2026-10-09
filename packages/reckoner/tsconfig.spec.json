@@ -1,0 +1,13 @@
+{
+	"extends": "../../config/tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "src",
+		"outDir": "out-tsc/spec",
+		"tsBuildInfoFile": "out-tsc/spec/tsconfig.spec.tsbuildinfo",
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"types": ["@testing-library/jest-dom/vitest"],
+		"isolatedDeclarations": false
+	},
+	"include": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+	"references": [{ "path": "./tsconfig.lib.json" }]
+}
