@@ -29,6 +29,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/hidden-squares`  | `HiddenSquares`, `HiddenSquaresProps`   |
 | `@journ/reckoner/noise-circle`    | `NoiseCircle`, `NoiseCircleProps`       |
 | `@journ/reckoner/topographic`     | `Topographic`, `TopographicProps`       |
+| `@journ/reckoner/painted-strata`  | `PaintedStrata`, `PaintedStrataProps`   |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -43,3 +44,5 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
 
 `Topographic` props: `levels` (14, how many contour lines), `scale` (1, zoom of the terrain; higher packs in more hills), `seed` and `appearance`. Contour lines of a drifting four-octave noise terrain, every fifth one heavier and the mid-height ones strongest. The pointer raises a hill under it.
+
+`PaintedStrata` props: `layers` (16, from 1 to 24), `speed` (0.5, how fast the folds move), `seed` and `appearance`. Opaque grayscale sedimentary layers with paper grain, folded by a slowly moving noise warp. `'dark'` inverts the values. The pointer shifts deeper layers further than shallow ones.
