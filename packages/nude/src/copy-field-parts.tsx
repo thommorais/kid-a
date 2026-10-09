@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react'
 import { browserClipboard, type ClipboardPort, type CopyError } from './lib/browser-clipboard'
 import type { Styled } from './styled'

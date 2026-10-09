@@ -88,7 +88,7 @@ Every pressable thing shares `src/lib/interactive.ts`:
 - Disabled and `aria-disabled` dim to 50% and ignore pointer events.
 - `TouchTarget` expands the hit area to at least 44x44px on touch devices only.
 
-Use `Button`, `IconButton` or `NavBar.Item` for anything pressable. Do not hand-roll pressable elements.
+Use `Button`, `IconButton`, `NavBar.Item`, `ListRow.Button` or `ListRow.Link` for anything pressable. Do not hand-roll pressable elements.
 
 ### Shared building blocks
 
@@ -166,7 +166,7 @@ Follow the composable pattern (`folio kb get react-composition-patterns`).
 | `radius`  | An arbitrary radius. Use `rounded-bloom`, `rounded-full` or the scale; `rounded-[inherit]` is allowed                                                                |
 | `import`  | A direct import of a library that belongs to nude                                                                                                                    |
 
-The check cannot judge intent, so these stay review rules: `gap-4` between blocks and `gap-3` inside cards, `bloom-ink` text on colored fills, `tabular-nums` on numbers, the 200ms motion budget, and using `Button`, `IconButton` or `NavBar.Item` for anything pressable.
+The check cannot judge intent, so these stay review rules: `gap-4` between blocks and `gap-3` inside cards, `bloom-ink` text on colored fills, `tabular-nums` on numbers, the 200ms motion budget, and using `Button`, `IconButton`, `NavBar.Item`, `ListRow.Button` or `ListRow.Link` for anything pressable.
 
 ## Theming
 
@@ -189,7 +189,7 @@ The typeface is `--font-bloom-display`. Load Hedvig Letters Sans (or your own fa
 
 ## Components
 
-Import from `@journ/bloom` or per file (`@journ/bloom/card`). The library named in parentheses is what the nude part is built on.
+Import per file (`@journ/bloom/card`). The library named in parentheses is what the nude part is built on.
 
 | Component                       | Parts                                                                                                                                                                                 |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -231,6 +231,7 @@ Import from `@journ/bloom` or per file (`@journ/bloom/card`). The library named 
 | `IconButton`                    | single element, `tone`, `size`                                                                                                                                                        |
 | `Input`                         | single element, native `<input>`                                                                                                                                                      |
 | `Link`                          | single element, `asChild` styles a router link                                                                                                                                        |
+| `ListRow`                       | `Root` (static), `Button` or `Link` (pressable), each with `tone`; `Leading`, `Content`, `Title`, `Subtitle`, `Trailing`                                                              |
 | `Markdown` (react-markdown)     | single element, `components` overrides                                                                                                                                                |
 | `MonthStepper`                  | `Root` (`value`, `locale`), `Previous`, `Label`, `Next`                                                                                                                               |
 | `Message`                       | `Root` (`from`), `Bubble`, `Highlight`                                                                                                                                                |
@@ -283,5 +284,5 @@ Button, IconButton and Badge tones: `neutral` (default, inverts with the theme),
 2. Create `packages/bloom/src/<name>.tsx`: wrap each nude part and add classes through `cn` or `tv`.
 3. Use only `bloom-*` tokens. Add a token before adding a raw value.
 4. Reuse `interactive` and `TouchTarget` for anything pressable.
-5. Export at the end of the file, then add it to `src/index.ts`. Any `src/*.tsx` is also exposed as `@journ/bloom/<name>`.
+5. Export at the end of the file. Any `src/*.tsx` is exposed as `@journ/bloom/<name>`.
 6. Add a usage to a story in `apps/playground/src` and check it on a phone-width viewport.

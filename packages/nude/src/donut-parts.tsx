@@ -1,7 +1,7 @@
 'use client'
 
-import { clamp } from '@journ/fitter-happier'
-import { createRequiredContext } from '@journ/lift'
+import { clamp } from '@journ/fitter-happier/clamp'
+import { createRequiredContext } from '@journ/lift/required-context'
 import * as RadixProgress from '@radix-ui/react-progress'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'

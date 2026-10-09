@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react'
 import { browserRecorder, type RecorderError, type RecorderPort, type RecorderSession } from './lib/browser-recorder'
 import { formatClock } from './lib/format-clock'

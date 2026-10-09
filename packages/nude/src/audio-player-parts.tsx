@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import { useRef, useState, type JSX, type ReactNode, type RefObject } from 'react'
 import { formatClock } from './lib/format-clock'
 import { ratioOf } from './lib/ratio'

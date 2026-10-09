@@ -1,6 +1,7 @@
 'use client'
 
-import { createRequiredContext, useControllableState } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 import {
 	useState,
 	type ClipboardEvent,

@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
 import { ratioOf, toPercent } from './lib/ratio'

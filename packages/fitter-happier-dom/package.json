@@ -1,0 +1,39 @@
+{
+	"name": "@journ/fitter-happier-dom",
+	"version": "0.1.0",
+	"description": "Zero-dependency TypeScript utilities that need a DOM: browser and Wails webviews only. Not for React Native or Node.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/fitter-happier-dom"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./idle-queue": {
+			"@journ/source": "./src/idle-queue/index.ts",
+			"types": "./dist/idle-queue.d.ts",
+			"default": "./dist/idle-queue.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"nx": {
+		"tags": [
+			"scope:utils"
+		]
+	}
+}

@@ -1,3 +1,28 @@
+## 0.3.0 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.0
+- Updated @journ/lift to 0.3.0
+
+## 0.2.1 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.2.1
+- Updated @journ/lift to 0.2.1
+
+## 0.2.0 (2026-10-09)
+
+This was a version bump only for @journ/nude to align it with other projects, there were no code changes.
+
+## 0.1.3 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.2.0
+- Updated @journ/lift to 0.2.0
+
 ## 0.1.2 (2026-10-07)
 
 ### 🚀 Features

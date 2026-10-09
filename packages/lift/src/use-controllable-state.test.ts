@@ -34,4 +34,29 @@ describe('useControllableState', () => {
 
 		expect(result.current[0]).toBeNull()
 	})
+
+	it('keeps the setter stable when onChange changes identity', () => {
+		const { result, rerender } = renderHook(({ onChange }) => useControllableState<number>(undefined, 1, onChange), {
+			initialProps: { onChange: vi.fn<(value: number) => void>() },
+		})
+		const setter = result.current[1]
+
+		rerender({ onChange: vi.fn<(value: number) => void>() })
+
+		expect(result.current[1]).toBe(setter)
+	})
+
+	it('calls the latest onChange', () => {
+		const first = vi.fn<(value: number) => void>()
+		const second = vi.fn<(value: number) => void>()
+		const { result, rerender } = renderHook(({ onChange }) => useControllableState<number>(undefined, 1, onChange), {
+			initialProps: { onChange: first },
+		})
+
+		rerender({ onChange: second })
+		act(() => result.current[1](5))
+
+		expect(first).not.toHaveBeenCalled()
+		expect(second).toHaveBeenCalledExactlyOnceWith(5)
+	})
 })

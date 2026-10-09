@@ -1,0 +1,142 @@
+{
+	"name": "@journ/lift-dom",
+	"version": "0.1.0",
+	"description": "React hooks that read window, document or navigator: browser and Wails webviews only. Not for React Native.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lift-dom"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./use-battery": {
+			"@journ/source": "./src/use-battery.ts",
+			"types": "./dist/use-battery.d.ts",
+			"default": "./dist/use-battery.js"
+		},
+		"./use-browser": {
+			"@journ/source": "./src/use-browser.ts",
+			"types": "./dist/use-browser.d.ts",
+			"default": "./dist/use-browser.js"
+		},
+		"./use-haptic": {
+			"@journ/source": "./src/use-haptic.ts",
+			"types": "./dist/use-haptic.d.ts",
+			"default": "./dist/use-haptic.js"
+		},
+		"./use-headroom": {
+			"@journ/source": "./src/use-headroom.ts",
+			"types": "./dist/use-headroom.d.ts",
+			"default": "./dist/use-headroom.js"
+		},
+		"./use-idle-queue": {
+			"@journ/source": "./src/use-idle-queue.ts",
+			"types": "./dist/use-idle-queue.d.ts",
+			"default": "./dist/use-idle-queue.js"
+		},
+		"./use-intersection-observer": {
+			"@journ/source": "./src/use-intersection-observer.ts",
+			"types": "./dist/use-intersection-observer.d.ts",
+			"default": "./dist/use-intersection-observer.js"
+		},
+		"./use-isomorphic-effect": {
+			"@journ/source": "./src/use-isomorphic-effect.ts",
+			"types": "./dist/use-isomorphic-effect.d.ts",
+			"default": "./dist/use-isomorphic-effect.js"
+		},
+		"./use-keybindings": {
+			"@journ/source": "./src/use-keybindings.ts",
+			"types": "./dist/use-keybindings.d.ts",
+			"default": "./dist/use-keybindings.js"
+		},
+		"./use-local-storage": {
+			"@journ/source": "./src/use-local-storage.ts",
+			"types": "./dist/use-local-storage.d.ts",
+			"default": "./dist/use-local-storage.js"
+		},
+		"./use-logger": {
+			"@journ/source": "./src/use-logger.ts",
+			"types": "./dist/use-logger.d.ts",
+			"default": "./dist/use-logger.js"
+		},
+		"./use-long-press": {
+			"@journ/source": "./src/use-long-press.ts",
+			"types": "./dist/use-long-press.d.ts",
+			"default": "./dist/use-long-press.js"
+		},
+		"./use-measure": {
+			"@journ/source": "./src/use-measure.ts",
+			"types": "./dist/use-measure.d.ts",
+			"default": "./dist/use-measure.js"
+		},
+		"./use-media-query": {
+			"@journ/source": "./src/use-media-query.ts",
+			"types": "./dist/use-media-query.d.ts",
+			"default": "./dist/use-media-query.js"
+		},
+		"./use-mouse": {
+			"@journ/source": "./src/use-mouse.ts",
+			"types": "./dist/use-mouse.d.ts",
+			"default": "./dist/use-mouse.js"
+		},
+		"./use-network": {
+			"@journ/source": "./src/use-network.ts",
+			"types": "./dist/use-network.d.ts",
+			"default": "./dist/use-network.js"
+		},
+		"./use-page-leave": {
+			"@journ/source": "./src/use-page-leave.ts",
+			"types": "./dist/use-page-leave.d.ts",
+			"default": "./dist/use-page-leave.js"
+		},
+		"./use-reduced-motion": {
+			"@journ/source": "./src/use-reduced-motion.ts",
+			"types": "./dist/use-reduced-motion.d.ts",
+			"default": "./dist/use-reduced-motion.js"
+		},
+		"./use-scroll-direction": {
+			"@journ/source": "./src/use-scroll-direction.ts",
+			"types": "./dist/use-scroll-direction.d.ts",
+			"default": "./dist/use-scroll-direction.js"
+		},
+		"./use-window-event": {
+			"@journ/source": "./src/use-window-event.ts",
+			"types": "./dist/use-window-event.d.ts",
+			"default": "./dist/use-window-event.js"
+		},
+		"./use-window-scroll": {
+			"@journ/source": "./src/use-window-scroll.ts",
+			"types": "./dist/use-window-scroll.d.ts",
+			"default": "./dist/use-window-scroll.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
+		"@journ/fitter-happier-dom": "workspace:*",
+		"@journ/lift": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "^19.2.0"
+	},
+	"nx": {
+		"tags": [
+			"scope:hooks"
+		]
+	}
+}

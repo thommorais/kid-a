@@ -1,3 +1,29 @@
+## 0.3.0 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.0
+
+## 0.2.1 (2026-10-09)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.2.1
+
+## 0.2.0 (2026-10-09)
+
+### 🚀 Features
+
+- **lift:** add the hooks from reckoner-template ([6431af9](https://github.com/thommorais/kid-a/commit/6431af9))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.2.0
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.1 (2026-10-07)
 
 ### 🧱 Updated Dependencies

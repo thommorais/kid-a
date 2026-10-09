@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lotus",
-	"version": "0.1.2",
+	"version": "0.3.0",
 	"description": "Styled UI library B. Same nude primitives as bloom under a different visual language, with its own precompiled, prefixed CSS. Web only.",
 	"license": "MIT",
 	"repository": {
@@ -17,11 +17,6 @@
 		"**/*.css"
 	],
 	"exports": {
-		".": {
-			"@journ/source": "./src/index.ts",
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
 		"./*": {
 			"@journ/source": "./src/*.tsx",
 			"types": "./dist/*.d.ts",

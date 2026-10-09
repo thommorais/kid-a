@@ -1,4 +1,4 @@
-import { clamp } from '@journ/fitter-happier'
+import { clamp } from '@journ/fitter-happier/clamp'
 
 const ratioOf = (value: number, max: number): number => (max > 0 ? clamp(value / max, 0, 1) : 0)
 

@@ -1,7 +1,7 @@
 {
 	"name": "@journ/lift",
-	"version": "0.1.1",
-	"description": "React hooks for state and timing, built on fitter-happier. No DOM access, so they work in PWAs, React Native and Wails desktop apps alike.",
+	"version": "0.3.0",
+	"description": "React hooks for state and timing, built on fitter-happier. No DOM access, so they run in browsers, React Native and Wails webviews. Hooks that need window, document or navigator are in @journ/lift-dom.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -14,11 +14,6 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": {
-			"@journ/source": "./src/index.ts",
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
 		"./prefers-reduced-motion": {
 			"@journ/source": "./src/prefers-reduced-motion.ts",
 			"types": "./dist/prefers-reduced-motion.d.ts",
@@ -29,20 +24,65 @@
 			"types": "./dist/required-context.d.ts",
 			"default": "./dist/required-context.js"
 		},
+		"./use-callback-ref": {
+			"@journ/source": "./src/use-callback-ref.ts",
+			"types": "./dist/use-callback-ref.d.ts",
+			"default": "./dist/use-callback-ref.js"
+		},
 		"./use-controllable-state": {
 			"@journ/source": "./src/use-controllable-state.ts",
 			"types": "./dist/use-controllable-state.d.ts",
 			"default": "./dist/use-controllable-state.js"
+		},
+		"./use-debounce-state": {
+			"@journ/source": "./src/use-debounce-state.ts",
+			"types": "./dist/use-debounce-state.d.ts",
+			"default": "./dist/use-debounce-state.js"
+		},
+		"./use-debounced-callback": {
+			"@journ/source": "./src/use-debounced-callback.ts",
+			"types": "./dist/use-debounced-callback.d.ts",
+			"default": "./dist/use-debounced-callback.js"
 		},
 		"./use-debounced-value": {
 			"@journ/source": "./src/use-debounced-value.ts",
 			"types": "./dist/use-debounced-value.d.ts",
 			"default": "./dist/use-debounced-value.js"
 		},
+		"./use-did-update": {
+			"@journ/source": "./src/use-did-update.ts",
+			"types": "./dist/use-did-update.d.ts",
+			"default": "./dist/use-did-update.js"
+		},
+		"./use-disclosure": {
+			"@journ/source": "./src/use-disclosure.ts",
+			"types": "./dist/use-disclosure.d.ts",
+			"default": "./dist/use-disclosure.js"
+		},
 		"./use-draft": {
 			"@journ/source": "./src/use-draft.ts",
 			"types": "./dist/use-draft.d.ts",
 			"default": "./dist/use-draft.js"
+		},
+		"./use-map": {
+			"@journ/source": "./src/use-map.ts",
+			"types": "./dist/use-map.d.ts",
+			"default": "./dist/use-map.js"
+		},
+		"./use-pagination": {
+			"@journ/source": "./src/use-pagination.ts",
+			"types": "./dist/use-pagination.d.ts",
+			"default": "./dist/use-pagination.js"
+		},
+		"./use-uncontrolled": {
+			"@journ/source": "./src/use-uncontrolled.ts",
+			"types": "./dist/use-uncontrolled.d.ts",
+			"default": "./dist/use-uncontrolled.js"
+		},
+		"./use-validated-state": {
+			"@journ/source": "./src/use-validated-state.ts",
+			"types": "./dist/use-validated-state.d.ts",
+			"default": "./dist/use-validated-state.js"
 		},
 		"./package.json": "./package.json"
 	},
@@ -60,7 +100,7 @@
 		"@journ/fitter-happier": "workspace:*"
 	},
 	"peerDependencies": {
-		"react": "catalog:peer"
+		"react": "^19.2.0"
 	},
 	"nx": {
 		"tags": [

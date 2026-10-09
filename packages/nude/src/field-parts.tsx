@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import * as RadixLabel from '@radix-ui/react-label'
 import { Slot } from '@radix-ui/react-slot'
 import { useId, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'

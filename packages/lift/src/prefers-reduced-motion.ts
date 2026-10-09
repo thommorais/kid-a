@@ -1,3 +1,6 @@
-export function prefersReducedMotion(): boolean {
-	return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
-}
+type MatchMedia = (query: string) => { readonly matches: boolean }
+
+const prefersReducedMotion = (): boolean =>
+	(globalThis as { readonly matchMedia?: MatchMedia }).matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+
+export { prefersReducedMotion }

@@ -306,6 +306,9 @@ importers:
       '@journ/lozenge':
         specifier: workspace:*
         version: link:../../packages/lozenge
+      '@journ/reckoner':
+        specifier: workspace:*
+        version: link:../../packages/reckoner
       lucide-react:
         specifier: 'catalog:'
         version: 1.49.0(@types/react@19.3.0)(react@19.3.0)
@@ -386,13 +389,30 @@ importers:
 
   packages/fitter-happier: {}
 
+  packages/fitter-happier-dom: {}
+
   packages/lift:
     dependencies:
       '@journ/fitter-happier':
         specifier: workspace:*
         version: link:../fitter-happier
       react:
-        specifier: catalog:peer
+        specifier: ^19.2.0
+        version: 19.3.0
+
+  packages/lift-dom:
+    dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
+      '@journ/fitter-happier-dom':
+        specifier: workspace:*
+        version: link:../fitter-happier-dom
+      '@journ/lift':
+        specifier: workspace:*
+        version: link:../lift
+      react:
+        specifier: ^19.2.0
         version: 19.3.0
 
   packages/lotus:
@@ -573,6 +593,15 @@ importers:
       vaul:
         specifier: 'catalog:'
         version: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+
+  packages/reckoner:
+    dependencies:
+      '@journ/lift':
+        specifier: workspace:*
+        version: link:../lift
+      react:
+        specifier: catalog:peer
+        version: 19.3.0
 
 packages:
 

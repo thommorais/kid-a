@@ -1,5 +1,5 @@
 /** Parses typed text into a finite number, or null when it is not one. */
-export function parseNumber(text: string): number | null {
+const parseNumber = (text: string): number | null => {
 	const trimmed = text.trim().replace(',', '.')
 	if (trimmed === '') return null
 	const value = Number(trimmed)
@@ -7,7 +7,7 @@ export function parseNumber(text: string): number | null {
 }
 
 /** The decimal and group separators a locale uses, e.g. `.` and `,` for en. */
-function separators(locale: string): { decimal: string; group: string } {
+const separators = (locale: string): { decimal: string; group: string } => {
 	const parts = new Intl.NumberFormat(locale).formatToParts(12345.6)
 	return {
 		decimal: parts.find(part => part.type === 'decimal')?.value ?? '.',
@@ -21,7 +21,7 @@ function separators(locale: string): { decimal: string; group: string } {
  * other than three digits after it counts as the decimal point ("12.5" in
  * pt-BR is 12.5, not 125). Returns null when there is no number.
  */
-export function parseLocalizedNumber(text: string, locale: string = 'en'): number | null {
+const parseLocalizedNumber = (text: string, locale: string = 'en'): number | null => {
 	const { decimal, group } = separators(locale)
 	const clean = text.replace(/[^\d.,-]/g, '')
 	if (!/\d/.test(clean)) return null
@@ -42,6 +42,7 @@ export function parseLocalizedNumber(text: string, locale: string = 'en'): numbe
 }
 
 /** An editable number with the locale's decimal separator and no grouping. */
-export function formatPlain(value: number, locale: string = 'en'): string {
-	return new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 20 }).format(value)
-}
+const formatPlain = (value: number, locale: string = 'en'): string =>
+	new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 20 }).format(value)
+
+export { formatPlain, parseLocalizedNumber, parseNumber }
