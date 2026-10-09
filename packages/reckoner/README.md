@@ -34,6 +34,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/molnar-parallel-strokes`         | `MolnarParallelStrokes`, `MolnarParallelStrokesProps`             |
 | `@journ/reckoner/molnar-squares-in-two-positions` | `MolnarSquaresInTwoPositions`, `MolnarSquaresInTwoPositionsProps` |
 | `@journ/reckoner/molnar-displaced-squares`        | `MolnarDisplacedSquares`, `MolnarDisplacedSquaresProps`           |
+| `@journ/reckoner/molnar-triangle-pairs`           | `MolnarTrianglePairs`, `MolnarTrianglePairsProps`                 |
 | `@journ/reckoner/noise-circle`                    | `NoiseCircle`, `NoiseCircleProps`                                 |
 | `@journ/reckoner/topographic`                     | `Topographic`, `TopographicProps`                                 |
 | `@journ/reckoner/painted-strata`                  | `PaintedStrata`, `PaintedStrataProps`                             |
@@ -60,6 +61,8 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `MolnarSquaresInTwoPositions` props: `columns` (12), `rows` (12), `angle` (20, in degrees, the turn of the second position), `share` (0.5, from 0 to 1, the share of squares in that second position), `seed` and `appearance`. A grid of square outlines where each square sits in one of two positions, upright or turned. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `MolnarDisplacedSquares` props: `columns` (12), `rows` (12), `size` (0.6, the square side as a share of the cell), `displacement` (0.3, how far each square strays from its cell center, as a share of the cell), `seed` and `appearance`. A grid of square outlines, each shifted at random off its cell center. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
+
+`MolnarTrianglePairs` props: `columns` (10), `rows` (10), `size` (0.8, the circumradius as a share of half a cell), `scatter` (0.5, from 0 to 1, how far each pair's rotation strays from upright), `seed` and `appearance`. A grid in which each cell holds two triangle outlines, the second the first turned half a revolution about the cell center. After Vera Molnár's piece of that name, from the title alone: this is my reading, not a reproduction of its rules.
 
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
 

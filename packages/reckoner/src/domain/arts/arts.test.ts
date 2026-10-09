@@ -6,6 +6,7 @@ import { hologramGlitch } from './hologram-glitch'
 import { molnarParallelStrokes } from './molnar-parallel-strokes'
 import { molnarSquaresInTwoPositions } from './molnar-squares-in-two-positions'
 import { molnarDisplacedSquares } from './molnar-displaced-squares'
+import { molnarTrianglePairs } from './molnar-triangle-pairs'
 import { noiseCircle } from './noise-circle'
 import { orrery } from './orrery'
 import { paintedStrata } from './painted-strata'
@@ -21,6 +22,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['molnar parallel strokes', molnarParallelStrokes as never],
 	['molnar squares in two positions', molnarSquaresInTwoPositions as never],
 	['molnar displaced squares', molnarDisplacedSquares as never],
+	['molnar triangle pairs', molnarTrianglePairs as never],
 	['noise circle', noiseCircle as never],
 	['orrery', orrery as never],
 	['painted strata', paintedStrata as never],
@@ -122,5 +124,15 @@ describe('molnarDisplacedSquares', () => {
 	rows: 3
 })).instances,
 		).toBe(48)
+	})
+})
+
+describe('molnarTrianglePairs', () => {
+	it('draws one instance per edge for 4 columns x 3 rows', () => {
+		expect(molnarTrianglePairs.draw(({
+	...molnarTrianglePairs.defaults,
+	columns: 4,
+	rows: 3
+})).instances).toBe(72)
 	})
 })
