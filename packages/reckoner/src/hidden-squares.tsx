@@ -6,6 +6,7 @@ uniform vec2 resolution;
 uniform vec2 grid;
 uniform float smallest;
 uniform float seed;
+uniform float wave;
 uniform float time;
 out vec2 local;
 out float halfSize;
@@ -20,6 +21,7 @@ void main() {
 	float field = sin(cell.x * 0.38 + cell.y * 0.22 + seed * 1.7 + time * 0.25)
 		+ sin(cell.x * 0.21 - cell.y * 0.4 + seed * 4.1 - time * 0.2)
 		+ 0.6 * sin((cell.x + cell.y) * 0.3 + seed * 2.9 + time * 0.16);
+	field = mix(field, 0.3 * field, wave) + wave * 1.8 * sin(length(cell + 0.5 - 0.5 * grid) * 0.8 - time * 2.2);
 	halfSize = 0.5 * side * 0.92 * mix(smallest, 1.0, smoothstep(-1.8, 1.8, field));
 
 	vec2 corner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2.0 - 1.0;
@@ -54,6 +56,7 @@ type HiddenSquaresProps = ComponentProps<'canvas'> & {
 	readonly rows?: number
 	readonly smallest?: number
 	readonly seed?: number
+	readonly wave?: boolean
 	readonly appearance?: 'light' | 'dark'
 }
 
@@ -62,6 +65,7 @@ const HiddenSquares = ({
 	rows = 17,
 	smallest = 0.25,
 	seed = 1,
+	wave = false,
 	appearance = 'light',
 	...props
 }: HiddenSquaresProps): ReactElement => {
@@ -69,6 +73,7 @@ const HiddenSquares = ({
 		grid: [Math.max(1, Math.round(columns)), Math.max(1, Math.round(rows))],
 		smallest: Math.min(1, Math.max(0, smallest)),
 		seed,
+		wave: wave ? 1 : 0,
 		tone: appearance === 'dark' ? 1 : 0,
 	})
 

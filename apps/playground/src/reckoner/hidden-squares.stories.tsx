@@ -2,7 +2,7 @@ import { HiddenSquares } from '@journ/reckoner/hidden-squares'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 
 type PlaygroundProps = Required<
-	Pick<ComponentProps<typeof HiddenSquares>, 'appearance' | 'columns' | 'rows' | 'smallest' | 'seed'>
+	Pick<ComponentProps<typeof HiddenSquares>, 'appearance' | 'columns' | 'rows' | 'smallest' | 'seed' | 'wave'>
 >
 
 const fill = { display: 'block', width: '100%', height: '100%' } as const
@@ -13,9 +13,17 @@ const Stage = ({ dark = false, children }: { dark?: boolean; children: ReactNode
 	</div>
 )
 
-export const Playground = ({ appearance, columns, rows, smallest, seed }: PlaygroundProps) => (
+export const Playground = ({ appearance, columns, rows, smallest, seed, wave }: PlaygroundProps) => (
 	<Stage dark={appearance === 'dark'}>
-		<HiddenSquares appearance={appearance} columns={columns} rows={rows} smallest={smallest} seed={seed} style={fill} />
+		<HiddenSquares
+			appearance={appearance}
+			columns={columns}
+			rows={rows}
+			smallest={smallest}
+			seed={seed}
+			wave={wave}
+			style={fill}
+		/>
 	</Stage>
 )
 
@@ -25,6 +33,7 @@ Playground.args = {
 	rows: 17,
 	smallest: 0.25,
 	seed: 1,
+	wave: false,
 }
 
 Playground.argTypes = {
