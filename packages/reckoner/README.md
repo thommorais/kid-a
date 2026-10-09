@@ -23,5 +23,8 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | Entry                             | Exports                                 |
 | --------------------------------- | --------------------------------------- |
 | `@journ/reckoner/chaotic-circles` | `ChaoticCircles`, `ChaoticCirclesProps` |
+| `@journ/reckoner/triangles`       | `Triangles`, `TrianglesProps`           |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
+
+`Triangles` props: `columns` (80), `rows` (50), `chaos` (0.65, how far up the random region reaches), `seed` (1) and `appearance`. Cells are square and the grid is centered in the canvas.
