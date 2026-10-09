@@ -1,0 +1,90 @@
+import type { Point } from '../../domain/pointer'
+import {
+	type DrawCall,
+	type Primitive,
+	SHADER_DEFAULTS,
+	type Shader,
+	type Uniform,
+	type Uniforms,
+} from '../../domain/shader'
+import type { Renderer } from '../../ports'
+import { createProgram } from './program'
+
+const primitiveOf = (gl: WebGL2RenderingContext, primitive: Primitive): number => {
+	const modes: Readonly<Record<Primitive, number>> = {
+		points: gl.POINTS,
+		triangles: gl.TRIANGLES,
+		'triangle-strip': gl.TRIANGLE_STRIP,
+		'line-strip': gl.LINE_STRIP,
+	}
+	return modes[primitive]
+}
+
+const setUniform = (gl: WebGL2RenderingContext, location: WebGLUniformLocation | null, value: Uniform): void =>
+	typeof value === 'number' ? gl.uniform1f(location, value) : gl.uniform2f(location, value[0], value[1])
+
+const createRenderer = (
+	canvas: HTMLCanvasElement,
+	shader: Shader,
+	uniforms: Uniforms,
+	call: DrawCall,
+): Renderer | null => {
+	const { blend, antialias, maxPixelRatio } = { ...SHADER_DEFAULTS, ...shader }
+	const gl = canvas.getContext('webgl2', {
+		alpha: true,
+		antialias,
+		depth: false,
+		stencil: false,
+		powerPreference: 'low-power',
+		premultipliedAlpha: true,
+	})
+	if (!gl) return null
+
+	const compiled = createProgram(gl, shader.vertex, shader.fragment)
+	if (!compiled) return null
+
+	if (blend) {
+		gl.enable(gl.BLEND)
+		gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+	}
+
+	const locate = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(compiled.program, name)
+	for (const [name, value] of Object.entries(uniforms)) setUniform(gl, locate(name), value)
+
+	const resolution = locate('resolution')
+	const time = locate('time')
+	const pointerAt = locate('pointer')
+	const primitive = primitiveOf(gl, call.primitive)
+
+	let width = 0
+	let height = 0
+
+	const fit = (): void => {
+		const ratio = Math.min(window.devicePixelRatio || 1, maxPixelRatio)
+		const nextWidth = Math.max(1, Math.round(canvas.clientWidth * ratio))
+		const nextHeight = Math.max(1, Math.round(canvas.clientHeight * ratio))
+		if (nextWidth === width && nextHeight === height) return
+		width = nextWidth
+		height = nextHeight
+		canvas.width = width
+		canvas.height = height
+		gl.viewport(0, 0, width, height)
+		gl.uniform2f(resolution, width, height)
+	}
+
+	const draw = (seconds: number, pointer: Point | null): void => {
+		fit()
+		gl.uniform1f(time, seconds)
+		if (pointer) gl.uniform2f(pointerAt, pointer.x, pointer.y)
+		if (blend) {
+			gl.clearColor(0, 0, 0, 0)
+			gl.clear(gl.COLOR_BUFFER_BIT)
+		}
+		if (call.instances === undefined) gl.drawArrays(primitive, 0, call.vertices)
+		else gl.drawArraysInstanced(primitive, 0, call.vertices, call.instances)
+	}
+
+	return { draw, dispose: compiled.dispose }
+}
+
+export { createRenderer }

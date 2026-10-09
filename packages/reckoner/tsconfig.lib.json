@@ -8,5 +8,5 @@
 	},
 	"include": ["src/**/*.ts", "src/**/*.tsx"],
 	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"],
-	"references": [{ "path": "../lift/tsconfig.lib.json" }]
+	"references": [{ "path": "../fitter-happier/tsconfig.lib.json" }, { "path": "../lift/tsconfig.lib.json" }]
 }

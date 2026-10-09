@@ -13,6 +13,26 @@ type Observer = {
 
 const observers: Observer[] = []
 
+type Visibility = {
+	callback: IntersectionObserverCallback
+	observe: ReturnType<typeof vi.fn>
+	disconnect: ReturnType<typeof vi.fn>
+}
+
+const visibility: Visibility[] = []
+
+class IntersectionObserverStub {
+	observe = vi.fn()
+	disconnect = vi.fn()
+	constructor(public callback: IntersectionObserverCallback) {
+		visibility.push(this)
+	}
+}
+
+const show = (isIntersecting: boolean): void => {
+	visibility.at(-1)?.callback([{ isIntersecting } as IntersectionObserverEntry], visibility.at(-1) as never)
+}
+
 class ResizeObserverStub {
 	observe = vi.fn()
 	disconnect = vi.fn()
@@ -76,6 +96,7 @@ let cancelFrame: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
 	observers.length = 0
+	visibility.length = 0
 	gl = makeGl()
 	getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(gl as never)
 	Object.defineProperty(HTMLCanvasElement.prototype, 'clientWidth', { configurable: true, get: () => 300.4 })
@@ -83,6 +104,7 @@ beforeEach(() => {
 	requestFrame = vi.fn(() => 42)
 	cancelFrame = vi.fn()
 	vi.stubGlobal('ResizeObserver', ResizeObserverStub)
+	vi.stubGlobal('IntersectionObserver', IntersectionObserverStub)
 	vi.stubGlobal('requestAnimationFrame', requestFrame)
 	vi.stubGlobal('cancelAnimationFrame', cancelFrame)
 	vi.mocked(prefersReducedMotion).mockReturnValue(false)
@@ -145,7 +167,14 @@ describe('ChaoticCircles drawing', () => {
 	it('asks for a webgl2 context with alpha and antialiasing', () => {
 		render(<ChaoticCircles />)
 
-		expect(getContext).toHaveBeenCalledWith('webgl2', { premultipliedAlpha: true, alpha: true, antialias: true })
+		expect(getContext).toHaveBeenCalledWith('webgl2', {
+			alpha: true,
+			antialias: true,
+			depth: false,
+			stencil: false,
+			powerPreference: 'low-power',
+			premultipliedAlpha: true,
+		})
 	})
 
 	it('enables premultiplied alpha blending', () => {
@@ -212,13 +241,13 @@ describe('ChaoticCircles drawing', () => {
 	it('draws black ink for the light appearance', () => {
 		render(<ChaoticCircles />)
 
-		expect(uniform1f(gl, 'ink')).toBe(0)
+		expect(uniform1f(gl, 'tone')).toBe(0)
 	})
 
 	it('draws white ink for the dark appearance', () => {
 		render(<ChaoticCircles appearance='dark' />)
 
-		expect(uniform1f(gl, 'ink')).toBe(1)
+		expect(uniform1f(gl, 'tone')).toBe(1)
 	})
 
 	it('starts the first frame at time zero', () => {
@@ -231,6 +260,8 @@ describe('ChaoticCircles drawing', () => {
 describe('ChaoticCircles animation', () => {
 	it('schedules animation frames and advances time in seconds', () => {
 		render(<ChaoticCircles />)
+		expect(requestFrame).not.toHaveBeenCalled()
+		show(true)
 		expect(requestFrame).toHaveBeenCalledTimes(1)
 
 		const tick = requestFrame.mock.calls[0]?.[0] as (now: number) => void
@@ -240,10 +271,20 @@ describe('ChaoticCircles animation', () => {
 		expect(requestFrame).toHaveBeenCalledTimes(2)
 	})
 
+	it('stops animating while scrolled out of view', () => {
+		render(<ChaoticCircles />)
+		show(true)
+
+		show(false)
+
+		expect(cancelFrame).toHaveBeenCalledWith(42)
+	})
+
 	it('draws one still frame and no animation when reduced motion is preferred', () => {
 		vi.mocked(prefersReducedMotion).mockReturnValue(true)
 
 		render(<ChaoticCircles />)
+		show(true)
 
 		expect(gl.drawArraysInstanced).toHaveBeenCalledTimes(1)
 		expect(requestFrame).not.toHaveBeenCalled()
@@ -264,11 +305,13 @@ describe('ChaoticCircles animation', () => {
 describe('ChaoticCircles lifecycle', () => {
 	it('cancels the frame, disconnects and frees the program on unmount', () => {
 		const { unmount } = render(<ChaoticCircles />)
+		show(true)
 
 		unmount()
 
 		expect(cancelFrame).toHaveBeenCalledWith(42)
 		expect(observers[0]?.disconnect).toHaveBeenCalledTimes(1)
+		expect(visibility[0]?.disconnect).toHaveBeenCalledTimes(1)
 		expect(gl.deleteProgram).toHaveBeenCalledTimes(1)
 		expect(gl.deleteShader).toHaveBeenCalledTimes(2)
 	})
