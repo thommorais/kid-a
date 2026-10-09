@@ -1,9 +1,10 @@
 import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
 import { type RefObject, useEffect, useRef } from 'react'
+import { trackPointer } from './pointer-tracker'
 import { createProgram } from './webgl'
 
 // The motion is slow, so a lower frame rate looks the same and costs less.
-const FRAME_MS = 1000 / 15
+const IDLE_FRAME_MS = 1000 / 15
 
 const MAX_PIXEL_RATIO = 2
 
@@ -15,6 +16,10 @@ type Shader = {
 	readonly vertex: string
 	readonly fragment: string
 	readonly blend?: boolean
+	/** Adds a `pointer` uniform: the smoothed pointer in device pixels from the canvas top left. */
+	readonly pointer?: boolean
+	/** Set to false when the picture only changes with the pointer; it then draws only while the pointer is active. */
+	readonly animated?: boolean
 	readonly draw: (gl: WebGL2RenderingContext, uniforms: Uniforms) => void
 }
 
@@ -27,7 +32,8 @@ const setUniform = (gl: WebGL2RenderingContext, program: WebGLProgram, name: str
 /**
  * Draws `shader` into the returned canvas ref. The program gets `resolution` (device pixels)
  * and `time` (seconds) on top of `uniforms`, which are set once per change. It pauses
- * offscreen and draws one still frame when the user prefers reduced motion.
+ * offscreen and draws one still frame when the user prefers reduced motion. A shader that
+ * asks for `pointer` redraws at the display rate while the pointer is over the canvas.
  */
 const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanvasElement | null> => {
 	const ref = useRef<HTMLCanvasElement>(null)
@@ -56,8 +62,11 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanv
 		for (const [name, value] of Object.entries(uniforms)) setUniform(gl, compiled.program, name, value)
 		const resolution = gl.getUniformLocation(compiled.program, 'resolution')
 		const timeLocation = gl.getUniformLocation(compiled.program, 'time')
+		const pointerLocation = gl.getUniformLocation(compiled.program, 'pointer')
+		const animated = shader.animated ?? true
 
 		let sized = { width: 0, height: 0 }
+		let lastDraw = 0
 		const draw = (now = 0): void => {
 			const scale = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
 			const width = Math.max(1, Math.round(canvas.clientWidth * scale))
@@ -69,7 +78,12 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanv
 				gl.viewport(0, 0, width, height)
 				gl.uniform2f(resolution, width, height)
 			}
-			gl.uniform1f(timeLocation, now / 1000)
+			if (animated) gl.uniform1f(timeLocation, now / 1000)
+			if (pointer) {
+				const { x, y } = pointer.read((now - lastDraw) / 1000)
+				gl.uniform2f(pointerLocation, x, y)
+			}
+			lastDraw = now
 			if (shader.blend) {
 				gl.clearColor(0, 0, 0, 0)
 				gl.clear(gl.COLOR_BUFFER_BIT)
@@ -78,11 +92,16 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanv
 		}
 
 		let frame = 0
-		let last = -Infinity
+		let lastTick = -Infinity
 		const tick = (now: number): void => {
+			const interactive = pointer?.active() ?? false
+			if (!animated && !interactive) {
+				frame = 0
+				return
+			}
 			frame = requestAnimationFrame(tick)
-			if (now - last < FRAME_MS) return
-			last = now
+			if (!interactive && now - lastTick < IDLE_FRAME_MS) return
+			lastTick = now
 			draw(now)
 		}
 		const start = (): void => {
@@ -93,6 +112,8 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanv
 			frame = 0
 		}
 
+		const pointer = shader.pointer ? trackPointer(canvas, start) : null
+
 		draw()
 		const resizeObserver = new ResizeObserver(() => draw(performance.now()))
 		resizeObserver.observe(canvas)
@@ -101,6 +122,7 @@ const useShaderCanvas = (shader: Shader, uniforms: Uniforms): RefObject<HTMLCanv
 
 		return () => {
 			stop()
+			pointer?.dispose()
 			resizeObserver.disconnect()
 			visibilityObserver.disconnect()
 			compiled.dispose()
