@@ -1,7 +1,10 @@
 'use client'
 
-import { clamp, formatPlain, parseLocalizedNumber } from '@journ/fitter-happier'
-import { createRequiredContext, useControllableState, useDraft } from '@journ/lift'
+import { clamp } from '@journ/fitter-happier/clamp'
+import { formatPlain, parseLocalizedNumber } from '@journ/fitter-happier/number'
+import { createRequiredContext } from '@journ/lift/required-context'
+import { useControllableState } from '@journ/lift/use-controllable-state'
+import { useDraft } from '@journ/lift/use-draft'
 import type { JSX, ReactNode } from 'react'
 import { Input } from './input'
 import { commitOn } from './lib/commit-on'

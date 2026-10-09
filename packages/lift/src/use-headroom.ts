@@ -1,4 +1,4 @@
-import { clamp } from '@journ/fitter-happier'
+import { clamp } from '@journ/fitter-happier/clamp'
 import { useEffectEvent, useRef, useState } from 'react'
 import { useIsomorphicEffect } from './use-isomorphic-effect'
 import { useScrollDirection } from './use-scroll-direction'

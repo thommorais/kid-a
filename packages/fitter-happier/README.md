@@ -11,7 +11,11 @@ pnpm add @journ/fitter-happier
 ## Usage
 
 ```ts
-import { clamp, debounce, formatDuration, parseDate, parseLocalizedNumber } from '@journ/fitter-happier'
+import { clamp } from '@journ/fitter-happier/clamp'
+import { debounce } from '@journ/fitter-happier/debounce'
+import { parseLocalizedNumber } from '@journ/fitter-happier/number'
+import { parseDate } from '@journ/fitter-happier/parse-date'
+import { formatDuration } from '@journ/fitter-happier/time'
 
 clamp(42, 0, 10) // 10
 parseLocalizedNumber('R$ 1.234,56', 'pt-BR') // 1234.56
@@ -24,11 +28,14 @@ save('b') // logs "b" once, 300ms later
 save.cancel()
 ```
 
-| Entry                              | Exports                                                   |
-| ---------------------------------- | --------------------------------------------------------- |
-| `@journ/fitter-happier/clamp`      | `clamp`                                                   |
-| `@journ/fitter-happier/debounce`   | `debounce`                                                |
-| `@journ/fitter-happier/number`     | `parseNumber`, `parseLocalizedNumber`, `formatPlain`      |
-| `@journ/fitter-happier/parse-date` | `parseDate`, `formatDate`, `datePlaceholder`, `dateOrder` |
-| `@journ/fitter-happier/month`      | `startOfMonth`, `addMonths`, `formatMonthYear`            |
-| `@journ/fitter-happier/time`       | `minutesBetween`, `formatDuration`                        |
+| Entry                               | Exports                                                                                   |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `@journ/fitter-happier/clamp`       | `clamp`                                                                                   |
+| `@journ/fitter-happier/debounce`    | `debounce`                                                                                |
+| `@journ/fitter-happier/number`      | `parseNumber`, `parseLocalizedNumber`, `formatPlain`                                      |
+| `@journ/fitter-happier/parse-date`  | `parseDate`, `formatDate`, `datePlaceholder`, `dateOrder`                                 |
+| `@journ/fitter-happier/month`       | `startOfMonth`, `addMonths`, `formatMonthYear`                                            |
+| `@journ/fitter-happier/time`        | `minutesBetween`, `formatDuration`                                                        |
+| `@journ/fitter-happier/idle-queue`  | `createIdleQueue`                                                                         |
+| `@journ/fitter-happier/safe-return` | `ok`, `err`, `errorToSafe`, `safeSync`, `safeAsync`, `safe`, `map`, `flatMap`, `unwrapOr` |
+| `@journ/fitter-happier/try-catch`   | `tryCatch`, `tryCatchSync`, `errorToResponse`                                             |

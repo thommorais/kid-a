@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import * as RadixProgress from '@radix-ui/react-progress'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import type { Styled } from './styled'

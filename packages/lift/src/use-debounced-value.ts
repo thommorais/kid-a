@@ -1,4 +1,4 @@
-import { debounce } from '@journ/fitter-happier'
+import { debounce } from '@journ/fitter-happier/debounce'
 import { useEffect, useState } from 'react'
 
 const useDebouncedValue = <T>(value: T, delay: number): T => {

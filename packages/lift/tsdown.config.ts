@@ -2,7 +2,6 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
 	entry: {
-		index: 'src/index.ts',
 		'prefers-reduced-motion': 'src/prefers-reduced-motion.ts',
 		'required-context': 'src/required-context.ts',
 		'use-battery': 'src/use-battery.ts',

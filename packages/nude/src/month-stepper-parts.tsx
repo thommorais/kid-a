@@ -1,7 +1,8 @@
 'use client'
 
-import { addMonths, formatMonthYear, startOfMonth } from '@journ/fitter-happier'
-import { createRequiredContext, useControllableState } from '@journ/lift'
+import { addMonths, formatMonthYear, startOfMonth } from '@journ/fitter-happier/month'
+import { createRequiredContext } from '@journ/lift/required-context'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
 import { StepButton } from './step-button'

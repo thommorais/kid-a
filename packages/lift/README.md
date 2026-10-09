@@ -11,7 +11,8 @@ pnpm add @journ/lift react
 ## Usage
 
 ```tsx
-import { useControllableState, useDebouncedValue, useDraft } from '@journ/lift'
+import { useControllableState } from '@journ/lift/use-controllable-state'
+import { useDebouncedValue } from '@journ/lift/use-debounced-value'
 
 function Toggle(props: { pressed?: boolean; defaultPressed?: boolean; onPressedChange?: (pressed: boolean) => void }) {
 	const [pressed, setPressed] = useControllableState(

@@ -1,6 +1,6 @@
 'use client'
 
-import { createRequiredContext } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
 import { Command } from 'cmdk'
 import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { part } from './lib/part'

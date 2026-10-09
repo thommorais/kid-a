@@ -1,4 +1,5 @@
-import { createRequiredContext, useControllableState } from '@journ/lift'
+import { createRequiredContext } from '@journ/lift/required-context'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 import { useState, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { Button } from '../button'
 import { Root as DrawerRoot, Trigger as DrawerTrigger } from '../drawer-parts'

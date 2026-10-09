@@ -14,11 +14,6 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": {
-			"@journ/source": "./src/index.ts",
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
 		"./prefers-reduced-motion": {
 			"@journ/source": "./src/prefers-reduced-motion.ts",
 			"types": "./dist/prefers-reduced-motion.d.ts",
