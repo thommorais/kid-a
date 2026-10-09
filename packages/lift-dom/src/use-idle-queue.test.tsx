@@ -1,9 +1,9 @@
-import { createIdleQueue } from './lib/idle-queue/idle-queue'
+import { createIdleQueue } from '@journ/fitter-happier-dom/idle-queue'
 import { cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useIdleQueue } from './use-idle-queue'
 
-vi.mock('./lib/idle-queue/idle-queue', () => ({ createIdleQueue: vi.fn() }))
+vi.mock('@journ/fitter-happier-dom/idle-queue', () => ({ createIdleQueue: vi.fn() }))
 
 type FakeQueue = {
 	pushTask: ReturnType<typeof vi.fn>

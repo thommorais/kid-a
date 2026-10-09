@@ -1,4 +1,4 @@
-import { logger } from './lib/logger'
+import { logger } from '@journ/lift/logger'
 import { tryCatchSync } from './lib/try-catch'
 import { isServerSide } from './lib/env'
 import { useCallback, useEffect, useRef } from 'react'

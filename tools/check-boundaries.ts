@@ -6,7 +6,7 @@ const SCOPE_PREFIX = 'scope:'
 
 const ALLOWED: Record<string, string[]> = {
 	'scope:utils': [],
-	'scope:hooks': ['scope:utils'],
+	'scope:hooks': ['scope:hooks', 'scope:utils'],
 	'scope:primitives': ['scope:hooks', 'scope:utils'],
 	'scope:ui': ['scope:primitives', 'scope:hooks', 'scope:utils'],
 	'scope:app': ['scope:ui', 'scope:primitives', 'scope:hooks', 'scope:utils'],

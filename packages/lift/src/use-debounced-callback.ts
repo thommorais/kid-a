@@ -28,8 +28,8 @@ const createDebounced = <A extends unknown[]>(
 	let pending = false
 
 	const cancel = () => {
-		window.clearTimeout(debounceTimer)
-		window.clearTimeout(maxWaitTimer)
+		globalThis.clearTimeout(debounceTimer)
+		globalThis.clearTimeout(maxWaitTimer)
 		debounceTimer = undefined
 		maxWaitTimer = undefined
 		isFirstCall = true
@@ -46,12 +46,12 @@ const createDebounced = <A extends unknown[]>(
 
 	const startMaxWait = () => {
 		if (maxWait !== undefined && maxWaitTimer === undefined) {
-			maxWaitTimer = window.setTimeout(flush, maxWait)
+			maxWaitTimer = globalThis.setTimeout(flush, maxWait)
 		}
 	}
 
 	const debounced = (...args: A) => {
-		window.clearTimeout(debounceTimer)
+		globalThis.clearTimeout(debounceTimer)
 		latestArgs = args
 
 		const isLeadingCall = leading && isFirstCall
@@ -59,10 +59,10 @@ const createDebounced = <A extends unknown[]>(
 
 		if (isLeadingCall) {
 			run(...args)
-			debounceTimer = window.setTimeout(cancel, delay)
+			debounceTimer = globalThis.setTimeout(cancel, delay)
 		} else {
 			pending = true
-			debounceTimer = window.setTimeout(leading ? cancel : flush, delay)
+			debounceTimer = globalThis.setTimeout(leading ? cancel : flush, delay)
 		}
 
 		startMaxWait()

@@ -1,0 +1,16 @@
+{
+	"extends": "../../config/tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "src",
+		"outDir": "out-tsc/lib",
+		"tsBuildInfoFile": "out-tsc/lib/tsconfig.lib.tsbuildinfo",
+		"lib": ["es2022", "dom", "dom.iterable"]
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx"],
+	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+	"references": [
+		{ "path": "../fitter-happier/tsconfig.lib.json" },
+		{ "path": "../fitter-happier-dom/tsconfig.lib.json" },
+		{ "path": "../lift/tsconfig.lib.json" }
+	]
+}

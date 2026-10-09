@@ -36,6 +36,5 @@ save.cancel()
 | `@journ/fitter-happier/parse-date`  | `parseDate`, `formatDate`, `datePlaceholder`, `dateOrder`                                 |
 | `@journ/fitter-happier/month`       | `startOfMonth`, `addMonths`, `formatMonthYear`                                            |
 | `@journ/fitter-happier/time`        | `minutesBetween`, `formatDuration`                                                        |
-| `@journ/fitter-happier/idle-queue`  | `createIdleQueue`                                                                         |
 | `@journ/fitter-happier/safe-return` | `ok`, `err`, `errorToSafe`, `safeSync`, `safeAsync`, `safe`, `map`, `flatMap`, `unwrapOr` |
 | `@journ/fitter-happier/try-catch`   | `tryCatch`, `tryCatchSync`, `errorToResponse`                                             |
