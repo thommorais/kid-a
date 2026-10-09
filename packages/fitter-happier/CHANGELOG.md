@@ -1,3 +1,13 @@
+## 0.2.0 (2026-10-09)
+
+### 🚀 Features
+
+- **fitter-happier:** add idle-queue, safe-return and try-catch ([70203f7](https://github.com/thommorais/kid-a/commit/70203f7))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.1 (2026-10-07)
 
 This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
