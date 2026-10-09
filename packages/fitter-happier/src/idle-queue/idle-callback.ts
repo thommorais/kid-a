@@ -1,12 +1,11 @@
-/** Mirrors the DOM `IdleDeadline`, so the shim and the native object agree. */
-interface IdleDeadline {
+type IdleDeadline = {
 	didTimeout: boolean
 	timeRemaining: () => number
 }
 
 type IdleRequestCallback = (deadline: IdleDeadline) => void
 
-interface IdleRequestOptions {
+type IdleRequestOptions = {
 	timeout?: number
 }
 
@@ -30,17 +29,11 @@ const cancelIdleCallbackShim = (handle: number): void => {
 	clearTimeout(handle)
 }
 
-/**
- * Requests an idle callback, falling back to a timeout where the API is
- * missing. Support is checked per call so the module stays importable under
- * SSR, where no global exists at load time.
- */
 const rIC = (callback: IdleRequestCallback, options?: IdleRequestOptions): number =>
 	supportsRequestIdleCallback()
 		? globalThis.requestIdleCallback(callback as globalThis.IdleRequestCallback, options)
 		: requestIdleCallbackShim(callback)
 
-/** Cancels a callback scheduled by {@link rIC}. */
 const cIC = (handle: number): void => {
 	if (supportsRequestIdleCallback()) {
 		globalThis.cancelIdleCallback(handle)
@@ -49,5 +42,5 @@ const cIC = (handle: number): void => {
 	}
 }
 
-export { rIC, cIC }
+export { cIC, rIC }
 export type { IdleDeadline, IdleRequestCallback, IdleRequestOptions }

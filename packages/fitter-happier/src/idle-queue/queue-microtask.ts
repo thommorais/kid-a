@@ -2,7 +2,6 @@ type Microtask = () => void
 
 type Scheduler = (microtask: Microtask) => void
 
-/** Rethrows asynchronously so a failing task cannot swallow the error. */
 const rethrowAsync = (error: unknown) => {
 	setTimeout(() => {
 		throw error
@@ -37,8 +36,6 @@ const viaMutationObserver = (): Scheduler => {
 	const node = document.createTextNode('')
 
 	const observer = new MutationObserver(() => {
-		// Swap the queue out first, so tasks queued during this flush land in the
-		// next one instead of being dropped.
 		const tasks = pending
 		pending = []
 
@@ -59,26 +56,22 @@ const viaMutationObserver = (): Scheduler => {
 	}
 }
 
+const FUNCTION = 'function' as const
+
 const selectScheduler = (): Scheduler => {
-	if (typeof globalThis.queueMicrotask === 'function') {
+	if (typeof globalThis.queueMicrotask === FUNCTION) {
 		return viaNativeQueueMicrotask()
 	}
 
-	if (typeof Promise === 'function') {
+	if (typeof Promise === FUNCTION) {
 		return viaPromise()
 	}
 
 	return viaMutationObserver()
 }
 
-// Resolved on first use rather than at import, so the module stays safe to
-// import where no DOM exists.
 let scheduler: Scheduler | null = null
 
-/**
- * Schedules a callback on the microtask queue, rethrowing failures instead of
- * turning them into unhandled rejections.
- */
 const queueMicrotask = (microtask: Microtask): void => {
 	scheduler ??= selectScheduler()
 	scheduler(microtask)

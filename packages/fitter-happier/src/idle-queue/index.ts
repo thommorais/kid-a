@@ -3,29 +3,23 @@ import { queueMicrotask } from './queue-microtask'
 
 const DEFAULT_MIN_TASK_TIME = 0
 
-/** The state captured when a task was queued, passed to it when it runs. */
-interface TaskState {
+type TaskState = {
 	time: number
 	visibilityState: DocumentVisibilityState
 }
 
 type Task = (state: TaskState) => void
 
-interface TaskOptions {
+type TaskOptions = {
 	minTaskTime?: number
 }
 
-interface IdleQueueOptions extends TaskOptions {
-	/**
-	 * Flush pending tasks when the page is hidden or unloaded, so queued work
-	 * is not lost when the user leaves.
-	 */
+type IdleQueueOptions = TaskOptions & {
 	ensureTasksRun?: boolean
-	/** Reports a task that threw, instead of letting it halt the queue. */
 	onError?: (error: unknown, state: TaskState) => void
 }
 
-interface QueuedTask {
+type QueuedTask = {
 	state: TaskState
 	task: Task
 	minTaskTime: number
@@ -33,8 +27,6 @@ interface QueuedTask {
 
 const isBrowser = () => typeof window !== 'undefined' && typeof document !== 'undefined'
 
-// Safari historically dropped work queued during `visibilitychange`, so it also
-// needs the `beforeunload` flush.
 const isSafari = () => isBrowser() && /^((?!chrome|android).)*safari/i.test(window.navigator.userAgent)
 
 const shouldYield = (deadline: IdleDeadline | undefined, minTaskTime: number): boolean =>
@@ -45,12 +37,6 @@ const createTaskState = (): TaskState => ({
 	visibilityState: isBrowser() ? document.visibilityState : 'visible',
 })
 
-/**
- * A queue that runs tasks while the browser is idle.
- *
- * Tasks run in FIFO order, yielding back to the browser when the idle deadline
- * runs short, and resuming on the next idle period.
- */
 const createIdleQueue = (options: IdleQueueOptions = {}) => {
 	const { ensureTasksRun = false, minTaskTime: defaultMinTaskTime = DEFAULT_MIN_TASK_TIME, onError } = options
 
@@ -139,10 +125,7 @@ const createIdleQueue = (options: IdleQueueOptions = {}) => {
 		scheduleTasksToRun()
 	}
 
-	const runTasksImmediately = () => {
-		runTasks()
-	}
-
+	const runTasksImmediately = (): void => runTasks()
 	const onVisibilityChange = () => {
 		if (document.visibilityState === 'hidden') {
 			runTasksImmediately()
@@ -161,31 +144,23 @@ const createIdleQueue = (options: IdleQueueOptions = {}) => {
 	}
 
 	return {
-		/** Queues a task to run after those already pending. */
-		pushTask: (task: Task, taskOptions?: TaskOptions) => {
-			enqueue(task, taskOptions, 'end')
-		},
+		pushTask: (task: Task, taskOptions?: TaskOptions): void => enqueue(task, taskOptions, 'end'),
 
 		/** Queues a task to run before those already pending. */
-		unshiftTask: (task: Task, taskOptions?: TaskOptions) => {
-			enqueue(task, taskOptions, 'start')
-		},
+		unshiftTask: (task: Task, taskOptions?: TaskOptions): void => enqueue(task, taskOptions, 'start'),
 
-		/** Runs every pending task now, ignoring the idle deadline. */
-		runTasksImmediately,
+		runTasksImmediately: (): void => runTasksImmediately(),
 
-		hasPendingTasks: () => taskQueue.length > 0,
+		hasPendingTasks: (): boolean => taskQueue.length > 0,
 
-		clearPendingTasks: () => {
+		clearPendingTasks: (): void => {
 			taskQueue = []
 			cancelScheduledRun()
 		},
 
-		/** The state of the task currently running, or `null` between tasks. */
-		getState: () => currentState,
+		getState: (): TaskState | null => currentState,
 
-		/** Drops pending tasks and detaches listeners. The queue is unusable after. */
-		destroy: () => {
+		destroy: (): void => {
 			isDestroyed = true
 			taskQueue = []
 			cancelScheduledRun()

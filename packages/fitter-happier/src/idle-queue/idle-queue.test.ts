@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createIdleQueue } from './idle-queue'
+import { createIdleQueue } from './index'
 
 type Listener = (event?: unknown) => void
 
