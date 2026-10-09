@@ -1,0 +1,45 @@
+{
+	"name": "@journ/reckoner",
+	"version": "0.1.1",
+	"description": "WebGL shader art for React. Each art is one canvas component that draws with a small GLSL program. Web only.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/reckoner"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./*": {
+			"@journ/source": "./src/*.tsx",
+			"types": "./dist/*.d.ts",
+			"default": "./dist/*.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/lift": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}

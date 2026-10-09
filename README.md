@@ -12,6 +12,7 @@ Journ's frontend monorepo. Every package is published to npm under `@journ`. Go 
 | `packages/lozenge`        | `@journ/lozenge`        | SVG sprite icons: a CLI that builds the sprite, plus `Icon`.      | web               |
 | `packages/bloom`          | `@journ/bloom`          | Styled UI library A. Wraps nude with a Tailwind style layer.      | web               |
 | `packages/lotus`          | `@journ/lotus`          | Styled UI library B. Same approach, its own visual language.      | web               |
+| `packages/reckoner`       | `@journ/reckoner`       | WebGL shader art components. Starts with chaotic circles.         | web               |
 | `apps/playground`         | private                 | Ladle app to compare bloom and lotus side by side. Not published. | web               |
 
 Web means PWAs and Wails webviews.
@@ -23,7 +24,7 @@ fitter-happier  <-  lift  <-  nude  <-  bloom  <-  playground
                                     <-  lotus  <-
 ```
 
-nude also uses fitter-happier directly, and bloom and lotus use lift. lozenge depends on no other package here; the playground uses it.
+reckoner uses lift and has no other dependency here, and the playground uses it. nude also uses fitter-happier directly, and bloom and lotus use lift. lozenge depends on no other package here; the playground uses it.
 
 | Tag                | Project        | May depend on                |
 | ------------------ | -------------- | ---------------------------- |
