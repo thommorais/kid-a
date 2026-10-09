@@ -28,6 +28,7 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 | `@journ/reckoner/sticks`          | `Sticks`, `SticksProps`                 |
 | `@journ/reckoner/hidden-squares`  | `HiddenSquares`, `HiddenSquaresProps`   |
 | `@journ/reckoner/noise-circle`    | `NoiseCircle`, `NoiseCircleProps`       |
+| `@journ/reckoner/topographic`     | `Topographic`, `TopographicProps`       |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
 
@@ -40,3 +41,5 @@ The canvas is unstyled and takes its size from CSS, so give it a width and a hei
 `HiddenSquares` props: `columns` (17), `rows` (17), `smallest` (0.25, the smallest square as a share of its cell), `largest` (0.92, the largest square as a share of its cell; above 1 the squares overlap), `seed`, `wave` (false; when true each layer of the size field slides in its own direction, picked by `seed`, so the large and small regions travel and reshape) and `appearance`. A grid of squares whose sizes follow a slowly drifting smooth field.
 
 `NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
+
+`Topographic` props: `levels` (14, how many contour lines), `scale` (1, zoom of the terrain; higher packs in more hills), `seed` and `appearance`. Contour lines of a drifting four-octave noise terrain, every fifth one heavier and the mid-height ones strongest. The pointer raises a hill under it.
