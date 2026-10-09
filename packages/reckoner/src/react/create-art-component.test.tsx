@@ -1,11 +1,23 @@
 import { render } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { Art } from '../domain/art'
-import { createArtComponent, splitProps } from './create-art-component'
 
-const useShaderCanvas = vi.hoisted(() => vi.fn())
+const useShaderCanvas = vi.fn()
 
-vi.mock('./use-shader-canvas', () => ({ useShaderCanvas }))
+// isolate is off, so another test file may have cached the real module graph. Reset it so the mock applies.
+let createArtComponent: typeof import('./create-art-component').createArtComponent
+let splitProps: typeof import('./create-art-component').splitProps
+
+beforeAll(async () => {
+	vi.resetModules()
+	vi.doMock('./use-shader-canvas', () => ({ useShaderCanvas }))
+	;({ createArtComponent, splitProps } = await import('./create-art-component'))
+})
+
+afterAll(() => {
+	vi.doUnmock('./use-shader-canvas')
+	vi.resetModules()
+})
 
 type Settings = { readonly amount: number; readonly wave: boolean; readonly appearance: 'light' | 'dark' }
 
