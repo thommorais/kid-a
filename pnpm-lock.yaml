@@ -596,6 +596,9 @@ importers:
 
   packages/reckoner:
     dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
       '@journ/lift':
         specifier: workspace:*
         version: link:../lift

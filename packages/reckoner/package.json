@@ -32,6 +32,7 @@
 		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
 		"@journ/lift": "workspace:*"
 	},
 	"peerDependencies": {

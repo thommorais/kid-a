@@ -1,10 +1,9 @@
-// Ashima Arts / Stefan Gustavson 3D simplex noise, output in about -1..1, shared by the shaders that need smooth random fields.
+// 3D simplex noise by Ashima Arts and Stefan Gustavson, MIT licensed.
 const simplexNoise = `
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 permute(vec4 x) { return mod289(((x * 34.0) + 10.0) * x); }
 
-// Ashima Arts / Stefan Gustavson 3D simplex noise, output in -1..1.
 float snoise(vec3 v) {
 	const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
 	const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);

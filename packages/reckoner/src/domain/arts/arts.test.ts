@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest'
+import type { Art } from '../art'
+import { chaoticCircles } from './chaotic-circles'
+import { hiddenSquares } from './hidden-squares'
+import { hologramGlitch } from './hologram-glitch'
+import { noiseCircle } from './noise-circle'
+import { paintedStrata } from './painted-strata'
+import { sticks } from './sticks'
+import { strands } from './strands'
+import { topographic } from './topographic'
+import { triangles } from './triangles'
+
+const catalog: readonly (readonly [string, Art<never>])[] = [
+	['chaotic circles', chaoticCircles as never],
+	['hidden squares', hiddenSquares as never],
+	['hologram glitch', hologramGlitch as never],
+	['noise circle', noiseCircle as never],
+	['painted strata', paintedStrata as never],
+	['sticks', sticks as never],
+	['strands', strands as never],
+	['topographic', topographic as never],
+	['triangles', triangles as never],
+]
+
+const balanced = (source: string): boolean =>
+	[...source].reduce((depth, char) => (depth < 0 ? depth : depth + (char === '{' ? 1 : char === '}' ? -1 : 0)), 0) === 0
+
+describe.each(catalog)('%s shader', (_name, art) => {
+	it('starts with the ES 3.00 version line and has no unresolved template or comment', () => {
+		for (const source of [art.shader.vertex, art.shader.fragment]) {
+			expect(source.startsWith('#version 300 es\n')).toBe(true)
+			expect(source).not.toContain('${')
+			expect(source).not.toContain('//')
+			expect(balanced(source)).toBe(true)
+		}
+	})
+
+	it('declares every uniform it is given in a shader stage', () => {
+		const names = Object.keys(art.uniforms(art.defaults as never))
+		const sources = art.shader.vertex + art.shader.fragment
+		for (const name of names) expect(sources).toMatch(new RegExp(`uniform \\w+ ${name};`))
+	})
+
+	it('draws a positive number of vertices with its defaults', () => {
+		expect(art.draw(art.defaults as never).vertices).toBeGreaterThan(0)
+	})
+})
+
+describe('uniform clamping', () => {
+	it('keeps grid arts at one cell or more', () => {
+		expect(hiddenSquares.uniforms({ ...hiddenSquares.defaults, columns: 0, rows: -2 }).grid).toEqual([1, 1])
+	})
+
+	it('draws one instance per cell', () => {
+		expect(sticks.draw({ ...sticks.defaults, columns: 4, rows: 3 }).instances).toBe(12)
+	})
+
+	it('caps strata layers at the shader loop limit', () => {
+		expect(paintedStrata.uniforms({ ...paintedStrata.defaults, layers: 99 }).layers).toBe(24)
+	})
+
+	it('draws no circles for a negative count', () => {
+		expect(chaoticCircles.draw({ ...chaoticCircles.defaults, circles: -3 }).instances).toBe(0)
+	})
+
+	it('turns the wave flag into a number', () => {
+		expect(hiddenSquares.uniforms({ ...hiddenSquares.defaults, wave: true }).wave).toBe(1)
+	})
+})
