@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createProgram } from './webgl'
+import { createProgram } from './program'
 
 type FakeOptions = {
 	compiles?: boolean

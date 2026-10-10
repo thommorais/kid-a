@@ -20,8 +20,37 @@ function Background() {
 
 The canvas is unstyled and takes its size from CSS, so give it a width and a height. It is `aria-hidden`, it takes every `canvas` prop, and it draws one still frame when the user prefers reduced motion.
 
-| Entry                             | Exports                                 |
-| --------------------------------- | --------------------------------------- |
-| `@journ/reckoner/chaotic-circles` | `ChaoticCircles`, `ChaoticCirclesProps` |
+| Entry                                  | Exports                                         |
+| -------------------------------------- | ----------------------------------------------- |
+| `@journ/reckoner/chaotic-circles`      | `ChaoticCircles`, `ChaoticCirclesProps`         |
+| `@journ/reckoner/chaotic-circles-wgsl` | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps` |
+| `@journ/reckoner/triangles`            | `Triangles`, `TrianglesProps`                   |
+| `@journ/reckoner/strands`              | `Strands`, `StrandsProps`                       |
+| `@journ/reckoner/sticks`               | `Sticks`, `SticksProps`                         |
+| `@journ/reckoner/hidden-squares`       | `HiddenSquares`, `HiddenSquaresProps`           |
+| `@journ/reckoner/noise-circle`         | `NoiseCircle`, `NoiseCircleProps`               |
+| `@journ/reckoner/topographic`          | `Topographic`, `TopographicProps`               |
+| `@journ/reckoner/painted-strata`       | `PaintedStrata`, `PaintedStrataProps`           |
+| `@journ/reckoner/hologram-glitch`      | `HologramGlitch`, `HologramGlitchProps`         |
 
 `ChaoticCircles` props: `circles` (83), `noise` (0.205), `seed` (1) and `appearance` (`'light'` draws black lines, `'dark'` draws white ones).
+
+`Triangles` props: `columns` (80), `rows` (50), `chaos` (0.65, how far up the random region reaches), `seed` (1) and `appearance`. Cells are square and the grid is centered in the canvas.
+
+`Strands` props: `columns` (44), `rows` (63), `chaos` (0.8, how far the columns bend), `seed` (1), `fadeFrom` (0.8, the share of the height where dots start to fade out; 1 turns the fade off) and `appearance`. A dot grid whose columns bend into strands toward the bottom.
+
+`Sticks` props: `columns` (33), `rows` (33), `radius` (6, in cells, how far the pointer reaches), `pull` (1, from 0 to 1), `scatter` (0.5, from 0 to 1, how far each stick's start angle strays from the field), `seed` and `appearance`. A grid of short lines that follow a vector field and turn and lean toward the pointer. It draws only while the pointer is over it, and the sticks stay pulled toward where the pointer last left.
+
+`HiddenSquares` props: `columns` (17), `rows` (17), `smallest` (0.25, the smallest square as a share of its cell), `largest` (0.92, the largest square as a share of its cell; above 1 the squares overlap), `seed`, `wave` (false; when true each layer of the size field slides in its own direction, picked by `seed`, so the large and small regions travel and reshape) and `appearance`. A grid of squares whose sizes follow a slowly drifting smooth field.
+
+`NoiseCircle` props: `rings` (32), `noise` (1, how far the rings stray from circles), `seed` and `appearance`. Hairline rings sampled from one 3D simplex noise field, so each ring's shape drifts from its neighbour's. The field moves slowly with time.
+
+`Topographic` props: `levels` (14, how many contour lines), `scale` (1, zoom of the terrain; higher packs in more hills), `seed` and `appearance`. Contour lines of a drifting four-octave noise terrain, every fifth one heavier and the mid-height ones strongest. The pointer raises a hill under it.
+
+`PaintedStrata` props: `layers` (16, from 1 to 24), `speed` (0.5, how fast the folds move), `seed` and `appearance`. Opaque grayscale sedimentary layers with paper grain, folded by a slowly moving noise warp. `'dark'` inverts the values. The pointer shifts deeper layers further than shallow ones.
+
+`HologramGlitch` props: `glitch` (1, how hard the bursts hit; 0 turns them off), `scanSpeed` (1), `seed` and `appearance`. Opaque grayscale holographic blobs under scanlines, with chromatic separation. Calm stretches alternate with bursts of torn rows, mosaic and negative blocks, jumping frames and static. `'dark'` inverts the values. The glitch is strongest around the pointer. It is the heaviest art here, with about sixty noise lookups per pixel, so size the canvas accordingly.
+
+`ChaoticCirclesWgsl` takes the same props as `ChaoticCircles` and draws the same picture with a WGSL shader on WebGPU. It draws nothing where WebGPU is unavailable, so it has no WebGL fallback.
+
+`Orrery` props: `particles` (12000), `eccentricity` (0.25, up to 0.8, the largest orbital eccentricity), `alignment` (0.6, from 0 to 1; how much the long axes of the orbits line up into spiral waves), `gaps` (1, from 0 to 1; the Kirkwood-style gaps cleared at the 3:1, 5:2 and 2:1 resonances with the outer planet), `thickness` (0.55, orbital inclination spread, which gives the disk its volume), `aperture` (1; depth of field, how fast particles blur away from the focal plane, 0 turns it off), `speed` (1), `seed` and `appearance`. Particles on Keplerian orbits around a star, each solved from Kepler's equation every frame, so inner ones circle faster. Drawn in perspective with the focal plane through the star: the near and far sides blur and fade, and the camera sways slowly. The pointer steers the view.
