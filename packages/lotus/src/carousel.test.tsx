@@ -10,6 +10,9 @@ const embla = vi.hoisted(() => {
 		scrollNext: vi.fn(),
 		canScrollPrev: vi.fn(() => false),
 		canScrollNext: vi.fn(() => true),
+		scrollTo: vi.fn(),
+		scrollSnapList: vi.fn(() => [0, 1]),
+		selectedScrollSnap: vi.fn(() => 0),
 		on: vi.fn((event: string, handler: () => void) => {
 			handlers[event] = handler
 		}),
