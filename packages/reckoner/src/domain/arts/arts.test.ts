@@ -170,42 +170,43 @@ describe('molnarRadialDistribution', () => {
 describe('molnarGridsOfCircles', () => {
 	it('draws the expected instance count for 4 columns x 3 rows x 3 rings', () => {
 		expect(
-			molnarGridsOfCircles.draw(({
-	...molnarGridsOfCircles.defaults,
-	columns: 4,
-	rows: 3,
-	rings: 3
-})).instances,
+			molnarGridsOfCircles.draw({
+				...molnarGridsOfCircles.defaults,
+				columns: 4,
+				rows: 3,
+				rings: 3,
+			}).instances,
 		).toBe(1728)
 	})
 })
 
 describe('molnarSixteenElements', () => {
 	it('draws the expected instance count for the default 4 x 4 grid', () => {
-		expect(molnarSixteenElements.draw(({ ...molnarSixteenElements.defaults })).instances).toBe(48)
+		expect(molnarSixteenElements.draw({ ...molnarSixteenElements.defaults }).instances).toBe(48)
 	})
 })
 
 describe('molnarLettresDeMaMere', () => {
 	it('draws the expected instance count for 4 columns x 3 rows x 6 points', () => {
 		expect(
-			molnarLettresDeMaMere.draw(({
-	...molnarLettresDeMaMere.defaults,
-	columns: 4,
-	rows: 3,
-	points: 6
-}))
-				.instances,
+			molnarLettresDeMaMere.draw({
+				...molnarLettresDeMaMere.defaults,
+				columns: 4,
+				rows: 3,
+				points: 6,
+			}).instances,
 		).toBe(60)
 	})
 })
 
 describe('molnarSquarePuzzle', () => {
 	it('draws the expected instance count for 4 columns x 3 rows', () => {
-		expect(molnarSquarePuzzle.draw(({
-	...molnarSquarePuzzle.defaults,
-	columns: 4,
-	rows: 3
-})).instances).toBe(192)
+		expect(
+			molnarSquarePuzzle.draw({
+				...molnarSquarePuzzle.defaults,
+				columns: 4,
+				rows: 3,
+			}).instances,
+		).toBe(192)
 	})
 })
