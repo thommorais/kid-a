@@ -111,3 +111,55 @@ describe('Carousel', () => {
 		expect(embla.api.off).toHaveBeenCalledWith('select', expect.any(Function))
 	})
 })
+
+const renderDots = () =>
+	render(
+		<Carousel.Root aria-label='Reports'>
+			<Carousel.Content>
+				<Carousel.Item>One</Carousel.Item>
+				<Carousel.Item>Two</Carousel.Item>
+			</Carousel.Content>
+			<Carousel.Dots aria-label='Slides' className='custom'>
+				<Carousel.Dot index={0} />
+				<Carousel.Dot index={1} />
+			</Carousel.Dots>
+		</Carousel.Root>,
+	)
+
+const dot = (slide: number) => screen.getByRole('button', { name: `Go to slide ${slide}` })
+
+describe('Carousel.Dots', () => {
+	beforeEach(() => {
+		vi.clearAllMocks()
+		embla.api.selectedScrollSnap.mockReturnValue(0)
+	})
+
+	it('is a named group that keeps the caller class', () => {
+		renderDots()
+
+		expect(screen.getByRole('group', { name: 'Slides' }).classList.contains('custom')).toBe(true)
+	})
+
+	it('marks the dot of the selected slide', () => {
+		renderDots()
+
+		expect([dot(1), dot(2)].map(button => button.getAttribute('aria-current'))).toEqual(['true', null])
+	})
+
+	it('goes to the slide of the pressed dot', () => {
+		renderDots()
+
+		fireEvent.click(dot(2))
+
+		expect(embla.api.scrollTo).toHaveBeenCalledWith(1)
+	})
+
+	it('follows the carousel when the selected slide changes', () => {
+		renderDots()
+		embla.api.selectedScrollSnap.mockReturnValue(1)
+
+		act(() => embla.handlers.select?.())
+
+		expect([dot(1), dot(2)].map(button => button.dataset['state'])).toEqual(['inactive', 'active'])
+	})
+})
