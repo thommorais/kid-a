@@ -21,5 +21,21 @@ export const Default = () => (
 	</Column>
 )
 
+export const Display = () => (
+	<Column>
+		<Breadcrumbs.Root>
+			<Breadcrumbs.Display>
+				<Breadcrumbs.Item>
+					<Breadcrumbs.Link href='#'>Dashboard</Breadcrumbs.Link>
+				</Breadcrumbs.Item>
+				<Breadcrumbs.Slash />
+				<Breadcrumbs.Item>
+					<Breadcrumbs.Page>Health</Breadcrumbs.Page>
+				</Breadcrumbs.Item>
+			</Breadcrumbs.Display>
+		</Breadcrumbs.Root>
+	</Column>
+)
+
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export
 export default { title: 'Bloom / components / Breadcrumbs' }
