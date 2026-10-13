@@ -45,7 +45,11 @@ const shimmer =
 
 const accentText = 'text-journ-accent dark:text-journ-accent-dark'
 
+/** A ring in the surface color on every child, so stacked items read as cut out of each other. */
+const stackedRing = '[&>*]:ring-2 [&>*]:ring-journ-surface dark:[&>*]:ring-journ-surface-dark'
+
 export {
+	stackedRing,
 	accentText,
 	canvas,
 	control,

@@ -3,6 +3,7 @@
 import * as Nude from '@journ/nude/avatar-parts'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
+import { stackedRing } from './lib/theme'
 import type { Styled } from '@journ/nude/styled'
 
 const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
@@ -27,4 +28,8 @@ const Fallback: Styled<typeof Nude.Fallback> = ({ className, ...props }) => (
 	<Nude.Fallback {...props} className={cn('text-sm font-semibold uppercase', className)} />
 )
 
-export { Root, Image, Fallback }
+const Group: Styled<'div'> = ({ className, ...props }) => (
+	<Nude.Group {...props} className={cn('flex items-center [&>*+*]:-ml-2.5', stackedRing, className)} />
+)
+
+export { Root, Image, Fallback, Group }

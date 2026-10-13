@@ -60,7 +60,15 @@ const shimmer =
 
 const accentText = 'text-bloom-accent dark:text-bloom-accent-dark'
 
+/** A ring in the surface color on every child, so stacked items read as cut out of each other. */
+const stackedRing = '[&>*]:ring-2 [&>*]:ring-bloom-surface dark:[&>*]:ring-bloom-surface-dark'
+
+/** An opaque surface under each stacked child, so a translucent fill does not show its neighbor. */
+const stackedFill = '[&>*]:bg-bloom-surface dark:[&>*]:bg-bloom-surface-dark'
+
 export {
+	stackedFill,
+	stackedRing,
 	accentText,
 	canvas,
 	canvasFill,
