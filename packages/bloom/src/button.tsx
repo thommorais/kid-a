@@ -10,13 +10,14 @@ import { Spinner } from './spinner'
 import { TouchTarget } from './touch-target'
 
 type ButtonTone = 'neutral' | 'field' | 'coral' | 'yellow' | 'ink' | 'ghost' | 'outline'
+type ButtonSize = 'md' | 'lg'
+type ButtonVariants = { tone?: ButtonTone; size?: ButtonSize }
 
-const button: Recipe<{ tone?: ButtonTone }> = tv({
+const button: Recipe<ButtonVariants> = tv({
 	base: [
 		interactive,
-		controlSize,
 		'rounded-bloom inline-flex items-center justify-center gap-x-2 px-4 font-medium',
-		'[&>svg]:size-5 [&>svg]:shrink-0 sm:[&>svg]:size-4',
+		'[&>svg]:shrink-0',
 	],
 	variants: {
 		tone: {
@@ -28,11 +29,15 @@ const button: Recipe<{ tone?: ButtonTone }> = tv({
 			ghost: 'bg-transparent text-inherit',
 			outline: 'border border-current/20 bg-transparent text-inherit',
 		},
+		size: {
+			md: `${controlSize} [&>svg]:size-5 sm:[&>svg]:size-4`,
+			lg: 'h-12 gap-x-2.5 px-6 text-base/6 [&>svg]:size-4.5',
+		},
 	},
-	defaultVariants: { tone: 'neutral' },
+	defaultVariants: { tone: 'neutral', size: 'md' },
 })
 
-type ButtonProps = { tone?: ButtonTone } & NudeButtonProps
+type ButtonProps = ButtonVariants & NudeButtonProps
 
 const buttonContent = (children: ReactNode, pending = false): JSX.Element => (
 	<TouchTarget>
@@ -41,11 +46,15 @@ const buttonContent = (children: ReactNode, pending = false): JSX.Element => (
 	</TouchTarget>
 )
 
-const Button = ({ tone, pending = false, className, children, ...props }: ButtonProps): JSX.Element => (
+const Button = ({ tone, size, pending = false, className, children, ...props }: ButtonProps): JSX.Element => (
 	<NudeButton
 		{...(props as NudeButtonProps)}
 		pending={pending}
-		className={button({ tone, class: cn(pending && 'aria-busy:pointer-events-none', className) })}
+		className={button({
+			tone,
+			size,
+			class: cn(pending && 'aria-busy:pointer-events-none', className),
+		})}
 	>
 		{buttonContent(children, pending)}
 	</NudeButton>

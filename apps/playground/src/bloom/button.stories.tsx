@@ -1,5 +1,5 @@
 import { Button, type ButtonProps } from '@journ/bloom/button'
-import { Plus } from 'lucide-react'
+import { Check, Plus } from 'lucide-react'
 import { Frame } from './frame'
 
 type Args = Pick<ButtonProps, 'tone' | 'pending'> & { label: string; disabled: boolean }
@@ -36,6 +36,19 @@ export const WithIcon = () => (
 export const AsLink = () => (
 	<Frame>
 		<Button href='?story=bloom--home'>Open home</Button>
+	</Frame>
+)
+
+export const Large = () => (
+	<Frame>
+		<Button size='lg' tone='coral'>
+			Save moment
+			<Check />
+		</Button>
+		<Button size='lg'>Continue</Button>
+		<Button size='lg' tone='outline'>
+			Cancel
+		</Button>
 	</Frame>
 )
 
