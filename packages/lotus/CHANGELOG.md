@@ -1,3 +1,32 @@
+## 0.3.2 (2026-10-13)
+
+### 🚀 Features
+
+- **lotus:** match the pen for the selected pill and the switch ([3ad6b2f](https://github.com/thommorais/kid-a/commit/3ad6b2f))
+- **lotus,bloom:** theme the DropdownMenu radio parts ([b43c197](https://github.com/thommorais/kid-a/commit/b43c197))
+- **lotus,bloom:** add Sidebar.Rail and Sidebar.RailItem ([817d647](https://github.com/thommorais/kid-a/commit/817d647))
+- **lotus,bloom:** add Stepper pill parts ([d8c3a3a](https://github.com/thommorais/kid-a/commit/d8c3a3a))
+- **lotus,bloom:** add Breadcrumbs.Display and Breadcrumbs.Slash ([208e99c](https://github.com/thommorais/kid-a/commit/208e99c))
+- **lotus,bloom:** stretch NavBar items to fill the bar ([d7bf04f](https://github.com/thommorais/kid-a/commit/d7bf04f))
+- **lotus,bloom:** add ToggleGroup.Chips and ToggleGroup.Chip ([b354051](https://github.com/thommorais/kid-a/commit/b354051))
+- **lotus,bloom:** add the full tone set to Card.Icon ([b6e81e6](https://github.com/thommorais/kid-a/commit/b6e81e6))
+- **lotus,bloom:** add a large Button size ([0789ecf](https://github.com/thommorais/kid-a/commit/0789ecf))
+- **lotus,bloom:** theme CharacterCount ([bf8bb5e](https://github.com/thommorais/kid-a/commit/bf8bb5e))
+- **lotus,bloom:** theme Carousel.Dots and Carousel.Dot ([d950e7f](https://github.com/thommorais/kid-a/commit/d950e7f))
+- **lotus,bloom:** theme Message suggestions and sources ([093bbff](https://github.com/thommorais/kid-a/commit/093bbff))
+- **lotus,bloom:** theme QuantityInput.Unit and add a large stepper size ([bda2dbf](https://github.com/thommorais/kid-a/commit/bda2dbf))
+- **lotus,bloom:** theme Avatar.Group ([1c88fe4](https://github.com/thommorais/kid-a/commit/1c88fe4))
+- **lotus,bloom:** theme Field.Frame and Field.Action ([9dce0d4](https://github.com/thommorais/kid-a/commit/9dce0d4))
+- **lotus,bloom:** theme Radio.Card and Radio.CardIndicator ([edd8c4b](https://github.com/thommorais/kid-a/commit/edd8c4b))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/nude to 0.3.2
+
+### ❤️ Thank You
+
+- thommorais @thommorais
+
 ## 0.3.1 (2026-10-09)
 
 ### 🧱 Updated Dependencies

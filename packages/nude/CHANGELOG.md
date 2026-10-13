@@ -1,3 +1,15 @@
+## 0.3.2 (2026-10-13)
+
+### 🚀 Features
+
+- **nude:** add DropdownMenu radio parts and Carousel.Dot, describe QuantityInput field by its Unit ([0be9d85](https://github.com/thommorais/kid-a/commit/0be9d85))
+- **nude:** add Radio.Card, Field.Frame, CharacterCount, Avatar.Group, QuantityInput.Unit, Message suggestions and sources, and Carousel.Dots ([1d60c90](https://github.com/thommorais/kid-a/commit/1d60c90))
+- **nude:** add Tile, SectionHeading, CopyField, BarChart, Donut, Waveform, AudioPlayer and AudioRecorder ([e4e3b84](https://github.com/thommorais/kid-a/commit/e4e3b84))
+
+### ❤️ Thank You
+
+- thommorais @thommorais
+
 ## 0.3.1 (2026-10-09)
 
 ### 🧱 Updated Dependencies

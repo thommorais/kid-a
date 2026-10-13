@@ -1,3 +1,25 @@
+## 0.2.2 (2026-10-13)
+
+### 🚀 Features
+
+- **reckoner:** rework Molnar pieces from references, add four, drop five ([cc0a962](https://github.com/thommorais/kid-a/commit/cc0a962))
+- **reckoner:** add Molnar squares gradient line art ([9419b9b](https://github.com/thommorais/kid-a/commit/9419b9b))
+- **reckoner:** add Molnar arrows line art ([ec8fc13](https://github.com/thommorais/kid-a/commit/ec8fc13))
+- **reckoner:** add Molnar radial distribution line art ([b069d45](https://github.com/thommorais/kid-a/commit/b069d45))
+- **reckoner:** add Molnar concentric spiral line art ([4de39ae](https://github.com/thommorais/kid-a/commit/4de39ae))
+- **reckoner:** add Molnar disorder grid line art ([b0bd71e](https://github.com/thommorais/kid-a/commit/b0bd71e))
+- **reckoner:** add Molnar triangle pairs line art ([2c78980](https://github.com/thommorais/kid-a/commit/2c78980))
+- **reckoner:** add Molnar displaced squares line art ([ddfe39a](https://github.com/thommorais/kid-a/commit/ddfe39a))
+- **reckoner:** add Molnar squares in two positions line art ([e9465ba](https://github.com/thommorais/kid-a/commit/e9465ba))
+- **reckoner:** add Molnar parallel strokes line art ([caa8c36](https://github.com/thommorais/kid-a/commit/caa8c36))
+- **reckoner:** add Molnar hommage a durer scribble grid ([8ea3707](https://github.com/thommorais/kid-a/commit/8ea3707))
+- **reckoner:** add Molnar quadrilaterals line art ([6fa07d6](https://github.com/thommorais/kid-a/commit/6fa07d6))
+- **reckoner:** add Molnar interruptions line art ([bb969e1](https://github.com/thommorais/kid-a/commit/bb969e1))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.2.1 (2026-10-09)
 
 ### 🚀 Features
