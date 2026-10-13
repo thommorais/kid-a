@@ -54,3 +54,33 @@ describe('Stepper', () => {
 		spy.mockRestore()
 	})
 })
+
+const renderPills = (value: number) =>
+	render(
+		<Stepper.Pills value={value} aria-label='Milestones'>
+			{[1, 2, 3].map(step => (
+				<Stepper.PillItem key={step} step={step} className='custom'>
+					<Stepper.Label>{step}m</Stepper.Label>
+					<Stepper.Pill>{step === 2 ? '3/5' : undefined}</Stepper.Pill>
+				</Stepper.PillItem>
+			))}
+		</Stepper.Pills>,
+	)
+
+describe('Stepper.Pills', () => {
+	it('derives each status from the current step and keeps the caller class', () => {
+		renderPills(2)
+
+		expect(statuses()).toEqual(['complete', 'current', 'upcoming'])
+		expect(screen.getAllByRole('listitem').every(item => item.classList.contains('custom'))).toBe(true)
+	})
+
+	it('shows a check when complete, the given content when current and a dash when upcoming', () => {
+		renderPills(2)
+
+		const pills = document.querySelectorAll('[data-slot=stepper-indicator]')
+		expect(pills[0]?.querySelector('svg')).toBeTruthy()
+		expect(pills[1]?.textContent).toBe('3/5')
+		expect(pills[2]?.textContent).toBe('\u2013')
+	})
+})

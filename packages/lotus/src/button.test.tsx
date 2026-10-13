@@ -51,3 +51,34 @@ describe('Button', () => {
 		expect(onClick).not.toHaveBeenCalled()
 	})
 })
+
+describe('Button size', () => {
+	it('is pressable and keeps the caller class at the large size', () => {
+		const onClick = vi.fn()
+		render(
+			<Button size='lg' className='custom' onClick={onClick}>
+				Save moment
+			</Button>,
+		)
+		const button = screen.getByRole('button', { name: 'Save moment' })
+
+		fireEvent.click(button)
+
+		expect(onClick).toHaveBeenCalledTimes(1)
+		expect(button.classList.contains('custom')).toBe(true)
+	})
+
+	it('differs from the default size only when asked', () => {
+		render(
+			<>
+				<Button>Default</Button>
+				<Button size='md'>Medium</Button>
+				<Button size='lg'>Large</Button>
+			</>,
+		)
+		const classes = (name: string) => screen.getByRole('button', { name }).className
+
+		expect(classes('Default')).toBe(classes('Medium'))
+		expect(classes('Large')).not.toBe(classes('Medium'))
+	})
+})

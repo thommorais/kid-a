@@ -27,6 +27,10 @@ const fieldRing =
  */
 const selectedWhenActive = 'data-[state=active]:bg-bloom-canvas dark:data-[state=active]:bg-bloom-canvas-dark'
 const selectedWhenOn = 'data-[state=on]:bg-bloom-canvas dark:data-[state=on]:bg-bloom-canvas-dark'
+
+/** The selected filter chip: the neutral fill, which inverts with the theme. */
+const neutralWhenOn =
+	'data-[state=on]:bg-bloom-foreground data-[state=on]:text-bloom-canvas dark:data-[state=on]:bg-bloom-foreground-dark dark:data-[state=on]:text-bloom-canvas-dark'
 const selectedWhenCurrent =
 	'border border-transparent aria-[current=page]:border-bloom-line aria-[current=page]:bg-bloom-foreground/4 dark:aria-[current=page]:border-bloom-line-dark dark:aria-[current=page]:bg-bloom-foreground-dark/4'
 
@@ -38,6 +42,7 @@ export {
 	fieldRing,
 	fieldText,
 	mutedText,
+	neutralWhenOn,
 	selectedWhenActive,
 	selectedWhenCurrent,
 	selectedWhenOn,

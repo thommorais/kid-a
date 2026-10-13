@@ -1,6 +1,7 @@
 import { Breadcrumbs as Nude } from '@journ/nude/breadcrumbs'
 import { ChevronRight } from 'lucide-react'
 import { cn } from './lib/cn'
+import { displayHeading } from './lib/text-styles'
 import type { Styled } from '@journ/nude/styled'
 
 const Root: Styled<'nav'> = ({ className, ...props }) => (
@@ -9,6 +10,17 @@ const Root: Styled<'nav'> = ({ className, ...props }) => (
 
 const List: Styled<'ol'> = ({ className, ...props }) => (
 	<Nude.List {...props} className={cn('flex flex-wrap items-center gap-1.5 text-sm/6', className)} />
+)
+
+const Display: Styled<'ol'> = ({ className, ...props }) => (
+	<Nude.List
+		{...props}
+		className={cn(
+			displayHeading,
+			'flex flex-wrap items-center gap-2.5 [&_[data-slot=breadcrumbs-page]]:font-semibold',
+			className,
+		)}
+	/>
 )
 
 const Item: Styled<'li'> = ({ className, ...props }) => (
@@ -35,13 +47,21 @@ const Separator: Styled<'li'> = ({ className, ...props }) => (
 	</Nude.Separator>
 )
 
+const Slash: Styled<'li'> = ({ className, ...props }) => (
+	<Nude.Separator role='presentation' aria-hidden {...props} className={cn('opacity-25', className)}>
+		/
+	</Nude.Separator>
+)
+
 const Breadcrumbs: {
 	Root: typeof Root
 	List: typeof List
+	Display: typeof Display
 	Item: typeof Item
 	Link: typeof Link
 	Page: typeof Page
 	Separator: typeof Separator
-} = { Root, List, Item, Link, Page, Separator }
+	Slash: typeof Slash
+} = { Root, List, Display, Item, Link, Page, Separator, Slash }
 
 export { Breadcrumbs }

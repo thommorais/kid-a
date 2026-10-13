@@ -1,7 +1,9 @@
 import { Message as Nude } from '@journ/nude/message'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { cn } from './lib/cn'
+import { interactive } from './lib/interactive'
 import { accentText, dim } from './lib/theme'
+import { TouchTarget } from './touch-target'
 import type { Styled } from '@journ/nude/styled'
 
 type RootProps = ComponentPropsWithRef<'div'> & { from?: 'agent' | 'user' }
@@ -29,10 +31,34 @@ const Highlight: Styled<'span'> = ({ className, ...props }) => (
 	<Nude.Highlight {...props} className={cn(dim, accentText, 'px-1 font-mono text-xs', className)} />
 )
 
+const Sources: Styled<'div'> = ({ className, ...props }) => (
+	<Nude.Sources {...props} className={cn('mt-2.5 flex flex-col gap-2', className)} />
+)
+
+const Suggestions: Styled<'div'> = ({ className, ...props }) => (
+	<Nude.Suggestions {...props} className={cn('flex flex-col items-start gap-2', className)} />
+)
+
+const Suggestion: Styled<'button'> = ({ className, children, ...props }) => (
+	<Nude.Suggestion
+		{...props}
+		className={cn(
+			interactive,
+			'rounded-bloom border border-current/15 px-3 py-1.5 text-left text-sm/5 opacity-75',
+			className,
+		)}
+	>
+		<TouchTarget>{children}</TouchTarget>
+	</Nude.Suggestion>
+)
+
 const Message: {
 	Root: typeof Root
 	Bubble: typeof Bubble
 	Highlight: typeof Highlight
-} = { Root, Bubble, Highlight }
+	Sources: typeof Sources
+	Suggestions: typeof Suggestions
+	Suggestion: typeof Suggestion
+} = { Root, Bubble, Highlight, Sources, Suggestions, Suggestion }
 
 export { Message }

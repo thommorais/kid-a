@@ -1,4 +1,15 @@
-import { Content, Group, Item, Label, Root, Separator, Trigger } from './dropdown-menu-parts'
+import {
+	Content,
+	Group,
+	Item,
+	ItemIndicator,
+	Label,
+	RadioGroup,
+	RadioItem,
+	Root,
+	Separator,
+	Trigger,
+} from './dropdown-menu-parts'
 
 const DropdownMenu: {
 	Root: typeof Root
@@ -8,6 +19,9 @@ const DropdownMenu: {
 	Label: typeof Label
 	Item: typeof Item
 	Separator: typeof Separator
-} = { Root, Trigger, Content, Group, Label, Item, Separator }
+	RadioGroup: typeof RadioGroup
+	RadioItem: typeof RadioItem
+	ItemIndicator: typeof ItemIndicator
+} = { Root, Trigger, Content, Group, Label, Item, Separator, RadioGroup, RadioItem, ItemIndicator }
 
 export { DropdownMenu }

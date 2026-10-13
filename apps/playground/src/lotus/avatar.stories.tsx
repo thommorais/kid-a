@@ -1,4 +1,5 @@
 import { Avatar } from '@journ/lotus/avatar'
+import { Card } from '@journ/lotus/card'
 import { Frame } from './frame'
 
 const image =
@@ -19,6 +20,28 @@ export const Fallback = () => (
 			<Avatar.Image src='/missing.png' alt='Missing' />
 			<Avatar.Fallback>MS</Avatar.Fallback>
 		</Avatar.Root>
+	</Frame>
+)
+
+export const Group = () => (
+	<Frame>
+		<Card.Root className='w-full max-w-sm flex-row items-center'>
+			<Avatar.Group aria-label='Guardians'>
+				<Avatar.Root className='bg-journ-sky size-8'>
+					<Avatar.Fallback>M</Avatar.Fallback>
+				</Avatar.Root>
+				<Avatar.Root className='bg-journ-coral size-8'>
+					<Avatar.Fallback>R</Avatar.Fallback>
+				</Avatar.Root>
+				<Avatar.Root className='bg-journ-yellow size-8'>
+					<Avatar.Fallback>C</Avatar.Fallback>
+				</Avatar.Root>
+				<Avatar.Root className='bg-journ-mint size-8'>
+					<Avatar.Fallback>+2</Avatar.Fallback>
+				</Avatar.Root>
+			</Avatar.Group>
+			<span className='text-sm/5'>4 guardians</span>
+		</Card.Root>
 	</Frame>
 )
 

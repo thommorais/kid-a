@@ -2,7 +2,9 @@ import { solidTones } from './tones'
 import { tv, type Recipe } from './tv'
 
 /** A rounded square that holds an icon: card icons, empty states, dropzones. */
-const iconTile: Recipe<{ size?: 'md' | 'lg'; tone?: 'yellow' | 'soft' }> = tv({
+type IconTileTone = 'coral' | 'yellow' | 'indigo' | 'mint' | 'sky' | 'soft'
+
+const iconTile: Recipe<{ size?: 'md' | 'lg'; tone?: IconTileTone }> = tv({
 	base: 'grid shrink-0 place-items-center',
 	variants: {
 		size: {
@@ -10,7 +12,11 @@ const iconTile: Recipe<{ size?: 'md' | 'lg'; tone?: 'yellow' | 'soft' }> = tv({
 			lg: 'size-14 rounded-3xl [&>svg]:size-6',
 		},
 		tone: {
+			coral: solidTones.coral,
 			yellow: solidTones.yellow,
+			indigo: solidTones.indigo,
+			mint: solidTones.mint,
+			sky: solidTones.sky,
 			soft: 'bg-current/10',
 		},
 	},
@@ -18,3 +24,4 @@ const iconTile: Recipe<{ size?: 'md' | 'lg'; tone?: 'yellow' | 'soft' }> = tv({
 })
 
 export { iconTile }
+export type { IconTileTone }

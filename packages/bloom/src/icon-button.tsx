@@ -6,7 +6,7 @@ import { TouchTarget } from './touch-target'
 import { inkTone, solidTones } from './lib/tones'
 
 type IconButtonTone = 'neutral' | 'ink' | 'coral' | 'ghost' | 'outline'
-type IconButtonSize = 'sm' | 'md'
+type IconButtonSize = 'sm' | 'md' | 'lg'
 type IconButtonVariants = { tone?: IconButtonTone; size?: IconButtonSize }
 
 const iconButton: Recipe<IconButtonVariants> = tv({
@@ -22,6 +22,7 @@ const iconButton: Recipe<IconButtonVariants> = tv({
 		size: {
 			sm: 'size-8 [&>svg]:size-4',
 			md: 'size-9 [&>svg]:size-4',
+			lg: 'size-13.5 [&>svg]:size-5',
 		},
 	},
 	defaultVariants: { tone: 'neutral', size: 'md' },

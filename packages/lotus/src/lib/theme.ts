@@ -45,7 +45,16 @@ const shimmer =
 
 const accentText = 'text-journ-accent dark:text-journ-accent-dark'
 
+/** A ring in the surface color on every child, so stacked items read as cut out of each other. */
+const stackedRing = '[&>*]:ring-2 [&>*]:ring-journ-surface dark:[&>*]:ring-journ-surface-dark'
+
+/** A completed step pill: ink with a mint mark in light, inverted in dark so it stays visible on the dark canvas. */
+const completePill =
+	'group-data-[status=complete]:bg-journ-ink group-data-[status=complete]:text-journ-mint dark:group-data-[status=complete]:bg-journ-foreground-dark dark:group-data-[status=complete]:text-journ-ink'
+
 export {
+	completePill,
+	stackedRing,
 	accentText,
 	canvas,
 	control,

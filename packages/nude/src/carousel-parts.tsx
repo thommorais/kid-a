@@ -4,6 +4,7 @@ import { createRequiredContext } from '@journ/lift/required-context'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
 import { useEffect, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode, type JSX } from 'react'
 import type { IconButtonProps } from './icon-button'
+import { part } from './lib/part'
 import { StepButton } from './step-button'
 import type { Styled } from './styled'
 
@@ -16,8 +17,11 @@ type CarouselContextValue = {
 	orientation: Orientation
 	canPrevious: boolean
 	canNext: boolean
+	selected: number
+	count: number
 	previous: () => void
 	next: () => void
+	goTo: (index: number) => void
 }
 
 const [CarouselContext, useCarouselContext] = createRequiredContext<CarouselContextValue>('Carousel.Root')
@@ -43,12 +47,16 @@ const Root = ({
 	const [viewport, api] = useEmblaCarousel({ ...opts, axis: orientation === 'horizontal' ? 'x' : 'y' }, plugins)
 	const [canPrevious, setCanPrevious] = useState(false)
 	const [canNext, setCanNext] = useState(false)
+	const [selected, setSelected] = useState(0)
+	const [count, setCount] = useState(0)
 
 	useEffect(() => {
 		if (!api) return
 		const update = () => {
 			setCanPrevious(api.canScrollPrev())
 			setCanNext(api.canScrollNext())
+			setSelected(api.selectedScrollSnap())
+			setCount(api.scrollSnapList().length)
 		}
 		update()
 		api.on('select', update)
@@ -61,10 +69,11 @@ const Root = ({
 
 	const previous = () => api?.scrollPrev()
 	const next = () => api?.scrollNext()
+	const goTo = (index: number) => api?.scrollTo(index)
 	const [back, forward] = orientation === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
 
 	return (
-		<CarouselContext value={{ viewport, orientation, canPrevious, canNext, previous, next }}>
+		<CarouselContext value={{ viewport, orientation, canPrevious, canNext, selected, count, previous, next, goTo }}>
 			<div
 				data-slot='carousel'
 				data-orientation={orientation}
@@ -122,5 +131,28 @@ const Next = (props: IconButtonProps): JSX.Element => {
 	return <StepButton data-slot='carousel-next' aria-label='Next slide' disabled={!canNext} {...props} onStep={next} />
 }
 
-export { Root, Content, Item, Previous, Next, useCarousel }
+const Dots: Styled<'div'> = part('div', 'carousel-dots', { role: 'group' })
+
+type DotProps = ComponentPropsWithRef<'button'> & { index: number }
+
+const Dot = ({ index, onClick, ...props }: DotProps): JSX.Element => {
+	const { selected, goTo } = useCarousel()
+
+	return (
+		<button
+			data-slot='carousel-dot'
+			data-state={index === selected ? 'active' : 'inactive'}
+			type='button'
+			aria-label={`Go to slide ${index + 1}`}
+			aria-current={index === selected ? 'true' : undefined}
+			{...props}
+			onClick={event => {
+				onClick?.(event)
+				if (!event.defaultPrevented) goTo(index)
+			}}
+		/>
+	)
+}
+
+export { Root, Content, Item, Previous, Next, Dots, Dot, useCarousel }
 export type { RootProps }

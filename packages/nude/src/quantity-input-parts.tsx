@@ -5,7 +5,7 @@ import { parseNumber } from '@journ/fitter-happier/number'
 import { createRequiredContext } from '@journ/lift/required-context'
 import { useControllableState } from '@journ/lift/use-controllable-state'
 import { useDraft } from '@journ/lift/use-draft'
-import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
+import { useCallback, useEffect, useId, useState, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { Composer } from './composer'
 import type { IconButtonProps } from './icon-button'
 import { commitOn } from './lib/commit-on'
@@ -17,6 +17,9 @@ type QuantityContextValue = {
 	min: number
 	max: number
 	disabled: boolean
+	unitId: string
+	hasUnit: boolean
+	registerUnit: () => () => void
 	text: string
 	edit: (text: string) => void
 	step: (direction: -1 | 1) => void
@@ -50,6 +53,12 @@ const Root = ({
 }: RootProps): JSX.Element => {
 	const [stored, setStored] = useControllableState(value, defaultValue, onValueChange)
 	const current = clamp(stored ?? 0, min, max)
+	const unitId = useId()
+	const [units, setUnits] = useState(0)
+	const registerUnit = useCallback(() => {
+		setUnits(count => count + 1)
+		return () => setUnits(count => count - 1)
+	}, [])
 	const { text, edit, discard, commit } = useDraft({
 		value: current,
 		format: String,
@@ -64,6 +73,9 @@ const Root = ({
 				min,
 				max,
 				disabled,
+				unitId,
+				hasUnit: units > 0,
+				registerUnit,
 				text,
 				edit,
 				commit,
@@ -106,8 +118,9 @@ const Increment = (props: IconButtonProps): JSX.Element => {
 	)
 }
 
-const Field: Styled<typeof Composer.Input> = ({ onBlur, onKeyDown, ...props }) => {
-	const { value, min, max, disabled, text, edit, step, commit } = useQuantity()
+const Field: Styled<typeof Composer.Input> = ({ onBlur, onKeyDown, 'aria-describedby': describedBy, ...props }) => {
+	const { value, min, max, disabled, unitId, hasUnit, text, edit, step, commit } = useQuantity()
+	const description = [describedBy, hasUnit ? unitId : undefined].filter(Boolean).join(' ')
 
 	return (
 		<Composer.Input
@@ -119,6 +132,7 @@ const Field: Styled<typeof Composer.Input> = ({ onBlur, onKeyDown, ...props }) =
 			aria-valuemax={Number.isFinite(max) ? max : undefined}
 			disabled={disabled}
 			{...props}
+			aria-describedby={description || undefined}
 			value={text}
 			onChange={event => edit(event.target.value)}
 			{...commitOn(commit, {
@@ -133,5 +147,13 @@ const Field: Styled<typeof Composer.Input> = ({ onBlur, onKeyDown, ...props }) =
 	)
 }
 
-export { Root, Decrement, Field, Increment }
+const Unit: Styled<'span'> = props => {
+	const { unitId, registerUnit } = useQuantity()
+
+	useEffect(registerUnit, [registerUnit])
+
+	return <span data-slot='quantity-input-unit' id={unitId} {...props} />
+}
+
+export { Root, Decrement, Field, Increment, Unit }
 export type { RootProps }

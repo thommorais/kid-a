@@ -3,7 +3,7 @@ import type { ComponentPropsWithRef, JSX } from 'react'
 import { surfaceTones, type SurfaceTone } from './lib/tones'
 import { tv } from './lib/tv'
 import { displayTitle, mutedText } from './lib/text-styles'
-import { iconTile } from './lib/icon-tile'
+import { iconTile, type IconTileTone } from './lib/icon-tile'
 import type { Styled } from '@journ/nude/styled'
 
 const cardRoot = tv({
@@ -46,8 +46,11 @@ const Footer: Styled<'footer'> = ({ className, ...props }) => (
 	<Nude.Footer {...props} className={cardFooter({ class: className })} />
 )
 
-const Icon: Styled<'span'> = ({ className, ...props }) => (
-	<Nude.Icon {...props} className={iconTile({ size: 'md', tone: 'outline', class: className })} />
+type CardIconTone = Exclude<IconTileTone, 'soft'>
+type IconProps = ComponentPropsWithRef<'span'> & { tone?: CardIconTone }
+
+const Icon = ({ tone = 'outline', className, ...props }: IconProps): JSX.Element => (
+	<Nude.Icon {...props} className={iconTile({ size: 'md', tone, class: className })} />
 )
 
 const Card: {
@@ -62,4 +65,4 @@ const Card: {
 type CardProps = RootProps
 
 export { Card }
-export type { CardProps }
+export type { CardIconTone, CardProps }

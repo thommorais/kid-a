@@ -54,4 +54,59 @@ describe('DropdownMenu', () => {
 
 		expect(onSelect).not.toHaveBeenCalled()
 	})
+
+	const renderSwitcher = (onValueChange?: (value: string) => void) =>
+		render(
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+				<DropdownMenu.Content>
+					<DropdownMenu.RadioGroup value='helena' onValueChange={onValueChange} aria-label='Child'>
+						<DropdownMenu.RadioItem value='helena'>
+							Helena
+							<DropdownMenu.ItemIndicator data-testid='helena-indicator' />
+						</DropdownMenu.RadioItem>
+						<DropdownMenu.RadioItem value='tom'>
+							Tom
+							<DropdownMenu.ItemIndicator data-testid='tom-indicator' />
+						</DropdownMenu.RadioItem>
+					</DropdownMenu.RadioGroup>
+					<DropdownMenu.Separator />
+					<DropdownMenu.Item>Add child</DropdownMenu.Item>
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>,
+		)
+
+	it('has radio items that show which one is chosen, next to plain items', () => {
+		renderSwitcher()
+
+		open()
+		const radios = screen.getAllByRole('menuitemradio')
+
+		expect(screen.getByRole('group', { name: 'Child' }).dataset.slot).toBe('dropdown-menu-radio-group')
+		expect(radios.map(radio => [radio.textContent, radio.getAttribute('aria-checked'), radio.dataset.slot])).toEqual([
+			['Helena', 'true', 'dropdown-menu-radio-item'],
+			['Tom', 'false', 'dropdown-menu-radio-item'],
+		])
+		expect(screen.getByRole('menuitem', { name: 'Add child' })).toBeTruthy()
+	})
+
+	it('reports the chosen radio item and closes', () => {
+		const onValueChange = vi.fn()
+		renderSwitcher(onValueChange)
+
+		open()
+		fireEvent.click(screen.getByRole('menuitemradio', { name: 'Tom' }))
+
+		expect(onValueChange).toHaveBeenCalledWith('tom')
+		expect(screen.queryByRole('menu')).toBeNull()
+	})
+
+	it('mounts the item indicator only in the chosen radio item', () => {
+		renderSwitcher()
+
+		open()
+
+		expect(screen.getByTestId('helena-indicator').dataset.slot).toBe('dropdown-menu-item-indicator')
+		expect(screen.queryByTestId('tom-indicator')).toBeNull()
+	})
 })

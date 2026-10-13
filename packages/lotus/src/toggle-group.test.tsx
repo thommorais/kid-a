@@ -51,3 +51,32 @@ describe('ToggleGroup', () => {
 		expect(onValueChange).not.toHaveBeenCalled()
 	})
 })
+
+describe('ToggleGroup.Chips', () => {
+	const renderChips = (onValueChange = vi.fn()) =>
+		render(
+			<ToggleGroup.Chips type='single' defaultValue='all' onValueChange={onValueChange} aria-label='Filter'>
+				<ToggleGroup.Chip value='all' className='custom'>
+					All
+				</ToggleGroup.Chip>
+				<ToggleGroup.Chip value='vaccine'>Vaccine</ToggleGroup.Chip>
+			</ToggleGroup.Chips>,
+		)
+
+	it('selects one chip at a time', () => {
+		const onValueChange = vi.fn()
+		renderChips(onValueChange)
+
+		fireEvent.click(screen.getByRole('radio', { name: 'Vaccine' }))
+
+		expect(screen.getByRole('radio', { name: 'Vaccine' }).getAttribute('aria-checked')).toBe('true')
+		expect(screen.getByRole('radio', { name: 'All' }).getAttribute('aria-checked')).toBe('false')
+		expect(onValueChange).toHaveBeenCalledWith('vaccine')
+	})
+
+	it('keeps the caller class on a chip', () => {
+		renderChips()
+
+		expect(screen.getByRole('radio', { name: 'All' }).classList.contains('custom')).toBe(true)
+	})
+})

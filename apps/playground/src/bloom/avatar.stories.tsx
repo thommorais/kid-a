@@ -1,4 +1,5 @@
 import { Avatar } from '@journ/bloom/avatar'
+import { Card } from '@journ/bloom/card'
 import { Frame } from './frame'
 
 const image =
@@ -19,6 +20,28 @@ export const Fallback = () => (
 			<Avatar.Image src='/missing.png' alt='Missing' />
 			<Avatar.Fallback>MS</Avatar.Fallback>
 		</Avatar.Root>
+	</Frame>
+)
+
+export const Group = () => (
+	<Frame>
+		<Card.Root className='w-full max-w-sm flex-row items-center'>
+			<Avatar.Group aria-label='Guardians'>
+				<Avatar.Root className='size-8'>
+					<Avatar.Fallback>M</Avatar.Fallback>
+				</Avatar.Root>
+				<Avatar.Root className='size-8'>
+					<Avatar.Fallback>R</Avatar.Fallback>
+				</Avatar.Root>
+				<Avatar.Root className='size-8'>
+					<Avatar.Fallback>C</Avatar.Fallback>
+				</Avatar.Root>
+				<Avatar.Root className='size-8'>
+					<Avatar.Fallback>+2</Avatar.Fallback>
+				</Avatar.Root>
+			</Avatar.Group>
+			<span className='text-sm/5'>4 guardians</span>
+		</Card.Root>
 	</Frame>
 )
 
