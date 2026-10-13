@@ -13,7 +13,7 @@ const Root: Styled<typeof Nude.Root> = ({ className, children, ...props }) => (
 			pressReset,
 			'relative inline-flex h-7 w-12 shrink-0 cursor-default items-center rounded-full bg-current/20 p-1 outline-none transition-colors',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky',
-			'data-[state=checked]:bg-journ-coral disabled:pointer-events-none disabled:opacity-50',
+			'data-[state=checked]:bg-journ-sky disabled:pointer-events-none disabled:opacity-50',
 			className,
 		)}
 	>
