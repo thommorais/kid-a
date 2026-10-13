@@ -23,6 +23,10 @@ const fieldRing =
 /** The "you are here" pill, one string per state attribute because Tailwind needs full class names. */
 const selectedWhenActive = 'data-[state=active]:bg-journ-sky data-[state=active]:text-journ-ink'
 const selectedWhenOn = 'data-[state=on]:bg-journ-sky data-[state=on]:text-journ-ink'
+
+/** The selected filter chip: the neutral fill, which inverts with the theme. */
+const neutralWhenOn =
+	'data-[state=on]:bg-journ-foreground data-[state=on]:text-journ-canvas dark:data-[state=on]:bg-journ-foreground-dark dark:data-[state=on]:text-journ-canvas-dark'
 const selectedWhenCurrent = 'aria-[current=page]:bg-journ-sky aria-[current=page]:text-journ-ink'
 
 export {
@@ -33,6 +37,7 @@ export {
 	fieldRing,
 	fieldText,
 	mutedText,
+	neutralWhenOn,
 	selectedWhenActive,
 	selectedWhenCurrent,
 	selectedWhenOn,

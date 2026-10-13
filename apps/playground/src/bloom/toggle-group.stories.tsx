@@ -1,3 +1,4 @@
+import { Chip } from '@journ/bloom/chip'
 import { ToggleGroup } from '@journ/bloom/toggle-group'
 import { CalendarDays, List } from 'lucide-react'
 import { Column } from './frame'
@@ -26,6 +27,26 @@ export const Multiple = () => (
 				</ToggleGroup.Item>
 			))}
 		</ToggleGroup.Root>
+	</Column>
+)
+
+export const Chips = () => (
+	<Column>
+		<ToggleGroup.Chips type='single' defaultValue='all' aria-label='Filter'>
+			<ToggleGroup.Chip value='all'>All</ToggleGroup.Chip>
+			<ToggleGroup.Chip value='vaccine'>
+				<Chip.Dot className='bg-bloom-coral' />
+				Vaccine
+			</ToggleGroup.Chip>
+			<ToggleGroup.Chip value='appointment'>
+				<Chip.Dot className='bg-bloom-mint' />
+				Appointment
+			</ToggleGroup.Chip>
+			<ToggleGroup.Chip value='exam'>
+				<Chip.Dot className='bg-bloom-sky' />
+				Exam
+			</ToggleGroup.Chip>
+		</ToggleGroup.Chips>
 	</Column>
 )
 
