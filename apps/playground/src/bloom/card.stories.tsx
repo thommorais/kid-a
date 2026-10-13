@@ -37,5 +37,22 @@ export const Tones = () => (
 	</Column>
 )
 
+const iconTones = ['outline', 'coral', 'mint', 'sky', 'yellow', 'indigo'] as const
+
+export const IconTones = () => (
+	<Column>
+		{iconTones.map(tone => (
+			<Card.Root key={tone}>
+				<Card.Header>
+					<Card.Title>{tone}</Card.Title>
+					<Card.Icon tone={tone}>
+						<Store />
+					</Card.Icon>
+				</Card.Header>
+			</Card.Root>
+		))}
+	</Column>
+)
+
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export
 export default { title: 'Bloom / components / Card' }
