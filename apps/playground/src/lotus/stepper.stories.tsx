@@ -25,5 +25,20 @@ export const Default = ({ value }: { value: number }) => (
 Default.args = { value: 2 }
 Default.argTypes = { value: { control: { type: 'range', min: 1, max: 4, step: 1 } } }
 
+const ages = ['12m', '15m', '18m', '24m', '30m', '36m']
+
+export const Pills = () => (
+	<Column>
+		<Stepper.Pills value={4} aria-label='Milestones by age'>
+			{ages.map((age, index) => (
+				<Stepper.PillItem key={age} step={index + 1}>
+					<Stepper.Label>{age}</Stepper.Label>
+					<Stepper.Pill>{index === 3 ? '3/5' : undefined}</Stepper.Pill>
+				</Stepper.PillItem>
+			))}
+		</Stepper.Pills>
+	</Column>
+)
+
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export
 export default { title: 'Lotus / components / Stepper' }
