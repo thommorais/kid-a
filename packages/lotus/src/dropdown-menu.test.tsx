@@ -55,3 +55,48 @@ describe('DropdownMenu', () => {
 		expect(onSelect).not.toHaveBeenCalled()
 	})
 })
+
+describe('DropdownMenu radio items', () => {
+	const renderRadio = (onValueChange = vi.fn()) =>
+		render(
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger>Sort</DropdownMenu.Trigger>
+				<DropdownMenu.Content>
+					<DropdownMenu.RadioGroup value='newest' onValueChange={onValueChange}>
+						<DropdownMenu.RadioItem value='newest' className='custom'>
+							Newest
+							<DropdownMenu.ItemIndicator data-testid='indicator' />
+						</DropdownMenu.RadioItem>
+						<DropdownMenu.RadioItem value='oldest'>
+							Oldest
+							<DropdownMenu.ItemIndicator data-testid='indicator' />
+						</DropdownMenu.RadioItem>
+					</DropdownMenu.RadioGroup>
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>,
+		)
+
+	const openSort = () => fireEvent.keyDown(screen.getByRole('button', { name: 'Sort' }), { key: 'Enter' })
+
+	it('checks the item of the current value and shows its indicator only', () => {
+		renderRadio()
+		openSort()
+
+		expect(screen.getByRole('menuitemradio', { name: 'Newest' }).getAttribute('aria-checked')).toBe('true')
+		expect(screen.getByRole('menuitemradio', { name: 'Oldest' }).getAttribute('aria-checked')).toBe('false')
+		expect(screen.getAllByTestId('indicator')).toHaveLength(1)
+		expect(screen.getByTestId('indicator').querySelector('svg')).toBeTruthy()
+	})
+
+	it('reports the chosen value and keeps the caller class', () => {
+		const onValueChange = vi.fn()
+		renderRadio(onValueChange)
+		openSort()
+
+		expect(screen.getByRole('menuitemradio', { name: 'Newest' }).classList.contains('custom')).toBe(true)
+
+		fireEvent.click(screen.getByRole('menuitemradio', { name: 'Oldest' }))
+
+		expect(onValueChange).toHaveBeenCalledWith('oldest')
+	})
+})

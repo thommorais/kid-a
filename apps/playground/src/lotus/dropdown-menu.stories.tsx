@@ -1,6 +1,7 @@
 import { Button } from '@journ/lotus/button'
 import { DropdownMenu } from '@journ/lotus/dropdown-menu'
 import { Ellipsis } from 'lucide-react'
+import { useState } from 'react'
 import { Column } from './frame'
 
 export const Default = ({ defaultOpen }: { defaultOpen: boolean }) => (
@@ -23,6 +24,32 @@ export const Default = ({ defaultOpen }: { defaultOpen: boolean }) => (
 	</Column>
 )
 Default.args = { defaultOpen: false }
+
+export const Radio = ({ defaultOpen }: { defaultOpen: boolean }) => {
+	const [order, setOrder] = useState('newest')
+
+	return (
+		<Column>
+			<DropdownMenu.Root defaultOpen={defaultOpen}>
+				<DropdownMenu.Trigger asChild>
+					<Button className='self-start'>Sort</Button>
+				</DropdownMenu.Trigger>
+				<DropdownMenu.Content align='start'>
+					<DropdownMenu.Label>Sort by</DropdownMenu.Label>
+					<DropdownMenu.RadioGroup value={order} onValueChange={setOrder}>
+						{['newest', 'oldest', 'name'].map(option => (
+							<DropdownMenu.RadioItem key={option} value={option} className='capitalize'>
+								{option}
+								<DropdownMenu.ItemIndicator />
+							</DropdownMenu.RadioItem>
+						))}
+					</DropdownMenu.RadioGroup>
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>
+		</Column>
+	)
+}
+Radio.args = { defaultOpen: true }
 
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export
 export default { title: 'Lotus / components / Dropdown Menu' }
