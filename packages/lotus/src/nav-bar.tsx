@@ -7,7 +7,7 @@ import { TouchTarget } from './touch-target'
 import type { Styled } from '@journ/nude/styled'
 
 const Root: Styled<'nav'> = ({ className, ...props }) => (
-	<Nude.Root {...props} className={cn(raised, 'flex items-center justify-between rounded-full p-1.5', className)} />
+	<Nude.Root {...props} className={cn(raised, 'flex items-center gap-1 rounded-full p-2', className)} />
 )
 
 const Item: Styled<'a'> = ({ className, children, ...props }) => (
@@ -16,7 +16,7 @@ const Item: Styled<'a'> = ({ className, children, ...props }) => (
 		className={cn(
 			interactive,
 			foreground,
-			'grid size-10 place-items-center rounded-full [&>svg]:size-5',
+			'grid h-12 min-w-12 flex-1 place-items-center rounded-full [&>svg]:size-5 [&>svg]:opacity-60 aria-[current=page]:[&>svg]:opacity-100',
 			selectedWhenCurrent,
 			className,
 		)}
