@@ -112,4 +112,51 @@ describe('QuantityInput', () => {
 		expect(field().disabled).toBe(true)
 		expect(onValueChange).not.toHaveBeenCalled()
 	})
+
+	it('describes the field with its unit', () => {
+		render(
+			<QuantityInput.Root defaultValue={5}>
+				<QuantityInput.Decrement />
+				<QuantityInput.Field aria-label='Dose' />
+				<QuantityInput.Unit>ml</QuantityInput.Unit>
+				<QuantityInput.Increment />
+			</QuantityInput.Root>,
+		)
+
+		const unit = screen.getByText('ml')
+
+		expect(screen.getByRole('spinbutton', { name: 'Dose' }).getAttribute('aria-describedby')).toBe(unit.id)
+	})
+
+	it('is medium by default and large when asked', () => {
+		const { container, rerender } = render(
+			<QuantityInput.Root defaultValue={1}>
+				<QuantityInput.Field aria-label='Quantity' />
+			</QuantityInput.Root>,
+		)
+
+		expect(container.querySelector('[data-size]')?.getAttribute('data-size')).toBe('md')
+
+		rerender(
+			<QuantityInput.Root size='lg' defaultValue={1}>
+				<QuantityInput.Field aria-label='Quantity' />
+			</QuantityInput.Root>,
+		)
+
+		expect(container.querySelector('[data-size]')?.getAttribute('data-size')).toBe('lg')
+	})
+
+	it('keeps stepping in the large size', () => {
+		render(
+			<QuantityInput.Root size='lg' defaultValue={2}>
+				<QuantityInput.Decrement size='lg' />
+				<QuantityInput.Field aria-label='Quantity' />
+				<QuantityInput.Increment size='lg' />
+			</QuantityInput.Root>,
+		)
+
+		fireEvent.click(plus())
+
+		expect(field().value).toBe('3')
+	})
 })
