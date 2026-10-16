@@ -2,7 +2,7 @@
 
 import { createRequiredContext } from '@journ/lift/required-context'
 import { Command } from 'cmdk'
-import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
+import { useMemo, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { part } from './lib/part'
 import { createPicker, type Picker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
 import type { Styled } from './styled'
@@ -26,8 +26,25 @@ const normalize = (text: string) =>
 		.replace(/\p{Diacritic}/gu, '')
 		.toLowerCase()
 
-const matchKeywords = (value: string, search: string, keywords?: string[]) =>
-	normalize(keywords?.length ? keywords.join(' ') : value).includes(normalize(search)) ? 1 : 0
+// One cache per mounted collection; changing children releases removed item text.
+const createFilter = () => {
+	const items = new Map<string, string>()
+	let query = ''
+	let normalizedQuery = ''
+	return (value: string, search: string, keywords?: string[]) => {
+		if (search !== query) {
+			query = search
+			normalizedQuery = normalize(search)
+		}
+		const text = keywords?.length ? keywords.join(' ') : value
+		let normalized = items.get(text)
+		if (normalized === undefined) {
+			normalized = normalize(text)
+			items.set(text, normalized)
+		}
+		return normalized.includes(normalizedQuery) ? 1 : 0
+	}
+}
 
 type RootProps = {
 	value?: string | null
@@ -46,7 +63,14 @@ const Root = ({ value, defaultValue = null, onValueChange, children }: RootProps
 }
 
 /** Matches without accents or case, against the item's keywords when it has any. */
-const Frame: Styled<typeof Command> = part(Command, 'combobox', { loop: true, filter: matchKeywords })
+const Frame: Styled<typeof Command> = ({ children, ...props }) => {
+	const filter = useMemo(createFilter, [children])
+	return (
+		<Command data-slot='combobox' loop filter={filter} {...props}>
+			{children}
+		</Command>
+	)
+}
 const Input: Styled<typeof Command.Input> = part(Command.Input, 'combobox-input')
 const List: Styled<typeof Command.List> = part(Command.List, 'combobox-list')
 const Empty: Styled<typeof Command.Empty> = part(Command.Empty, 'combobox-empty')

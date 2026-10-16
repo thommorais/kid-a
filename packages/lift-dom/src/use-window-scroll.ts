@@ -1,5 +1,5 @@
 import { isServerSide } from './lib/env'
-import { useMemo, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
 type UseWindowScrollPosition = {
 	x: number
@@ -11,19 +11,38 @@ type UseWindowScrollReturnValue = [UseWindowScrollPosition, UseWindowScrollTo]
 
 const PASSIVE = { passive: true } as const
 
-const subscribe = (callback: () => void) => {
-	window.addEventListener('scroll', callback, PASSIVE)
-	window.addEventListener('resize', callback, PASSIVE)
+const listeners = new Set<() => void>()
+const origin: UseWindowScrollPosition = { x: 0, y: 0 }
+let snapshot = origin
 
+const getSnapshot = (): UseWindowScrollPosition => {
+	const x = window.scrollX
+	const y = window.scrollY
+	if (snapshot.x !== x || snapshot.y !== y) snapshot = { x, y }
+	return snapshot
+}
+
+const notify = () => {
+	getSnapshot()
+	for (const listener of listeners) listener()
+}
+
+const subscribe = (callback: () => void) => {
+	listeners.add(callback)
+	if (listeners.size === 1) {
+		window.addEventListener('scroll', notify, PASSIVE)
+		window.addEventListener('resize', notify, PASSIVE)
+	}
 	return () => {
-		window.removeEventListener('scroll', callback)
-		window.removeEventListener('resize', callback)
+		listeners.delete(callback)
+		if (listeners.size === 0) {
+			window.removeEventListener('scroll', notify)
+			window.removeEventListener('resize', notify)
+		}
 	}
 }
 
-const getSnapshot = () => `${window.scrollX},${window.scrollY}`
-
-const getServerSnapshot = () => '0,0'
+const getServerSnapshot = () => origin
 
 const scrollTo: UseWindowScrollTo = ({ x, y }) => {
 	if (isServerSide()) {
@@ -44,12 +63,7 @@ const scrollTo: UseWindowScrollTo = ({ x, y }) => {
 }
 
 const useWindowScroll = (): UseWindowScrollReturnValue => {
-	const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
-
-	const position = useMemo((): UseWindowScrollPosition => {
-		const [x = 0, y = 0] = snapshot.split(',').map(Number)
-		return { x, y }
-	}, [snapshot])
+	const position = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
 	return [position, scrollTo]
 }

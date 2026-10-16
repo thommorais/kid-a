@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import type { ComponentPropsWithRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { DataTable, dataTableColumns, selectColumn, useDataTable } from './data-table'
 
@@ -41,6 +42,42 @@ const sortButton = (label: string) => screen.getByRole('button', { name: label }
 const header = (label: string) => screen.getByRole('columnheader', { name: label })
 
 describe('DataTable', () => {
+	it('updates only the selected row and selection UI', () => {
+		const cells = vi.fn((name: string) => name)
+		const buttons = vi.fn()
+		const configuredColumns = column.columns([
+			selectColumn<Row>(),
+			column.accessor('name', { header: 'Name', cell: info => cells(info.getValue()) }),
+		])
+		const ActionButton = (props: ComponentPropsWithRef<'button'>) => {
+			buttons(props.children)
+			return <button {...props} />
+		}
+		renderTable({ columns: configuredColumns, components: { ActionButton } })
+		cells.mockClear()
+		buttons.mockClear()
+		fireEvent.click(screen.getAllByRole('checkbox', { name: 'Select row' })[1]!)
+		expect(cells.mock.calls.map(([name]) => name)).toEqual(['Menu mix'])
+		expect(buttons.mock.calls.map(([label]) => label)).toEqual(['Clear'])
+		expect(screen.getByText('1 selected')).toBeTruthy()
+		expect(screen.getByRole('checkbox', { name: 'Select all rows' }).getAttribute('aria-checked')).toBe('mixed')
+	})
+
+	it('keeps custom useDataTable consumers reactive', () => {
+		const Probe = () => {
+			const table = useDataTable<Row>()
+			return <span>Selected IDs: {Object.keys(table.state.rowSelection).join(',')}</span>
+		}
+		render(
+			<DataTable.Root data={rows} columns={columns} getRowId={row => row.id}>
+				<DataTable.Table />
+				<Probe />
+			</DataTable.Root>,
+		)
+		fireEvent.click(screen.getAllByRole('checkbox', { name: 'Select row' })[1]!)
+		expect(screen.getByText('Selected IDs: b')).toBeTruthy()
+	})
+
 	it('renders the headers and rows', () => {
 		renderTable()
 

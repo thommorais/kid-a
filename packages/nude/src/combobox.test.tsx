@@ -69,6 +69,20 @@ describe('Combobox', () => {
 		expect(options()).toEqual(['Café sales'])
 	})
 
+	it('normalizes item text once and each new query once', () => {
+		renderCombobox()
+		fireEvent.click(trigger())
+		const normalize = vi.spyOn(String.prototype, 'normalize')
+		search('CAFE')
+		const firstCalls = normalize.mock.instances.map(String)
+		expect(firstCalls.filter(text => text === 'CAFE')).toHaveLength(1)
+		normalize.mockClear()
+		search('menu')
+		expect(options()).toEqual(['Menu mix'])
+		expect(normalize.mock.instances.map(String)).toEqual(['menu'])
+		normalize.mockRestore()
+	})
+
 	it('does not match the item value when keywords are given', () => {
 		renderCombobox()
 		fireEvent.click(trigger())

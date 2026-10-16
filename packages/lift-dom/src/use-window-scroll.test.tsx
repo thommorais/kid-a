@@ -29,6 +29,31 @@ afterEach(() => {
 })
 
 describe('useWindowScroll', () => {
+	it('shares listeners and snapshots until the last consumer unmounts', () => {
+		setScroll(0, 0)
+		const add = vi.spyOn(window, 'addEventListener')
+		const remove = vi.spyOn(window, 'removeEventListener')
+		const first = renderHook(() => useWindowScroll())
+		const second = renderHook(() => useWindowScroll())
+		expect(add.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(1)
+		expect(add.mock.calls.filter(([type]) => type === 'resize')).toHaveLength(1)
+		act(() => {
+			setScroll(5, 10)
+			window.dispatchEvent(new Event('scroll'))
+		})
+		expect(first.result.current[0]).toBe(second.result.current[0])
+		first.unmount()
+		expect(remove.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(0)
+		act(() => {
+			setScroll(5, 20)
+			window.dispatchEvent(new Event('scroll'))
+		})
+		expect(second.result.current[0]).toEqual({ x: 5, y: 20 })
+		second.unmount()
+		expect(remove.mock.calls.filter(([type]) => type === 'scroll')).toHaveLength(1)
+		expect(remove.mock.calls.filter(([type]) => type === 'resize')).toHaveLength(1)
+	})
+
 	it('returns the current scroll position', () => {
 		setScroll(12, 34)
 

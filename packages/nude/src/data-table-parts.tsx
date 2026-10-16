@@ -17,9 +17,20 @@ import {
 	type Header,
 	type ReactTable,
 	type RowData,
+	type Row,
 	type SortingState,
 } from '@tanstack/react-table'
-import { useEffect, useRef, type ComponentPropsWithRef, type ElementType, type ReactNode, type JSX } from 'react'
+import {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useSyncExternalStore,
+	type ComponentPropsWithRef,
+	type ElementType,
+	type ReactNode,
+	type JSX,
+} from 'react'
 import { BulkBar } from './bulk-bar'
 import { Button } from './button'
 import { Indicator as CheckboxIndicator, Root as CheckboxRoot } from './checkbox-parts'
@@ -93,19 +104,35 @@ const defaultComponents: DataTableComponents = {
 	ActionButton: Button,
 }
 
-// The context value changes with the table state, so every part re-renders when it does.
+// Configuration stays stable while parts subscribe to the state they render.
 type Shared = {
 	// oxlint-disable-next-line typescript/no-explicit-any -- the row type is only known to the caller
-	table: ReactTable<Features, any>
-	state: unknown
+	table: ReactTable<Features, any, null>
 	components: DataTableComponents
 	classNames: DataTableClassNames
 	icons: DataTableIcons
 }
 const [DataTableContext, useShared] = createRequiredContext<Shared>('DataTable.Root')
 
-/** The TanStack table instance, for custom parts such as a search box or a footer. */
-const useDataTable = <TData extends RowData>() => useShared().table as ReactTable<Features, TData>
+const useTableState = <T,>(select: (state: ReturnType<Shared['table']['store']['get']>) => T): T => {
+	const { table } = useShared()
+	const subscribe = useCallback(
+		(notify: () => void) => {
+			const subscription = table.store.subscribe(notify)
+			return () => subscription.unsubscribe()
+		},
+		[table.store],
+	)
+	const snapshot = () => select(table.store.get())
+	return useSyncExternalStore(subscribe, snapshot, snapshot)
+}
+
+/** Reactive table state for custom parts. Built-in parts subscribe to individual slices. */
+const useDataTable = <TData extends RowData>() => {
+	const { table } = useShared()
+	const state = useTableState(state => state)
+	return { ...table, state } as ReactTable<Features, TData>
+}
 
 type RootProps<TData extends RowData> = {
 	data: TData[]
@@ -146,9 +173,31 @@ const Root = <TData extends RowData>({
 			getRowId,
 			initialState: { sorting: initialSorting, pagination: { pageIndex: 0, pageSize } },
 		},
-		state => state,
+		() => null,
 	)
-	const { rowSelection } = table.state
+	const value = useMemo(
+		() => ({
+			table: table as unknown as Shared['table'],
+			components: { ...defaultComponents, ...components },
+			classNames,
+			icons,
+		}),
+		[table, components, classNames, icons],
+	)
+
+	return (
+		<DataTableContext value={value}>
+			<SelectionObserver onSelectionChange={onSelectionChange} />
+			{children}
+		</DataTableContext>
+	)
+}
+
+const SelectionObserver = <TData extends RowData>({
+	onSelectionChange,
+}: Pick<RootProps<TData>, 'onSelectionChange'>) => {
+	const { table } = useShared()
+	const rowSelection = useTableState(state => state.rowSelection)
 
 	const mounted = useRef(false)
 	useEffect(() => {
@@ -160,19 +209,7 @@ const Root = <TData extends RowData>({
 		// oxlint-disable-next-line react-hooks/exhaustive-deps -- fires on selection changes only
 	}, [rowSelection])
 
-	return (
-		<DataTableContext
-			value={{
-				table: table as unknown as Shared['table'],
-				state: table.state,
-				components: { ...defaultComponents, ...components },
-				classNames,
-				icons,
-			}}
-		>
-			{children}
-		</DataTableContext>
-	)
+	return null
 }
 
 const Toolbar: Styled<'div'> = props => <div data-slot='data-table-toolbar' {...props} />
@@ -181,6 +218,7 @@ const sortLabel = { asc: 'ascending', desc: 'descending' } as const
 
 const HeaderCell = <TData extends RowData>({ header }: { header: Header<Features, TData, unknown> }): JSX.Element => {
 	const { table, components, classNames, icons } = useShared()
+	useTableState(state => state.sorting)
 	const { column } = header
 	const sorted = column.getIsSorted()
 	const content = header.isPlaceholder ? null : <table.FlexRender header={header} />
@@ -212,6 +250,9 @@ type TableViewProps = ComponentPropsWithRef<'table'> & {
 /** Renders the header, rows and cells from the table state with the Table parts. */
 const View = ({ empty = 'No results', ...props }: TableViewProps): JSX.Element => {
 	const { table, components, classNames } = useShared()
+	useTableState(state => state.sorting)
+	useTableState(state => state.pagination)
+	useTableState(state => state.columnVisibility)
 	const { Table: Parts } = components
 	const rows = table.getRowModel().rows
 
@@ -228,19 +269,7 @@ const View = ({ empty = 'No results', ...props }: TableViewProps): JSX.Element =
 			</Parts.Head>
 			<Parts.Body>
 				{rows.length > 0 ? (
-					rows.map(row => (
-						<Parts.Row
-							key={row.id}
-							data-state={row.getIsSelected() ? 'selected' : undefined}
-							className={classNames.row}
-						>
-							{row.getVisibleCells().map(cell => (
-								<Parts.Cell key={cell.id}>
-									<table.FlexRender cell={cell} />
-								</Parts.Cell>
-							))}
-						</Parts.Row>
-					))
+					rows.map(row => <TableRow key={row.id} row={row} />)
 				) : (
 					<Parts.Row>
 						<Parts.Cell colSpan={table.getVisibleLeafColumns().length} className={classNames.emptyCell}>
@@ -250,6 +279,35 @@ const View = ({ empty = 'No results', ...props }: TableViewProps): JSX.Element =
 				)}
 			</Parts.Body>
 		</Parts.Root>
+	)
+}
+
+const TableRow = <TData extends RowData>({ row }: { row: Row<Features, TData> }): JSX.Element => {
+	const { table, components, classNames } = useShared()
+	const selected = useTableState(state => !!state.rowSelection[row.id])
+	const { Table: Parts } = components
+	return (
+		<Parts.Row data-state={selected ? 'selected' : undefined} className={classNames.row}>
+			{row.getVisibleCells().map(cell => (
+				<Parts.Cell key={cell.id}>
+					<table.FlexRender cell={cell} />
+				</Parts.Cell>
+			))}
+		</Parts.Row>
+	)
+}
+
+const SelectPage = (): JSX.Element => {
+	const { table } = useShared()
+	useTableState(state => state.rowSelection)
+	useTableState(state => state.pagination)
+	useTableState(state => state.sorting)
+	return (
+		<TableCheckbox
+			aria-label='Select all rows'
+			checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && 'indeterminate')}
+			onCheckedChange={checked => table.toggleAllPageRowsSelected(checked)}
+		/>
 	)
 }
 
@@ -278,13 +336,7 @@ const selectColumn = <TData extends RowData>(): DataTableColumn<TData> => ({
 	id: 'select',
 	enableSorting: false,
 	enableHiding: false,
-	header: ({ table }) => (
-		<TableCheckbox
-			aria-label='Select all rows'
-			checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && 'indeterminate')}
-			onCheckedChange={checked => table.toggleAllPageRowsSelected(checked)}
-		/>
-	),
+	header: () => <SelectPage />,
 	cell: ({ row }) => (
 		<TableCheckbox
 			aria-label='Select row'
@@ -300,6 +352,7 @@ const columnLabel = <TData extends RowData>(column: Column<Features, TData, unkn
 /** A popover with one checkbox per hideable column. Children replace the default trigger label. */
 const ColumnPicker = ({ children = 'Columns' }: { children?: ReactNode }): JSX.Element => {
 	const { table, components, classNames, icons } = useShared()
+	useTableState(state => state.columnVisibility)
 	const { Popover, TriggerButton } = components
 	const columns = table.getAllLeafColumns().filter(column => column.getCanHide())
 
@@ -330,7 +383,7 @@ const ColumnPicker = ({ children = 'Columns' }: { children?: ReactNode }): JSX.E
 const Pager: Styled<'nav'> = props => {
 	const { table, components, classNames, icons } = useShared()
 	const { ActionButton } = components
-	const { pageIndex } = table.state.pagination
+	const { pageIndex } = useTableState(state => state.pagination)
 
 	return (
 		<components.Pagination.Root aria-label='Table pagination' {...props}>
@@ -353,6 +406,7 @@ const Pager: Styled<'nav'> = props => {
 const SelectionBar = ({ children, ...props }: ComponentPropsWithRef<'div'>): ReactNode => {
 	const { table, components } = useShared()
 	const { BulkBar: Bar, ActionButton } = components
+	useTableState(state => state.rowSelection)
 	const count = table.getSelectedRowModel().rows.length
 	if (count === 0) return null
 

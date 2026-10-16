@@ -57,3 +57,15 @@ Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, .
 - Parts that must live inside a root throw a clear error when used alone (`createRequiredContext` from `@journ/lift`).
 - Client-only parts live in `*-parts.tsx` with `'use client'`. The sibling file without the directive builds the namespace object.
 - `src/lib/part.tsx`: `part(element, slot, defaults)` builds a part that only tags its element. Use it for every part without logic.
+
+## Combobox filtering
+
+`Combobox.Frame` matches case and accent insensitive text, using `keywords` when supplied and otherwise the item value. It caches normalized item text per collection and normalizes each query once. Replacing the frame's children resets the item cache.
+
+For async search, control `Combobox.Input` with `value` and `onValueChange`, fetch results in the application, and set `shouldFilter={false}` on `Combobox.Frame` so the returned results are displayed directly. Debounce requests and discard stale responses when the query changes.
+
+For large lists, prefer server filtering or cap the displayed results. Normalization caching does not reduce the cost of mounting thousands of options. If adding virtualization, preserve cmdk's keyboard navigation and active option semantics, and verify that offscreen options remain reachable.
+
+## DataTable subscriptions
+
+Built-in DataTable parts subscribe to the state they render. Selecting a row updates that row, the page selection checkbox, and the selection bar. Custom parts using `useDataTable()` retain a subscription to the full table state.

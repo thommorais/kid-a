@@ -38,3 +38,22 @@ const Layout = () => (useMediaQuery('(min-width: 768px)') ? <Wide /> : <Narrow /
 | `@journ/lift-dom/use-scroll-direction`      | `useScrollDirection()`                                                 | `up`, `down` or `unknown`                                               |
 | `@journ/lift-dom/use-window-event`          | `useWindowEvent(type, listener, options)`                              | A window event listener that never goes stale                           |
 | `@journ/lift-dom/use-window-scroll`         | `useWindowScroll()`                                                    | Window scroll position and a smooth `scrollTo`                          |
+
+## Mouse tracking
+
+`useMouse()` and `useMousePosition()` publish the latest event once per animation frame and skip unchanged coordinates. Element geometry is read once per frame. `resetOnExit` cancels a pending move and resets immediately.
+
+Animation consumers can use `onChange` with `reactive: false` to avoid React renders:
+
+```tsx
+const { ref } = useMouse<HTMLDivElement>({
+	reactive: false,
+	onChange: ({ x, y }) => {
+		// Update an animation value, canvas, or your own ref here.
+	},
+})
+```
+
+`useMousePosition({ reactive: false, onChange })` offers the same callback for window coordinates. With `reactive: false`, returned coordinates stay at their last React snapshot; read current coordinates in the callback.
+
+`useWindowScroll()` shares one pair of passive scroll/resize listeners and a cached position object across mounted consumers. The final consumer removes the listeners.

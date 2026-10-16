@@ -1,10 +1,34 @@
 import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useMouse, useMousePosition } from './use-mouse'
+
+const frames = new Map<number, FrameRequestCallback>()
+let frameId = 0
+const flushFrame = () =>
+	act(() => {
+		const callbacks = [...frames.values()]
+		frames.clear()
+		for (const callback of callbacks) callback(16)
+	})
+beforeEach(() => {
+	frames.clear()
+	vi.stubGlobal(
+		'requestAnimationFrame',
+		vi.fn((callback: FrameRequestCallback) => {
+			frames.set(++frameId, callback)
+			return frameId
+		}),
+	)
+	vi.stubGlobal(
+		'cancelAnimationFrame',
+		vi.fn((id: number) => frames.delete(id)),
+	)
+})
 
 afterEach(() => {
 	cleanup()
 	vi.restoreAllMocks()
+	vi.unstubAllGlobals()
 })
 
 type ProbeProps = {
@@ -43,6 +67,29 @@ const setup = (props: ProbeProps = {}, left = 10, top = 20) => {
 }
 
 describe('useMouse', () => {
+	it('coalesces moves and reads geometry once per frame', () => {
+		const { box } = setup()
+		const rect = vi.spyOn(box, 'getBoundingClientRect')
+		fireEvent.mouseMove(box, { clientX: 30, clientY: 40 })
+		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		expect(rect).not.toHaveBeenCalled()
+		expect(requestAnimationFrame).toHaveBeenCalledTimes(1)
+		flushFrame()
+		expect(rect).toHaveBeenCalledTimes(1)
+		expect(box.textContent).toBe('50,70')
+	})
+
+	it('cancels a pending move on exit and unmount', () => {
+		const { box, unmount } = setup({ resetOnExit: true })
+		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		fireEvent.mouseLeave(box)
+		flushFrame()
+		expect(box.textContent).toBe('0,0')
+		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		unmount()
+		expect(frames.size).toBe(0)
+	})
+
 	it('starts at the origin', () => {
 		const { box } = setup()
 
@@ -53,6 +100,7 @@ describe('useMouse', () => {
 		const { box } = setup()
 
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 
 		expect(box.textContent).toBe('50,70')
 	})
@@ -61,6 +109,7 @@ describe('useMouse', () => {
 		const { box } = setup()
 
 		fireEvent.mouseMove(box, { clientX: 15.6, clientY: 20.4 })
+		flushFrame()
 
 		expect(box.textContent).toBe('6,0')
 	})
@@ -69,16 +118,19 @@ describe('useMouse', () => {
 		const { box } = setup()
 
 		fireEvent.mouseMove(box, { clientX: 2, clientY: 5 })
+		flushFrame()
 
 		expect(box.textContent).toBe('0,0')
 	})
 
-	it('reads the bounding rect on every move', () => {
+	it('reads the current bounding rect for each frame', () => {
 		const { box } = setup()
 
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 		mockRect(box, 30, 40)
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 
 		expect(box.textContent).toBe('30,50')
 	})
@@ -87,6 +139,7 @@ describe('useMouse', () => {
 		const { box } = setup()
 
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 		fireEvent.mouseLeave(box)
 
 		expect(box.textContent).toBe('50,70')
@@ -96,6 +149,7 @@ describe('useMouse', () => {
 		const { box } = setup({ resetOnExit: true })
 
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 		expect(box.textContent).toBe('50,70')
 
 		fireEvent.mouseLeave(box)
@@ -107,6 +161,7 @@ describe('useMouse', () => {
 
 		rerender(<Probe resetOnExit />)
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 		fireEvent.mouseLeave(box)
 
 		expect(box.textContent).toBe('0,0')
@@ -117,6 +172,7 @@ describe('useMouse', () => {
 
 		rerender(<Probe resetOnExit={false} />)
 		fireEvent.mouseMove(box, { clientX: 60, clientY: 90 })
+		flushFrame()
 		fireEvent.mouseLeave(box)
 
 		expect(box.textContent).toBe('50,70')
@@ -173,9 +229,11 @@ describe('useMouse', () => {
 		expect(newBox).not.toBe(oldBox)
 
 		fireEvent.mouseMove(oldBox, { clientX: 60, clientY: 90 })
+		flushFrame()
 		expect(newBox.textContent).toBe('0,0')
 
 		fireEvent.mouseMove(newBox, { clientX: 7, clientY: 9 })
+		flushFrame()
 		expect(newBox.textContent).toBe('7,9')
 	})
 
@@ -190,6 +248,34 @@ describe('useMouse', () => {
 })
 
 describe('useMousePosition', () => {
+	it('keeps pending events and uses the latest callback after a render', () => {
+		const first = vi.fn()
+		const second = vi.fn()
+		const { rerender } = renderHook(({ onChange }) => useMousePosition({ onChange }), {
+			initialProps: { onChange: first },
+		})
+		fireEvent.mouseMove(window, { clientX: 5, clientY: 6 })
+		rerender({ onChange: second })
+		flushFrame()
+		expect(first).not.toHaveBeenCalled()
+		expect(second).toHaveBeenCalledExactlyOnceWith({ x: 5, y: 6 })
+	})
+
+	it('publishes changed positions without React renders in callback mode', () => {
+		const onChange = vi.fn()
+		const rendered = vi.fn()
+		renderHook(() => {
+			rendered()
+			return useMousePosition({ reactive: false, onChange })
+		})
+		fireEvent.mouseMove(window, { clientX: 10, clientY: 20 })
+		flushFrame()
+		fireEvent.mouseMove(window, { clientX: 10, clientY: 20 })
+		flushFrame()
+		expect(onChange).toHaveBeenCalledExactlyOnceWith({ x: 10, y: 20 })
+		expect(rendered).toHaveBeenCalledTimes(1)
+	})
+
 	it('starts at the origin', () => {
 		const { result } = renderHook(() => useMousePosition())
 
@@ -200,9 +286,11 @@ describe('useMousePosition', () => {
 		const { result } = renderHook(() => useMousePosition())
 
 		fireEvent.mouseMove(window, { clientX: 120, clientY: 340 })
+		flushFrame()
 		expect(result.current).toEqual({ x: 120, y: 340 })
 
 		fireEvent.mouseMove(window, { clientX: 5, clientY: 6 })
+		flushFrame()
 		expect(result.current).toEqual({ x: 5, y: 6 })
 	})
 
@@ -210,6 +298,7 @@ describe('useMousePosition', () => {
 		const { result } = renderHook(() => useMousePosition())
 
 		fireEvent.mouseMove(window, { clientX: -3, clientY: 4.5 })
+		flushFrame()
 
 		expect(result.current).toEqual({ x: -3, y: 4.5 })
 	})
@@ -220,15 +309,17 @@ describe('useMousePosition', () => {
 
 		unmount()
 
-		expect(remove).toHaveBeenCalledWith('mousemove', expect.any(Function), undefined)
+		expect(remove).toHaveBeenCalledWith('mousemove', expect.any(Function))
 	})
 
 	it('stops updating after unmount', () => {
 		const { result, unmount } = renderHook(() => useMousePosition())
 
 		fireEvent.mouseMove(window, { clientX: 1, clientY: 2 })
+		flushFrame()
 		unmount()
 		fireEvent.mouseMove(window, { clientX: 9, clientY: 9 })
+		flushFrame()
 
 		expect(result.current).toEqual({ x: 1, y: 2 })
 	})
