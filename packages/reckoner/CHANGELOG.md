@@ -1,3 +1,13 @@
+## 0.2.3 (2026-10-16)
+
+### 🚀 Features
+
+- **reckoner:** add store-driven shader updates without rerenders ([127e884](https://github.com/thommorais/kid-a/commit/127e884))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.2.2 (2026-10-13)
 
 ### 🚀 Features
