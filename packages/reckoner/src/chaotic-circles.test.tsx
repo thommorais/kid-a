@@ -97,6 +97,7 @@ let requestFrame: ReturnType<typeof vi.fn>
 let cancelFrame: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
+	vi.spyOn(performance, 'now').mockReturnValue(0)
 	observers.length = 0
 	visibility.length = 0
 	gl = makeGl()
@@ -346,6 +347,24 @@ describe('ChaoticCircles store', () => {
 		const callback = requestFrame.mock.calls.at(-1)?.[0] as (now: number) => void
 		act(() => callback(time))
 	}
+
+	it('eases store changes over animation frames without rebuilding the program', () => {
+		const store = create({ noise: 0.2, circles: 10 })
+		render(<ChaoticCircles store={store} />)
+		show(true)
+		vi.mocked(performance.now).mockReturnValue(100)
+		act(() => store.assign({ noise: 0.8, circles: 21 }))
+		flushFrame(100)
+		expect(uniform1f(gl, 'noise')).toBe(0.2)
+		flushFrame(300)
+		expect(uniform1f(gl, 'noise')).toBeCloseTo(0.5)
+		expect(uniform1f(gl, 'circles')).toBeCloseTo(15.5)
+		expect(gl.drawArraysInstanced).toHaveBeenLastCalledWith(gl.LINE_STRIP, 0, 257, 16)
+		flushFrame(500)
+		expect(uniform1f(gl, 'noise')).toBe(0.8)
+		expect(gl.drawArraysInstanced).toHaveBeenLastCalledWith(gl.LINE_STRIP, 0, 257, 21)
+		expect(gl.createProgram).toHaveBeenCalledTimes(1)
+	})
 
 	it('updates uniforms and instance counts without rendering React or compiling again', () => {
 		const store = create({ noise: 0.3, circles: 10 })

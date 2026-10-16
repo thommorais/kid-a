@@ -1,6 +1,14 @@
 import type { ComponentProps } from 'react'
 import type { Appearance, DrawCall, Shader, Uniforms } from './shader'
 
+type ArtTransition = {
+	/** Duration in seconds. Applies to animated art only. */
+	readonly duration: number
+	readonly uniforms: readonly string[]
+	/** Uniform holding the fractional number of visible instances. */
+	readonly instances?: string
+}
+
 type ArtSettings = { readonly appearance: Appearance }
 
 type Art<Settings extends ArtSettings, Kind = Shader> = {
@@ -9,6 +17,7 @@ type Art<Settings extends ArtSettings, Kind = Shader> = {
 	readonly defaults: Settings
 	readonly uniforms: (settings: Settings) => Uniforms
 	readonly draw: (settings: Settings) => DrawCall
+	readonly transition?: ArtTransition
 }
 
 type ArtProps<Settings extends ArtSettings> = ComponentProps<'canvas'> & {
@@ -24,4 +33,4 @@ type ArtStore<Settings> = {
 	readonly subscribe: (listener: () => void) => () => void
 }
 
-export type { Art, ArtProps, ArtSettings, ArtStore }
+export type { Art, ArtProps, ArtSettings, ArtStore, ArtTransition }

@@ -11,6 +11,7 @@ const createArtScene = <Settings extends ArtSettings, Kind>(art: Art<Settings, K
 	let scene = { uniforms: art.uniforms(settings), call: art.draw(settings) }
 	const listeners = new Set<() => void>()
 	return {
+		transition: art.transition,
 		getScene: () => scene,
 		subscribe: listener => {
 			listeners.add(listener)
