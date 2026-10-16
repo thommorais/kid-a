@@ -7,7 +7,7 @@ import {
 	type Uniform,
 	type Uniforms,
 } from '../../domain/shader'
-import type { Renderer } from '../../ports'
+import type { SceneRenderer } from '../../ports'
 import { createProgram } from './program'
 
 const primitiveOf = (gl: WebGL2RenderingContext, primitive: Primitive): number => {
@@ -28,7 +28,7 @@ const createRenderer = (
 	shader: Shader,
 	uniforms: Uniforms,
 	call: DrawCall,
-): Renderer | null => {
+): SceneRenderer | null => {
 	const { blend, antialias, maxPixelRatio } = { ...SHADER_DEFAULTS, ...shader }
 	const gl = canvas.getContext('webgl2', {
 		alpha: true,
@@ -48,13 +48,34 @@ const createRenderer = (
 		gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 	}
 
-	const locate = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(compiled.program, name)
+	const locations = new Map<string, WebGLUniformLocation | null>()
+	const locate = (name: string): WebGLUniformLocation | null => {
+		if (!locations.has(name)) locations.set(name, gl.getUniformLocation(compiled.program, name))
+		return locations.get(name) ?? null
+	}
 	for (const [name, value] of Object.entries(uniforms)) setUniform(gl, locate(name), value)
+	let currentUniforms = uniforms
+	let currentCall = call
 
 	const resolution = locate('resolution')
 	const time = locate('time')
 	const pointerAt = locate('pointer')
-	const primitive = primitiveOf(gl, call.primitive)
+	let primitive = primitiveOf(gl, call.primitive)
+	const update = (nextUniforms: Uniforms, nextCall: DrawCall): void => {
+		for (const [name, value] of Object.entries(nextUniforms)) {
+			const previous = currentUniforms[name]
+			const same =
+				Object.is(previous, value) ||
+				(typeof previous !== 'number' &&
+					typeof value !== 'number' &&
+					previous?.[0] === value[0] &&
+					previous?.[1] === value[1])
+			if (!same) setUniform(gl, locate(name), value)
+		}
+		currentUniforms = nextUniforms
+		currentCall = nextCall
+		primitive = primitiveOf(gl, nextCall.primitive)
+	}
 
 	let width = 0
 	let height = 0
@@ -80,11 +101,11 @@ const createRenderer = (
 			gl.clearColor(0, 0, 0, 0)
 			gl.clear(gl.COLOR_BUFFER_BIT)
 		}
-		if (call.instances === undefined) gl.drawArrays(primitive, 0, call.vertices)
-		else gl.drawArraysInstanced(primitive, 0, call.vertices, call.instances)
+		if (currentCall.instances === undefined) gl.drawArrays(primitive, 0, currentCall.vertices)
+		else gl.drawArraysInstanced(primitive, 0, currentCall.vertices, currentCall.instances)
 	}
 
-	return { draw, dispose: compiled.dispose }
+	return { draw, update, dispose: compiled.dispose }
 }
 
 export { createRenderer }

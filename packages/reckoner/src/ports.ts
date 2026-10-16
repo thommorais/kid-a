@@ -1,10 +1,20 @@
 import type { Point } from './domain/pointer'
+import type { DrawCall, Uniforms } from './domain/shader'
 
 type Unsubscribe = () => void
 
 type Renderer = {
 	readonly draw: (time: number, pointer: Point | null) => void
 	readonly dispose: () => void
+}
+
+type Scene = { readonly uniforms: Uniforms; readonly call: DrawCall }
+type SceneSource = {
+	readonly getScene: () => Scene
+	readonly subscribe: (listener: () => void) => Unsubscribe
+}
+type SceneRenderer = Renderer & {
+	readonly update: (uniforms: Uniforms, call: DrawCall) => void
 }
 
 type PointerSource = {
@@ -26,6 +36,7 @@ type Environment = {
 	readonly openPointer: (wake: () => void, hold: boolean) => PointerSource
 	readonly watchResize: (listener: () => void) => Unsubscribe
 	readonly watchVisibility: (listener: (visible: boolean) => void) => Unsubscribe
+	readonly watchChanges?: (listener: () => void) => Unsubscribe
 }
 
-export type { Environment, FrameLoop, PointerSource, Renderer, Unsubscribe }
+export type { Environment, FrameLoop, PointerSource, Renderer, Scene, SceneRenderer, SceneSource, Unsubscribe }

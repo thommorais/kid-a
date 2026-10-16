@@ -1,30 +1,28 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import { createRenderer } from '../adapters/webgl/renderer'
 import { browserEnvironment } from '../adapters/dom/environment'
-import { runShader } from '../application/run-shader'
-import type { DrawCall, Shader, Uniforms } from '../domain/shader'
+import { runArt } from '../application/run-art'
+import type { Shader } from '../domain/shader'
+import type { SceneSource } from '../ports'
 
-type Scene = { readonly uniforms: Uniforms; readonly call: DrawCall }
-
-const useShaderCanvas = (shader: Shader, uniforms: Uniforms, call: DrawCall): RefObject<HTMLCanvasElement | null> => {
+const useShaderCanvas = (shader: Shader, source: SceneSource): RefObject<HTMLCanvasElement | null> => {
 	const ref = useRef<HTMLCanvasElement>(null)
-	const key = JSON.stringify({ uniforms, call } satisfies Scene)
 
 	useEffect(() => {
 		const canvas = ref.current
 		if (!canvas) return
 
-		const scene = JSON.parse(key) as Scene
+		const scene = source.getScene()
 		const renderer = createRenderer(canvas, shader, scene.uniforms, scene.call)
 		if (!renderer) return
 
-		const stop = runShader(shader, { renderer, ...browserEnvironment(canvas) })
+		const stop = runArt(shader, renderer, source, scene, browserEnvironment(canvas))
 
 		return () => {
 			stop()
 			renderer.dispose()
 		}
-	}, [shader, key])
+	}, [shader, source])
 
 	return ref
 }

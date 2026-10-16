@@ -1,26 +1,25 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import { browserEnvironment } from '../adapters/dom/environment'
 import { createGpuRenderer } from '../adapters/webgpu/renderer'
-import { runShader } from '../application/run-shader'
-import type { DrawCall, Uniforms, WgslShader } from '../domain/shader'
+import { runArt } from '../application/run-art'
+import type { WgslShader } from '../domain/shader'
+import type { SceneSource } from '../ports'
 
-type Scene = { readonly uniforms: Uniforms; readonly call: DrawCall }
-
-const useGpuCanvas = (shader: WgslShader, uniforms: Uniforms, call: DrawCall): RefObject<HTMLCanvasElement | null> => {
+const useGpuCanvas = (shader: WgslShader, source: SceneSource): RefObject<HTMLCanvasElement | null> => {
 	const ref = useRef<HTMLCanvasElement>(null)
-	const key = JSON.stringify({ uniforms, call } satisfies Scene)
 
 	useEffect(() => {
 		const canvas = ref.current
 		if (!canvas) return
 
-		const scene = JSON.parse(key) as Scene
+		const scene = source.getScene()
+		const controller = new AbortController()
 		const state: { cancelled: boolean; release: () => void } = { cancelled: false, release: () => undefined }
 
-		void createGpuRenderer(canvas, shader, scene.uniforms, scene.call).then(renderer => {
+		void createGpuRenderer(canvas, shader, scene.uniforms, scene.call, controller.signal).then(renderer => {
 			if (!renderer) return
 			if (state.cancelled) return renderer.dispose()
-			const stop = runShader(shader, { renderer, ...browserEnvironment(canvas) })
+			const stop = runArt(shader, renderer, source, scene, browserEnvironment(canvas))
 			state.release = () => {
 				stop()
 				renderer.dispose()
@@ -28,10 +27,11 @@ const useGpuCanvas = (shader: WgslShader, uniforms: Uniforms, call: DrawCall): R
 		})
 
 		return () => {
+			controller.abort()
 			state.cancelled = true
 			state.release()
 		}
-	}, [shader, key])
+	}, [shader, source])
 
 	return ref
 }

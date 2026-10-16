@@ -7,7 +7,14 @@ const shader: Shader = { vertex: 'v', fragment: 'f' }
 
 const setup = (options: { reduced?: boolean; pointer?: PointerSource } = {}) => {
 	const callbacks: ((now: number) => void)[] = []
-	const state: { resize: () => void; visible: (visible: boolean) => void; wake: () => void; hold: boolean | null } = {
+	const state: {
+		change: () => void
+		resize: () => void
+		visible: (visible: boolean) => void
+		wake: () => void
+		hold: boolean | null
+	} = {
+		change: () => undefined,
 		resize: () => undefined,
 		visible: () => undefined,
 		wake: () => undefined,
@@ -15,6 +22,7 @@ const setup = (options: { reduced?: boolean; pointer?: PointerSource } = {}) => 
 	}
 	const unwatchResize = vi.fn()
 	const unwatchVisibility = vi.fn()
+	const unwatchChanges = vi.fn()
 	const environment: Environment = {
 		renderer: { draw: vi.fn(), dispose: vi.fn() },
 		frames: {
@@ -36,8 +44,12 @@ const setup = (options: { reduced?: boolean; pointer?: PointerSource } = {}) => 
 			state.visible = listener
 			return unwatchVisibility
 		},
+		watchChanges: listener => {
+			state.change = listener
+			return unwatchChanges
+		},
 	}
-	return { environment, callbacks, state, unwatchResize, unwatchVisibility }
+	return { environment, callbacks, state, unwatchResize, unwatchVisibility, unwatchChanges }
 }
 
 describe('runShader', () => {
@@ -151,7 +163,7 @@ describe('runShader', () => {
 
 	it('releases everything on dispose', () => {
 		const pointer: PointerSource = { read: () => ({ x: 0, y: 0 }), active: () => false, dispose: vi.fn() }
-		const { environment, state, unwatchResize, unwatchVisibility } = setup({ pointer })
+		const { environment, state, unwatchResize, unwatchVisibility, unwatchChanges } = setup({ pointer })
 		const dispose = runShader({ ...shader, pointer: 'follow' }, environment)
 		state.visible(true)
 
@@ -161,5 +173,17 @@ describe('runShader', () => {
 		expect(pointer.dispose).toHaveBeenCalledTimes(1)
 		expect(unwatchResize).toHaveBeenCalledTimes(1)
 		expect(unwatchVisibility).toHaveBeenCalledTimes(1)
+		expect(unwatchChanges).toHaveBeenCalledTimes(1)
+	})
+
+	it('coalesces static scene changes into one draw without starting animation', () => {
+		const { environment, callbacks, state } = setup()
+		runShader({ ...shader, animated: false }, environment)
+		state.change()
+		state.change()
+		expect(callbacks).toHaveLength(1)
+		callbacks[0]?.(1000)
+		expect(environment.renderer.draw).toHaveBeenCalledTimes(2)
+		expect(callbacks).toHaveLength(1)
 	})
 })

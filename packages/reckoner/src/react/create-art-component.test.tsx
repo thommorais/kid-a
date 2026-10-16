@@ -61,16 +61,14 @@ describe('createArtComponent', () => {
 		expect(canvas?.getAttribute('data-testid')).toBe('art')
 	})
 
-	it('hands the shader, uniforms and draw call to the canvas hook', () => {
+	it('hands the shader and the committed scene source to the canvas hook', () => {
 		const Test = createArtComponent(art)
 
 		render(<Test amount={7} />)
 
-		expect(useShaderCanvas).toHaveBeenLastCalledWith(
-			art.shader,
-			{ amount: 7, wave: 1 },
-			{ primitive: 'points', vertices: 7 },
-		)
+		const [shader, source] = useShaderCanvas.mock.calls.at(-1) ?? []
+		expect(shader).toBe(art.shader)
+		expect(source.getScene()).toEqual({ uniforms: { amount: 7, wave: 1 }, call: { primitive: 'points', vertices: 7 } })
 	})
 
 	it('names the component after the art', () => {
