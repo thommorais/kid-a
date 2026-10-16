@@ -1,4 +1,4 @@
-import type { Art } from '../art'
+import type { Art, ArtTransition } from '../art'
 import { ink } from '../glsl/color'
 import { hash } from '../glsl/hash'
 import { math } from '../glsl/math'
@@ -13,11 +13,15 @@ type ChaoticCirclesSettings = {
 	readonly appearance: Appearance
 }
 
+const chaoticCirclesTransition: ArtTransition = { duration: 0.4, uniforms: ['noise', 'circles'], instances: 'circles' }
+
 const vertex = `#version 300 es
 uniform vec2 resolution;
 uniform float noise;
 uniform float time;
 uniform float seed;
+uniform float circles;
+flat out float visibility;
 ${math}
 ${hash}
 
@@ -27,6 +31,7 @@ float hash(float n) {
 
 void main() {
 	float id = float(gl_InstanceID) + 1.0;
+	visibility = smoothstep(0.0, 1.0, circles - float(gl_InstanceID));
 	float angle = TAU * float(gl_VertexID) / ${SEGMENTS}.0;
 	vec2 drift = 0.5 + 0.5 * sin(time * (vec2(hash(id * 1.3), hash(id * 2.1)) + 0.2) * 0.5 + TAU * vec2(hash(id * 3.7), hash(id * 4.9)));
 	vec2 offset = (drift - 0.5) * 0.4 * noise;
@@ -50,21 +55,28 @@ const fragment = `#version 300 es
 precision highp float;
 uniform vec2 resolution;
 uniform float tone;
+flat in float visibility;
 out vec4 color;
 ${ink}
 void main() {
 	float alpha = 0.3 * smoothstep(0.0, 0.75 * resolution.y, gl_FragCoord.y * 0.5);
-	color = ink(alpha, tone);
+	color = ink(alpha * visibility, tone);
 }`
 
 const chaoticCircles: Art<ChaoticCirclesSettings> = {
 	name: 'ChaoticCircles',
 	shader: { vertex, fragment, blend: true, antialias: true, maxPixelRatio: 1, frameRate: Infinity },
+	transition: chaoticCirclesTransition,
 	defaults: { circles: 83, noise: 0.205, seed: 1, appearance: 'light' },
-	uniforms: ({ noise, seed, appearance }) => ({ noise, seed, tone: toneOf(appearance) }),
+	uniforms: ({ circles, noise, seed, appearance }) => ({
+		circles: countOf(circles, 0),
+		noise,
+		seed,
+		tone: toneOf(appearance),
+	}),
 	draw: ({ circles }) => ({ primitive: 'line-strip', vertices: SEGMENTS + 1, instances: countOf(circles, 0) }),
 }
 
-export { chaoticCircles }
+export { chaoticCircles, chaoticCirclesTransition }
 
 export type { ChaoticCirclesSettings }

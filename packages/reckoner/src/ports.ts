@@ -1,4 +1,5 @@
 import type { Point } from './domain/pointer'
+import type { ArtTransition } from './domain/art'
 import type { DrawCall, Uniforms } from './domain/shader'
 
 type Unsubscribe = () => void
@@ -10,6 +11,7 @@ type Renderer = {
 
 type Scene = { readonly uniforms: Uniforms; readonly call: DrawCall }
 type SceneSource = {
+	readonly transition?: ArtTransition
 	readonly getScene: () => Scene
 	readonly subscribe: (listener: () => void) => Unsubscribe
 }
