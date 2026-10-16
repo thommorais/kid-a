@@ -20,6 +20,50 @@ function Background() {
 
 The canvas is unstyled and takes its size from CSS, so give it a width and a height. It is `aria-hidden`, it takes every `canvas` prop, and it draws one still frame when the user prefers reduced motion.
 
+## Live controls without React renders
+
+Every art component accepts a `store`. Use `create` to keep settings outside React, then update them from sliders, pointer handlers or an animation system. The canvas subscribes directly, so these updates do not render React or recreate its GPU resources.
+
+```tsx
+import { useState } from 'react'
+import { ChaoticCircles } from '@journ/reckoner/chaotic-circles'
+import { create } from '@journ/reckoner/store'
+
+function LiveArt() {
+	const [art] = useState(() => create({ noise: 0.205, circles: 83 }))
+
+	return (
+		<>
+			<ChaoticCircles store={art} style={{ width: '100%', height: 400 }} />
+			<label>
+				Noise
+				<input
+					type='range'
+					min={0}
+					max={1}
+					step={0.005}
+					defaultValue={art.getState().noise}
+					onChange={event => art.setState('noise', event.currentTarget.valueAsNumber)}
+				/>
+			</label>
+			<button onClick={() => art.assign({ noise: 0.4, circles: 120 })}>Change both</button>
+		</>
+	)
+}
+```
+
+- Store values override the matching component props. Omitted or `undefined` settings fall back to the props, then the art's defaults. Stores contain art settings; canvas attributes such as `className` remain props.
+- Create the store once per instance with `useState`, as above. Share a store between canvases when they should move together. For settings such as `appearance`, provide a union type when creating the store: `create<{ appearance: 'light' | 'dark' }>({ appearance: 'light' })`.
+- `setState(key, value)` and `assign(partial)` update synchronously. Unchanged values do not notify. `assign` applies every value before notifying subscribers for each changed key.
+- GPU changes are applied together on the next animation frame. Static and reduced-motion art redraw once when updated; hidden canvases defer changes until visible. Regular setting props also update the existing renderer.
+- `getState()` returns a live, shallow, readonly view for imperative reads. Use `setState` or `assign` to write; mutating the view or nested objects bypasses notifications.
+- Calling the store as a hook, `const { noise } = art()`, opts that React component into updates for the keys it reads. A consumer remains subscribed to keys it has read during its lifetime. Proxy property assignments also write to the store; use them in event handlers, never during render.
+- `subscribe((state, key) => { ... })` observes writes outside React and returns an unsubscribe function. The canvas manages its own subscription and releases it on unmount or store replacement.
+
+`create`, `Listener` and `Store` are exported from `@journ/reckoner/store`. The API works with both WebGL and WebGPU art.
+
+## Art components
+
 | Entry                                             | Exports                                                           |
 | ------------------------------------------------- | ----------------------------------------------------------------- |
 | `@journ/reckoner/chaotic-circles`                 | `ChaoticCircles`, `ChaoticCirclesProps`                           |

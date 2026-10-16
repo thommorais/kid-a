@@ -2,7 +2,7 @@
 import type { Point } from '../../domain/pointer'
 import { type DrawCall, type Primitive, SHADER_DEFAULTS, type Uniforms, type WgslShader } from '../../domain/shader'
 import { packUniforms } from '../../domain/uniform-layout'
-import type { Renderer } from '../../ports'
+import type { SceneRenderer } from '../../ports'
 
 const SAMPLES = 4
 
@@ -29,33 +29,55 @@ const createGpuRenderer = async (
 	shader: WgslShader,
 	uniforms: Uniforms,
 	call: DrawCall,
-): Promise<Renderer | null> => {
+	signal?: AbortSignal,
+): Promise<SceneRenderer | null> => {
 	const { blend, antialias, maxPixelRatio } = { ...SHADER_DEFAULTS, ...shader }
 	const device = await requestDevice()
+	if (signal?.aborted) {
+		device?.destroy()
+		return null
+	}
 	const context = device ? canvas.getContext('webgpu') : null
-	if (!device || !context) return null
+	if (!device || !context) {
+		device?.destroy()
+		return null
+	}
 
 	const format = navigator.gpu.getPreferredCanvasFormat()
 	context.configure({ device, format, alphaMode: 'premultiplied' })
 
 	const module = device.createShaderModule({ code: shader.code })
 	const samples = antialias ? SAMPLES : 1
-	const pipeline = device.createRenderPipeline({
-		layout: 'auto',
-		vertex: { module, entryPoint: 'vs' },
-		fragment: { module, entryPoint: 'fs', targets: [{ format, blend: blend ? PREMULTIPLIED : undefined }] },
-		primitive: { topology: TOPOLOGIES[call.primitive] },
-		multisample: { count: samples },
-	})
+	const makePipeline = (primitive: Primitive): GPURenderPipeline =>
+		device.createRenderPipeline({
+			layout: 'auto',
+			vertex: { module, entryPoint: 'vs' },
+			fragment: { module, entryPoint: 'fs', targets: [{ format, blend: blend ? PREMULTIPLIED : undefined }] },
+			primitive: { topology: TOPOLOGIES[primitive] },
+			multisample: { count: samples },
+		})
+	let pipeline = makePipeline(call.primitive)
+	let currentCall = call
+	let currentUniforms = uniforms
 
 	const buffer = device.createBuffer({
 		size: packUniforms(shader.layout, { ...uniforms, resolution: [0, 0], time: 0, pointer: [0, 0] }).byteLength,
 		usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
 	})
-	const bindGroup = device.createBindGroup({
-		layout: pipeline.getBindGroupLayout(0),
-		entries: [{ binding: 0, resource: { buffer } }],
-	})
+	const makeBindGroup = (): GPUBindGroup =>
+		device.createBindGroup({
+			layout: pipeline.getBindGroupLayout(0),
+			entries: [{ binding: 0, resource: { buffer } }],
+		})
+	let bindGroup = makeBindGroup()
+	const update = (nextUniforms: Uniforms, nextCall: DrawCall): void => {
+		if (nextCall.primitive !== currentCall.primitive) {
+			pipeline = makePipeline(nextCall.primitive)
+			bindGroup = makeBindGroup()
+		}
+		currentUniforms = nextUniforms
+		currentCall = nextCall
+	}
 
 	let width = 0
 	let height = 0
@@ -85,7 +107,7 @@ const createGpuRenderer = async (
 	const draw = (seconds: number, pointer: Point | null): void => {
 		fit()
 		const values: Uniforms = {
-			...uniforms,
+			...currentUniforms,
 			resolution: [width, height],
 			time: seconds,
 			pointer: pointer ? [pointer.x, pointer.y] : [0, 0],
@@ -104,7 +126,7 @@ const createGpuRenderer = async (
 		})
 		pass.setPipeline(pipeline)
 		pass.setBindGroup(0, bindGroup)
-		pass.draw(call.vertices, call.instances ?? 1)
+		pass.draw(currentCall.vertices, currentCall.instances ?? 1)
 		pass.end()
 		device.queue.submit([encoder.finish()])
 	}
@@ -116,7 +138,7 @@ const createGpuRenderer = async (
 		device.destroy()
 	}
 
-	return { draw, dispose }
+	return { draw, update, dispose }
 }
 
 export { createGpuRenderer }

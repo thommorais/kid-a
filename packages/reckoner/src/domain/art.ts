@@ -13,6 +13,15 @@ type Art<Settings extends ArtSettings, Kind = Shader> = {
 
 type ArtProps<Settings extends ArtSettings> = ComponentProps<'canvas'> & {
 	readonly [Key in keyof Settings]?: Settings[Key]
+} & {
+	/** Store values override settings props. The canvas subscribes without rendering React. */
+	readonly store?: ArtStore<Settings>
 }
 
-export type { Art, ArtProps, ArtSettings }
+/** Only reading and subscribing are needed, so a store can contain any subset of settings. */
+type ArtStore<Settings> = {
+	readonly getState: () => Readonly<Partial<Settings>>
+	readonly subscribe: (listener: () => void) => () => void
+}
+
+export type { Art, ArtProps, ArtSettings, ArtStore }

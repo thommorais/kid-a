@@ -1,5 +1,6 @@
 import { ChaoticCircles } from '@journ/reckoner/chaotic-circles'
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { create } from '@journ/reckoner/store'
+import { useState, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
 type PlaygroundProps = Required<
 	Pick<ComponentProps<typeof ChaoticCircles>, 'appearance' | 'circles' | 'noise' | 'seed'>
@@ -31,6 +32,39 @@ Playground.argTypes = {
 	circles: { control: { type: 'range', min: 1, max: 300, step: 1 } },
 	noise: { control: { type: 'range', min: 0, max: 1, step: 0.005 } },
 	seed: { control: { type: 'range', min: 0, max: 20, step: 1 } },
+}
+
+export const StoreControls = () => {
+	const [art] = useState(() => create({ noise: 0.205, circles: 83 }))
+	return (
+		<Stage>
+			<ChaoticCircles store={art} style={fill} />
+			<div style={{ position: 'absolute', top: 24, left: 24, display: 'grid', gap: 12, color: '#111' }}>
+				<label>
+					Noise
+					<input
+						type='range'
+						min={0}
+						max={1}
+						step={0.005}
+						defaultValue={art.getState().noise}
+						onChange={event => art.setState('noise', event.currentTarget.valueAsNumber)}
+					/>
+				</label>
+				<label>
+					Circles
+					<input
+						type='range'
+						min={1}
+						max={300}
+						step={1}
+						defaultValue={art.getState().circles}
+						onChange={event => art.setState('circles', event.currentTarget.valueAsNumber)}
+					/>
+				</label>
+			</div>
+		</Stage>
+	)
 }
 
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export

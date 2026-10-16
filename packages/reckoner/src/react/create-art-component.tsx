@@ -1,6 +1,8 @@
-import type { ReactElement, RefObject } from 'react'
+import { useEffect, useState, type ReactElement, type RefObject } from 'react'
+import { createArtScene } from '../application/art-scene'
 import type { Art, ArtProps, ArtSettings } from '../domain/art'
-import type { DrawCall, Uniforms, WgslShader } from '../domain/shader'
+import type { WgslShader } from '../domain/shader'
+import type { SceneSource } from '../ports'
 import { useGpuCanvas } from './use-gpu-canvas'
 import { useShaderCanvas } from './use-shader-canvas'
 
@@ -8,14 +10,15 @@ const splitProps = <Settings extends ArtSettings>(
 	defaults: Settings,
 	props: ArtProps<Settings>,
 ): [Settings, Record<string, unknown>] => {
-	const given: Readonly<Record<string, unknown>> = props
+	const { store: _store, ...restProps } = props
+	const given: Readonly<Record<string, unknown>> = restProps
 	const keys = Object.keys(defaults)
 	const settings = Object.fromEntries(keys.map(key => [key, given[key] ?? defaults[key as keyof Settings]]))
 	const rest = Object.fromEntries(Object.entries(given).filter(([key]) => !keys.includes(key)))
 	return [settings as Settings, rest]
 }
 
-type CanvasHook<Kind> = (shader: Kind, uniforms: Uniforms, call: DrawCall) => RefObject<HTMLCanvasElement | null>
+type CanvasHook<Kind> = (shader: Kind, source: SceneSource) => RefObject<HTMLCanvasElement | null>
 
 const build = <Settings extends ArtSettings, Kind>(
 	art: Art<Settings, Kind>,
@@ -23,7 +26,9 @@ const build = <Settings extends ArtSettings, Kind>(
 ): ((props: ArtProps<Settings>) => ReactElement) => {
 	const Component = (props: ArtProps<Settings>): ReactElement => {
 		const [settings, canvasProps] = splitProps(art.defaults, props)
-		const ref = useCanvas(art.shader, art.uniforms(settings), art.draw(settings))
+		const [source] = useState(() => createArtScene(art))
+		useEffect(() => source.connect(settings, props.store), [source, settings, props.store])
+		const ref = useCanvas(art.shader, source)
 		return <canvas ref={ref} aria-hidden {...canvasProps} />
 	}
 	return Object.assign(Component, { displayName: art.name })

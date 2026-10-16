@@ -82,6 +82,18 @@ describe('createGpuRenderer', () => {
 		expect(await createGpuRenderer(canvasWith(null), shader, { k: 1 }, call)).toBeNull()
 	})
 
+	it('releases an aborted device without configuring a canvas that may have been reused', async () => {
+		const { gpu, context, device } = makeGpu()
+		vi.stubGlobal('navigator', { gpu })
+		const controller = new AbortController()
+		const pending = createGpuRenderer(canvasWith(context), shader, { k: 1 }, call, controller.signal)
+		controller.abort()
+		expect(await pending).toBeNull()
+		expect(device.destroy).toHaveBeenCalledTimes(1)
+		expect(context.configure).not.toHaveBeenCalled()
+		expect(context.unconfigure).not.toHaveBeenCalled()
+	})
+
 	it('builds a premultiplied, multisampled pipeline for the draw primitive', async () => {
 		const { gpu, context, device } = makeGpu()
 		vi.stubGlobal('navigator', { gpu })
@@ -122,6 +134,19 @@ describe('createGpuRenderer', () => {
 		renderer?.draw(1, null)
 
 		expect(device.createTexture).toHaveBeenCalledTimes(1)
+	})
+
+	it('updates uniforms and counts while retaining the pipeline, buffer and bind group', async () => {
+		const { gpu, context, device, pass } = makeGpu()
+		vi.stubGlobal('navigator', { gpu })
+		const renderer = await createGpuRenderer(canvasWith(context), shader, { k: 1 }, call)
+		renderer?.update({ k: 9 }, { ...call, vertices: 128, instances: 30 })
+		renderer?.draw(3, null)
+		expect([...(device.queue.writeBuffer.mock.calls.at(-1)?.[2] ?? [])]).toEqual([300, 201, 3, 9])
+		expect(pass.draw).toHaveBeenLastCalledWith(128, 30)
+		expect(device.createRenderPipeline).toHaveBeenCalledTimes(1)
+		expect(device.createBuffer).toHaveBeenCalledTimes(1)
+		expect(device.createBindGroup).toHaveBeenCalledTimes(1)
 	})
 
 	it('frees the texture, buffer, context and device on dispose', async () => {

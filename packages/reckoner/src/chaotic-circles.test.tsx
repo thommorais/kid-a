@@ -1,7 +1,9 @@
 import { prefersReducedMotion } from '@journ/lift/prefers-reduced-motion'
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
+import { Profiler, StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChaoticCircles } from './chaotic-circles'
+import { create } from './store'
 
 vi.mock('@journ/lift/prefers-reduced-motion', () => ({ prefersReducedMotion: vi.fn(() => false) }))
 
@@ -316,14 +318,16 @@ describe('ChaoticCircles lifecycle', () => {
 		expect(gl.deleteShader).toHaveBeenCalledTimes(2)
 	})
 
-	it('rebuilds the program when a prop changes and frees the old one', () => {
+	it('updates a prop without rebuilding the program', () => {
 		const { rerender } = render(<ChaoticCircles circles={10} />)
 		expect(gl.createProgram).toHaveBeenCalledTimes(1)
 
 		rerender(<ChaoticCircles circles={20} />)
 
-		expect(gl.createProgram).toHaveBeenCalledTimes(2)
-		expect(gl.deleteProgram).toHaveBeenCalledTimes(1)
+		const tick = requestFrame.mock.calls.at(-1)?.[0] as (now: number) => void
+		tick(1000)
+		expect(gl.createProgram).toHaveBeenCalledTimes(1)
+		expect(gl.deleteProgram).not.toHaveBeenCalled()
 		expect(gl.drawArraysInstanced).toHaveBeenLastCalledWith(gl.LINE_STRIP, 0, 257, 20)
 	})
 
@@ -334,5 +338,108 @@ describe('ChaoticCircles lifecycle', () => {
 
 		expect(gl.createProgram).toHaveBeenCalledTimes(1)
 		expect(gl.deleteProgram).not.toHaveBeenCalled()
+	})
+})
+
+describe('ChaoticCircles store', () => {
+	const flushFrame = (time = 1000) => {
+		const callback = requestFrame.mock.calls.at(-1)?.[0] as (now: number) => void
+		act(() => callback(time))
+	}
+
+	it('updates uniforms and instance counts without rendering React or compiling again', () => {
+		const store = create({ noise: 0.3, circles: 10 })
+		const rendered = vi.fn()
+		const committed = vi.fn()
+		const Scene = () => {
+			rendered()
+			return <ChaoticCircles store={store} />
+		}
+		const { container } = render(
+			<Profiler id='canvas' onRender={committed}>
+				<Scene />
+			</Profiler>,
+		)
+		expect(container.querySelector('canvas')?.hasAttribute('store')).toBe(false)
+		expect(uniform1f(gl, 'noise')).toBe(0.3)
+		act(() => store.assign({ noise: 0.7, circles: 25 }))
+		expect(requestFrame).toHaveBeenCalledTimes(1)
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.7)
+		expect(gl.drawArraysInstanced).toHaveBeenLastCalledWith(gl.LINE_STRIP, 0, 257, 25)
+		expect(rendered).toHaveBeenCalledTimes(1)
+		expect(committed).toHaveBeenCalledTimes(1)
+		expect(gl.createProgram).toHaveBeenCalledTimes(1)
+		expect(gl.getUniformLocation.mock.calls.filter(([, name]) => name === 'noise')).toHaveLength(1)
+	})
+
+	it('uses store values over props and falls back when a setting becomes undefined', () => {
+		const store = create<{ noise?: number }>({ noise: 0.8 })
+		render(<ChaoticCircles store={store} noise={0.4} circles={12} />)
+		expect(uniform1f(gl, 'noise')).toBe(0.8)
+		act(() => store.setState('noise', undefined))
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.4)
+		expect(gl.drawArraysInstanced).toHaveBeenLastCalledWith(gl.LINE_STRIP, 0, 257, 12)
+	})
+
+	it('redraws a single frame for store updates with reduced motion', () => {
+		vi.mocked(prefersReducedMotion).mockReturnValue(true)
+		const store = create({ noise: 0.3 })
+		render(<ChaoticCircles store={store} />)
+		act(() => {
+			store.setState('noise', 0.5)
+			store.setState('noise', 0.6)
+		})
+		expect(requestFrame).toHaveBeenCalledTimes(1)
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.6)
+		expect(gl.drawArraysInstanced).toHaveBeenCalledTimes(2)
+		expect(requestFrame).toHaveBeenCalledTimes(1)
+	})
+
+	it('defers hidden updates until visible again', () => {
+		const store = create({ noise: 0.3 })
+		render(<ChaoticCircles store={store} />)
+		show(false)
+		act(() => store.setState('noise', 0.9))
+		expect(requestFrame).not.toHaveBeenCalled()
+		show(true)
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.9)
+	})
+
+	it('switches stores and removes the old subscription without recreating the renderer', () => {
+		const first = create({ noise: 0.3 })
+		const second = create({ noise: 0.6 })
+		const { rerender, unmount } = render(<ChaoticCircles store={first} />)
+		rerender(<ChaoticCircles store={second} />)
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.6)
+		expect(gl.createProgram).toHaveBeenCalledTimes(1)
+		show(false)
+		requestFrame.mockClear()
+		first.setState('noise', 0.9)
+		show(true)
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.6)
+		unmount()
+		requestFrame.mockClear()
+		second.setState('noise', 0.9)
+		expect(requestFrame).not.toHaveBeenCalled()
+	})
+
+	it('survives StrictMode setup and cleanup', () => {
+		const store = create({ noise: 0.3 })
+		const { unmount } = render(
+			<StrictMode>
+				<ChaoticCircles store={store} />
+			</StrictMode>,
+		)
+		act(() => store.setState('noise', 0.8))
+		flushFrame()
+		expect(uniform1f(gl, 'noise')).toBe(0.8)
+		unmount()
+		expect(gl.deleteProgram).toHaveBeenCalledTimes(gl.createProgram.mock.calls.length)
 	})
 })
