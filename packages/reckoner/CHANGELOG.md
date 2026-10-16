@@ -1,3 +1,13 @@
+## 0.2.4 (2026-10-16)
+
+### 🩹 Fixes
+
+- **reckoner:** smooth chaotic circles settings transitions ([feee49a](https://github.com/thommorais/kid-a/commit/feee49a))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.2.3 (2026-10-16)
 
 ### 🚀 Features
