@@ -74,9 +74,15 @@ describe.each(catalog)('%s shader', (_name, art) => {
 
 describe('uniform clamping', () => {
 	it('draws mesh nodes and each horizontal and vertical connection once', () => {
-		expect(meshWave.draw({ ...meshWave.defaults, columns: 4, rows: 3 }).instances).toBe(29)
-		expect(meshWave.draw({ ...meshWave.defaults, columns: 1, rows: 3 }).instances).toBe(5)
-		expect(meshWave.draw({ ...meshWave.defaults, columns: 0, rows: -2 }).instances).toBe(1)
+		expect(meshWave.draw({ ...meshWave.defaults, columns: 4, rows: 3, particles: 0 }).instances).toBe(29)
+		expect(meshWave.draw({ ...meshWave.defaults, columns: 1, rows: 3, particles: 0 }).instances).toBe(5)
+		expect(meshWave.draw({ ...meshWave.defaults, columns: 0, rows: -2, particles: 0 }).instances).toBe(1)
+	})
+
+	it('adds floating particles without changing the mesh geometry', () => {
+		const settings = { ...meshWave.defaults, columns: 4, rows: 3 }
+		expect(meshWave.draw({ ...settings, particles: 12 }).instances).toBe(41)
+		expect(meshWave.draw({ ...settings, particles: -5 }).instances).toBe(29)
 	})
 
 	it('keeps orbital eccentricity where the Kepler solver converges', () => {

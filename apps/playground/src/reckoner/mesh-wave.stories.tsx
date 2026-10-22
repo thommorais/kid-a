@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react'
 type PlaygroundProps = Required<
 	Pick<
 		ComponentProps<typeof MeshWave>,
-		'appearance' | 'columns' | 'rows' | 'amplitude' | 'speed' | 'pointSize' | 'connections'
+		'appearance' | 'columns' | 'rows' | 'amplitude' | 'speed' | 'pointSize' | 'connections' | 'aperture' | 'particles'
 	>
 >
 
@@ -24,6 +24,8 @@ Playground.args = {
 	speed: 1,
 	pointSize: 2.5,
 	connections: 0.3,
+	aperture: 1,
+	particles: 64,
 }
 
 Playground.argTypes = {
@@ -34,6 +36,8 @@ Playground.argTypes = {
 	speed: { control: { type: 'range', min: 0, max: 5, step: 0.01 } },
 	pointSize: { control: { type: 'range', min: 0, max: 8, step: 0.1 } },
 	connections: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
+	aperture: { control: { type: 'range', min: 0, max: 3, step: 0.01 } },
+	particles: { control: { type: 'range', min: 0, max: 300, step: 1 } },
 }
 
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export
