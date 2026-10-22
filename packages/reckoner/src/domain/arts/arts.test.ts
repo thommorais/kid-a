@@ -3,6 +3,7 @@ import type { Art } from '../art'
 import { chaoticCircles } from './chaotic-circles'
 import { hiddenSquares } from './hidden-squares'
 import { hologramGlitch } from './hologram-glitch'
+import { meshWave } from './mesh-wave'
 import { molnarSquaresInTwoPositions } from './molnar-squares-in-two-positions'
 import { molnarDisplacedSquares } from './molnar-displaced-squares'
 import { molnarHommageADurer } from './molnar-hommage-a-durer'
@@ -26,6 +27,7 @@ const catalog: readonly (readonly [string, Art<never>])[] = [
 	['chaotic circles', chaoticCircles as never],
 	['hidden squares', hiddenSquares as never],
 	['hologram glitch', hologramGlitch as never],
+	['mesh wave', meshWave as never],
 	['molnar squares in two positions', molnarSquaresInTwoPositions as never],
 	['molnar displaced squares', molnarDisplacedSquares as never],
 	['molnar hommage a durer', molnarHommageADurer as never],
@@ -71,6 +73,12 @@ describe.each(catalog)('%s shader', (_name, art) => {
 })
 
 describe('uniform clamping', () => {
+	it('draws mesh nodes and each horizontal and vertical connection once', () => {
+		expect(meshWave.draw({ ...meshWave.defaults, columns: 4, rows: 3 }).instances).toBe(29)
+		expect(meshWave.draw({ ...meshWave.defaults, columns: 1, rows: 3 }).instances).toBe(5)
+		expect(meshWave.draw({ ...meshWave.defaults, columns: 0, rows: -2 }).instances).toBe(1)
+	})
+
 	it('keeps orbital eccentricity where the Kepler solver converges', () => {
 		expect(orrery.uniforms({ ...orrery.defaults, eccentricity: 5 }).eccentricity).toBe(0.8)
 		expect(orrery.uniforms({ ...orrery.defaults, eccentricity: -1 }).eccentricity).toBe(0)

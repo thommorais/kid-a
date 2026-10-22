@@ -70,6 +70,7 @@ function LiveArt() {
 | `@journ/reckoner/chaotic-circles-wgsl`            | `ChaoticCirclesWgsl`, `ChaoticCirclesWgslProps`                   |
 | `@journ/reckoner/triangles`                       | `Triangles`, `TrianglesProps`                                     |
 | `@journ/reckoner/strands`                         | `Strands`, `StrandsProps`                                         |
+| `@journ/reckoner/mesh-wave`                       | `MeshWave`, `MeshWaveProps`                                       |
 | `@journ/reckoner/sticks`                          | `Sticks`, `SticksProps`                                           |
 | `@journ/reckoner/hidden-squares`                  | `HiddenSquares`, `HiddenSquaresProps`                             |
 | `@journ/reckoner/molnar-interruptions`            | `MolnarInterruptions`, `MolnarInterruptionsProps`                 |
@@ -93,6 +94,8 @@ function LiveArt() {
 `Triangles` props: `columns` (80), `rows` (50), `chaos` (0.65, how far up the random region reaches), `seed` (1) and `appearance`. Cells are square and the grid is centered in the canvas.
 
 `Strands` props: `columns` (44), `rows` (63), `chaos` (0.8, how far the columns bend), `seed` (1), `fadeFrom` (0.8, the share of the height where dots start to fade out; 1 turns the fade off) and `appearance`. A dot grid whose columns bend into strands toward the bottom.
+
+`MeshWave` props: `columns` (64), `rows` (48), `amplitude` (1, wave height), `speed` (1; 0 freezes the wave), `pointSize` (2.5, dot diameter at an 800-pixel canvas height), `connections` (0.3, line opacity from 0 to 1; 0 leaves only dots) and `appearance`. A perspective mesh of connected dots lifted by crossing sine and cosine waves, fading into the distance.
 
 `Sticks` props: `columns` (33), `rows` (33), `radius` (6, in cells, how far the pointer reaches), `pull` (1, from 0 to 1), `scatter` (0.5, from 0 to 1, how far each stick's start angle strays from the field), `seed` and `appearance`. A grid of short lines that follow a vector field and turn and lean toward the pointer. It draws only while the pointer is over it, and the sticks stay pulled toward where the pointer last left.
 
