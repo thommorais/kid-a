@@ -1,0 +1,14 @@
+## 0.0.1 (2026-10-29)
+
+### 🚀 Features
+
+- **pb-react:** add React hooks and presence for live data ([8cdf373](https://github.com/thommorais/kid-a/commit/8cdf373))
+- **pb:** add framework-free live lists and records ([0bd5624](https://github.com/thommorais/kid-a/commit/0bd5624))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.2
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais

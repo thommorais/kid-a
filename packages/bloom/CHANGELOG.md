@@ -1,3 +1,10 @@
+## 0.3.3 (2026-10-29)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.2
+- Updated @journ/nude to 0.3.3
+
 ## 0.3.2 (2026-10-13)
 
 ### 🚀 Features
