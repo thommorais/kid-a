@@ -1,0 +1,12 @@
+{
+	"extends": "../../config/tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "src",
+		"outDir": "out-tsc/lib",
+		"tsBuildInfoFile": "out-tsc/lib/tsconfig.lib.tsbuildinfo",
+		"lib": ["ESNext"]
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx"],
+	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**"],
+	"references": [{ "path": "../fitter-happier/tsconfig.lib.json" }]
+}
