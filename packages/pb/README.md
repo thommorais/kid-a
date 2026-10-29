@@ -67,6 +67,16 @@ const record = liveRecord(issues, id, state => {
 })
 ```
 
+## Presence
+
+```ts
+import { livePresence } from '@journ/pb/live-presence'
+
+const presence = livePresence(members, { filter }, { beat: () => markPresent(), leave: () => markGone(), visibility }, state => ...)
+```
+
+The entity must have `seenAt: Date`. Presence beats at once and every `every` ms (default 10000) while `visibility` says the app is visible, leaves when it is hidden or left, and leaves on `dispose`. Members not seen within `staleAfter` ms (default 30000) are left out, and a tick that changes nothing is not reported. `visibility` is a `Visibility`: `visible()`, `onChange(listener)` and `onLeave(listener)`. Without it, the app counts as always visible. `@journ/pb-react/page-visibility` has one for the browser.
+
 ## Behaviour
 
 - **Each list reads under its own request key.** A newer read cancels only the read of the same list that it replaces, and that cancelled read is ignored. A read cancelled with nothing to replace it, as after `client.cancelAllRequests()`, is read again.
@@ -98,6 +108,7 @@ const record = liveRecord(issues, id, state => {
 | `@journ/pb/create-client`  | `createClient`, `requestKeyOf`                               |
 | `@journ/pb/live`           | `createLive`, `collection`                                   |
 | `@journ/pb/live-list`      | `liveList`, `Status`, types `LiveListState`, `LiveListQuery` |
+| `@journ/pb/live-presence`  | `livePresence`, `present`, types `Visibility`, `Present`     |
 | `@journ/pb/live-record`    | `liveRecord`, `Status`, type `LiveRecordState`               |
 | `@journ/pb/where`          | `where`                                                      |
 | `@journ/pb/filter-builder` | `filterFor`, `Comparator`                                    |

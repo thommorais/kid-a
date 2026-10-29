@@ -44,6 +44,11 @@
 			"types": "./dist/live-list.d.ts",
 			"default": "./dist/live-list.js"
 		},
+		"./live-presence": {
+			"@journ/source": "./src/live-presence.ts",
+			"types": "./dist/live-presence.d.ts",
+			"default": "./dist/live-presence.js"
+		},
 		"./live-record": {
 			"@journ/source": "./src/live-record.ts",
 			"types": "./dist/live-record.d.ts",

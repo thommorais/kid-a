@@ -1,0 +1,70 @@
+{
+	"name": "@journ/pb-react",
+	"version": "0.0.0",
+	"description": "React hooks for @journ/pb: live lists, records and presence that stay in sync with PocketBase over realtime.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/pb-react"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./status": {
+			"@journ/source": "./src/status.ts",
+			"types": "./dist/status.d.ts",
+			"default": "./dist/status.js"
+		},
+		"./use-connection-status": {
+			"@journ/source": "./src/use-connection-status.ts",
+			"types": "./dist/use-connection-status.d.ts",
+			"default": "./dist/use-connection-status.js"
+		},
+		"./use-live-list": {
+			"@journ/source": "./src/use-live-list.ts",
+			"types": "./dist/use-live-list.d.ts",
+			"default": "./dist/use-live-list.js"
+		},
+		"./use-live-record": {
+			"@journ/source": "./src/use-live-record.ts",
+			"types": "./dist/use-live-record.d.ts",
+			"default": "./dist/use-live-record.js"
+		},
+		"./use-presence": {
+			"@journ/source": "./src/use-presence.ts",
+			"types": "./dist/use-presence.d.ts",
+			"default": "./dist/use-presence.js"
+		},
+		"./page-visibility": {
+			"@journ/source": "./src/page-visibility.ts",
+			"types": "./dist/page-visibility.d.ts",
+			"default": "./dist/page-visibility.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/pb": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "^19.2.0"
+	},
+	"nx": {
+		"tags": [
+			"scope:hooks"
+		]
+	}
+}

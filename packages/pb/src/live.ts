@@ -39,4 +39,4 @@ const collection = <TRecord extends Identified, TEntity extends Entity>(
 ): Collection<TRecord, TEntity> => ({ live, name, ...config })
 
 export { collection, createLive }
-export type { Collection, CollectionConfig, Live, LiveConfig, Retry }
+export type { Collection, CollectionConfig, Identified, Live, LiveConfig, Retry }

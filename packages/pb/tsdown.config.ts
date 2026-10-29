@@ -8,6 +8,7 @@ export default defineConfig({
 		'filter-builder': 'src/filter-builder.ts',
 		live: 'src/live.ts',
 		'live-list': 'src/live-list.ts',
+		'live-presence': 'src/live-presence.ts',
 		'live-record': 'src/live-record.ts',
 		where: 'src/where.ts',
 	},
