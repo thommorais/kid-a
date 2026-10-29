@@ -6,10 +6,11 @@ const SCOPE_PREFIX = 'scope:'
 
 const ALLOWED: Record<string, string[]> = {
 	'scope:utils': [],
-	'scope:hooks': ['scope:hooks', 'scope:utils'],
-	'scope:primitives': ['scope:hooks', 'scope:utils'],
-	'scope:ui': ['scope:primitives', 'scope:hooks', 'scope:utils'],
-	'scope:app': ['scope:ui', 'scope:primitives', 'scope:hooks', 'scope:utils'],
+	'scope:data': ['scope:utils'],
+	'scope:hooks': ['scope:hooks', 'scope:data', 'scope:utils'],
+	'scope:primitives': ['scope:hooks', 'scope:data', 'scope:utils'],
+	'scope:ui': ['scope:primitives', 'scope:hooks', 'scope:data', 'scope:utils'],
+	'scope:app': ['scope:ui', 'scope:primitives', 'scope:hooks', 'scope:data', 'scope:utils'],
 }
 
 const PEER_ONLY = ['react', 'react-dom', 'react-native']
