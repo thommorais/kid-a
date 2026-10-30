@@ -1,0 +1,88 @@
+{
+	"name": "@journ/pb",
+	"version": "0.0.1",
+	"description": "Framework-free PocketBase helpers: live lists and records that stay in sync over realtime and report each change to a callback, a client with query-aware auto-cancellation, and a typed filter builder.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/pb"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./client": {
+			"@journ/source": "./src/client.ts",
+			"types": "./dist/client.d.ts",
+			"default": "./dist/client.js"
+		},
+		"./connection": {
+			"@journ/source": "./src/connection.ts",
+			"types": "./dist/connection.d.ts",
+			"default": "./dist/connection.js"
+		},
+		"./create-client": {
+			"@journ/source": "./src/create-client.ts",
+			"types": "./dist/create-client.d.ts",
+			"default": "./dist/create-client.js"
+		},
+		"./filter-builder": {
+			"@journ/source": "./src/filter-builder.ts",
+			"types": "./dist/filter-builder.d.ts",
+			"default": "./dist/filter-builder.js"
+		},
+		"./live": {
+			"@journ/source": "./src/live.ts",
+			"types": "./dist/live.d.ts",
+			"default": "./dist/live.js"
+		},
+		"./live-list": {
+			"@journ/source": "./src/live-list.ts",
+			"types": "./dist/live-list.d.ts",
+			"default": "./dist/live-list.js"
+		},
+		"./live-presence": {
+			"@journ/source": "./src/live-presence.ts",
+			"types": "./dist/live-presence.d.ts",
+			"default": "./dist/live-presence.js"
+		},
+		"./live-record": {
+			"@journ/source": "./src/live-record.ts",
+			"types": "./dist/live-record.d.ts",
+			"default": "./dist/live-record.js"
+		},
+		"./where": {
+			"@journ/source": "./src/where.ts",
+			"types": "./dist/where.d.ts",
+			"default": "./dist/where.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*"
+	},
+	"devDependencies": {
+		"pocketbase": "^0.28.1"
+	},
+	"peerDependencies": {
+		"pocketbase": "^0.28.0"
+	},
+	"nx": {
+		"tags": [
+			"scope:data"
+		]
+	}
+}

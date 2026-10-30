@@ -1,0 +1,13 @@
+## 0.0.1 (2026-10-29)
+
+### 🚀 Features
+
+- **pb-react:** add React hooks and presence for live data ([8cdf373](https://github.com/thommorais/kid-a/commit/8cdf373))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/pb to 0.0.1
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais

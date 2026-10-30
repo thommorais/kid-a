@@ -1,3 +1,18 @@
+## 0.3.3 (2026-10-29)
+
+### 🔥 Performance
+
+- narrow table subscriptions and batch DOM updates ([2361440](https://github.com/thommorais/kid-a/commit/2361440))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.2
+- Updated @journ/lift to 0.3.2
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.2 (2026-10-13)
 
 ### 🚀 Features

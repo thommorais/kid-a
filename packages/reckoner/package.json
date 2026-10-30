@@ -1,6 +1,6 @@
 {
 	"name": "@journ/reckoner",
-	"version": "0.2.4",
+	"version": "0.2.5",
 	"description": "WebGL shader art for React. Each art is one canvas component that draws with a small GLSL program. Web only.",
 	"license": "MIT",
 	"repository": {
