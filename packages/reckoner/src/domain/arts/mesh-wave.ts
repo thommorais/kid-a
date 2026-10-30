@@ -14,6 +14,8 @@ type MeshWaveSettings = {
 	readonly connections: number
 	readonly aperture: number
 	readonly particles: number
+	readonly pull: number
+	readonly radius: number
 	readonly appearance: Appearance
 }
 
@@ -26,6 +28,9 @@ uniform float speed;
 uniform float pointSize;
 uniform float connections;
 uniform float aperture;
+uniform vec2 pointer;
+uniform float pull;
+uniform float reach;
 out vec2 local;
 out float radius;
 out float fade;
@@ -33,6 +38,7 @@ out float softness;
 flat out highp int dotShape;
 ${clip}
 ${hash}
+const vec3 eye = vec3(0.0, 9.0, 26.0);
 
 void particle(float id, vec2 corner, float scale) {
 	float depth = mix(0.8, 7.0, hash11(id * 3.17 + 7.0));
@@ -53,16 +59,40 @@ void particle(float id, vec2 corner, float scale) {
 	gl_Position = clipFromPixels(center + local, resolution);
 }
 
+vec2 grip(float turn) {
+	float pitch = atan(eye.y, eye.z);
+	float focal = resolution.y * 0.5 / tan(radians(30.0));
+	vec2 ray = (pointer - resolution * 0.5) / focal;
+	vec3 direction = vec3(ray.x, -ray.y * cos(pitch) - sin(pitch), ray.y * sin(pitch) - cos(pitch));
+	if (direction.y > -0.001) return vec2(1e5);
+	vec2 ground = (eye + direction * (-eye.y / direction.y)).xz;
+	return vec2(ground.x * cos(turn) - ground.y * sin(turn), ground.y * cos(turn) + ground.x * sin(turn));
+}
+
 vec3 node(vec2 cell) {
 	vec2 uv = cell / max(grid - 1.0, vec2(1.0));
-	vec2 plane = vec2((uv.x - 0.5) * 3.0 * resolution.x / resolution.y, mix(-2.8, 1.5, uv.y));
+	vec2 plane = mat2(0.70710678, 0.70710678, -0.70710678, 0.70710678) * (uv - 0.5) * 60.0;
 	float phase = time * speed;
-	float height = amplitude * 0.065 * (cos(plane.x * 4.0 + phase) + sin(plane.y * 1.5 + phase));
-	float pitch = 0.24;
-	float depth = 3.5 + plane.y * cos(pitch) - height * sin(pitch);
-	float perspective = 3.5 / depth;
-	vec2 screen = resolution * 0.5 + vec2(plane.x, -plane.y * sin(pitch) - height * cos(pitch)) * perspective * resolution.y * 0.36;
-	return vec3(screen, perspective);
+	float height = 0.0;
+	for (int i = 0; i < 4; i++) {
+		float wavenumber = 0.35 * pow(1.6, float(i));
+		float angle = float(i) * 2.4 + 0.3;
+		float travel = dot(plane, vec2(cos(angle), sin(angle))) * wavenumber;
+		height += sin(travel + phase * sqrt(9.8 * wavenumber) * 0.5 + float(i) * 1.7) * 0.8 / pow(1.7, float(i));
+	}
+	height *= amplitude;
+	float turn = phase * 0.05;
+	vec2 offset = plane - grip(turn);
+	float spread = max(reach * 60.0, 0.001);
+	height += pull * 4.0 * exp(-dot(offset, offset) / (spread * spread));
+	vec2 spun = vec2(plane.x * cos(turn) + plane.y * sin(turn), plane.y * cos(turn) - plane.x * sin(turn));
+	vec3 view = vec3(spun.x, height, spun.y) - eye;
+	float pitch = atan(eye.y, eye.z);
+	float depth = -view.y * sin(pitch) - view.z * cos(pitch);
+	float up = view.y * cos(pitch) - view.z * sin(pitch);
+	float focal = resolution.y * 0.5 / tan(radians(30.0));
+	vec2 screen = resolution * 0.5 + vec2(view.x, -up) * focal / max(depth, 0.001);
+	return vec3(screen, depth);
 }
 
 void main() {
@@ -93,18 +123,25 @@ void main() {
 	}
 	vec3 from = node(cell);
 	vec3 to = node(cell + stride);
+	if (min(from.z, to.z) < 1.0) {
+		fade = 0.0;
+		gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+		return;
+	}
 	vec2 position;
 	float along = corner.x * 0.5 + 0.5;
 	vec2 uv = (cell + stride * along) / max(grid - 1.0, vec2(1.0));
-	float depth = uv.y;
-	float side = grid.x > 1.0 ? smoothstep(0.0, 0.12, min(uv.x, 1.0 - uv.x)) : 1.0;
-	fade = mix(1.0, 0.18, depth) * (1.0 - smoothstep(0.6, 1.0, depth)) * side;
-	float perspective = dotShape == 1 ? from.z : mix(from.z, to.z, along);
-	float defocus = abs(1.0 / perspective - 1.0) * 2.0;
+	vec2 border = mix(vec2(1.0), smoothstep(0.0, 0.08, min(uv, 1.0 - uv)), step(1.5, grid));
+	float depth = dotShape == 1 ? from.z : mix(from.z, to.z, along);
+	float distance = clamp((depth - 10.0) / 50.0, 0.0, 1.0);
+	fade = mix(1.0, 0.18, distance) * (1.0 - smoothstep(0.6, 1.0, distance)) * border.x * border.y;
+	float focus = length(eye);
+	float perspective = focus / depth;
+	float defocus = abs(depth / focus - 1.0) * 2.0;
 	float blur = aperture * defocus * defocus * 3.0 * scale;
 	softness = 0.5 + blur;
 	if (dotShape == 1) {
-		float core = pointSize * 0.5 * scale * from.z;
+		float core = pointSize * 0.5 * scale * perspective;
 		radius = core + blur * 0.5;
 		local = corner * (radius + softness);
 		position = from.xy + local;
@@ -141,25 +178,29 @@ void main() {
 
 const meshWave: Art<MeshWaveSettings> = {
 	name: 'MeshWave',
-	shader: { vertex, fragment, blend: true, frameRate: Infinity },
+	shader: { vertex, fragment, blend: true, frameRate: Infinity, pointer: 'hold' },
 	defaults: {
-		columns: 64,
-		rows: 48,
+		columns: 100,
+		rows: 100,
 		amplitude: 1,
 		speed: 1,
 		pointSize: 2.5,
 		connections: 0.3,
 		aperture: 1,
-		particles: 64,
+		particles: 200,
+		pull: 1,
+		radius: 0.1,
 		appearance: 'light',
 	},
-	uniforms: ({ columns, rows, amplitude, speed, pointSize, connections, aperture, appearance }) => ({
+	uniforms: ({ columns, rows, amplitude, speed, pointSize, connections, aperture, pull, radius, appearance }) => ({
 		grid: gridOf(columns, rows),
 		amplitude: atLeast(amplitude, 0),
 		speed,
 		pointSize: atLeast(pointSize, 0),
 		connections: unit(connections),
 		aperture: atLeast(aperture, 0),
+		pull: unit(pull),
+		reach: atLeast(radius, 0),
 		tone: toneOf(appearance),
 	}),
 	draw: ({ columns, rows, particles }) => {

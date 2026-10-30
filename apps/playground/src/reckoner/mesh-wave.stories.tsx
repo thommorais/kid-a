@@ -4,7 +4,17 @@ import type { ComponentProps } from 'react'
 type PlaygroundProps = Required<
 	Pick<
 		ComponentProps<typeof MeshWave>,
-		'appearance' | 'columns' | 'rows' | 'amplitude' | 'speed' | 'pointSize' | 'connections' | 'aperture' | 'particles'
+		| 'appearance'
+		| 'columns'
+		| 'rows'
+		| 'amplitude'
+		| 'speed'
+		| 'pointSize'
+		| 'connections'
+		| 'aperture'
+		| 'particles'
+		| 'pull'
+		| 'radius'
 	>
 >
 
@@ -18,14 +28,16 @@ export const Playground = (props: PlaygroundProps) => (
 
 Playground.args = {
 	appearance: 'light',
-	columns: 64,
-	rows: 48,
+	columns: 100,
+	rows: 100,
 	amplitude: 1,
 	speed: 1,
 	pointSize: 2.5,
 	connections: 0.3,
 	aperture: 1,
-	particles: 64,
+	particles: 200,
+	pull: 1,
+	radius: 0.1,
 }
 
 Playground.argTypes = {
@@ -37,7 +49,9 @@ Playground.argTypes = {
 	pointSize: { control: { type: 'range', min: 0, max: 8, step: 0.1 } },
 	connections: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
 	aperture: { control: { type: 'range', min: 0, max: 3, step: 0.01 } },
-	particles: { control: { type: 'range', min: 0, max: 300, step: 1 } },
+	particles: { control: { type: 'range', min: 0, max: 1000, step: 1 } },
+	pull: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },
+	radius: { control: { type: 'range', min: 0, max: 0.5, step: 0.01 } },
 }
 
 // oxlint-disable-next-line import/no-default-export -- Ladle reads the story group from the default export

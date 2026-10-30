@@ -85,6 +85,12 @@ describe('uniform clamping', () => {
 		expect(meshWave.draw({ ...settings, particles: -5 }).instances).toBe(29)
 	})
 
+	it('pulls the mesh toward the last pointer position within a radius', () => {
+		expect(meshWave.shader.pointer).toBe('hold')
+		expect(meshWave.uniforms({ ...meshWave.defaults, pull: 3, radius: -1 })).toMatchObject({ pull: 1, reach: 0 })
+		expect(meshWave.uniforms({ ...meshWave.defaults, pull: 0.4, radius: 0.3 })).toMatchObject({ pull: 0.4, reach: 0.3 })
+	})
+
 	it('keeps orbital eccentricity where the Kepler solver converges', () => {
 		expect(orrery.uniforms({ ...orrery.defaults, eccentricity: 5 }).eccentricity).toBe(0.8)
 		expect(orrery.uniforms({ ...orrery.defaults, eccentricity: -1 }).eccentricity).toBe(0)
