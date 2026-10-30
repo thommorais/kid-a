@@ -59,40 +59,40 @@ void particle(float id, vec2 corner, float scale) {
 	gl_Position = clipFromPixels(center + local, resolution);
 }
 
-vec2 grip(float turn) {
-	float pitch = atan(eye.y, eye.z);
-	float focal = resolution.y * 0.5 / tan(radians(30.0));
-	vec2 ray = (pointer - resolution * 0.5) / focal;
-	vec3 direction = vec3(ray.x, -ray.y * cos(pitch) - sin(pitch), ray.y * sin(pitch) - cos(pitch));
+const vec2 tilt = vec2(0.944986, 0.327111);
+const float lens = 0.866025;
+const vec2 waves[4] = vec2[4](vec2(0.334368, 0.103432), vec2(-0.506280, 0.239333), vec2(0.338668, -0.829530), vec2(0.496936, 1.344717));
+const vec3 swells[4] = vec3[4](vec3(0.926013, 0.0, 0.8), vec3(1.171324, 1.7, 0.470588), vec3(1.481621, 3.4, 0.276817), vec3(1.874118, 5.1, 0.162833));
+
+vec2 grip(vec2 spin) {
+	vec2 ray = (pointer - resolution * 0.5) / (resolution.y * lens);
+	vec3 direction = vec3(ray.x, -ray.y * tilt.x - tilt.y, ray.y * tilt.y - tilt.x);
 	if (direction.y > -0.001) return vec2(1e5);
 	vec2 ground = (eye + direction * (-eye.y / direction.y)).xz;
-	return vec2(ground.x * cos(turn) - ground.y * sin(turn), ground.y * cos(turn) + ground.x * sin(turn));
+	return vec2(ground.x * spin.x - ground.y * spin.y, ground.y * spin.x + ground.x * spin.y);
 }
 
-vec3 node(vec2 cell) {
+vec3 node(vec2 cell, float phase, vec2 spin, vec2 held) {
 	vec2 uv = cell / max(grid - 1.0, vec2(1.0));
 	vec2 plane = mat2(0.70710678, 0.70710678, -0.70710678, 0.70710678) * (uv - 0.5) * 60.0;
-	float phase = time * speed;
 	float height = 0.0;
-	for (int i = 0; i < 4; i++) {
-		float wavenumber = 0.35 * pow(1.6, float(i));
-		float angle = float(i) * 2.4 + 0.3;
-		float travel = dot(plane, vec2(cos(angle), sin(angle))) * wavenumber;
-		height += sin(travel + phase * sqrt(9.8 * wavenumber) * 0.5 + float(i) * 1.7) * 0.8 / pow(1.7, float(i));
-	}
+	for (int i = 0; i < 4; i++) height += sin(dot(plane, waves[i]) + phase * swells[i].x + swells[i].y) * swells[i].z;
 	height *= amplitude;
-	float turn = phase * 0.05;
-	vec2 offset = plane - grip(turn);
+	vec2 offset = plane - held;
 	float spread = max(reach * 60.0, 0.001);
 	height += pull * 4.0 * exp(-dot(offset, offset) / (spread * spread));
-	vec2 spun = vec2(plane.x * cos(turn) + plane.y * sin(turn), plane.y * cos(turn) - plane.x * sin(turn));
+	vec2 spun = vec2(plane.x * spin.x + plane.y * spin.y, plane.y * spin.x - plane.x * spin.y);
 	vec3 view = vec3(spun.x, height, spun.y) - eye;
-	float pitch = atan(eye.y, eye.z);
-	float depth = -view.y * sin(pitch) - view.z * cos(pitch);
-	float up = view.y * cos(pitch) - view.z * sin(pitch);
-	float focal = resolution.y * 0.5 / tan(radians(30.0));
-	vec2 screen = resolution * 0.5 + vec2(view.x, -up) * focal / max(depth, 0.001);
+	float depth = -view.y * tilt.y - view.z * tilt.x;
+	float up = view.y * tilt.x - view.z * tilt.y;
+	vec2 screen = resolution * 0.5 + vec2(view.x, -up) * resolution.y * lens / max(depth, 0.001);
 	return vec3(screen, depth);
+}
+
+float visibility(float depth, vec2 uv) {
+	vec2 border = mix(vec2(1.0), smoothstep(0.0, 0.08, min(uv, 1.0 - uv)), step(1.5, grid));
+	float distance = clamp((depth - 10.0) / 50.0, 0.0, 1.0);
+	return mix(1.0, 0.18, distance) * (1.0 - smoothstep(0.6, 1.0, distance)) * border.x * border.y;
 }
 
 void main() {
@@ -121,20 +121,23 @@ void main() {
 		cell = vec2(mod(index, grid.x), floor(index / grid.x));
 		dotShape = 1;
 	}
-	vec3 from = node(cell);
-	vec3 to = node(cell + stride);
-	if (min(from.z, to.z) < 1.0) {
+	float phase = time * speed;
+	float turn = phase * 0.05;
+	vec2 spin = vec2(cos(turn), sin(turn));
+	vec2 held = grip(spin);
+	vec3 from = node(cell, phase, spin, held);
+	vec3 to = dotShape == 1 ? from : node(cell + stride, phase, spin, held);
+	vec2 cells = max(grid - 1.0, vec2(1.0));
+	float visible = max(visibility(from.z, cell / cells), visibility(to.z, (cell + stride) / cells));
+	if (min(from.z, to.z) < 1.0 || visible < 0.004) {
 		fade = 0.0;
 		gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
 		return;
 	}
 	vec2 position;
 	float along = corner.x * 0.5 + 0.5;
-	vec2 uv = (cell + stride * along) / max(grid - 1.0, vec2(1.0));
-	vec2 border = mix(vec2(1.0), smoothstep(0.0, 0.08, min(uv, 1.0 - uv)), step(1.5, grid));
 	float depth = dotShape == 1 ? from.z : mix(from.z, to.z, along);
-	float distance = clamp((depth - 10.0) / 50.0, 0.0, 1.0);
-	fade = mix(1.0, 0.18, distance) * (1.0 - smoothstep(0.6, 1.0, distance)) * border.x * border.y;
+	fade = visibility(depth, (cell + stride * along) / cells);
 	float focus = length(eye);
 	float perspective = focus / depth;
 	float defocus = abs(depth / focus - 1.0) * 2.0;
