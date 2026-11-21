@@ -19,6 +19,12 @@ import type { TypedPocketBase } from './pocketbase-types'
 const client = createClient<TypedPocketBase>({ baseUrl: API_URL })
 ```
 
+The client keeps the auth session in `localStorage` under `authStorageKey`. Without it, the key is the PocketBase default, `pocketbase_auth`. Give each app its own key so two apps on the same origin do not share a session.
+
+```ts
+const client = createClient<TypedPocketBase>({ baseUrl: API_URL, authStorageKey: 'app_auth' })
+```
+
 ## Setup
 
 Create one live client per PocketBase client, then one collection for each collection you read. The record type comes from `map`, so no generics are needed.

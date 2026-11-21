@@ -1,8 +1,9 @@
-import PocketBase, { normalizeUnknownQueryParams, type SendOptions } from 'pocketbase'
+import PocketBase, { LocalAuthStore, normalizeUnknownQueryParams, type SendOptions } from 'pocketbase'
 
 type ClientConfig = {
 	readonly baseUrl: string
 	readonly autoCancellation?: boolean
+	readonly authStorageKey?: string
 }
 
 const requestKeyOf = (path: string, options: SendOptions): string => {
@@ -26,8 +27,9 @@ const choosesOwnKey = ({ requestKey, $autoCancel, $cancelKey, query }: SendOptio
 const createClient = <TClient extends PocketBase = PocketBase>({
 	baseUrl,
 	autoCancellation = true,
+	authStorageKey,
 }: ClientConfig): TClient => {
-	const client = new PocketBase(baseUrl)
+	const client = new PocketBase(baseUrl, new LocalAuthStore(authStorageKey))
 	const send = client.send.bind(client)
 
 	client.send = <T>(path: string, options: SendOptions): Promise<T> =>
