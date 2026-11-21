@@ -1,3 +1,19 @@
+## 0.2.6 (2026-11-21)
+
+### 🚀 Features
+
+- **reckoner:** rework mesh-wave camera, waves and pointer lift ([ce1c59e](https://github.com/thommorais/kid-a/commit/ce1c59e))
+- **reckoner:** refine mesh-wave depth and add bokeh particles ([98dfad8](https://github.com/thommorais/kid-a/commit/98dfad8))
+- **reckoner:** add mesh-wave shader ([3459eb5](https://github.com/thommorais/kid-a/commit/3459eb5))
+
+### 🔥 Performance
+
+- **reckoner:** hoist per-frame math out of mesh-wave nodes ([16ebe46](https://github.com/thommorais/kid-a/commit/16ebe46))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.2.5 (2026-10-29)
 
 ### 🧱 Updated Dependencies

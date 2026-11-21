@@ -1,3 +1,13 @@
+## 0.0.2 (2026-11-21)
+
+### 🚀 Features
+
+- **pb:** let createClient take the auth storage key ([#26](https://github.com/thommorais/kid-a/pull/26))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.0.1 (2026-10-29)
 
 ### 🚀 Features

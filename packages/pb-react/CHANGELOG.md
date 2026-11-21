@@ -1,3 +1,9 @@
+## 0.0.2 (2026-11-21)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/pb to 0.0.2
+
 ## 0.0.1 (2026-10-29)
 
 ### 🚀 Features
