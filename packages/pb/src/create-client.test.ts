@@ -131,3 +131,35 @@ describe('createClient', () => {
 		expect(await outcomes).toEqual(['fulfilled', 'fulfilled'])
 	})
 })
+
+describe('createClient auth storage', () => {
+	const stubLocalStorage = () => {
+		const storage = new Map<string, string>()
+		vi.stubGlobal('window', {
+			localStorage: {
+				getItem: (key: string) => storage.get(key) ?? null,
+				setItem: (key: string, value: string) => storage.set(key, value),
+				removeItem: (key: string) => storage.delete(key),
+			},
+		})
+		return storage
+	}
+
+	it('keeps the session under the key the caller gives', () => {
+		const storage = stubLocalStorage()
+		const client = createClient({ baseUrl: 'http://pb.test', authStorageKey: 'app_auth' })
+
+		client.authStore.save('token', null)
+
+		expect([...storage.keys()]).toEqual(['app_auth'])
+	})
+
+	it('falls back to the PocketBase default key', () => {
+		const storage = stubLocalStorage()
+		const client = createClient({ baseUrl: 'http://pb.test' })
+
+		client.authStore.save('token', null)
+
+		expect([...storage.keys()]).toEqual(['pocketbase_auth'])
+	})
+})
