@@ -1,0 +1,160 @@
+# @journ/nude-solid
+
+Unstyled, composable UI primitives for SolidJS 2. Components expose behavior through context, native controls, and `data-slot` attributes. Consumers supply styles and icons.
+
+This package is independent of React `@journ/nude`. It requires `solid-js` and `@solidjs/web` 2.0.4 or later within major version 2.
+
+## Install
+
+```sh
+pnpm add @journ/nude-solid solid-js@^2.0.4 @solidjs/web@^2.0.4
+pnpm add -D vite @solidjs/vite-plugin
+```
+
+Enable the Solid compiler in your Vite configuration:
+
+```ts
+import solid from '@solidjs/vite-plugin'
+import { defineConfig } from 'vite'
+
+export default defineConfig({ plugins: [solid()] })
+```
+
+Use `"jsx": "preserve"` and `"jsxImportSource": "@solidjs/web"` in your TypeScript configuration.
+
+## Compose parts
+
+Stateful compounds expose a `Root` for local or controlled state, a `Provider` for external state, and individual DOM parts. Roots for Accordion, Collapsible, Dialog, Tabs, and TagInput render no DOM.
+
+```tsx
+import { Tabs } from '@journ/nude-solid/tabs'
+
+const Settings = () => (
+	<Tabs.Root defaultValue='profile'>
+		<Tabs.List aria-label='Settings'>
+			<Tabs.Trigger value='profile'>Profile</Tabs.Trigger>
+			<Tabs.Trigger value='security'>Security</Tabs.Trigger>
+		</Tabs.List>
+		<Tabs.Content value='profile'>Profile settings</Tabs.Content>
+		<Tabs.Content value='security'>Security settings</Tabs.Content>
+	</Tabs.Root>
+)
+```
+
+Tabs support arrow keys, Home, End, disabled items, vertical orientation, right-to-left navigation, and manual activation. Inactive panels stay mounted and hidden.
+
+## Own the state
+
+Contexts expose reactive `state`, callable `actions`, and stable or reactive `meta`. Read reactive properties through their object. Preserve their getters when supplying an external provider.
+
+```tsx
+import { createSignal } from 'solid-js'
+import { Collapsible } from '@journ/nude-solid/collapsible'
+
+const Details = () => {
+	const [open, setOpen] = createSignal(false)
+
+	return (
+		<Collapsible.Provider
+			state={{
+				get open() {
+					return open()
+				},
+			}}
+			actions={{ setOpen }}
+			meta={{ id: 'details', disabled: false }}
+		>
+			<Collapsible.Trigger>Details</Collapsible.Trigger>
+			<Collapsible.Content>Additional information</Collapsible.Content>
+		</Collapsible.Provider>
+	)
+}
+```
+
+Each stateful compound exports a `useX` function for custom parts. A missing provider throws Solid's context error. Checkbox and Switch share their toggle implementation but keep separate contexts.
+
+Controlled values remain owned by the caller. Changes request updates through callbacks. `undefined` selects local state, while `null` and `false` remain valid controlled values. Defaults initialize once. `createControllable` also accepts functional updates, including several updates within one event.
+
+## Native form controls
+
+Checkbox and Switch roots render labels. Add a `Control` to render the native checkbox input. Radio uses a fieldset, legend, labels, and native radio inputs. These controls retain native keyboard and form submission behavior.
+
+```tsx
+import { Checkbox } from '@journ/nude-solid/checkbox'
+import { Field } from '@journ/nude-solid/field'
+
+const Preferences = () => (
+	<form>
+		<Field.Root required descriptionId='email-help'>
+			<Field.Label>Email</Field.Label>
+			<Field.Control name='email' type='email' />
+			<Field.Description id='email-help'>Use your work address.</Field.Description>
+		</Field.Root>
+		<Checkbox.Root name='updates' value='yes'>
+			<Checkbox.Control />
+			Receive updates
+			<Checkbox.Indicator>Enabled</Checkbox.Indicator>
+		</Checkbox.Root>
+	</form>
+)
+```
+
+Pass `descriptionId` and `errorId` to Field when rendering those optional parts. This avoids references to elements that do not exist. `Field.Control` renders an input. Use `useField` to wire a custom control.
+
+`Select.Root` renders a native select. Compose it with `Select.Item` and `Select.Group`. `Progress` renders native progress and accepts `null` or an omitted value for indeterminate progress.
+
+## Native dialogs
+
+`Dialog.Content` renders a native dialog. The browser handles the modal top layer, focus containment, Escape, and focus restoration. Give every dialog a title.
+
+```tsx
+import { Dialog } from '@journ/nude-solid/dialog'
+
+const Confirm = () => (
+	<Dialog.Root>
+		<Dialog.Trigger>Delete</Dialog.Trigger>
+		<Dialog.Content>
+			<Dialog.Title>Delete this file?</Dialog.Title>
+			<Dialog.Body>This action cannot be undone.</Dialog.Body>
+			<Dialog.Actions>
+				<Dialog.Close>Cancel</Dialog.Close>
+			</Dialog.Actions>
+		</Dialog.Content>
+	</Dialog.Root>
+)
+```
+
+Modal dialogs require native `HTMLDialogElement.showModal`. Dialogs enter the top layer after client rendering. `Portal` renders nothing on the server and mounts its children on the client.
+
+## Styling and customization
+
+- Components set `data-slot` and expose relevant state through `data-state`, `data-disabled`, `data-pending`, and ARIA attributes.
+- Pass Solid's `class`, `style`, and `ref` props directly. No component adds visual classes or inline styles.
+- Structural parts accept a typed `as` prop for native tags or custom Solid components. For example, `<Card.Title as='h1'>Title</Card.Title>`.
+- Consumer event handlers run before internal behavior. Call `preventDefault()` to cancel that behavior.
+- `TagInput.Tags` supplies a default tag list. Compose `TagInput.Tag` and `TagInput.Remove` with `useTagInput` for a custom list.
+- Tag input trims values, rejects duplicates without regard to case, preserves invalid text, and ignores IME confirmation keys.
+
+## Available components
+
+| Category    | Components                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| Interaction | Accordion, Button, Collapsible, Dialog, Tabs                                                                 |
+| Forms       | Checkbox, Composer, Field, Input, Radio, Select, Switch, TagInput, Textarea                                  |
+| Feedback    | Alert, Badge, EmptyState, Progress, Skeleton                                                                 |
+| Layout      | BulkBar, Card, DescriptionList, Divider, ListRow, NavBar, Page, PageHeader, Sidebar, Stat, Table, Text, Tile |
+| Utilities   | Portal, createControllable, composeEventHandlers, part                                                       |
+
+Every public module has a subpath export. A root export is also available. The advanced React widgets, including DataTable, Calendar, audio controls, and animated components, are not part of this initial Solid package.
+
+## Ladle previews
+
+Run `pnpm nx run @journ/playground:dev`, then open **Nude Solid / Components** in Ladle. All 33 components have previews, and interactive examples include controls for their supported states.
+
+## Build and test
+
+```sh
+pnpm nx run-many -t build typecheck test lint format:check test:package --projects=@journ/nude-solid
+```
+
+The build emits declarations and preserves JSX. Each export includes the `solid` condition, so the consuming app compiles the components for its own browser, SSR, or hydration target. Use a Solid-aware bundler. Raw Node cannot import the JSX component output directly.

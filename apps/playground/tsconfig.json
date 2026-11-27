@@ -8,5 +8,6 @@
 		"emitDeclarationOnly": false,
 		"noEmit": true
 	},
-	"include": ["src/**/*.ts", "src/**/*.tsx", ".ladle/*.tsx"]
+	"include": ["src/**/*.ts", "src/**/*.tsx", ".ladle/*.tsx", "solid-plugin.ts", "vite.config.ts"],
+	"exclude": ["src/nude-solid/solid"]
 }

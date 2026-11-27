@@ -1,0 +1,191 @@
+.nude-solid-story {
+	color-scheme: light dark;
+	background: light-dark(#fafafa, #151515);
+	color: light-dark(#202020, #efefef);
+	font:
+		15px/1.6 system-ui,
+		sans-serif;
+	min-height: 24rem;
+	padding: 3rem;
+}
+
+.light .nude-solid-story {
+	color-scheme: light;
+}
+.dark .nude-solid-story {
+	color-scheme: dark;
+}
+.nude-solid-story :where(h1, h2, h3) {
+	font-weight: 600;
+}
+.nude-solid-story h1 {
+	font-size: 1.75rem;
+}
+.nude-solid-story h2 {
+	font-size: 1.4rem;
+}
+.nude-solid-story h3 {
+	font-size: 1.1rem;
+}
+.nude-solid-story :where(button, input:not([type='checkbox'], [type='radio']), textarea, select) {
+	border: 1px solid light-dark(#b8b8b8, #666);
+	border-radius: 0.35rem;
+	padding: 0.5rem 0.8rem;
+	background: light-dark(#fff, #252525);
+}
+.nude-solid-story button {
+	cursor: pointer;
+}
+.nude-solid-story :disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+.nude-solid-story :focus-visible {
+	outline: 2px solid #6489f5;
+	outline-offset: 3px;
+}
+.nude-solid-story :where(label, input, textarea, select) {
+	max-width: 100%;
+}
+.nude-solid-story :where(input[type='checkbox'], input[type='radio']) {
+	margin-inline-end: 0.5rem;
+}
+.nude-solid-story :where([data-slot='checkbox'], [data-slot='switch'], [data-slot='radio-item']) {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+.nude-solid-story
+	:where(
+		[data-slot='card'],
+		[data-slot='alert'],
+		[data-slot='empty-state'],
+		[data-slot='tile'],
+		[data-slot='stat'],
+		[data-slot='list-row'],
+		[data-slot='bulk-bar']
+	) {
+	border: 1px solid light-dark(#d6d6d6, #444);
+	border-radius: 0.5rem;
+	padding: 1.25rem;
+}
+.nude-solid-story
+	:where(
+		[data-slot='field'],
+		[data-slot='composer'],
+		[data-slot='collapsible'],
+		[data-slot='tag-input'],
+		[data-slot='page']
+	) {
+	display: grid;
+	gap: 0.7rem;
+}
+.nude-solid-story
+	:where(
+		[data-slot='tabs-list'],
+		[data-slot='card-footer'],
+		[data-slot='dialog-actions'],
+		[data-slot='page-header-actions'],
+		[data-slot='bulk-bar-actions'],
+		[data-slot='nav-bar']
+	) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+.nude-solid-story [data-slot='tabs-list'][aria-orientation='vertical'] {
+	flex-direction: column;
+	align-items: flex-start;
+}
+.nude-solid-story [data-slot='tabs-trigger'][data-state='active'] {
+	border-color: #6489f5;
+	font-weight: 600;
+}
+.nude-solid-story [data-slot='tabs-content'] {
+	padding-block: 1rem;
+}
+.nude-solid-story :where([data-slot='accordion-content'], [data-slot='collapsible-content']) {
+	padding: 1rem;
+}
+.nude-solid-story [data-slot='accordion-header'] {
+	margin-block: 0.5rem;
+}
+.nude-solid-story
+	:where(
+		[data-slot='field-description'],
+		[data-slot='card-description'],
+		[data-slot='stat-hint'],
+		[data-slot='list-row-subtitle']
+	) {
+	opacity: 0.7;
+}
+.nude-solid-story [data-slot='field-error'] {
+	color: light-dark(#a42020, #ffa8a8);
+}
+.nude-solid-story [data-slot='tag-input-tag'] {
+	display: inline-flex;
+	gap: 0.5rem;
+	align-items: center;
+	border: 1px solid light-dark(#ccc, #555);
+	padding: 0.25rem 0.6rem;
+	border-radius: 2rem;
+	margin-inline-end: 0.5rem;
+}
+.nude-solid-story [data-slot='tag-input-remove'] {
+	padding: 0.1rem 0.5rem;
+}
+.nude-solid-story dialog {
+	background: light-dark(#fafafa, #252525);
+	color: inherit;
+	border: 1px solid light-dark(#ccc, #555);
+	border-radius: 0.75rem;
+	padding: 2rem;
+	max-width: min(30rem, 90vw);
+	margin: auto;
+}
+.nude-solid-story dialog::backdrop {
+	background: rgb(0 0 0 / 0.45);
+}
+.nude-solid-story :where(table, th, td) {
+	border: 1px solid light-dark(#ddd, #555);
+	padding: 0.6rem 1rem;
+}
+.nude-solid-story [data-slot='badge'] {
+	border: 1px solid currentColor;
+	border-radius: 2rem;
+	padding: 0.15rem 0.6rem;
+}
+.nude-solid-story [data-slot='skeleton'] {
+	background: light-dark(#ddd, #444);
+	border-radius: 0.3rem;
+	min-height: 1rem;
+}
+.nude-solid-story :where([data-slot='description-list-term'], [data-slot='stat-value']) {
+	font-weight: 600;
+}
+.nude-solid-story [data-slot='stat-value'] {
+	font-size: 2rem;
+}
+.nude-solid-story :where(.stack, form, [data-slot='radio']) {
+	display: grid;
+	gap: 1rem;
+	max-width: 36rem;
+}
+.nude-solid-story .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+}
+.nude-solid-story .muted {
+	opacity: 0.7;
+}
+.nude-solid-story .sidebar-demo {
+	display: grid;
+	grid-template-columns: 12rem 1fr;
+	gap: 2rem;
+}
+.nude-solid-story [data-slot='sidebar-body'] {
+	display: grid;
+	gap: 0.75rem;
+}

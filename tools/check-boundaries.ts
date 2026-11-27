@@ -13,7 +13,7 @@ const ALLOWED: Record<string, string[]> = {
 	'scope:app': ['scope:ui', 'scope:primitives', 'scope:hooks', 'scope:data', 'scope:utils'],
 }
 
-const PEER_ONLY = ['react', 'react-dom', 'react-native']
+const PEER_ONLY = ['react', 'react-dom', 'react-native', 'solid-js', '@solidjs/web']
 const DEPENDENCY_FIELDS = ['dependencies', 'peerDependencies', 'optionalDependencies'] as const
 
 type Manifest = Partial<Record<(typeof DEPENDENCY_FIELDS)[number], Record<string, string>>>
