@@ -75,9 +75,14 @@ const ItemIndicator: Styled<'span'> = ({ className, children, ...props }) => (
 	</Nude.ItemIndicator>
 )
 
+const Create = ({ className, ...props }: Nude.CreateProps): JSX.Element => (
+	<Nude.Create {...props} className={option(className)} />
+)
+
 export type { ComboboxActions, ComboboxContextValue, ComboboxState, RootProps } from '@journ/nude/combobox-parts'
 import type { Styled } from '@journ/nude/styled'
 export {
+	Create,
 	ContextProvider,
 	Empty,
 	Frame,

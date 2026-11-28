@@ -57,3 +57,48 @@ Apps that already run Tailwind v4 can skip `styles.css`, import the tokens and s
 ## Design system
 
 [DESIGN.md](./DESIGN.md) describes the look: color and tones, themes, shape, typography, layout, motion, the component list, and the rules that `pnpm lint` enforces. Read it before adding or changing a component.
+
+## Midday compositions
+
+These entries compose existing primitives instead of duplicating their behavior:
+
+| Entry               | Parts and behavior                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chart`             | `Root`, injectable `Provider`, `Frame`, responsive `Container`, Recharts series, axes, `Tooltip`, and `Legend`. Compose `TooltipContent` and `LegendContent`, or supply children and replacement `components`. Configured colors become scoped `--color-<key>` variables on `Frame`. Set a series fill or stroke to `var(--color-<key>)`. |
+| `form`              | React Hook Form `Provider`, `Frame`, `Field`, `Item`, `Label`, `Control`, `Description`, and `Error`. Reuses Field accessibility wiring. Exports `useForm` and `useFormField`. `FieldProvider` accepts `{ state, actions, meta }` for an external field adapter.                                                                          |
+| `submit-button`     | `Root` with `status='idle'                                                                                                                                                                                                                                                                                                                | 'pending' | 'complete'`, `Frame`, conditional `Status`, and animated `Label`. Compose your own spinner and completion icon as children. `Provider` accepts external state. |
+| `combobox-dropdown` | Combobox parts hosted in a Popover. `Root` owns selection and open state. `Provider` accepts external state and actions. `Create` offers an action for an unmatched query. Add the created option in `onCreate`.                                                                                                                          |
+| `plan-cards`        | Card parts for `Plan`, `Header`, `Title`, `Description`, `Price`, `Features`, `Feature`, and `Footer`. `Billing` and `BillingOption` reuse ToggleGroup. Application state supplies prices and currency.                                                                                                                                   |
+| `chat-demo-rail`    | `Root` and `Item` reuse ToggleGroup keyboard navigation. Use `type='single'` and an accessible label. Scenario data stays in the application.                                                                                                                                                                                             |
+| `phone-mock`        | `Root`, `Screen`, `Controls`, and `Caption`. Compose preview content and media controls as children.                                                                                                                                                                                                                                      |
+
+React examples are in `apps/playground/src/bloom/midday.stories.tsx`.
+
+```tsx
+import { Form, useForm } from '@journ/bloom/form'
+import { Input } from '@journ/bloom/input'
+import { Button } from '@journ/bloom/button'
+
+function EmailForm() {
+	const methods = useForm({ defaultValues: { email: '' } })
+	return (
+		<Form.Provider {...methods}>
+			<Form.Frame onSubmit={methods.handleSubmit(values => console.log(values))}>
+				<Form.Field name='email' rules={{ required: 'Enter your email' }}>
+					<Form.Item>
+						<Form.Label>Email</Form.Label>
+						<Form.Control>
+							<Input />
+						</Form.Control>
+						<Form.Description>Use your work email.</Form.Description>
+						<Form.Error />
+					</Form.Item>
+				</Form.Field>
+				<Button type='submit'>Save</Button>
+			</Form.Frame>
+		</Form.Provider>
+	)
+}
+```
+
+For controls with `onValueChange` or `onCheckedChange`, bind the value and callback through `useFormField().state` and `.actions`. `Form.Control` binds native input events by default.

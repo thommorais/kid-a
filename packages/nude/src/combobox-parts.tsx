@@ -1,7 +1,7 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
-import { Command } from 'cmdk'
+import { Command, useCommandState } from 'cmdk'
 import { useMemo, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { part } from './lib/part'
 import { createPicker, type Picker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
@@ -115,7 +115,29 @@ const ItemIndicator = (props: ComponentPropsWithRef<'span'>): ReactNode => {
 	return <span data-slot='combobox-item-indicator' aria-hidden {...props} />
 }
 
+type CreateProps = Omit<ItemProps, 'value' | 'onSelect'> & { onCreate: (value: string) => void }
+/** Only offered for a nonempty query without matching options. */
+const Create = ({ onCreate, ...props }: CreateProps): ReactNode => {
+	const query = useCommandState(state => state.search.trim())
+	const count = useCommandState(state => state.filtered.count)
+	const { actions } = useCombobox()
+	if (!query || count > 0) return null
+	return (
+		<Command.Item
+			{...props}
+			data-slot='combobox-create'
+			forceMount
+			value={query}
+			onSelect={() => {
+				onCreate(query)
+				actions.select(query)
+			}}
+		/>
+	)
+}
+
 export {
+	Create,
 	ContextProvider,
 	Provider,
 	Root,
@@ -130,5 +152,6 @@ export {
 	ItemIndicator,
 	Option,
 	useCombobox,
+	usePickerState,
 }
-export type { ComboboxActions, ComboboxContextValue, ComboboxState, ItemProps, OptionProps, RootProps }
+export type { CreateProps, ComboboxActions, ComboboxContextValue, ComboboxState, ItemProps, OptionProps, RootProps }

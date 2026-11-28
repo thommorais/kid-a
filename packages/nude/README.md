@@ -69,3 +69,9 @@ For large lists, prefer server filtering or cap the displayed results. Normaliza
 ## DataTable subscriptions
 
 Built-in DataTable parts subscribe to the state they render. Selecting a row updates that row, the page selection checkbox, and the selection bar. Custom parts using `useDataTable()` retain a subscription to the full table state.
+
+## Midday primitives
+
+`chart`, `form`, `submit-button`, `combobox-dropdown`, `plan-cards`, `chat-demo-rail`, and `phone-mock` expose unstyled composition parts. The styled usage and part inventory are documented in [Bloom's README](../bloom/README.md#midday-compositions).
+
+The chart adapter owns the Recharts dependency. The form adapter owns React Hook Form and re-exports `useForm`. Importing other entries does not load these adapters.
