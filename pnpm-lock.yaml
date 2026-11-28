@@ -303,6 +303,9 @@ importers:
       '@journ/bloom':
         specifier: workspace:*
         version: link:../../packages/bloom
+      '@journ/bloom-solid':
+        specifier: workspace:*
+        version: link:../../packages/bloom-solid
       '@journ/lotus':
         specifier: workspace:*
         version: link:../../packages/lotus
@@ -404,6 +407,34 @@ importers:
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.3
+
+  packages/bloom-solid:
+    dependencies:
+      '@journ/nude-solid':
+        specifier: workspace:*
+        version: link:../nude-solid
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 3.3.1(tailwindcss@4.3.3)
+    devDependencies:
+      '@solidjs/vite-plugin':
+        specifier: ^3.0.1
+        version: 3.0.1(@babel/core@7.29.7)(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.0.3(@types/node@24.19.0)(happy-dom@20.14.5)(jsdom@30.1.1)(msw@2.15.0(@types/node@24.19.0)(typescript@7.0.2))(vite@8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0))))(solid-js@2.0.4)(vite@8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0))
+      '@solidjs/web':
+        specifier: ^2.0.4
+        version: 2.0.4(solid-js@2.0.4)
+      '@tailwindcss/cli':
+        specifier: 'catalog:'
+        version: 4.3.3
+      solid-js:
+        specifier: ^2.0.4
+        version: 2.0.4
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.3
+      vite:
+        specifier: 8.3.2
+        version: 8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0)
 
   packages/fitter-happier: {}
 

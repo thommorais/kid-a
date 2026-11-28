@@ -2,19 +2,24 @@ import { transform } from '@solidjs/compiler'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 
-const solidSources = /\/(?:packages\/nude-solid\/src|apps\/playground\/src\/nude-solid\/solid)\//
-const virtualId = 'virtual:nude-solid-demos'
+const solidSources = /\/(?:packages\/(?:nude|bloom)-solid\/src|apps\/playground\/src\/(?:nude|bloom)-solid\/solid)\//
+const demoModules = new Map([
+	['virtual:nude-solid-demos', './src/nude-solid/solid/demos.tsx'],
+	['virtual:bloom-solid-demos', './src/bloom-solid/solid/demos.tsx'],
+	['virtual:bloom-solid-style-parity', './src/bloom-solid/solid/style-parity.tsx'],
+])
 
 const solidStories = (): Plugin => ({
-	name: 'nude-solid-stories',
+	name: 'solid-stories',
 	enforce: 'pre',
 	resolveId(id) {
-		if (id === virtualId) return `\0${virtualId}`
+		if (demoModules.has(id)) return `\0${id}`
 	},
 	load(id) {
-		if (id === `\0${virtualId}`) {
-			const demos = fileURLToPath(new URL('./src/nude-solid/solid/demos.tsx', import.meta.url))
-			return `export { mountDemo } from ${JSON.stringify(demos)}`
+		const module = id.startsWith('\0') ? demoModules.get(id.slice(1)) : undefined
+		if (module) {
+			const demos = fileURLToPath(new URL(module, import.meta.url))
+			return `export * from ${JSON.stringify(demos)}`
 		}
 	},
 	transform(source, id) {

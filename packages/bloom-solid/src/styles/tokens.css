@@ -1,0 +1,76 @@
+@custom-variant dark {
+	&:where(.dark, .dark *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:not(.light, .light *)) {
+			@slot;
+		}
+	}
+}
+@theme {
+	--color-bloom-ink: oklch(16% 0 0);
+	--color-bloom-paper: oklch(98.5% 0 0);
+	--color-bloom-coral: oklch(65% 0.24 26);
+	--color-bloom-yellow: oklch(87% 0.17 92);
+	--color-bloom-indigo: oklch(62% 0.19 275);
+	--color-bloom-mint: oklch(74% 0.21 152);
+	--color-bloom-sky: oklch(70% 0.15 245);
+
+	--color-bloom-canvas: oklch(100% 0 0);
+	--color-bloom-surface: oklch(100% 0 0);
+	--color-bloom-foreground: oklch(18% 0 0);
+	--color-bloom-accent: oklch(52% 0.13 75);
+	--color-bloom-line: oklch(88.5% 0.004 95);
+
+	--color-bloom-canvas-dark: oklch(16% 0 0);
+	--color-bloom-surface-dark: oklch(16% 0 0);
+	--color-bloom-foreground-dark: oklch(98.5% 0 0);
+	--color-bloom-accent-dark: oklch(87% 0.17 92);
+	--color-bloom-line-dark: oklch(22.6% 0 0);
+
+	--font-bloom-display: 'Hedvig Letters Sans', ui-sans-serif, system-ui, sans-serif;
+
+	--radius-bloom: 0rem;
+
+	--animate-bloom-shimmer: bloom-shimmer 2.2s linear infinite;
+
+	@keyframes bloom-shimmer {
+		from {
+			background-position: 100% 0;
+		}
+		to {
+			background-position: -100% 0;
+		}
+	}
+}
+
+@utility scrollbar-bloom {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, currentColor 30%, transparent) transparent;
+}
+
+@theme {
+	--animate-bloom-solid-enter: bloom-solid-enter 100ms ease-out;
+	--animate-bloom-solid-reveal: bloom-solid-reveal 120ms ease-out;
+
+	@keyframes bloom-solid-enter {
+		from {
+			opacity: 0;
+			transform: scale(0.97);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	@keyframes bloom-solid-reveal {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+}
