@@ -1,3 +1,18 @@
+## 0.3.4 (2026-11-28)
+
+### 🚀 Features
+
+- **bloom-solid:** add Solid 2 library and matching Bloom styles ([#28](https://github.com/thommorais/kid-a/pull/28))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.3
+- Updated @journ/nude to 0.3.4
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.3 (2026-10-29)
 
 ### 🧱 Updated Dependencies

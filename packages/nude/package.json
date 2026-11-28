@@ -1,6 +1,6 @@
 {
 	"name": "@journ/nude",
-	"version": "0.3.3",
+	"version": "0.3.4",
 	"description": "Unstyled, accessible React primitives for the web. They own behavior, state, focus and ARIA, and leave every visual decision to you.",
 	"license": "MIT",
 	"repository": {

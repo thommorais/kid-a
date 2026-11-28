@@ -1,3 +1,10 @@
+## 0.3.4 (2026-11-28)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.3
+- Updated @journ/nude to 0.3.4
+
 ## 0.3.3 (2026-10-29)
 
 ### 🧱 Updated Dependencies

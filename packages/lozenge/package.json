@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lozenge",
-	"version": "0.2.2",
+	"version": "0.2.3",
 	"description": "SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of seven icon libraries and your own SVG files, and types the Icon component with their names.",
 	"license": "MIT",
 	"repository": {
