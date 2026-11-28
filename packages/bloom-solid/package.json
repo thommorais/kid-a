@@ -1,0 +1,289 @@
+{
+	"name": "@journ/bloom-solid",
+	"version": "0.1.0",
+	"description": "Bloom design system for SolidJS 2, composed over nude-solid primitives.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/bloom-solid"
+	},
+	"files": [
+		"dist",
+		"DESIGN.md"
+	],
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"solid": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./accordion": {
+			"@journ/source": "./src/accordion.tsx",
+			"types": "./dist/accordion.d.ts",
+			"solid": "./dist/accordion.jsx",
+			"default": "./dist/accordion.jsx"
+		},
+		"./alert": {
+			"@journ/source": "./src/alert.tsx",
+			"types": "./dist/alert.d.ts",
+			"solid": "./dist/alert.jsx",
+			"default": "./dist/alert.jsx"
+		},
+		"./badge": {
+			"@journ/source": "./src/badge.tsx",
+			"types": "./dist/badge.d.ts",
+			"solid": "./dist/badge.jsx",
+			"default": "./dist/badge.jsx"
+		},
+		"./bulk-bar": {
+			"@journ/source": "./src/bulk-bar.tsx",
+			"types": "./dist/bulk-bar.d.ts",
+			"solid": "./dist/bulk-bar.jsx",
+			"default": "./dist/bulk-bar.jsx"
+		},
+		"./button": {
+			"@journ/source": "./src/button.tsx",
+			"types": "./dist/button.d.ts",
+			"solid": "./dist/button.jsx",
+			"default": "./dist/button.jsx"
+		},
+		"./card": {
+			"@journ/source": "./src/card.tsx",
+			"types": "./dist/card.d.ts",
+			"solid": "./dist/card.jsx",
+			"default": "./dist/card.jsx"
+		},
+		"./checkbox": {
+			"@journ/source": "./src/checkbox.tsx",
+			"types": "./dist/checkbox.d.ts",
+			"solid": "./dist/checkbox.jsx",
+			"default": "./dist/checkbox.jsx"
+		},
+		"./collapsible": {
+			"@journ/source": "./src/collapsible.tsx",
+			"types": "./dist/collapsible.d.ts",
+			"solid": "./dist/collapsible.jsx",
+			"default": "./dist/collapsible.jsx"
+		},
+		"./composer": {
+			"@journ/source": "./src/composer.tsx",
+			"types": "./dist/composer.d.ts",
+			"solid": "./dist/composer.jsx",
+			"default": "./dist/composer.jsx"
+		},
+		"./description-list": {
+			"@journ/source": "./src/description-list.tsx",
+			"types": "./dist/description-list.d.ts",
+			"solid": "./dist/description-list.jsx",
+			"default": "./dist/description-list.jsx"
+		},
+		"./dialog": {
+			"@journ/source": "./src/dialog.tsx",
+			"types": "./dist/dialog.d.ts",
+			"solid": "./dist/dialog.jsx",
+			"default": "./dist/dialog.jsx"
+		},
+		"./divider": {
+			"@journ/source": "./src/divider.tsx",
+			"types": "./dist/divider.d.ts",
+			"solid": "./dist/divider.jsx",
+			"default": "./dist/divider.jsx"
+		},
+		"./empty-state": {
+			"@journ/source": "./src/empty-state.tsx",
+			"types": "./dist/empty-state.d.ts",
+			"solid": "./dist/empty-state.jsx",
+			"default": "./dist/empty-state.jsx"
+		},
+		"./field": {
+			"@journ/source": "./src/field.tsx",
+			"types": "./dist/field.d.ts",
+			"solid": "./dist/field.jsx",
+			"default": "./dist/field.jsx"
+		},
+		"./input": {
+			"@journ/source": "./src/input.tsx",
+			"types": "./dist/input.d.ts",
+			"solid": "./dist/input.jsx",
+			"default": "./dist/input.jsx"
+		},
+		"./list-row": {
+			"@journ/source": "./src/list-row.tsx",
+			"types": "./dist/list-row.d.ts",
+			"solid": "./dist/list-row.jsx",
+			"default": "./dist/list-row.jsx"
+		},
+		"./nav-bar": {
+			"@journ/source": "./src/nav-bar.tsx",
+			"types": "./dist/nav-bar.d.ts",
+			"solid": "./dist/nav-bar.jsx",
+			"default": "./dist/nav-bar.jsx"
+		},
+		"./page-header": {
+			"@journ/source": "./src/page-header.tsx",
+			"types": "./dist/page-header.d.ts",
+			"solid": "./dist/page-header.jsx",
+			"default": "./dist/page-header.jsx"
+		},
+		"./page": {
+			"@journ/source": "./src/page.tsx",
+			"types": "./dist/page.d.ts",
+			"solid": "./dist/page.jsx",
+			"default": "./dist/page.jsx"
+		},
+		"./portal": {
+			"@journ/source": "./src/portal.tsx",
+			"types": "./dist/portal.d.ts",
+			"solid": "./dist/portal.jsx",
+			"default": "./dist/portal.jsx"
+		},
+		"./progress": {
+			"@journ/source": "./src/progress.tsx",
+			"types": "./dist/progress.d.ts",
+			"solid": "./dist/progress.jsx",
+			"default": "./dist/progress.jsx"
+		},
+		"./radio": {
+			"@journ/source": "./src/radio.tsx",
+			"types": "./dist/radio.d.ts",
+			"solid": "./dist/radio.jsx",
+			"default": "./dist/radio.jsx"
+		},
+		"./select": {
+			"@journ/source": "./src/select.tsx",
+			"types": "./dist/select.d.ts",
+			"solid": "./dist/select.jsx",
+			"default": "./dist/select.jsx"
+		},
+		"./sidebar": {
+			"@journ/source": "./src/sidebar.tsx",
+			"types": "./dist/sidebar.d.ts",
+			"solid": "./dist/sidebar.jsx",
+			"default": "./dist/sidebar.jsx"
+		},
+		"./skeleton": {
+			"@journ/source": "./src/skeleton.tsx",
+			"types": "./dist/skeleton.d.ts",
+			"solid": "./dist/skeleton.jsx",
+			"default": "./dist/skeleton.jsx"
+		},
+		"./spinner": {
+			"@journ/source": "./src/spinner.tsx",
+			"types": "./dist/spinner.d.ts",
+			"solid": "./dist/spinner.jsx",
+			"default": "./dist/spinner.jsx"
+		},
+		"./stat": {
+			"@journ/source": "./src/stat.tsx",
+			"types": "./dist/stat.d.ts",
+			"solid": "./dist/stat.jsx",
+			"default": "./dist/stat.jsx"
+		},
+		"./switch": {
+			"@journ/source": "./src/switch.tsx",
+			"types": "./dist/switch.d.ts",
+			"solid": "./dist/switch.jsx",
+			"default": "./dist/switch.jsx"
+		},
+		"./table": {
+			"@journ/source": "./src/table.tsx",
+			"types": "./dist/table.d.ts",
+			"solid": "./dist/table.jsx",
+			"default": "./dist/table.jsx"
+		},
+		"./tabs": {
+			"@journ/source": "./src/tabs.tsx",
+			"types": "./dist/tabs.d.ts",
+			"solid": "./dist/tabs.jsx",
+			"default": "./dist/tabs.jsx"
+		},
+		"./tag-input": {
+			"@journ/source": "./src/tag-input.tsx",
+			"types": "./dist/tag-input.d.ts",
+			"solid": "./dist/tag-input.jsx",
+			"default": "./dist/tag-input.jsx"
+		},
+		"./text": {
+			"@journ/source": "./src/text.tsx",
+			"types": "./dist/text.d.ts",
+			"solid": "./dist/text.jsx",
+			"default": "./dist/text.jsx"
+		},
+		"./textarea": {
+			"@journ/source": "./src/textarea.tsx",
+			"types": "./dist/textarea.d.ts",
+			"solid": "./dist/textarea.jsx",
+			"default": "./dist/textarea.jsx"
+		},
+		"./tile": {
+			"@journ/source": "./src/tile.tsx",
+			"types": "./dist/tile.d.ts",
+			"solid": "./dist/tile.jsx",
+			"default": "./dist/tile.jsx"
+		},
+		"./touch-target": {
+			"@journ/source": "./src/touch-target.tsx",
+			"types": "./dist/touch-target.d.ts",
+			"solid": "./dist/touch-target.jsx",
+			"default": "./dist/touch-target.jsx"
+		},
+		"./styles.css": {
+			"@journ/source": "./src/styles/index.css",
+			"default": "./dist/styles.css"
+		},
+		"./tokens.css": {
+			"@journ/source": "./src/styles/tokens.css",
+			"default": "./dist/tokens.css"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/index.css -o dist/styles.css --minify && cp src/styles/tokens.css dist/tokens.css",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint && node ../../tools/check-design.ts --prefix bloom src",
+		"format:check": "oxfmt --check",
+		"test:package": "node verify-package.ts"
+	},
+	"dependencies": {
+		"@journ/nude-solid": "workspace:*",
+		"tailwind-variants": "catalog:"
+	},
+	"devDependencies": {
+		"@solidjs/vite-plugin": "^3.0.1",
+		"@solidjs/web": "^2.0.4",
+		"@tailwindcss/cli": "catalog:",
+		"solid-js": "^2.0.4",
+		"tailwindcss": "catalog:",
+		"vite": "8.3.2"
+	},
+	"peerDependencies": {
+		"@solidjs/web": "^2.0.4",
+		"solid-js": "^2.0.4"
+	},
+	"nx": {
+		"tags": [
+			"scope:ui"
+		],
+		"targets": {
+			"test:package": {
+				"dependsOn": [
+					"build"
+				],
+				"cache": true,
+				"outputs": [
+					"{projectRoot}/build/verify"
+				]
+			}
+		}
+	}
+}

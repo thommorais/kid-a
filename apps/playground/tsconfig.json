@@ -9,5 +9,5 @@
 		"noEmit": true
 	},
 	"include": ["src/**/*.ts", "src/**/*.tsx", ".ladle/*.tsx", "solid-plugin.ts", "vite.config.ts"],
-	"exclude": ["src/nude-solid/solid"]
+	"exclude": ["src/nude-solid/solid", "src/bloom-solid/solid"]
 }

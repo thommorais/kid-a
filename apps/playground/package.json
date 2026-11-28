@@ -2,7 +2,7 @@
 	"name": "@journ/playground",
 	"version": "0.0.0",
 	"private": true,
-	"description": "Private Ladle app with Bloom, Lotus, Nude Solid, and Reckoner component previews.",
+	"description": "Private Ladle app with Bloom, Bloom Solid, Lotus, Nude Solid, and Reckoner component previews.",
 	"type": "module",
 	"scripts": {
 		"dev": "ladle serve",
@@ -16,6 +16,7 @@
 		"@fontsource/barlow-condensed": "catalog:",
 		"@fontsource/hedvig-letters-sans": "catalog:",
 		"@journ/bloom": "workspace:*",
+		"@journ/bloom-solid": "workspace:*",
 		"@journ/lotus": "workspace:*",
 		"@journ/lozenge": "workspace:*",
 		"@journ/nude-solid": "workspace:*",

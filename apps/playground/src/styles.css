@@ -1,7 +1,9 @@
 @import 'tailwindcss';
 @import '@journ/lotus/tokens.css';
 @import '@journ/bloom/tokens.css';
+@import '@journ/bloom-solid/tokens.css';
 
 @source '../../../packages/lotus/src/**/*.{ts,tsx}';
 @source '../../../packages/bloom/src/**/*.{ts,tsx}';
+@source '../../../packages/bloom-solid/src/**/*.{ts,tsx}';
 @source './**/*.{ts,tsx}';

@@ -1,0 +1,60 @@
+import { canvas, foreground, neutral, neutralFill, surface, surfaceFill } from './theme.js'
+
+type Fill = 'neutral' | 'coral' | 'yellow' | 'indigo' | 'mint' | 'sky'
+type SolidTone = Fill
+type LabelTone = Fill
+type PageTint = 'coral' | 'yellow' | 'indigo' | 'mint' | 'sky'
+type SurfaceTone = 'surface' | 'coral' | 'yellow' | 'indigo' | 'mint' | 'sky'
+
+const fills: Record<Fill, string> = {
+	neutral: neutralFill,
+	coral: 'bg-bloom-coral',
+	yellow: 'bg-bloom-yellow',
+	indigo: 'bg-bloom-indigo',
+	mint: 'bg-bloom-mint',
+	sky: 'bg-bloom-sky',
+}
+
+const solidTones: Record<SolidTone, string> = {
+	neutral,
+	coral: `${fills.coral} text-bloom-paper`,
+	yellow: `${fills.yellow} text-bloom-ink`,
+	indigo: `${fills.indigo} text-bloom-paper`,
+	mint: `${fills.mint} text-bloom-ink`,
+	sky: `${fills.sky} text-bloom-ink`,
+}
+
+const labelTones: Record<LabelTone, string> = {
+	neutral: `bg-bloom-foreground/8 dark:bg-bloom-foreground-dark/10 ${foreground}`,
+	coral: 'bg-bloom-coral/15 text-bloom-foreground dark:text-bloom-coral',
+	yellow: 'bg-bloom-yellow/25 text-bloom-foreground dark:bg-bloom-yellow/15 dark:text-bloom-yellow',
+	indigo: 'bg-bloom-indigo/15 text-bloom-foreground dark:text-bloom-indigo',
+	mint: 'bg-bloom-mint/20 text-bloom-foreground dark:bg-bloom-mint/15 dark:text-bloom-mint',
+	sky: 'bg-bloom-sky/15 text-bloom-foreground dark:text-bloom-sky',
+}
+
+const inkTone = 'bg-bloom-ink text-bloom-paper'
+
+const canvasTone: string = canvas
+
+const pageTints: Record<PageTint, string> = {
+	coral: `${canvas} bg-linear-to-b from-bloom-coral/10 to-bloom-coral/10`,
+	yellow: `${canvas} bg-linear-to-b from-bloom-yellow/10 to-bloom-yellow/10`,
+	indigo: `${canvas} bg-linear-to-b from-bloom-indigo/10 to-bloom-indigo/10`,
+	mint: `${canvas} bg-linear-to-b from-bloom-mint/10 to-bloom-mint/10`,
+	sky: `${canvas} bg-linear-to-b from-bloom-sky/10 to-bloom-sky/10`,
+}
+
+const tint = (wash: string, edge: string): string => `${surfaceFill} border ${edge} bg-linear-to-b ${wash}`
+
+const surfaceTones: Record<SurfaceTone, string> = {
+	surface,
+	coral: tint('from-bloom-coral/10 to-bloom-coral/10', 'border-bloom-coral/40'),
+	yellow: tint('from-bloom-yellow/10 to-bloom-yellow/10', 'border-bloom-yellow/40'),
+	indigo: tint('from-bloom-indigo/10 to-bloom-indigo/10', 'border-bloom-indigo/40'),
+	mint: tint('from-bloom-mint/10 to-bloom-mint/10', 'border-bloom-mint/40'),
+	sky: tint('from-bloom-sky/10 to-bloom-sky/10', 'border-bloom-sky/40'),
+}
+
+export { canvasTone, fills, inkTone, labelTones, pageTints, solidTones, surfaceTones }
+export type { Fill, LabelTone, PageTint, SolidTone, SurfaceTone }
