@@ -4,15 +4,12 @@ import type { JSX } from 'react'
 import * as Nude from '@journ/nude/chart-parts'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
-import { surface } from './lib/theme'
-import { mutedText } from './lib/text-styles'
+import { foreground, surface } from './lib/theme'
 const Provider: typeof Nude.Provider = Nude.Provider
 const Root: typeof Nude.Root = Nude.Root
 const Container: typeof Nude.Container = Nude.Container
 const Tooltip: typeof Nude.Tooltip = Nude.Tooltip
 const Legend: typeof Nude.Legend = Nude.Legend
-const TooltipLabel: typeof Nude.TooltipLabel = Nude.TooltipLabel
-const Label: typeof Nude.Label = Nude.Label
 const AreaChart: typeof Nude.AreaChart = Nude.AreaChart
 const BarChart: typeof Nude.BarChart = Nude.BarChart
 const LineChart: typeof Nude.LineChart = Nude.LineChart
@@ -28,10 +25,23 @@ const YAxis: typeof Nude.YAxis = Nude.YAxis
 const CartesianGrid: typeof Nude.CartesianGrid = Nude.CartesianGrid
 const useChart: typeof Nude.useChart = Nude.useChart
 const Frame = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Frame>): JSX.Element => (
-	<Nude.Frame {...props} className={cn('h-64 min-w-0 text-xs', className)} />
+	<Nude.Frame
+		{...props}
+		className={cn(
+			foreground,
+			'h-64 w-full min-w-0 font-bloom-display text-xs [&_.recharts-cartesian-axis-tick_text]:fill-current/60 [&_.recharts-cartesian-axis-line]:stroke-current/15 [&_.recharts-cartesian-axis-tick-line]:stroke-current/15 [&_.recharts-cartesian-grid_line]:stroke-current/10 [&_.recharts-tooltip-cursor]:fill-current/5 [&_.recharts-tooltip-cursor]:stroke-current/15 [&_.recharts-polar-grid_line]:stroke-current/10 [&_.recharts-sector]:stroke-transparent',
+			className,
+		)}
+	/>
 )
 const TooltipFrame = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.TooltipFrame>): JSX.Element => (
-	<Nude.TooltipFrame {...props} className={cn(surface, 'rounded-bloom grid gap-2 p-3 text-xs', className)} />
+	<Nude.TooltipFrame {...props} className={cn(surface, 'rounded-bloom grid min-w-36 gap-2 p-3 text-xs', className)} />
+)
+const TooltipLabel = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.TooltipLabel>): JSX.Element => (
+	<Nude.TooltipLabel {...props} className={cn('font-medium', className)} />
+)
+const Label = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Label>): JSX.Element => (
+	<Nude.Label {...props} className={cn('opacity-60', className)} />
 )
 const Row = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Row>): JSX.Element => (
 	<Nude.Row {...props} className={cn('flex items-center gap-2', className)} />
@@ -49,7 +59,7 @@ const TooltipContent = ({ components, ...props }: Nude.TooltipContentProps): JSX
 const LegendContent = ({ className, components, ...props }: Nude.LegendContentProps): JSX.Element => (
 	<Nude.LegendContent
 		{...props}
-		className={cn(mutedText, 'flex flex-wrap justify-center gap-4', className)}
+		className={cn('flex flex-wrap justify-center gap-4 text-xs', className)}
 		components={{ ...contentComponents, ...components }}
 	/>
 )

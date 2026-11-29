@@ -32,6 +32,13 @@ const demoNames = [
 	'text',
 	'textarea',
 	'tile',
+	'chart',
+	'form',
+	'submit-button',
+	'combobox-dropdown',
+	'plan-cards',
+	'chat-demo-rail',
+	'phone-mock',
 ] as const
 
 type DemoName = (typeof demoNames)[number]

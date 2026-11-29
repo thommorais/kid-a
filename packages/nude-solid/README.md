@@ -129,7 +129,7 @@ Modal dialogs require native `HTMLDialogElement.showModal`. Dialogs enter the to
 ## Styling and customization
 
 - Components set `data-slot` and expose relevant state through `data-state`, `data-disabled`, `data-pending`, and ARIA attributes.
-- Pass Solid's `class`, `style`, and `ref` props directly. No component adds visual classes or inline styles.
+- Pass Solid's `class`, `style`, and `ref` props directly. Components add no visual classes. Charts expose configured colors as CSS variables, and combobox content supplies inline styles for popover placement.
 - Structural parts accept a typed `as` prop for native tags or custom Solid components. For example, `<Card.Title as='h1'>Title</Card.Title>`.
 - Consumer event handlers run before internal behavior. Call `preventDefault()` to cancel that behavior.
 - `TagInput.Tags` supplies a default tag list. Compose `TagInput.Tag` and `TagInput.Remove` with `useTagInput` for a custom list.
@@ -149,7 +149,7 @@ Every public module has a subpath export. A root export is also available. The a
 
 ## Ladle previews
 
-Run `pnpm nx run @journ/playground:dev`, then open **Nude Solid / Components** in Ladle. All 33 components have previews, and interactive examples include controls for their supported states.
+Run `pnpm nx run @journ/playground:dev`, then open **Nude Solid / Components** in Ladle. All 40 components have previews, and interactive examples include controls for their supported states.
 
 ## Build and test
 
@@ -158,3 +158,25 @@ pnpm nx run-many -t build typecheck test lint format:check test:package --projec
 ```
 
 The build emits declarations and preserves JSX. Each export includes the `solid` condition, so the consuming app compiles the components for its own browser, SSR, or hydration target. Use a Solid-aware bundler. Raw Node cannot import the JSX component output directly.
+
+## Midday compositions
+
+The seven Midday compositions are available from the root and their named subpaths.
+
+| Entry               | Solid API                                                                                                                                                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chart`             | Native SVG bar, line, area, composed, and pie charts. `Root` supplies config and tooltip state. `Container` measures the available size. `Provider` and `useChart` support external state.                                                                                    |
+| `form`              | `Root`, `Provider`, `Frame`, `Field`, `FieldProvider`, `Item`, `Label`, `Control`, `Description`, and `Error`. `createForm` manages string values, validation, touched fields, submission, and reset. `useForm` reads the form context. `useFormField` reads a field adapter. |
+| `submit-button`     | `Root` accepts `idle`, `pending`, or `complete`. Compose `Frame`, conditional `Status`, and `Label`. `Provider` and `useSubmitButton` expose external state. Pending submissions block presses while keeping keyboard focus.                                                  |
+| `combobox-dropdown` | `Root`, `Provider`, `Trigger`, native popover `Content`, `Frame`, `Input`, `List`, `Group`, `Item`, `Create`, `Value`, and `Empty`. Supports search, arrow keys, Home, End, Enter, Escape, disabled options, and category creation.                                           |
+| `plan-cards`        | Structural pricing parts with `Features` as a list. Compose the DOM-free `Billing` with `BillingFrame` and `BillingOption` for period selection.                                                                                                                              |
+| `chat-demo-rail`    | DOM-free `Root` and `Provider`, a `Frame` radiogroup, and `Item` buttons. `useChatDemoRail` exposes selection. Arrow keys follow orientation and text direction.                                                                                                              |
+| `phone-mock`        | Independent `Root`, `Screen`, `Controls`, and `Caption` parts.                                                                                                                                                                                                                |
+
+Charts use Solid SVG components. Place `Tooltip` and `LegendContent` beside `Container` inside `Frame`. Put series and axes inside the plot. For grouped bars, supply `seriesCount` and each bar's `seriesIndex`. Series colors come from `config` and scoped `--color-<key>` variables. Set a chart's `aria-label`. Focus a Cartesian plot and use the arrow keys to inspect values. Pie slices support keyboard focus.
+
+Forms accept `defaultValues`, a synchronous `validate(values)` function that returns errors by field name, and an async or synchronous `onSubmit(values)`. `Form.Control` renders a managed text input. Use `FieldProvider` and `useFormField` to adapt custom controls. Pass `descriptionId` to fields that include a description. `Form.Frame` handles submission and reset. Supply `onError` to handle rejected submissions.
+
+Combobox content uses the browser Popover API for the top layer and outside dismissal. It restores trigger focus after selection or Escape. Add created options in `Create.onCreate`. `Root` controls `value` and `open` through callbacks, or uses their defaults for local state.
+
+Ladle includes seven examples under **Nude Solid / components / Midday compositions**.

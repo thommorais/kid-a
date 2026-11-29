@@ -120,4 +120,14 @@ describe('Midday compositions', () => {
 		expect(screen.getByText('Custom tooltip')).toBeTruthy()
 		expect(screen.queryByText('Revenue')).toBeNull()
 	})
+	it('resolves pie tooltip labels by category when the data key is a shared value field', () => {
+		render(
+			<Chart.Root config={{ software: { label: 'Software subscriptions', color: 'currentColor' } }}>
+				<Chart.TooltipContent active payload={[{ dataKey: 'value', name: 'software', value: 5400 }]} />
+				<Chart.LegendContent payload={[{ dataKey: 'value', value: 'software' }]} />
+			</Chart.Root>,
+		)
+		expect(screen.getAllByText('Software subscriptions')).toHaveLength(2)
+		expect(screen.getByText('5400')).toBeTruthy()
+	})
 })

@@ -2,15 +2,25 @@ import type { ReactNode } from 'react'
 import { PhoneMock as Nude } from '@journ/nude/phone-mock'
 import type { ComponentPropsWithRef } from 'react'
 import { cn } from './lib/cn'
-import { surface } from './lib/theme'
+import { surfaceFill } from './lib/theme'
 import { mutedText } from './lib/text-styles'
 const Root = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Root>): ReactNode => (
-	<Nude.Root {...props} className={cn('relative mx-auto flex w-full max-w-sm flex-col gap-3', className)} />
+	<Nude.Root
+		{...props}
+		className={cn(
+			'relative mx-auto flex w-full max-w-xs flex-col gap-4 before:pointer-events-none before:absolute before:top-3 before:left-1/2 before:z-10 before:h-5 before:w-20 before:-translate-x-1/2 before:rounded-full before:bg-bloom-ink before:outline before:outline-current/15',
+			className,
+		)}
+	/>
 )
 const Screen = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Screen>): ReactNode => (
 	<Nude.Screen
 		{...props}
-		className={cn(surface, 'scrollbar-bloom aspect-[9/19.5] overflow-auto rounded-3xl border-8', className)}
+		className={cn(
+			surfaceFill,
+			'scrollbar-bloom relative aspect-[9/19.5] overflow-auto overscroll-contain rounded-4xl border-8 border-bloom-ink pt-10 pb-6 outline outline-current/25',
+			className,
+		)}
 	/>
 )
 const Controls = ({ className, ...props }: ComponentPropsWithRef<typeof Nude.Controls>): ReactNode => (

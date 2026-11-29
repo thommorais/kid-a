@@ -1,3 +1,5 @@
+import { Chart, Form, SubmitButton, ComboboxDropdown, PlanCards, ChatDemoRail, PhoneMock } from '@journ/nude-solid'
+import { createMiddayDemos } from '../../bloom-solid/solid/midday'
 import {
 	Accordion,
 	Alert,
@@ -55,6 +57,17 @@ const CustomTags = () => {
 }
 
 const demos: Record<DemoName, Component<DemoArgs>> = {
+	...createMiddayDemos({
+		Chart,
+		Form,
+		SubmitButton,
+		ComboboxDropdown,
+		PlanCards,
+		ChatDemoRail,
+		PhoneMock,
+		Card,
+		Button,
+	}),
 	accordion: props => (
 		<Accordion.Root multiple={props.multiple} disabled={props.disabled} defaultValue={['account']}>
 			<Accordion.Frame>

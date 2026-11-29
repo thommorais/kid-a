@@ -1,3 +1,5 @@
+import { Chart, Form, SubmitButton, ComboboxDropdown, PlanCards, ChatDemoRail, PhoneMock } from '@journ/bloom-solid'
+import { createMiddayDemos, middayNames } from './midday'
 import {
 	Accordion,
 	Alert,
@@ -38,6 +40,17 @@ import { For, Show, createComponent, createSignal, type Component } from 'solid-
 import type { DemoArgs, DemoName, MountDemo } from '../types'
 
 const demos: Record<DemoName, Component<DemoArgs>> = {
+	...createMiddayDemos({
+		Chart,
+		Form,
+		SubmitButton,
+		ComboboxDropdown,
+		PlanCards,
+		ChatDemoRail,
+		PhoneMock,
+		Card,
+		Button,
+	}),
 	accordion: props => (
 		<Accordion.Root multiple={props.multiple} disabled={props.disabled} defaultValue={['account']}>
 			<Accordion.Frame>
@@ -604,8 +617,19 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 const mountDemo: MountDemo = (name, element, args) =>
 	render(
 		() => (
-			<Page.Root class='flex flex-wrap content-start items-center gap-3 p-8'>
-				<div class={['page', 'sidebar', 'table'].includes(name) ? 'w-full' : 'flex w-full max-w-sm flex-col gap-4'}>
+			<Page.Root
+				class={[
+					'flex flex-wrap content-start items-center gap-3 p-8',
+					middayNames.some(item => item === name) && 'pt-20 sm:pt-8',
+				]}
+			>
+				<div
+					class={
+						['page', 'sidebar', 'table', ...middayNames].includes(name)
+							? 'mx-auto w-full max-w-4xl'
+							: 'flex w-full max-w-sm flex-col gap-4'
+					}
+				>
 					{createComponent(demos[name], args)}
 				</div>
 			</Page.Root>

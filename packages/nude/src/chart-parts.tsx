@@ -64,7 +64,7 @@ const TooltipContent = ({ active, label, payload, children, components, ...props
 					{payload
 						.filter(item => item.type !== 'none')
 						.map((item, index) => {
-							const config = state.config[String(item.dataKey ?? item.name)]
+							const config = state.config[String(item.dataKey)] ?? state.config[String(item.name)]
 							return (
 								<Parts.Row key={index}>
 									<Parts.Indicator style={{ backgroundColor: config?.color ?? item.color }} />
@@ -88,7 +88,7 @@ const LegendContent = ({ payload, children, components, ...props }: LegendConten
 				payload
 					?.filter(item => item.type !== 'none')
 					.map((item, index) => {
-						const config = state.config[String(item.dataKey ?? item.value)]
+						const config = state.config[String(item.dataKey)] ?? state.config[String(item.value)]
 						return (
 							<Parts.Row key={index}>
 								<Parts.Indicator style={{ backgroundColor: config?.color ?? item.color }} />

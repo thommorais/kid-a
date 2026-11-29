@@ -241,7 +241,49 @@
 			"@journ/source": "./src/styles/tokens.css",
 			"default": "./dist/tokens.css"
 		},
-		"./package.json": "./package.json"
+		"./package.json": "./package.json",
+		"./chart": {
+			"@journ/source": "./src/chart.tsx",
+			"types": "./dist/chart.d.ts",
+			"solid": "./dist/chart.jsx",
+			"default": "./dist/chart.jsx"
+		},
+		"./form": {
+			"@journ/source": "./src/form.tsx",
+			"types": "./dist/form.d.ts",
+			"solid": "./dist/form.jsx",
+			"default": "./dist/form.jsx"
+		},
+		"./submit-button": {
+			"@journ/source": "./src/submit-button.tsx",
+			"types": "./dist/submit-button.d.ts",
+			"solid": "./dist/submit-button.jsx",
+			"default": "./dist/submit-button.jsx"
+		},
+		"./combobox-dropdown": {
+			"@journ/source": "./src/combobox-dropdown.tsx",
+			"types": "./dist/combobox-dropdown.d.ts",
+			"solid": "./dist/combobox-dropdown.jsx",
+			"default": "./dist/combobox-dropdown.jsx"
+		},
+		"./plan-cards": {
+			"@journ/source": "./src/plan-cards.tsx",
+			"types": "./dist/plan-cards.d.ts",
+			"solid": "./dist/plan-cards.jsx",
+			"default": "./dist/plan-cards.jsx"
+		},
+		"./chat-demo-rail": {
+			"@journ/source": "./src/chat-demo-rail.tsx",
+			"types": "./dist/chat-demo-rail.d.ts",
+			"solid": "./dist/chat-demo-rail.jsx",
+			"default": "./dist/chat-demo-rail.jsx"
+		},
+		"./phone-mock": {
+			"@journ/source": "./src/phone-mock.tsx",
+			"types": "./dist/phone-mock.d.ts",
+			"solid": "./dist/phone-mock.jsx",
+			"default": "./dist/phone-mock.jsx"
+		}
 	},
 	"publishConfig": {
 		"access": "public"

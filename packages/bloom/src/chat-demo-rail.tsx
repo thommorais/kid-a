@@ -1,6 +1,5 @@
-import { ToggleGroup } from './toggle-group'
-const ChatDemoRail: { Root: typeof ToggleGroup.Root; Item: typeof ToggleGroup.Item } = {
-	Root: ToggleGroup.Root,
-	Item: ToggleGroup.Item,
-}
+import { Root, Item } from './chat-demo-rail-parts'
+
+const ChatDemoRail: { Root: typeof Root; Item: typeof Item } = { Root, Item }
+
 export { ChatDemoRail }

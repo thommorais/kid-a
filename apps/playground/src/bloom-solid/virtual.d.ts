@@ -4,5 +4,5 @@ declare module 'virtual:bloom-solid-demos' {
 }
 
 declare module 'virtual:bloom-solid-style-parity' {
-	export const mountComparison: (host: HTMLElement) => () => void
+	export const mountComparison: (host: HTMLElement, scope?: 'all' | 'midday') => () => void
 }
