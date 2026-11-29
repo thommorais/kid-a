@@ -277,6 +277,14 @@ Page tones: `canvas` (default, follows the theme), `ink` (always dark), `indigo`
 
 Button, IconButton and Badge tones: `neutral` (default, inverts with the theme), `coral`, `yellow`, `ink`, and for Button also `field`, `ghost` and `outline`. `field` is the light form-control look used by the select and picker triggers. Use it for any trigger that reads as a field, such as a "Search" bar that opens the command palette.
 
+## Midday compositions
+
+`Chart`, `Form`, `SubmitButton`, `ComboboxDropdown`, `PlanCards`, `ChatDemoRail`, and `PhoneMock` wrap the existing Nude compositions. Their APIs match React Bloom and preserve external providers and component injection.
+
+Pricing plans use Card tones, rounded surfaces, uppercase display titles, and display prices. Billing uses pill toggles. Scenario cards use a yellow selected fill with ink text. Chart axes and series inherit the surrounding text color, including ink on colored cards. Tooltips use a rounded raised surface and display headings. The phone preview keeps a rounded device frame and a scrollable screen.
+
+Form labels, validation errors, input sizing, dropdowns, submit buttons, touch targets, and animations reuse Lotus's shared parts. The seven usage examples live in `apps/playground/src/lotus/midday.stories.tsx`.
+
 ## Adding a component
 
 1. Build the behavior in `@journ/nude` first: `packages/nude/src/<name>.tsx` as a compound object of unstyled parts with `data-slot`.

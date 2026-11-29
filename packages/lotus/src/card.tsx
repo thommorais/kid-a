@@ -1,12 +1,12 @@
 import { Card as Nude } from '@journ/nude/card'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { surfaceTones, type SurfaceTone } from './lib/tones'
-import { tv } from './lib/tv'
+import { tv, type Recipe } from './lib/tv'
 import { displayTitle, mutedText } from './lib/text-styles'
 import { iconTile, type IconTileTone } from './lib/icon-tile'
 import type { Styled } from '@journ/nude/styled'
 
-const cardRoot = tv({
+const cardRoot: Recipe<{ tone?: SurfaceTone }> = tv({
 	base: 'rounded-journ flex flex-col gap-3 p-5',
 	variants: {
 		tone: surfaceTones,
@@ -64,5 +64,5 @@ const Card: {
 } = { Root, Icon, Header, Title, Description, Content, Footer }
 type CardProps = RootProps
 
-export { Card }
+export { Card, cardRoot }
 export type { CardIconTone, CardProps }

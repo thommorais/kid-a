@@ -69,6 +69,10 @@ const Item = ({ className, ...props }: Nude.ItemProps): JSX.Element => (
 	<Nude.Item {...props} className={option(className)} />
 )
 
+const Create = ({ className, ...props }: Nude.CreateProps): JSX.Element => (
+	<Nude.Create {...props} className={option(className)} />
+)
+
 const ItemIndicator: Styled<'span'> = ({ className, children, ...props }) => (
 	<Nude.ItemIndicator {...props} className={cn('ml-auto grid place-items-center [&>svg]:size-4', className)}>
 		{children ?? <Check />}
@@ -78,6 +82,7 @@ const ItemIndicator: Styled<'span'> = ({ className, children, ...props }) => (
 export type { ComboboxActions, ComboboxContextValue, ComboboxState, RootProps } from '@journ/nude/combobox-parts'
 import type { Styled } from '@journ/nude/styled'
 export {
+	Create,
 	ContextProvider,
 	Empty,
 	Frame,
