@@ -27,7 +27,8 @@ const useDraft = <T>({ value, format, parse, onCommit }: UseDraftOptions<T>): Dr
 		edit: setDraft,
 		discard: () => setDraft(null),
 		commit: () => {
-			const parsed = parse(draft ?? '')
+			if (draft === null) return
+			const parsed = parse(draft)
 			if (parsed !== undefined) onCommit(parsed)
 			setDraft(null)
 		},

@@ -87,6 +87,13 @@ describe('QuantityInput', () => {
 		expect(field().value).toBe('6')
 	})
 
+	it('steps from the typed quantity before blur', () => {
+		renderInput({ defaultValue: 1 })
+		fireEvent.change(field(), { target: { value: '20' } })
+		fireEvent.keyDown(field(), { key: 'ArrowUp' })
+		expect(field().value).toBe('21')
+	})
+
 	it('follows a controlled value', () => {
 		const { rerender } = render(
 			<QuantityInput.Root value={2}>

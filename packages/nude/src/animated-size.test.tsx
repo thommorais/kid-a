@@ -1,5 +1,6 @@
 import { animate } from 'animejs'
 import { render } from '@testing-library/react'
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AnimatedSize } from './animated-size'
 
@@ -33,11 +34,13 @@ describe('AnimatedSize', () => {
 	const box = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-slot=animated-size]')!
 
 	it('jumps to the first measured size without animating', () => {
-		const { container } = render(<AnimatedSize>content</AnimatedSize>)
+		const ref = createRef<HTMLDivElement>()
+		const { container } = render(<AnimatedSize ref={ref}>content</AnimatedSize>)
 
 		notify(100, 40)
 
 		expect(box(container).style.height).toBe('40px')
+		expect(ref.current).toBe(box(container))
 		expect(animate).not.toHaveBeenCalled()
 	})
 

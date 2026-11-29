@@ -224,7 +224,10 @@ const HeaderCell = <TData extends RowData>({ header }: { header: Header<Features
 	const content = header.isPlaceholder ? null : <table.FlexRender header={header} />
 
 	return (
-		<components.Table.Header aria-sort={column.getCanSort() ? (sorted ? sortLabel[sorted] : 'none') : undefined}>
+		<components.Table.Header
+			colSpan={header.colSpan}
+			aria-sort={column.getCanSort() ? (sorted ? sortLabel[sorted] : 'none') : undefined}
+		>
 			{column.getCanSort() ? (
 				<button
 					type='button'

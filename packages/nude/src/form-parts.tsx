@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { isValidElement, type ReactNode } from 'react'
 import type { Styled } from './styled'
 import { createRequiredContext } from '@journ/lift/required-context'
 import { Slot } from '@radix-ui/react-slot'
@@ -48,9 +48,11 @@ const Item = (props: ComponentPropsWithRef<typeof Field.Root>): ReactNode => (
 )
 const Control = (props: ComponentPropsWithRef<typeof Slot>): ReactNode => {
 	const { state, actions, meta } = useFormField()
+	const checkbox = isValidElement<{ type?: string }>(props.children) && props.children.props.type === 'checkbox'
+	const binding = checkbox ? { checked: Boolean(state.value) } : { value: state.value }
 	return (
 		<Field.Control>
-			<Slot {...{ ...meta, ...actions, value: state.value }} {...props} />
+			<Slot {...meta} {...actions} {...binding} {...props} />
 		</Field.Control>
 	)
 }

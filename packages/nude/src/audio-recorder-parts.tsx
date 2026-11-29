@@ -1,8 +1,10 @@
 'use client'
 
+import { useCallbackRef } from '@journ/lift/use-callback-ref'
 import { createRequiredContext } from '@journ/lift/required-context'
-import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type JSX, type ReactNode } from 'react'
 import { browserRecorder, type RecorderError, type RecorderPort, type RecorderSession } from './lib/browser-recorder'
+import { fail, type Result } from './lib/result'
 import { formatClock } from './lib/format-clock'
 import type { Styled } from './styled'
 
@@ -20,6 +22,13 @@ type Capture = {
 type AudioRecorderContextValue = {
 	state: Omit<Capture, 'startedAt'>
 	actions: { start: () => Promise<void>; stop: () => Promise<void>; toggle: () => Promise<void>; reset: () => void }
+}
+
+type RecordingRequest = {
+	controller: AbortController
+	session?: RecorderSession
+	startedAt: number
+	duration?: number
 }
 
 const TICK = 250
@@ -55,17 +64,18 @@ const Root = ({
 	children,
 }: RootProps): JSX.Element => {
 	const [capture, setCapture] = useState<Capture>(idle)
-	const session = useRef<RecorderSession | null>(null)
-	const mounted = useRef(true)
+	const active = useRef<RecordingRequest | null>(null)
+	const reportRecording = useCallbackRef(onRecorded)
+	const reportError = useCallbackRef(onError)
 
-	useEffect(() => {
-		mounted.current = true
-
-		return () => {
-			mounted.current = false
-			session.current?.cancel()
-		}
+	const cancel = useCallback(() => {
+		const request = active.current
+		active.current = null
+		request?.controller.abort()
+		request?.session?.cancel()
 	}, [])
+
+	useEffect(() => cancel, [cancel])
 
 	useEffect(() => {
 		if (capture.status !== 'recording') return undefined
@@ -78,45 +88,53 @@ const Root = ({
 		return () => clearInterval(interval)
 	}, [capture.status])
 
-	const failWith = (error: RecorderError) => {
-		setCapture({ ...idle, status: 'failed', error })
-		onError?.(error)
+	const finish = (request: RecordingRequest, result: Result<Blob, RecorderError>) => {
+		if (active.current !== request) return
+		active.current = null
+		if (!result.ok) {
+			setCapture({ ...idle, status: 'failed', error: result.error })
+			reportError(result.error)
+			return
+		}
+		const duration = request.duration ?? secondsSince(request.startedAt)
+		setCapture(current => ({ ...current, status: 'recorded', elapsed: duration }))
+		reportRecording({ blob: result.value, duration })
 	}
 
 	const start = async () => {
-		if (capture.status === 'requesting' || capture.status === 'recording') return
-
+		if (active.current) return
+		const request: RecordingRequest = { controller: new AbortController(), startedAt: 0 }
+		active.current = request
 		setCapture({ ...idle, status: 'requesting' })
-		const result = await recorder(level =>
+		const result = await recorder(level => {
+			if (active.current !== request) return
 			setCapture(current =>
 				current.status === 'recording' ? { ...current, levels: [...current.levels, level].slice(-maxLevels) } : current,
-			),
+			)
+		}, request.controller.signal).catch(() => fail('failed' as const))
+
+		if (!result.ok) return finish(request, result)
+		if (active.current !== request) return result.value.cancel()
+
+		request.session = result.value
+		request.startedAt = Date.now()
+		setCapture({ ...idle, status: 'recording', startedAt: request.startedAt })
+		void result.value.finished?.then(
+			result => finish(request, result),
+			() => finish(request, fail('failed')),
 		)
-
-		if (!result.ok) return failWith(result.error)
-		if (!mounted.current) return result.value.cancel()
-
-		session.current = result.value
-		setCapture({ ...idle, status: 'recording', startedAt: Date.now() })
 	}
 
 	const stop = async () => {
-		const active = session.current
-		if (!active || capture.status !== 'recording') return
-
-		session.current = null
-		const duration = secondsSince(capture.startedAt)
-		const result = await active.stop()
-
-		if (!result.ok) return failWith(result.error)
-
-		setCapture(current => ({ ...current, status: 'recorded', elapsed: duration }))
-		onRecorded?.({ blob: result.value, duration })
+		const request = active.current
+		if (!request?.session || request.duration !== undefined) return
+		request.duration = secondsSince(request.startedAt)
+		const result = await request.session.stop().catch(() => fail('failed' as const))
+		finish(request, result)
 	}
 
 	const reset = () => {
-		session.current?.cancel()
-		session.current = null
+		cancel()
 		setCapture(idle)
 	}
 
