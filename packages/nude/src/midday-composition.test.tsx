@@ -87,6 +87,25 @@ describe('Midday compositions', () => {
 		await userEvent.click(screen.getByRole('button', { name: 'Saved' }))
 		expect(onSubmit).toHaveBeenCalledOnce()
 	})
+	it('announces pending and complete next to the button, outside its name', () => {
+		const announce = { pending: 'Saving changes', complete: 'Changes saved' }
+		const button = (status: 'idle' | 'pending' | 'complete') => (
+			<SubmitButton.Root status={status} announce={announce}>
+				<SubmitButton.Frame>
+					<SubmitButton.Label>Save</SubmitButton.Label>
+				</SubmitButton.Frame>
+			</SubmitButton.Root>
+		)
+		const view = render(button('idle'))
+		expect(screen.getByRole('status').textContent).toBe('')
+
+		view.rerender(button('pending'))
+		expect(screen.getByRole('status').textContent).toBe('Saving changes')
+		expect(screen.getByRole('button').textContent).toBe('Save')
+
+		view.rerender(button('complete'))
+		expect(screen.getByRole('status').textContent).toBe('Changes saved')
+	})
 	it('binds form values and connects accessible validation errors', async () => {
 		const onSubmit = vi.fn()
 		render(<FormDemo onSubmit={onSubmit} />)

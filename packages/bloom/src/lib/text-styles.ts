@@ -14,7 +14,7 @@ const mutedText = 'text-sm/5 opacity-60'
 const controlSize = 'py-2.5 text-base/6 sm:py-1.5 sm:text-sm/6'
 
 /** Colour scheme and placeholder shared by every text field. */
-const fieldText = 'placeholder:text-current/40 scheme-light dark:scheme-dark'
+const fieldText = 'placeholder:text-current/60 scheme-light dark:scheme-dark'
 
 /** Focus, invalid and disabled states shared by every text field. */
 const fieldRing =

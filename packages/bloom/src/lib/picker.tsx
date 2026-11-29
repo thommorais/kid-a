@@ -19,7 +19,7 @@ const stylePicker = <V extends { className?: string }>(parts: {
 	)
 
 	const Value = ({ className, ...props }: V) => (
-		<parts.Value {...(props as V)} className={cn('truncate data-[placeholder=true]:opacity-50', className)} />
+		<parts.Value {...(props as V)} className={cn('truncate data-[placeholder=true]:opacity-60', className)} />
 	)
 
 	return { Trigger, Value }

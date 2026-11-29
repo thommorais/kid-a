@@ -146,6 +146,28 @@ describe('Midday form and submission', () => {
 		expect(clicked).toHaveBeenCalledOnce()
 		expect(ui.getByRole('button').hasAttribute('aria-busy')).toBe(false)
 	})
+	it('announces pending and complete next to the button, outside its name', () => {
+		let setStatus: (status: SubmitStatus) => void = () => undefined
+		const ui = mount(() => {
+			const [status, update] = createSignal<SubmitStatus>('idle')
+			setStatus = update
+			return (
+				<SubmitButton.Root status={status()} announce={{ pending: 'Saving changes', complete: 'Changes saved' }}>
+					<SubmitButton.Frame>
+						<SubmitButton.Label>Save</SubmitButton.Label>
+					</SubmitButton.Frame>
+				</SubmitButton.Root>
+			)
+		})
+		expect(ui.getByRole('status').textContent).toBe('')
+		setStatus('pending')
+		flush()
+		expect(ui.getByRole('status').textContent).toBe('Saving changes')
+		expect(ui.getByRole('button').textContent).toBe('Save')
+		setStatus('complete')
+		flush()
+		expect(ui.getByRole('status').textContent).toBe('Changes saved')
+	})
 })
 
 describe('Midday selection', () => {

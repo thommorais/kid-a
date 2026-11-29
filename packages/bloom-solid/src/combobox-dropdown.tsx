@@ -53,7 +53,7 @@ const Create = (props: ComponentProps<typeof Nude.Create>): JSX.Element => (
 	</Nude.Create>
 )
 const Value = (props: ComponentProps<typeof Nude.Value>): JSX.Element => (
-	<Nude.Value {...props} class={cn('truncate data-placeholder:opacity-50', props.class)} />
+	<Nude.Value {...props} class={cn('truncate data-placeholder:opacity-60', props.class)} />
 )
 const Empty = (props: ComponentProps<typeof Nude.Empty>): JSX.Element => (
 	<Nude.Empty {...props} class={cn(mutedText, 'py-6 text-center', props.class)} />

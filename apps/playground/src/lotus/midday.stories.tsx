@@ -133,7 +133,7 @@ export const SubmitStates = () => {
 				<Card.Title>Workspace settings</Card.Title>
 				<Card.Description>Save your preferences for this workspace.</Card.Description>
 				<Card.Footer>
-					<SubmitButton.Root status={status}>
+					<SubmitButton.Root status={status} announce={{ pending: 'Saving changes', complete: 'Changes saved' }}>
 						<SubmitButton.Frame type='button' size='lg' onClick={() => setStatus('pending')}>
 							<SubmitButton.Status when='idle'>
 								<SubmitButton.Label>Save changes</SubmitButton.Label>
