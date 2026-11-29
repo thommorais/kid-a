@@ -28,7 +28,7 @@ const Input: Styled<typeof Nude.Input> = ({ className, ...props }) => (
 		<Nude.Input
 			data-slot='combobox-input-field'
 			{...props}
-			className={cn(controlSize, 'min-w-0 flex-1 bg-transparent outline-none placeholder:text-current/50', className)}
+			className={cn(controlSize, 'min-w-0 flex-1 bg-transparent outline-none placeholder:text-current/70', className)}
 		/>
 	</div>
 )

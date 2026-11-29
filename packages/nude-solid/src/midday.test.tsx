@@ -146,6 +146,28 @@ describe('Midday form and submission', () => {
 		expect(clicked).toHaveBeenCalledOnce()
 		expect(ui.getByRole('button').hasAttribute('aria-busy')).toBe(false)
 	})
+	it('announces pending and complete next to the button, outside its name', () => {
+		let setStatus: (status: SubmitStatus) => void = () => undefined
+		const ui = mount(() => {
+			const [status, update] = createSignal<SubmitStatus>('idle')
+			setStatus = update
+			return (
+				<SubmitButton.Root status={status()} announce={{ pending: 'Saving changes', complete: 'Changes saved' }}>
+					<SubmitButton.Frame>
+						<SubmitButton.Label>Save</SubmitButton.Label>
+					</SubmitButton.Frame>
+				</SubmitButton.Root>
+			)
+		})
+		expect(ui.getByRole('status').textContent).toBe('')
+		setStatus('pending')
+		flush()
+		expect(ui.getByRole('status').textContent).toBe('Saving changes')
+		expect(ui.getByRole('button').textContent).toBe('Save')
+		setStatus('complete')
+		flush()
+		expect(ui.getByRole('status').textContent).toBe('Changes saved')
+	})
 })
 
 describe('Midday selection', () => {
@@ -219,6 +241,31 @@ describe('Midday selection', () => {
 		flush()
 		expect(created).toHaveBeenCalledWith('Insurance')
 		expect(selected).toHaveBeenLastCalledWith('Insurance')
+	})
+	it.each([
+		['bottom', 100],
+		['top', window.innerHeight - 20],
+	])('marks the side the dropdown opens on (%s)', (side, triggerTop) => {
+		const ui = mount(() => (
+			<ComboboxDropdown.Root>
+				<ComboboxDropdown.Trigger>Category</ComboboxDropdown.Trigger>
+				<ComboboxDropdown.Content data-testid='content'>
+					<ComboboxDropdown.Frame>
+						<ComboboxDropdown.Input aria-label='Search' />
+					</ComboboxDropdown.Frame>
+				</ComboboxDropdown.Content>
+			</ComboboxDropdown.Root>
+		))
+		const trigger = ui.getByRole('button', { name: 'Category' })
+		trigger.getBoundingClientRect = () => new DOMRect(16, triggerTop, 200, 36)
+		const content = ui.getByTestId('content')
+		content.getBoundingClientRect = () => new DOMRect(0, 0, 224, 240)
+		// happy-dom has no Popover API.
+		content.showPopover = () => undefined
+		content.hidePopover = () => undefined
+		fireEvent.click(trigger)
+		flush()
+		expect(content.dataset.side).toBe(side)
 	})
 })
 

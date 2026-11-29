@@ -23,7 +23,7 @@ const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
 		{...props}
 		class={cn(
 			surface,
-			'rounded-bloom max-w-[calc(100vw-2rem)] p-3 text-sm motion-safe:animate-bloom-solid-enter',
+			'rounded-bloom max-w-[calc(100vw-2rem)] origin-top-left p-3 text-sm motion-safe:animate-bloom-solid-enter data-[side=top]:origin-bottom-left',
 			props.class,
 		)}
 	/>
@@ -53,7 +53,7 @@ const Create = (props: ComponentProps<typeof Nude.Create>): JSX.Element => (
 	</Nude.Create>
 )
 const Value = (props: ComponentProps<typeof Nude.Value>): JSX.Element => (
-	<Nude.Value {...props} class={cn('truncate data-placeholder:opacity-50', props.class)} />
+	<Nude.Value {...props} class={cn('truncate data-placeholder:opacity-60', props.class)} />
 )
 const Empty = (props: ComponentProps<typeof Nude.Empty>): JSX.Element => (
 	<Nude.Empty {...props} class={cn(mutedText, 'py-6 text-center', props.class)} />

@@ -190,7 +190,7 @@ const createMiddayDemos = (components: MiddayComponents): Record<MiddayDemoName,
 					<Card.Title>Workspace settings</Card.Title>
 					<Card.Description>Save your preferences for this workspace.</Card.Description>
 					<div class='flex flex-wrap gap-3'>
-						<SubmitButton.Root status={status()}>
+						<SubmitButton.Root status={status()} announce={{ pending: 'Saving changes', complete: 'Changes saved' }}>
 							<SubmitButton.Frame type='button' onClick={() => setStatus('pending')}>
 								<SubmitButton.Status when='idle'>
 									<SubmitButton.Label>Save changes</SubmitButton.Label>

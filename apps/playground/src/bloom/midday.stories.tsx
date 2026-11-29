@@ -120,6 +120,8 @@ export const Charts = () => (
 	</Scene>
 )
 
+const submitLabels = { idle: 'Save changes', pending: 'Saving changes', complete: 'Changes saved' } as const
+
 export const SubmitStates = () => {
 	const [status, setStatus] = useState<'idle' | 'pending' | 'complete'>('idle')
 	useEffect(() => {
@@ -133,19 +135,15 @@ export const SubmitStates = () => {
 				<Card.Title>Workspace settings</Card.Title>
 				<Card.Description>Save your preferences for this workspace.</Card.Description>
 				<Card.Footer>
-					<SubmitButton.Root status={status}>
+					<SubmitButton.Root status={status} announce={{ pending: submitLabels.pending }}>
 						<SubmitButton.Frame type='button' size='lg' onClick={() => setStatus('pending')}>
-							<SubmitButton.Status when='idle'>
-								<SubmitButton.Label>Save changes</SubmitButton.Label>
-							</SubmitButton.Status>
 							<SubmitButton.Status when='pending'>
 								<Spinner aria-hidden />
-								<SubmitButton.Label>Saving changes</SubmitButton.Label>
 							</SubmitButton.Status>
 							<SubmitButton.Status when='complete'>
 								<Check aria-hidden />
-								<SubmitButton.Label>Changes saved</SubmitButton.Label>
 							</SubmitButton.Status>
+							<SubmitButton.Label>{submitLabels[status]}</SubmitButton.Label>
 						</SubmitButton.Frame>
 					</SubmitButton.Root>
 					<Button tone='ghost' onClick={() => setStatus('idle')}>
