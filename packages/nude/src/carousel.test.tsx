@@ -94,6 +94,18 @@ describe('Carousel', () => {
 		expect(embla.api.scrollPrev).toHaveBeenCalledTimes(1)
 	})
 
+	it('leaves caret navigation to a text field in a slide', () => {
+		render(
+			<Carousel.Root>
+				<Carousel.Item>
+					<input />
+				</Carousel.Item>
+			</Carousel.Root>,
+		)
+		expect(fireEvent.keyDown(screen.getByRole('textbox'), { key: 'ArrowLeft' })).toBe(true)
+		expect(embla.api.scrollPrev).not.toHaveBeenCalled()
+	})
+
 	it('uses the vertical axis and the up and down keys when vertical', () => {
 		renderCarousel({ orientation: 'vertical' })
 		const region = screen.getByRole('region')

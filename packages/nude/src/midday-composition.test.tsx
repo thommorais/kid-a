@@ -29,6 +29,38 @@ const FormDemo = ({ onSubmit }: { onSubmit: (values: { email: string }) => void 
 }
 
 describe('Midday compositions', () => {
+	it('binds a native checkbox to the boolean form value on mount, change and reset', async () => {
+		const submit = vi.fn()
+		const Demo = () => {
+			const methods = useForm({ defaultValues: { enabled: true } })
+			return (
+				<Form.Provider {...methods}>
+					<Form.Frame onSubmit={methods.handleSubmit(submit)}>
+						<Form.Field name='enabled'>
+							<Form.Item>
+								<Form.Control>
+									<input type='checkbox' />
+								</Form.Control>
+							</Form.Item>
+						</Form.Field>
+						<button type='submit'>Save</button>
+						<button type='button' onClick={() => methods.reset()}>
+							Reset
+						</button>
+					</Form.Frame>
+				</Form.Provider>
+			)
+		}
+		render(<Demo />)
+		const input = screen.getByRole('checkbox') as HTMLInputElement
+		expect(input.checked).toBe(true)
+		await userEvent.click(input)
+		await userEvent.click(screen.getByText('Save'))
+		expect(submit.mock.calls[0]?.[0]).toEqual({ enabled: false })
+		await userEvent.click(screen.getByText('Reset'))
+		expect(input.checked).toBe(true)
+	})
+
 	it('blocks pending submissions, preserves disabled state, and permits completed submissions', async () => {
 		const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
 		const view = render(

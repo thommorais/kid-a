@@ -10,6 +10,27 @@ const renderInput = (props: React.ComponentProps<typeof DateInput.Root> = {}) =>
 	)
 
 describe('DateInput', () => {
+	it('clears a stale edit and its validation error when the parent resets the date', () => {
+		const onValueChange = vi.fn()
+		const field = (value: Date | null) => (
+			<DateInput.Root value={value} onValueChange={onValueChange}>
+				<DateInput.Field />
+			</DateInput.Root>
+		)
+		const view = render(field(new Date(2024, 0, 15)))
+		const input = screen.getByRole('textbox') as HTMLInputElement
+		fireEvent.change(input, { target: { value: 'invalid' } })
+		fireEvent.blur(input)
+		expect(input.getAttribute('aria-invalid')).toBe('true')
+		view.rerender(field(null))
+		expect(input.value).toBe('')
+		expect(input.hasAttribute('aria-invalid')).toBe(false)
+		fireEvent.blur(input)
+		expect(onValueChange).not.toHaveBeenCalled()
+		view.rerender(field(new Date(2024, 1, 20)))
+		expect(input.value).toBe('02/20/2024')
+	})
+
 	it('shows the locale placeholder', () => {
 		renderInput({ locale: 'pt-BR' })
 

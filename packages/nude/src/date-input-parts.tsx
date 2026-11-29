@@ -29,22 +29,30 @@ type RootProps = {
 /** Holds the typed text and commits a real date on blur or Enter. */
 const Root = ({ value, defaultValue = null, onValueChange, locale = 'en', children }: RootProps): JSX.Element => {
 	const [date, setDate] = useControllableState<Date | null>(value, defaultValue, onValueChange)
-	const [text, setText] = useState(date ? formatDate(date, locale) : '')
-	const [invalid, setInvalid] = useState(false)
+	const timestamp = date?.getTime()
+	const [draft, setDraft] = useState<{
+		text: string
+		invalid: boolean
+		timestamp: number | undefined
+		locale: string
+	} | null>(null)
+	if (draft && (draft.timestamp !== timestamp || draft.locale !== locale)) setDraft(null)
+	const text = draft?.text ?? (date ? formatDate(date, locale) : '')
+	const setText = (next: string) => setDraft({ text: next, invalid: false, timestamp, locale })
 
 	const commit = () => {
+		if (!draft) return
 		const parsed = parseDate(text, locale)
 		if (text.trim() && !parsed) {
-			setInvalid(true)
+			setDraft({ ...draft, invalid: true })
 			return
 		}
-		setInvalid(false)
-		setText(parsed ? formatDate(parsed, locale) : '')
+		setDraft(null)
 		setDate(parsed)
 	}
 
 	return (
-		<DateInputContext value={{ text, invalid, locale, setText: next => (setInvalid(false), setText(next)), commit }}>
+		<DateInputContext value={{ text, invalid: draft?.invalid ?? false, locale, setText, commit }}>
 			{children}
 		</DateInputContext>
 	)

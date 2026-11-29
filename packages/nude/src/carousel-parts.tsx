@@ -36,14 +36,7 @@ type RootProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
 }
 
 /** Slides with Embla. Arrow keys move between slides. */
-const Root = ({
-	opts,
-	plugins,
-	orientation = 'horizontal',
-	children,
-	onKeyDownCapture,
-	...props
-}: RootProps): JSX.Element => {
+const Root = ({ opts, plugins, orientation = 'horizontal', children, onKeyDown, ...props }: RootProps): JSX.Element => {
 	const [viewport, api] = useEmblaCarousel({ ...opts, axis: orientation === 'horizontal' ? 'x' : 'y' }, plugins)
 	const [canPrevious, setCanPrevious] = useState(false)
 	const [canNext, setCanNext] = useState(false)
@@ -80,8 +73,14 @@ const Root = ({
 				role='region'
 				aria-roledescription='carousel'
 				{...props}
-				onKeyDownCapture={(event: KeyboardEvent<HTMLDivElement>) => {
-					onKeyDownCapture?.(event)
+				onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+					onKeyDown?.(event)
+					const target = event.target
+					if (
+						event.defaultPrevented ||
+						(target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))
+					)
+						return
 					if (event.key === back) (event.preventDefault(), previous())
 					if (event.key === forward) (event.preventDefault(), next())
 				}}

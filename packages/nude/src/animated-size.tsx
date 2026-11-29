@@ -24,14 +24,13 @@ const AnimatedSize = ({
 	children,
 	...props
 }: AnimatedSizeProps): JSX.Element => {
-	const outer = useRef<HTMLDivElement>(null)
 	const inner = useRef<HTMLDivElement>(null)
 	const measured = useRef(false)
 
 	useLayoutEffect(() => {
-		const box = outer.current
 		const content = inner.current
-		if (!box || !content) return
+		const box = content?.parentElement
+		if (!content || !box) return
 
 		const observer = new ResizeObserver(([entry]) => {
 			if (!entry) return
@@ -53,7 +52,7 @@ const AnimatedSize = ({
 	}, [width, height])
 
 	return (
-		<div ref={outer} data-slot='animated-size' {...props} style={{ overflow: 'hidden', ...style }}>
+		<div data-slot='animated-size' {...props} style={{ overflow: 'hidden', ...style }}>
 			<div ref={inner} className={classNames?.content} style={width ? { width: 'fit-content' } : undefined}>
 				{children}
 			</div>

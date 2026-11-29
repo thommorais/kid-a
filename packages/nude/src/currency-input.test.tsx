@@ -32,15 +32,17 @@ describe('CurrencyInput', () => {
 		expect(field().value).toBe('$2,500.75')
 	})
 
-	it('commits on Enter', () => {
+	it('commits on Enter and keeps the amount on blur', () => {
 		const onValueChange = vi.fn()
 		renderInput({ onValueChange })
 
 		fireEvent.focus(field())
 		fireEvent.change(field(), { target: { value: '40' } })
 		fireEvent.keyDown(field(), { key: 'Enter' })
+		fireEvent.blur(field())
 
-		expect(onValueChange).toHaveBeenCalledWith(40)
+		expect(onValueChange).toHaveBeenCalledExactlyOnceWith(40)
+		expect(field().value).toBe('$40.00')
 	})
 
 	it('follows the locale and currency', () => {

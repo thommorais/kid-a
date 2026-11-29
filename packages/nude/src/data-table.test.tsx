@@ -42,6 +42,25 @@ const sortButton = (label: string) => screen.getByRole('button', { name: label }
 const header = (label: string) => screen.getByRole('columnheader', { name: label })
 
 describe('DataTable', () => {
+	it('spans each grouped header across its visible columns', () => {
+		renderTable({
+			columns: column.columns([
+				column.group({
+					id: 'details',
+					header: 'Details',
+					columns: [
+						{ accessorKey: 'name', header: 'Name' },
+						{ accessorKey: 'amount', header: 'Amount' },
+					],
+				}),
+			]),
+		})
+		expect((header('Details') as HTMLTableCellElement).colSpan).toBe(2)
+		fireEvent.click(screen.getByRole('button', { name: 'Columns' }))
+		fireEvent.click(screen.getByRole('checkbox', { name: 'Amount' }))
+		expect((header('Details') as HTMLTableCellElement).colSpan).toBe(1)
+	})
+
 	it('updates only the selected row and selection UI', () => {
 		const cells = vi.fn((name: string) => name)
 		const buttons = vi.fn()

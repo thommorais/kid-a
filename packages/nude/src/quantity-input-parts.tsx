@@ -81,7 +81,7 @@ const Root = ({
 				commit,
 				step: direction => {
 					discard()
-					setStored(clamp(current + direction * step, min, max))
+					setStored(clamp((parseNumber(text) ?? current) + direction * step, min, max))
 				},
 			}}
 		>
