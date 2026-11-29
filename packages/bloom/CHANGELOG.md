@@ -1,3 +1,18 @@
+## 0.3.5 (2026-11-29)
+
+### 🚀 Features
+
+- **bloom:** add Midday compositions for React and Solid ([#29](https://github.com/thommorais/kid-a/pull/29))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.4
+- Updated @journ/nude to 0.3.5
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.4 (2026-11-28)
 
 ### 🚀 Features

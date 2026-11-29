@@ -1,6 +1,6 @@
 {
 	"name": "@journ/fitter-happier",
-	"version": "0.3.3",
+	"version": "0.3.4",
 	"description": "Pure TypeScript utilities with zero dependencies. No React, no DOM, so they run anywhere: browser, React Native, Node and Wails webviews.",
 	"license": "MIT",
 	"repository": {

@@ -1,6 +1,6 @@
 {
 	"name": "@journ/pb-react",
-	"version": "0.0.3",
+	"version": "0.0.4",
 	"description": "React hooks for @journ/pb: live lists, records and presence that stay in sync with PocketBase over realtime.",
 	"license": "MIT",
 	"repository": {
