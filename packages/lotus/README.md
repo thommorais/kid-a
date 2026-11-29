@@ -57,3 +57,48 @@ Apps that already run Tailwind v4 can skip `styles.css`, import the tokens and s
 ## Design system
 
 [DESIGN.md](./DESIGN.md) describes the look: color and tones, themes, shape, typography, layout, motion, the component list, and the rules that `pnpm lint` enforces. Read it before adding or changing a component.
+
+## Midday compositions
+
+These entries compose existing primitives instead of duplicating their behavior:
+
+| Entry               | Parts and behavior                                                                                                                                                                                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chart`             | `Root`, injectable `Provider`, `Frame`, responsive `Container`, Recharts series, axes, `Tooltip`, and `Legend`. Lotus styles grid lines, axis labels, cursors, and tooltip content. Configured colors become scoped `--color-<key>` variables on `Frame`.                                |
+| `form`              | React Hook Form `Provider`, `Frame`, `Field`, `Item`, `Label`, `Control`, `Description`, and `Error`. Labels, descriptions, and validation errors reuse Field accessibility wiring. Exports `useForm` and `useFormField`.                                                                |
+| `submit-button`     | `Root` accepts `idle`, `pending`, or `complete` status. `Frame` supports Button's `tone` and `size`. Compose `Status` and animated `Label` with your own spinner and completion icon. `Provider` accepts external state.                                                                 |
+| `combobox-dropdown` | A styled field trigger and a Popover that matches its width. Use `Trigger asChild` for a custom button. `Root` owns selection and open state. `Provider` accepts external state. `Create` offers an action for an unmatched query. Add the option in `onCreate`.                         |
+| `plan-cards`        | A responsive two-column `Root`, rounded `Plan`, `Header`, `Title`, `Description`, display `Price`, `Features`, `Feature`, and bottom-aligned `Footer`. `Plan` accepts Card tones. `Billing` and `BillingOption` reuse ToggleGroup. Application state supplies prices and currency.       |
+| `chat-demo-rail`    | Rounded scenario cards with selected, focus, and disabled states. `Root` and `Item` reuse ToggleGroup keyboard navigation. Set `type='single'`, `orientation='horizontal'`, and an accessible label. Horizontal rails use three columns from `sm` up. Vertical rails stay in one column. |
+| `phone-mock`        | `Root`, `Screen`, `Controls`, and `Caption`. A rounded device frame, camera cutout, and scrollable screen. The default width is capped at 20rem. Compose preview content and controls as children.                                                                                       |
+
+React examples are in `apps/playground/src/lotus/midday.stories.tsx`.
+
+```tsx
+import { Form, useForm } from '@journ/lotus/form'
+import { Input } from '@journ/lotus/input'
+import { Button } from '@journ/lotus/button'
+
+function EmailForm() {
+	const methods = useForm({ defaultValues: { email: '' } })
+	return (
+		<Form.Provider {...methods}>
+			<Form.Frame onSubmit={methods.handleSubmit(values => console.log(values))}>
+				<Form.Field name='email' rules={{ required: 'Enter your email' }}>
+					<Form.Item>
+						<Form.Label>Email</Form.Label>
+						<Form.Control>
+							<Input />
+						</Form.Control>
+						<Form.Description>Use your work email.</Form.Description>
+						<Form.Error />
+					</Form.Item>
+				</Form.Field>
+				<Button type='submit'>Save</Button>
+			</Form.Frame>
+		</Form.Provider>
+	)
+}
+```
+
+For controls with `onValueChange` or `onCheckedChange`, bind the value and callback through `useFormField().state` and `.actions`. `Form.Control` binds native input events by default.

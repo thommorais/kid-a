@@ -6,6 +6,8 @@ export default mergeConfig(
 	defineConfig({
 		test: {
 			environment: 'happy-dom',
+			// SubmitButton imports animation modules that other suites mock.
+			isolate: true,
 			setupFiles: ['../../vitest.setup.ts', 'src/test-setup.ts'],
 		},
 	}),
