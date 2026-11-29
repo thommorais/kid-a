@@ -155,14 +155,16 @@ const Content = (props: ContentProps): JSX.Element => {
 	const context = useCombobox()
 	let element: HTMLDivElement | undefined
 	const [position, setPosition] = createSignal({ top: '0px', left: '0px', width: '0px' })
+	const [side, setSide] = createSignal<'top' | 'bottom'>('bottom')
 	const positionContent = () => {
 		const rect = context.meta.trigger?.getBoundingClientRect()
 		if (!rect || !element) return
 		const width = Math.min(Math.max(rect.width, 224), window.innerWidth - 32)
 		const left = Math.max(16, Math.min(rect.left, window.innerWidth - width - 16))
 		const height = element.getBoundingClientRect().height
-		const top =
-			rect.bottom + 8 + height <= window.innerHeight - 16 ? rect.bottom + 8 : Math.max(16, rect.top - height - 8)
+		const below = rect.bottom + 8 + height <= window.innerHeight - 16
+		const top = below ? rect.bottom + 8 : Math.max(16, rect.top - height - 8)
+		setSide(below ? 'bottom' : 'top')
 		setPosition({ top: `${top}px`, left: `${left}px`, width: `${width}px` })
 	}
 	createEffect(
@@ -193,6 +195,7 @@ const Content = (props: ContentProps): JSX.Element => {
 				element = next
 			}}
 			data-slot='combobox-dropdown-content'
+			data-side={side()}
 			popover='auto'
 			style={
 				typeof props.style === 'string'

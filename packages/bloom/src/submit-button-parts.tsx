@@ -16,7 +16,7 @@ const Frame = ({ tone, size, className, children, ...props }: FrameProps): React
 	<Nude.Frame {...props} className={button({ tone, size, class: cn('aria-busy:pointer-events-none', className) })}>
 		<TouchTarget>
 			<AnimatedSize width className='[&_[data-slot=submit-button-status]>svg]:size-4'>
-				{children}
+				<span className='flex items-center gap-2'>{children}</span>
 			</AnimatedSize>
 		</TouchTarget>
 	</Nude.Frame>

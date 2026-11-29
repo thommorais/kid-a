@@ -242,6 +242,31 @@ describe('Midday selection', () => {
 		expect(created).toHaveBeenCalledWith('Insurance')
 		expect(selected).toHaveBeenLastCalledWith('Insurance')
 	})
+	it.each([
+		['bottom', 100],
+		['top', window.innerHeight - 20],
+	])('marks the side the dropdown opens on (%s)', (side, triggerTop) => {
+		const ui = mount(() => (
+			<ComboboxDropdown.Root>
+				<ComboboxDropdown.Trigger>Category</ComboboxDropdown.Trigger>
+				<ComboboxDropdown.Content data-testid='content'>
+					<ComboboxDropdown.Frame>
+						<ComboboxDropdown.Input aria-label='Search' />
+					</ComboboxDropdown.Frame>
+				</ComboboxDropdown.Content>
+			</ComboboxDropdown.Root>
+		))
+		const trigger = ui.getByRole('button', { name: 'Category' })
+		trigger.getBoundingClientRect = () => new DOMRect(16, triggerTop, 200, 36)
+		const content = ui.getByTestId('content')
+		content.getBoundingClientRect = () => new DOMRect(0, 0, 224, 240)
+		// happy-dom has no Popover API.
+		content.showPopover = () => undefined
+		content.hidePopover = () => undefined
+		fireEvent.click(trigger)
+		flush()
+		expect(content.dataset.side).toBe(side)
+	})
 })
 
 describe('Solid chart geometry and interaction', () => {
