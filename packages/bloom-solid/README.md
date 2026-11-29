@@ -2,7 +2,7 @@
 
 Bloom's design system for SolidJS 2. Styled components compose `@journ/nude-solid` primitives and add Bloom's tokens, variants, and motion. React `@journ/bloom` remains a separate package.
 
-The catalog covers all 33 components in `nude-solid`, plus `Spinner` and `TouchTarget`. The package uses native form controls and native dialogs. It has no React dependency.
+The catalog covers all 40 components in `nude-solid`, plus `Spinner` and `TouchTarget`. The package uses native form controls and native dialogs. It has no React dependency.
 
 ## Install
 
@@ -138,7 +138,7 @@ Tokens use the `bloom-*` names. Without a class, the theme follows the operating
 
 ## Ladle
 
-Run `pnpm nx run @journ/playground:dev` and select **Bloom Solid / Components**. Each of the 33 components has a preview. Relevant previews expose tone, size, pending, disabled, invalid, orientation, and activation controls. **Bloom Solid / Style parity** renders matching React and Solid samples side by side for checking typography, spacing, colors, and states.
+Run `pnpm nx run @journ/playground:dev` and select **Bloom Solid / Components**. Each of the 40 components has a preview. Relevant previews expose tone, size, pending, disabled, invalid, orientation, and activation controls. **Bloom Solid / Style parity / Default** compares the full catalog. **Style parity / Midday** focuses on the seven Midday compositions. Both views use matching React and Solid samples, with shared chart data, form errors, submit states, dropdown options, pricing, scenarios, and phone content.
 
 ## Validation
 
@@ -147,3 +147,27 @@ pnpm nx run-many -t build typecheck test lint format:check test:package --projec
 ```
 
 The build emits declarations, JSX with a `solid` export condition, precompiled CSS, and tokens. The package check builds browser and SSR consumers, verifies CSS output, and checks hydration with working controls.
+
+## Midday compositions
+
+The seven Midday compositions are available from the root and their named subpaths.
+
+| Entry               | Solid API                                                                                                                                                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chart`             | Native SVG bar, line, area, composed, and pie charts. `Root` supplies config and tooltip state. `Container` measures the available size. `Provider` and `useChart` support external state.                                                                                    |
+| `form`              | `Root`, `Provider`, `Frame`, `Field`, `FieldProvider`, `Item`, `Label`, `Control`, `Description`, and `Error`. `createForm` manages string values, validation, touched fields, submission, and reset. `useForm` reads the form context. `useFormField` reads a field adapter. |
+| `submit-button`     | `Root` accepts `idle`, `pending`, or `complete`. Compose `Frame`, conditional `Status`, and `Label`. `Provider` and `useSubmitButton` expose external state. Pending submissions block presses while keeping keyboard focus.                                                  |
+| `combobox-dropdown` | `Root`, `Provider`, `Trigger`, native popover `Content`, `Frame`, `Input`, `List`, `Group`, `Item`, `Create`, `Value`, and `Empty`. Supports search, arrow keys, Home, End, Enter, Escape, disabled options, and category creation.                                           |
+| `plan-cards`        | Structural pricing parts with `Features` as a list. Compose the DOM-free `Billing` with `BillingFrame` and `BillingOption` for period selection.                                                                                                                              |
+| `chat-demo-rail`    | DOM-free `Root` and `Provider`, a `Frame` radiogroup, and `Item` buttons. `useChatDemoRail` exposes selection. Arrow keys follow orientation and text direction.                                                                                                              |
+| `phone-mock`        | Independent `Root`, `Screen`, `Controls`, and `Caption` parts.                                                                                                                                                                                                                |
+
+Charts use Solid SVG components. Place `Tooltip` and `LegendContent` beside `Container` inside `Frame`. Put series and axes inside the plot. For grouped bars, supply `seriesCount` and each bar's `seriesIndex`. Series colors come from `config` and scoped `--color-<key>` variables. Set a chart's `aria-label`. Focus a Cartesian plot and use the arrow keys to inspect values. Pie slices support keyboard focus.
+
+Forms accept `defaultValues`, a synchronous `validate(values)` function that returns errors by field name, and an async or synchronous `onSubmit(values)`. `Form.Control` renders a managed text input. Use `FieldProvider` and `useFormField` to adapt custom controls. Pass `descriptionId` to fields that include a description. `Form.Frame` handles submission and reset. Supply `onError` to handle rejected submissions.
+
+Combobox content uses the browser Popover API for the top layer and outside dismissal. It restores trigger focus after selection or Escape. Add created options in `Create.onCreate`. `Root` controls `value` and `open` through callbacks, or uses their defaults for local state.
+
+Ladle includes seven examples under **Bloom Solid / components / Midday compositions**.
+
+Bloom adds responsive pricing columns, monospace prices, scenario selection borders, chart axes and tooltips, and a rounded phone frame. `SubmitButton.Frame` and `ComboboxDropdown.Trigger` accept Button's `tone` and `size`. Motion respects reduced motion. Pass Solid's `class` prop to override styles.

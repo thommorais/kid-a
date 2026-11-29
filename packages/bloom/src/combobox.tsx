@@ -1,4 +1,5 @@
 import {
+	Create,
 	Empty,
 	Frame,
 	Group,
@@ -19,6 +20,7 @@ import {
 import { Content, Description, Title } from './drawer-parts'
 
 const Combobox: {
+	Create: typeof Create
 	Provider: typeof Provider
 	Root: typeof Root
 	Trigger: typeof Trigger
@@ -34,6 +36,7 @@ const Combobox: {
 	Item: typeof Item
 	ItemIndicator: typeof ItemIndicator
 } = {
+	Create,
 	Provider,
 	Root,
 	Trigger,

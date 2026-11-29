@@ -62,7 +62,9 @@
 		"animejs": "catalog:",
 		"cmdk": "catalog:",
 		"embla-carousel-react": "catalog:",
+		"react-hook-form": "^7.92.0",
 		"react-markdown": "catalog:",
+		"recharts": "^3.11.2",
 		"sonner": "catalog:",
 		"vaul": "catalog:"
 	},

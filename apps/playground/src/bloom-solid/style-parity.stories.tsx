@@ -31,6 +31,7 @@ import { Text } from '@journ/bloom/text'
 import { Textarea } from '@journ/bloom/textarea'
 import { useLayoutEffect, useRef } from 'react'
 import { mountComparison } from 'virtual:bloom-solid-style-parity'
+import { MiddaySamples } from './midday-parity'
 
 const surfaceTones = ['surface', 'coral', 'yellow', 'indigo', 'mint', 'sky'] as const
 const buttonTones = ['neutral', 'field', 'coral', 'yellow', 'ink', 'ghost', 'outline'] as const
@@ -307,29 +308,40 @@ const Samples = () => (
 			<Text size='lg' tone='muted' data-parity-key='text-lg'>
 				Large muted text
 			</Text>
+			<MiddaySamples />
 		</div>
 	</Page.Root>
 )
 
-const SolidSamples = () => {
+type ComparisonScope = 'all' | 'midday'
+const SolidSamples = ({ scope }: { scope: ComparisonScope }) => {
 	const host = useRef<HTMLDivElement>(null)
 	useLayoutEffect(() => {
-		if (host.current) return mountComparison(host.current)
-	}, [])
+		if (host.current) return mountComparison(host.current, scope)
+	}, [scope])
 	return <div ref={host} data-parity-engine='solid' />
 }
-export const Default = () => (
-	<div className='grid grid-cols-1 gap-6 p-4 min-[900px]:grid-cols-2'>
+const Comparison = ({ scope }: { scope: ComparisonScope }) => (
+	<div className='grid grid-cols-1 gap-6 px-4 pt-20 pb-4 min-[900px]:grid-cols-2 sm:pt-4'>
 		<section>
 			<h2 className='mb-3 font-mono text-sm'>React Bloom</h2>
 			<div data-parity-engine='react'>
-				<Samples />
+				{scope === 'midday' ? (
+					<Page.Root className='min-h-0 p-4'>
+						<MiddaySamples />
+					</Page.Root>
+				) : (
+					<Samples />
+				)}
 			</div>
 		</section>
 		<section>
 			<h2 className='mb-3 font-mono text-sm'>Solid Bloom</h2>
-			<SolidSamples />
+			<SolidSamples scope={scope} />
 		</section>
 	</div>
 )
+export const Default = () => <Comparison scope='all' />
+export const Midday = () => <Comparison scope='midday' />
+
 export default { title: 'Bloom Solid / Style parity' }

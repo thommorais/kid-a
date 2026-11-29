@@ -32,6 +32,7 @@ import {
 	Textarea,
 } from '@journ/bloom-solid'
 import { render } from '@solidjs/web'
+import { MiddaySamples } from './midday-parity'
 
 const surfaceTones = ['surface', 'coral', 'yellow', 'indigo', 'mint', 'sky'] as const
 const buttonTones = ['neutral', 'field', 'coral', 'yellow', 'ink', 'ghost', 'outline'] as const
@@ -295,9 +296,21 @@ const Samples = () => (
 			<Text size='lg' tone='muted' data-parity-key='text-lg'>
 				Large muted text
 			</Text>
+			<MiddaySamples />
 		</div>
 	</Page.Root>
 )
 
-const mountComparison = (host: HTMLElement): (() => void) => render(() => <Samples />, host)
+const mountComparison = (host: HTMLElement, scope: 'all' | 'midday' = 'all'): (() => void) =>
+	render(
+		() =>
+			scope === 'midday' ? (
+				<Page.Root class='min-h-0 p-4'>
+					<MiddaySamples />
+				</Page.Root>
+			) : (
+				<Samples />
+			),
+		host,
+	)
 export { mountComparison }

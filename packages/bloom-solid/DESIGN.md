@@ -41,6 +41,8 @@ Use transforms and opacity for motion. Dialog entry lasts 100ms and content reve
 
 ## Scope
 
-The catalog covers the 33 components currently available in `nude-solid`. Spinner and TouchTarget are additional presentational helpers. Add new behavioral components to `nude-solid` before introducing their Bloom style layer.
+The catalog covers the 40 components currently available in `nude-solid`. Spinner and TouchTarget are additional presentational helpers. Add new behavioral components to `nude-solid` before introducing their Bloom style layer.
 
 Run the package lint target to check token colors, shared theme pairings, typography, focus outlines, scrollbar styling, and spacing.
+
+The Midday compositions follow the React Bloom reference styles. Chart rendering uses Solid SVG parts. Native popovers own combobox dismissal and focus behavior. Scenario and billing roots render no DOM, with a separate Frame for layout and keyboard navigation.

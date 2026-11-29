@@ -45,6 +45,16 @@ assert.match(html, /Solid 2 package verification/)
 assert.match(html, /role="tablist"/)
 assert.match(html, /type="checkbox"/)
 assert.match(html, /data-slot="dialog-content"/)
+for (const slot of [
+	'chart',
+	'form',
+	'submit-button',
+	'combobox-dropdown-trigger',
+	'plan-cards',
+	'chat-demo-rail',
+	'phone-mock',
+])
+	assert.match(html, new RegExp(`data-slot="${slot}"`))
 assert.doesNotMatch(html, /\[object Object\]|react/)
 await writeFile(new URL('./build/verify/server.html', import.meta.url), html)
 const hydration = await promisify(execFile)(process.execPath, ['--conditions=browser', 'verify-hydration.ts'])
