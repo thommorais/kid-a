@@ -14,6 +14,8 @@
 		"src/nude-solid/solid/**/*.tsx",
 		"src/nude-solid/types.ts",
 		"src/bloom-solid/solid/**/*.tsx",
-		"src/bloom-solid/types.ts"
+		"src/bloom-solid/types.ts",
+		"src/lotus-solid/solid/**/*.tsx",
+		"src/lotus-solid/types.ts"
 	]
 }

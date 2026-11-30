@@ -1,0 +1,38 @@
+.lotus-solid-story .stack {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
+	width: 100%;
+	gap: 1rem;
+	max-width: 40rem;
+}
+.lotus-solid-story .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+}
+.lotus-solid-story form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
+	gap: 1rem;
+	width: 100%;
+	max-width: 36rem;
+}
+.lotus-solid-story .muted {
+	opacity: 0.6;
+}
+.lotus-solid-story .sidebar-demo {
+	min-height: 24rem;
+}
+@media (width < 40rem) {
+	.lotus-solid-story .sidebar-demo {
+		flex-direction: column;
+	}
+	.lotus-solid-story .sidebar-demo [data-slot='sidebar'] {
+		position: static;
+		height: auto;
+		width: 100%;
+	}
+}
