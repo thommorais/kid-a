@@ -1,3 +1,19 @@
+## 0.3.6 (2026-11-30)
+
+### 🩹 Fixes
+
+- Midday submit announcements, placeholder contrast and motion ([#32](https://github.com/thommorais/kid-a/pull/32))
+- **nude:** correct recorder lifecycle and input interactions ([#31](https://github.com/thommorais/kid-a/pull/31))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.5
+- Updated @journ/lift to 0.3.5
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.5 (2026-11-29)
 
 ### 🚀 Features

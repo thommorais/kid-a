@@ -1,3 +1,9 @@
+## 0.0.5 (2026-11-30)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/pb to 0.0.5
+
 ## 0.0.4 (2026-11-29)
 
 ### 🧱 Updated Dependencies

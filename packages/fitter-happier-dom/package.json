@@ -1,6 +1,6 @@
 {
 	"name": "@journ/fitter-happier-dom",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"description": "Zero-dependency TypeScript utilities that need a DOM: browser and Wails webviews only. Not for React Native or Node.",
 	"license": "MIT",
 	"repository": {

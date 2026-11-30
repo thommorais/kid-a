@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lift-dom",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"description": "React hooks that read window, document or navigator: browser and Wails webviews only. Not for React Native.",
 	"license": "MIT",
 	"repository": {

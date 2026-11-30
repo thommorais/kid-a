@@ -1,3 +1,13 @@
+## 0.1.3 (2026-11-30)
+
+### 🩹 Fixes
+
+- Midday submit announcements, placeholder contrast and motion ([#32](https://github.com/thommorais/kid-a/pull/32))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.2 (2026-11-29)
 
 ### 🚀 Features

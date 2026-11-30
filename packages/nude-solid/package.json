@@ -1,6 +1,6 @@
 {
 	"name": "@journ/nude-solid",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "Composable, unstyled UI primitives for SolidJS 2.",
 	"license": "MIT",
 	"repository": {

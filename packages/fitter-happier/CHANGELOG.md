@@ -1,3 +1,7 @@
+## 0.3.5 (2026-11-30)
+
+This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
+
 ## 0.3.4 (2026-11-29)
 
 This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
