@@ -1,0 +1,145 @@
+{
+	"name": "@journ/lift-dom-solid",
+	"version": "0.1.0",
+	"description": "Browser and DOM primitives for SolidJS 2.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lift-dom-solid"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./create-battery": {
+			"@journ/source": "./src/create-battery.ts",
+			"types": "./dist/create-battery.d.ts",
+			"default": "./dist/create-battery.js"
+		},
+		"./create-browser": {
+			"@journ/source": "./src/create-browser.ts",
+			"types": "./dist/create-browser.d.ts",
+			"default": "./dist/create-browser.js"
+		},
+		"./create-haptic": {
+			"@journ/source": "./src/create-haptic.ts",
+			"types": "./dist/create-haptic.d.ts",
+			"default": "./dist/create-haptic.js"
+		},
+		"./create-headroom": {
+			"@journ/source": "./src/create-headroom.ts",
+			"types": "./dist/create-headroom.d.ts",
+			"default": "./dist/create-headroom.js"
+		},
+		"./create-idle-queue": {
+			"@journ/source": "./src/create-idle-queue.ts",
+			"types": "./dist/create-idle-queue.d.ts",
+			"default": "./dist/create-idle-queue.js"
+		},
+		"./create-intersection-observer": {
+			"@journ/source": "./src/create-intersection-observer.ts",
+			"types": "./dist/create-intersection-observer.d.ts",
+			"default": "./dist/create-intersection-observer.js"
+		},
+		"./create-isomorphic-effect": {
+			"@journ/source": "./src/create-isomorphic-effect.ts",
+			"types": "./dist/create-isomorphic-effect.d.ts",
+			"default": "./dist/create-isomorphic-effect.js"
+		},
+		"./create-keybindings": {
+			"@journ/source": "./src/create-keybindings.ts",
+			"types": "./dist/create-keybindings.d.ts",
+			"default": "./dist/create-keybindings.js"
+		},
+		"./create-local-storage": {
+			"@journ/source": "./src/create-local-storage.ts",
+			"types": "./dist/create-local-storage.d.ts",
+			"default": "./dist/create-local-storage.js"
+		},
+		"./create-logger": {
+			"@journ/source": "./src/create-logger.ts",
+			"types": "./dist/create-logger.d.ts",
+			"default": "./dist/create-logger.js"
+		},
+		"./create-long-press": {
+			"@journ/source": "./src/create-long-press.ts",
+			"types": "./dist/create-long-press.d.ts",
+			"default": "./dist/create-long-press.js"
+		},
+		"./create-measure": {
+			"@journ/source": "./src/create-measure.ts",
+			"types": "./dist/create-measure.d.ts",
+			"default": "./dist/create-measure.js"
+		},
+		"./create-media-query": {
+			"@journ/source": "./src/create-media-query.ts",
+			"types": "./dist/create-media-query.d.ts",
+			"default": "./dist/create-media-query.js"
+		},
+		"./create-mouse": {
+			"@journ/source": "./src/create-mouse.ts",
+			"types": "./dist/create-mouse.d.ts",
+			"default": "./dist/create-mouse.js"
+		},
+		"./create-network": {
+			"@journ/source": "./src/create-network.ts",
+			"types": "./dist/create-network.d.ts",
+			"default": "./dist/create-network.js"
+		},
+		"./create-page-leave": {
+			"@journ/source": "./src/create-page-leave.ts",
+			"types": "./dist/create-page-leave.d.ts",
+			"default": "./dist/create-page-leave.js"
+		},
+		"./create-reduced-motion": {
+			"@journ/source": "./src/create-reduced-motion.ts",
+			"types": "./dist/create-reduced-motion.d.ts",
+			"default": "./dist/create-reduced-motion.js"
+		},
+		"./create-scroll-direction": {
+			"@journ/source": "./src/create-scroll-direction.ts",
+			"types": "./dist/create-scroll-direction.d.ts",
+			"default": "./dist/create-scroll-direction.js"
+		},
+		"./create-window-event": {
+			"@journ/source": "./src/create-window-event.ts",
+			"types": "./dist/create-window-event.d.ts",
+			"default": "./dist/create-window-event.js"
+		},
+		"./create-window-scroll": {
+			"@journ/source": "./src/create-window-scroll.ts",
+			"types": "./dist/create-window-scroll.d.ts",
+			"default": "./dist/create-window-scroll.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
+		"@journ/fitter-happier-dom": "workspace:*",
+		"@journ/lift-solid": "workspace:*"
+	},
+	"devDependencies": {
+		"solid-js": "^2.0.4"
+	},
+	"peerDependencies": {
+		"solid-js": "^2.0.4"
+	},
+	"nx": {
+		"tags": [
+			"scope:hooks"
+		]
+	}
+}

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent } from 'react'
-import { keybindings, type KeyBindingMap, type KeyBindingOptions } from './lib/keybindings'
+import { keybindings, type KeyBindingMap, type KeyBindingOptions } from '@journ/fitter-happier-dom/keybindings'
 
 const useKeybindings = (
 	keyBindingMap: KeyBindingMap,

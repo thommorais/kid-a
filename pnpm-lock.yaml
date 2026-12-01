@@ -467,6 +467,32 @@ importers:
         specifier: ^19.2.0
         version: 19.3.0
 
+  packages/lift-dom-solid:
+    dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
+      '@journ/fitter-happier-dom':
+        specifier: workspace:*
+        version: link:../fitter-happier-dom
+      '@journ/lift-solid':
+        specifier: workspace:*
+        version: link:../lift-solid
+    devDependencies:
+      solid-js:
+        specifier: ^2.0.4
+        version: 2.0.4
+
+  packages/lift-solid:
+    dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
+    devDependencies:
+      solid-js:
+        specifier: ^2.0.4
+        version: 2.0.4
+
   packages/lotus:
     dependencies:
       '@journ/lift':
