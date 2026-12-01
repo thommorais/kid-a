@@ -57,6 +57,7 @@
 		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
+		"@journ/fitter-happier-dom": "workspace:*",
 		"@journ/pb": "workspace:*"
 	},
 	"peerDependencies": {

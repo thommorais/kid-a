@@ -24,6 +24,11 @@
 			"types": "./dist/idle-queue.d.ts",
 			"default": "./dist/idle-queue.js"
 		},
+		"./page-visibility": {
+			"@journ/source": "./src/page-visibility.ts",
+			"types": "./dist/page-visibility.d.ts",
+			"default": "./dist/page-visibility.js"
+		},
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {

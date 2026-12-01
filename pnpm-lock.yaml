@@ -733,6 +733,9 @@ importers:
 
   packages/pb-react:
     dependencies:
+      '@journ/fitter-happier-dom':
+        specifier: workspace:*
+        version: link:../fitter-happier-dom
       '@journ/pb':
         specifier: workspace:*
         version: link:../pb
