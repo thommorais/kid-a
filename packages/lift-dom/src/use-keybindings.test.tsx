@@ -1,7 +1,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { KeyBindingMap, KeyBindingOptions } from './lib/keybindings'
+import type { KeyBindingMap, KeyBindingOptions } from '@journ/fitter-happier-dom/keybindings'
 import { useKeybindings } from './use-keybindings'
 
 type Props = {

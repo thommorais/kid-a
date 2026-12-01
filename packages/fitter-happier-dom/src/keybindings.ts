@@ -56,10 +56,11 @@ const hasExtraModifiers = (event: KeyboardEvent, mods: string[], key: string | R
 const matchKeyBindingPress = (event: KeyboardEvent, [mods, key]: KeyBindingPress): boolean =>
 	matchesKey(event, key) && hasRequiredModifiers(event, mods) && !hasExtraModifiers(event, mods, key)
 
-const createKeybindingsHandler = (
+const keybindings = (
+	target: Window | HTMLElement,
 	keyBindingMap: KeyBindingMap,
-	{ timeout = DEFAULT_TIMEOUT }: KeyBindingHandlerOptions = {},
-): EventListener => {
+	{ event = DEFAULT_EVENT, capture, timeout = DEFAULT_TIMEOUT }: KeyBindingOptions = {},
+): (() => void) => {
 	const keyBindings = Object.entries(keyBindingMap).map(
 		([binding, callback]) => [parseKeybinding(binding), callback] as const,
 	)
@@ -67,7 +68,7 @@ const createKeybindingsHandler = (
 	const possibleMatches = new Map<KeyBindingPress[], KeyBindingPress[]>()
 	let timer: ReturnType<typeof setTimeout> | null = null
 
-	return event => {
+	const onKeyEvent: EventListener = event => {
 		if (!(event instanceof KeyboardEvent)) {
 			return
 		}
@@ -98,17 +99,11 @@ const createKeybindingsHandler = (
 
 		timer = setTimeout(() => possibleMatches.clear(), timeout)
 	}
-}
-
-const keybindings = (
-	target: Window | HTMLElement,
-	keyBindingMap: KeyBindingMap,
-	{ event = DEFAULT_EVENT, capture, timeout }: KeyBindingOptions = {},
-): (() => void) => {
-	const onKeyEvent = createKeybindingsHandler(keyBindingMap, { timeout })
 	target.addEventListener(event, onKeyEvent, capture)
-
-	return () => target.removeEventListener(event, onKeyEvent, capture)
+	return () => {
+		target.removeEventListener(event, onKeyEvent, capture)
+		if (timer !== null) clearTimeout(timer)
+	}
 }
 
 export { keybindings }

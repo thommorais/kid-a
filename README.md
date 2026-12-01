@@ -10,6 +10,8 @@ Journ's frontend monorepo. Every package is published to npm under `@journ`. Go 
 | `packages/fitter-happier-dom` | `@journ/fitter-happier-dom` | Utilities that need a DOM. Zero dependencies.                             | web               |
 | `packages/lift`               | `@journ/lift`               | React hooks with no DOM access.                                           | web, React Native |
 | `packages/lift-dom`           | `@journ/lift-dom`           | React hooks that read window, document or navigator.                      | web               |
+| `packages/lift-solid`         | `@journ/lift-solid`         | State and timing primitives for SolidJS 2.                                | web, server       |
+| `packages/lift-dom-solid`     | `@journ/lift-dom-solid`     | Browser and DOM primitives for SolidJS 2.                                 | web               |
 | `packages/nude`               | `@journ/nude`               | Unstyled, accessible UI primitives.                                       | web               |
 | `packages/nude-solid`         | `@journ/nude-solid`         | Composable, unstyled UI primitives for SolidJS 2.                         | web               |
 | `packages/lozenge`            | `@journ/lozenge`            | SVG sprite icons: a CLI that builds the sprite, plus `Icon`.              | web               |
@@ -29,6 +31,8 @@ Web means PWAs and Wails webviews.
 ```
 fitter-happier  <-  lift  <-  lift-dom
 fitter-happier-dom  <-  lift-dom
+fitter-happier  <-  lift-solid  <-  lift-dom-solid
+fitter-happier-dom  <-  lift-dom-solid
 fitter-happier  <-  pb  <-  pb-react
 lift  <-  nude  <-  bloom  <-  playground
                                     <-  lotus  <-
@@ -36,14 +40,14 @@ lift  <-  nude  <-  bloom  <-  playground
 
 reckoner uses lift and has no other dependency here, and the playground uses it. nude also uses fitter-happier directly, and bloom and lotus use lift. lozenge depends on no other package here; the playground uses it.
 
-| Tag                | Project                            | May depend on                      |
-| ------------------ | ---------------------------------- | ---------------------------------- |
-| `scope:utils`      | fitter-happier, fitter-happier-dom | nothing                            |
-| `scope:data`       | pb                                 | utils                              |
-| `scope:hooks`      | lift, lift-dom, pb-react           | hooks, data, utils                 |
-| `scope:primitives` | nude, lozenge                      | hooks, data, utils                 |
-| `scope:ui`         | bloom, lotus                       | primitives, hooks, data, utils     |
-| `scope:app`        | playground                         | ui, primitives, hooks, data, utils |
+| Tag                | Project                                              | May depend on                      |
+| ------------------ | ---------------------------------------------------- | ---------------------------------- |
+| `scope:utils`      | fitter-happier, fitter-happier-dom                   | nothing                            |
+| `scope:data`       | pb                                                   | utils                              |
+| `scope:hooks`      | lift, lift-dom, lift-solid, lift-dom-solid, pb-react | hooks, data, utils                 |
+| `scope:primitives` | nude, lozenge                                        | hooks, data, utils                 |
+| `scope:ui`         | bloom, lotus                                         | primitives, hooks, data, utils     |
+| `scope:app`        | playground                                           | ui, primitives, hooks, data, utils |
 
 `pnpm check-boundaries` (`tools/check-boundaries.ts`) reads the Nx project graph and fails when:
 
