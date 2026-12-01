@@ -743,6 +743,19 @@ importers:
         specifier: ^19.2.0
         version: 19.3.0
 
+  packages/pb-solid:
+    dependencies:
+      '@journ/fitter-happier-dom':
+        specifier: workspace:*
+        version: link:../fitter-happier-dom
+      '@journ/pb':
+        specifier: workspace:*
+        version: link:../pb
+    devDependencies:
+      solid-js:
+        specifier: ^2.0.4
+        version: 2.0.4
+
   packages/reckoner:
     dependencies:
       '@journ/fitter-happier':
