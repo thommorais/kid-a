@@ -8,7 +8,8 @@ Zero-dependency TypeScript utilities that need a DOM (`document`, `MutationObser
 pnpm add @journ/fitter-happier-dom
 ```
 
-| Entry                                   | Exports           |
-| --------------------------------------- | ----------------- |
-| `@journ/fitter-happier-dom/idle-queue`  | `createIdleQueue` |
-| `@journ/fitter-happier-dom/keybindings` | `keybindings`     |
+| Entry                                       | Exports           |
+| ------------------------------------------- | ----------------- |
+| `@journ/fitter-happier-dom/idle-queue`      | `createIdleQueue` |
+| `@journ/fitter-happier-dom/keybindings`     | `keybindings`     |
+| `@journ/fitter-happier-dom/page-visibility` | `pageVisibility`  |
