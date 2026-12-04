@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lift-dom-solid",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Browser and DOM primitives for SolidJS 2.",
 	"license": "MIT",
 	"repository": {

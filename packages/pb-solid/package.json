@@ -1,6 +1,6 @@
 {
 	"name": "@journ/pb-solid",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "SolidJS 2 primitives for PocketBase live lists, records, presence, and connection status.",
 	"license": "MIT",
 	"repository": {

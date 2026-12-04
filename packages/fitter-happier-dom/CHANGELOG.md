@@ -1,3 +1,13 @@
+## 0.1.6 (2026-12-04)
+
+### 🚀 Features
+
+- **lift-solid:** add Solid 2 state and DOM primitives ([#35](https://github.com/thommorais/kid-a/pull/35))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.5 (2026-11-30)
 
 This was a version bump only for @journ/fitter-happier-dom to align it with other projects, there were no code changes.

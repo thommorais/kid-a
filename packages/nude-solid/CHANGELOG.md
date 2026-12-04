@@ -1,3 +1,13 @@
+## 0.1.4 (2026-12-04)
+
+### 🚀 Features
+
+- **solid:** add toast, popover, dropdown menu, toggle group, slider, icon button, markdown and text morph ([#37](https://github.com/thommorais/kid-a/pull/37))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.3 (2026-11-30)
 
 ### 🩹 Fixes

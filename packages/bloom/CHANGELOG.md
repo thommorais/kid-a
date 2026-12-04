@@ -1,3 +1,18 @@
+## 0.3.7 (2026-12-04)
+
+### 🚀 Features
+
+- **solid:** add toast, popover, dropdown menu, toggle group, slider, icon button, markdown and text morph ([#37](https://github.com/thommorais/kid-a/pull/37))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.6
+- Updated @journ/nude to 0.3.7
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.6 (2026-11-30)
 
 ### 🩹 Fixes
