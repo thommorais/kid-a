@@ -284,6 +284,48 @@
 			"types": "./dist/phone-mock.d.ts",
 			"solid": "./dist/phone-mock.jsx",
 			"default": "./dist/phone-mock.jsx"
+		},
+		"./dropdown-menu": {
+			"@journ/source": "./src/dropdown-menu.tsx",
+			"types": "./dist/dropdown-menu.d.ts",
+			"solid": "./dist/dropdown-menu.jsx",
+			"default": "./dist/dropdown-menu.jsx"
+		},
+		"./icon-button": {
+			"@journ/source": "./src/icon-button.tsx",
+			"types": "./dist/icon-button.d.ts",
+			"solid": "./dist/icon-button.jsx",
+			"default": "./dist/icon-button.jsx"
+		},
+		"./popover": {
+			"@journ/source": "./src/popover.tsx",
+			"types": "./dist/popover.d.ts",
+			"solid": "./dist/popover.jsx",
+			"default": "./dist/popover.jsx"
+		},
+		"./toggle-group": {
+			"@journ/source": "./src/toggle-group.tsx",
+			"types": "./dist/toggle-group.d.ts",
+			"solid": "./dist/toggle-group.jsx",
+			"default": "./dist/toggle-group.jsx"
+		},
+		"./markdown": {
+			"@journ/source": "./src/markdown.tsx",
+			"types": "./dist/markdown.d.ts",
+			"solid": "./dist/markdown.jsx",
+			"default": "./dist/markdown.jsx"
+		},
+		"./slider": {
+			"@journ/source": "./src/slider.tsx",
+			"types": "./dist/slider.d.ts",
+			"solid": "./dist/slider.jsx",
+			"default": "./dist/slider.jsx"
+		},
+		"./text-morph": {
+			"@journ/source": "./src/text-morph.tsx",
+			"types": "./dist/text-morph.d.ts",
+			"solid": "./dist/text-morph.jsx",
+			"default": "./dist/text-morph.jsx"
 		}
 	},
 	"publishConfig": {
@@ -296,6 +338,20 @@
 		"lint": "oxlint",
 		"format:check": "oxfmt --check",
 		"test:package": "node verify-package.ts"
+	},
+	"dependencies": {
+		"@types/hast": "catalog:",
+		"@types/mdast": "catalog:",
+		"animejs": "catalog:",
+		"comma-separated-tokens": "catalog:",
+		"html-url-attributes": "catalog:",
+		"property-information": "catalog:",
+		"remark-parse": "catalog:",
+		"remark-rehype": "catalog:",
+		"space-separated-tokens": "catalog:",
+		"unified": "catalog:",
+		"unist-util-visit": "catalog:",
+		"vfile": "catalog:"
 	},
 	"devDependencies": {
 		"@solidjs/vite-plugin": "^3.0.1",
