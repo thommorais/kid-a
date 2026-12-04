@@ -230,6 +230,12 @@
 			"solid": "./dist/textarea.jsx",
 			"default": "./dist/textarea.jsx"
 		},
+		"./toast": {
+			"@journ/source": "./src/toast.tsx",
+			"types": "./dist/toast.d.ts",
+			"solid": "./dist/toast.jsx",
+			"default": "./dist/toast.jsx"
+		},
 		"./tile": {
 			"@journ/source": "./src/tile.tsx",
 			"types": "./dist/tile.d.ts",
