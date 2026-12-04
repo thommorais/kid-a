@@ -141,7 +141,7 @@ describe('composition', () => {
 })
 
 describe('Dialog', () => {
-	it('opens a native modal and closes it from a composed part', () => {
+	it('opens a native modal and closes it from a composed part', async () => {
 		const ui = mount(() => (
 			<Dialog.Root descriptionId='dialog-help'>
 				<Dialog.Trigger>Open</Dialog.Trigger>
@@ -159,7 +159,36 @@ describe('Dialog', () => {
 		expect(dialog.getAttribute('aria-describedby')).toBe('dialog-help')
 		fireEvent.click(ui.getByRole('button', { name: 'Cancel' }))
 		flush()
+		await Promise.resolve()
 		expect(dialog.open).toBe(false)
+	})
+
+	it('closes from state without reading props inside the effect', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+		const closed = vi.fn()
+		let setOpen = (_open: boolean) => undefined
+		const ui = mount(() => {
+			const [open, set] = createSignal(true)
+			setOpen = next => {
+				set(next)
+			}
+			return (
+				<Dialog.Root open={open()} onOpenChange={set}>
+					<Dialog.Content onClose={closed}>
+						<Dialog.Title>Confirm</Dialog.Title>
+					</Dialog.Content>
+				</Dialog.Root>
+			)
+		})
+		const dialog = ui.getByRole('dialog') as HTMLDialogElement
+		expect(dialog.open).toBe(true)
+		setOpen(false)
+		flush()
+		await Promise.resolve()
+		flush()
+		expect(dialog.open).toBe(false)
+		expect(closed).toHaveBeenCalledOnce()
+		expect(warn.mock.calls.filter(call => String(call[0]).includes('STRICT_READ_UNTRACKED'))).toEqual([])
 	})
 
 	it('supports cancellation of Escape dismissal', () => {
