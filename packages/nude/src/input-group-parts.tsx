@@ -5,6 +5,7 @@ import { useControllableState } from '@journ/lift/use-controllable-state'
 import {
 	useCallback,
 	useEffect,
+	useEffectEvent,
 	useLayoutEffect,
 	useState,
 	type ComponentPropsWithRef,
@@ -98,15 +99,17 @@ const useControlEvents = (control: Control | null, sync: () => void) => {
 }
 
 const useHideOnSubmit = (control: Control | null, revealed: boolean, reveal: (revealed: boolean) => void) => {
+	const hide = useEffectEvent(() => {
+		if (revealed) flushSync(() => reveal(false))
+	})
+
 	useEffect(() => {
 		const form = control?.form
-		if (!form || !revealed) return
+		if (!form) return
 
-		const hide = () => flushSync(() => reveal(false))
 		form.addEventListener('submit', hide)
-
 		return () => form.removeEventListener('submit', hide)
-	}, [control, revealed, reveal])
+	}, [control])
 }
 
 const useClearRegistry = () => {
