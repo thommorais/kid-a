@@ -35,6 +35,13 @@ import {
 	Textarea,
 	Tile,
 	Toast,
+	Popover,
+	DropdownMenu,
+	ToggleGroup,
+	IconButton,
+	Slider,
+	Markdown,
+	TextMorph,
 } from '@journ/bloom-solid'
 import { render } from '@solidjs/web'
 import { For, Show, createComponent, createSignal, type Component } from 'solid-js'
@@ -52,6 +59,149 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 		Card,
 		Button,
 	}),
+	popover: () => (
+		<div class='flex flex-wrap gap-3'>
+			<Popover.Root>
+				<Popover.Trigger class='rounded-bloom border border-current/15 px-3 py-1.5 text-sm'>
+					Bottom center
+				</Popover.Trigger>
+				<Popover.Content>
+					<p class='text-sm font-medium'>Dimensions</p>
+					<p class='text-sm opacity-60'>Set the frame size for the export.</p>
+					<input autofocus class='rounded-bloom border border-current/15 px-2 py-1 text-sm' value='1080 x 1920' />
+					<Popover.Close class='self-end text-sm underline'>Done</Popover.Close>
+				</Popover.Content>
+			</Popover.Root>
+			<Popover.Root>
+				<Popover.Trigger class='rounded-bloom border border-current/15 px-3 py-1.5 text-sm'>Top end</Popover.Trigger>
+				<Popover.Content side='top' align='end' class='w-56'>
+					<p class='text-sm'>Opens above, aligned to the trigger end.</p>
+				</Popover.Content>
+			</Popover.Root>
+		</div>
+	),
+	'dropdown-menu': () => {
+		const [view, setView] = createSignal('grid')
+		return (
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger class='rounded-bloom self-start border border-current/15 px-3 py-1.5 text-sm'>
+					Project menu
+				</DropdownMenu.Trigger>
+				<DropdownMenu.Content align='start' class='w-60'>
+					<DropdownMenu.Item onSelect={() => Toast.show('New project')}>New project…</DropdownMenu.Item>
+					<DropdownMenu.Item onSelect={() => Toast.show('Open project')}>Open project…</DropdownMenu.Item>
+					<DropdownMenu.Item disabled>Export (disabled)</DropdownMenu.Item>
+					<DropdownMenu.Separator />
+					<DropdownMenu.Label>View</DropdownMenu.Label>
+					<DropdownMenu.RadioGroup value={view()} onValueChange={setView}>
+						<DropdownMenu.RadioItem value='grid'>
+							Grid
+							<DropdownMenu.ItemIndicator />
+						</DropdownMenu.RadioItem>
+						<DropdownMenu.RadioItem value='list'>
+							List
+							<DropdownMenu.ItemIndicator />
+						</DropdownMenu.RadioItem>
+					</DropdownMenu.RadioGroup>
+					<DropdownMenu.Separator />
+					<DropdownMenu.Item onSelect={event => event.preventDefault()}>Stays open on select</DropdownMenu.Item>
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>
+		)
+	},
+	'toggle-group': () => {
+		const [mode, setMode] = createSignal('system')
+		return (
+			<div class='flex flex-col items-start gap-4'>
+				<ToggleGroup.Root
+					type='single'
+					value={mode()}
+					onValueChange={value => value && setMode(value)}
+					aria-label='Appearance'
+				>
+					<ToggleGroup.Item value='system'>System</ToggleGroup.Item>
+					<ToggleGroup.Item value='light'>Light</ToggleGroup.Item>
+					<ToggleGroup.Item value='dark'>Dark</ToggleGroup.Item>
+				</ToggleGroup.Root>
+				<p class='text-sm opacity-60'>Selected: {mode()}</p>
+				<ToggleGroup.Chips type='multiple' defaultValue={['unused']} aria-label='Filters'>
+					<ToggleGroup.Chip value='all'>All</ToggleGroup.Chip>
+					<ToggleGroup.Chip value='unused'>Unused</ToggleGroup.Chip>
+					<ToggleGroup.Chip value='missing'>Missing</ToggleGroup.Chip>
+				</ToggleGroup.Chips>
+			</div>
+		)
+	},
+	'icon-button': () => (
+		<div class='flex items-center gap-2'>
+			{(['neutral', 'ink', 'coral', 'ghost', 'outline'] as const).map(tone => (
+				<IconButton tone={tone} aria-label={`Play ${tone}`}>
+					<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>
+						<path d='M8 5v14l11-7z' />
+					</svg>
+				</IconButton>
+			))}
+		</div>
+	),
+	slider: () => {
+		const [frame, setFrame] = createSignal([120])
+		const [range, setRange] = createSignal([20, 70])
+		return (
+			<div class='flex flex-col gap-6'>
+				<Slider.Root aria-label='Position' min={0} max={300} value={frame()} onValueChange={setFrame}>
+					<Slider.Track>
+						<Slider.Range />
+					</Slider.Track>
+					<Slider.Thumb aria-label='Frame' />
+				</Slider.Root>
+				<p class='text-sm opacity-60'>Frame {frame()[0]}</p>
+				<Slider.Root aria-label='Trim' value={range()} onValueChange={setRange} minStepsBetweenThumbs={5}>
+					<Slider.Track>
+						<Slider.Range />
+					</Slider.Track>
+					<Slider.Thumb aria-label='Start' />
+					<Slider.Thumb aria-label='End' />
+				</Slider.Root>
+				<p class='text-sm opacity-60'>
+					Trim {range()[0]} to {range()[1]}
+				</p>
+			</div>
+		)
+	},
+	markdown: () => (
+		<Markdown>
+			{[
+				'## Scene notes',
+				'',
+				'The intro uses **two** maps and a *slow* zoom. See [the guide](https://example.com/guide).',
+				'',
+				'- Keep titles short',
+				'- Use `fade` between scenes',
+				'',
+				'> Narration starts after the logo.',
+				'',
+				'```',
+				'flowpost export --format mp4',
+				'```',
+				'',
+				'Unsafe link: [click](javascript:alert(1))',
+			].join('\n')}
+		</Markdown>
+	),
+	'text-morph': () => {
+		const labels = ['Exporting MP4', 'Export ready', 'Export failed']
+		const [index, setIndex] = createSignal(0)
+		return (
+			<div class='flex flex-col items-start gap-3'>
+				<p class='text-lg font-medium'>
+					<TextMorph>{labels[index()]!}</TextMorph>
+				</p>
+				<Button tone='outline' onClick={() => setIndex(current => (current + 1) % labels.length)}>
+					Next label
+				</Button>
+			</div>
+		)
+	},
 	toast: props => {
 		const wait = (ms: number, fail = false) =>
 			new Promise<string>((resolve, reject) =>
