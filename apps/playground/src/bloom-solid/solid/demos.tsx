@@ -34,6 +34,7 @@ import {
 	Text,
 	Textarea,
 	Tile,
+	Toast,
 } from '@journ/bloom-solid'
 import { render } from '@solidjs/web'
 import { For, Show, createComponent, createSignal, type Component } from 'solid-js'
@@ -51,6 +52,79 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 		Card,
 		Button,
 	}),
+	toast: props => {
+		const wait = (ms: number, fail = false) =>
+			new Promise<string>((resolve, reject) =>
+				setTimeout(() => (fail ? reject(new Error('offline')) : resolve('report.pdf')), ms),
+			)
+		return (
+			<>
+				<Toast.Provider
+					position={props.position ?? 'bottom-right'}
+					richColors={props.richColors}
+					closeButton={props.closeButton}
+					expand={props.expand}
+				/>
+				<div class='flex flex-wrap gap-2'>
+					<Button
+						onClick={() =>
+							Toast.show('Report saved', {
+								description: 'Prime cost report was added to your list.',
+								action: { label: 'Undo', onClick: () => undefined },
+							})
+						}
+					>
+						Default
+					</Button>
+					<Button tone='outline' onClick={() => Toast.show.success('Payment received')}>
+						Success
+					</Button>
+					<Button
+						tone='outline'
+						onClick={() => Toast.show.error('Upload failed', { description: 'Check your connection.' })}
+					>
+						Error
+					</Button>
+					<Button tone='outline' onClick={() => Toast.show.warning('Storage almost full')}>
+						Warning
+					</Button>
+					<Button tone='outline' onClick={() => Toast.show.info('A new version is ready')}>
+						Info
+					</Button>
+					<Button tone='outline' onClick={() => Toast.show.loading('Exporting video')}>
+						Loading
+					</Button>
+					<Button
+						tone='outline'
+						onClick={() =>
+							Toast.show.promise(wait(2000), {
+								loading: 'Uploading',
+								success: (file: string) => `${file} uploaded`,
+								error: 'Upload failed',
+							})
+						}
+					>
+						Promise
+					</Button>
+					<Button
+						tone='outline'
+						onClick={() =>
+							Toast.show('Delete scene?', {
+								cancel: { label: 'Keep', onClick: () => undefined },
+								action: { label: 'Delete', onClick: () => undefined },
+								duration: Number.POSITIVE_INFINITY,
+							})
+						}
+					>
+						Action and cancel
+					</Button>
+					<Button tone='ghost' onClick={() => Toast.show.dismiss()}>
+						Dismiss all
+					</Button>
+				</div>
+			</>
+		)
+	},
 	accordion: props => (
 		<Accordion.Root multiple={props.multiple} disabled={props.disabled} defaultValue={['account']}>
 			<Accordion.Frame>

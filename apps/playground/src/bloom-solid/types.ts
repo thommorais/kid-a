@@ -32,6 +32,7 @@ const demoNames = [
 	'text',
 	'textarea',
 	'tile',
+	'toast',
 	'chart',
 	'form',
 	'submit-button',
@@ -55,6 +56,10 @@ type DemoArgs = {
 	multiple?: boolean
 	orientation?: 'horizontal' | 'vertical'
 	activationMode?: 'automatic' | 'manual'
+	position?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
+	richColors?: boolean
+	closeButton?: boolean
+	expand?: boolean
 }
 type MountDemo = (name: DemoName, element: HTMLElement, args: DemoArgs) => () => void
 
