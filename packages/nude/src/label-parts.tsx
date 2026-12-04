@@ -2,17 +2,20 @@
 
 import { createRequiredContext } from '@journ/lift/required-context'
 import * as RadixLabel from '@radix-ui/react-label'
-import { useEffect, useRef, useState, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
-import { mergeRefs } from './lib/merge-refs'
+import {
+	useCallback,
+	useEffect,
+	useState,
+	useSyncExternalStore,
+	type ComponentPropsWithRef,
+	type JSX,
+	type ReactNode,
+} from 'react'
+import { useMergedRef } from './lib/merge-refs'
 
-type ControlState = {
-	disabled: boolean
-	required: boolean
-	invalid: boolean
-	readOnly: boolean
-}
+type ControlFlag = 'disabled' | 'required' | 'invalid' | 'readonly'
 
-const idleState: ControlState = { disabled: false, required: false, invalid: false, readOnly: false }
+type ControlState = Record<ControlFlag, boolean>
 
 const [LabelContext, useLabel] = createRequiredContext<{ state: ControlState }>('Label.Root')
 
@@ -33,8 +36,7 @@ const observedAttributes = [
 	'data-readonly',
 ]
 
-const findControl = (label: HTMLLabelElement): HTMLElement | null =>
-	label.htmlFor ? document.getElementById(label.htmlFor) : label.querySelector<HTMLElement>(controlSelector)
+const fieldEvents = ['input', 'change', 'focusout', 'invalid'] as const
 
 const isTextControl = (control: HTMLElement): control is HTMLInputElement | HTMLTextAreaElement =>
 	control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement
@@ -42,97 +44,101 @@ const isTextControl = (control: HTMLElement): control is HTMLInputElement | HTML
 const isFormControl = (control: HTMLElement): control is HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement =>
 	isTextControl(control) || control instanceof HTMLSelectElement
 
-const readState = (control: HTMLElement | null): ControlState => {
-	if (!control) return idleState
-
-	return {
-		disabled:
-			control.matches(':disabled') ||
-			control.hasAttribute('data-disabled') ||
-			control.getAttribute('aria-disabled') === 'true',
-		required:
-			(isFormControl(control) && control.required) ||
-			control.getAttribute('aria-required') === 'true' ||
-			control.hasAttribute('data-required'),
-		invalid: control.getAttribute('aria-invalid') === 'true' || control.hasAttribute('data-invalid'),
-		readOnly:
-			(isTextControl(control) && control.readOnly) ||
-			control.getAttribute('aria-readonly') === 'true' ||
-			control.hasAttribute('data-readonly'),
-	}
+const flagReaders: Record<ControlFlag, (control: HTMLElement) => boolean> = {
+	disabled: control =>
+		control.matches(':disabled') ||
+		control.hasAttribute('data-disabled') ||
+		control.getAttribute('aria-disabled') === 'true',
+	required: control =>
+		(isFormControl(control) && control.required) ||
+		control.getAttribute('aria-required') === 'true' ||
+		control.hasAttribute('data-required'),
+	invalid: control => control.getAttribute('aria-invalid') === 'true' || control.hasAttribute('data-invalid'),
+	readonly: control =>
+		(isTextControl(control) && control.readOnly) ||
+		control.getAttribute('aria-readonly') === 'true' ||
+		control.hasAttribute('data-readonly'),
 }
 
-const sameState = (a: ControlState, b: ControlState): boolean =>
-	a.disabled === b.disabled && a.required === b.required && a.invalid === b.invalid && a.readOnly === b.readOnly
+const flags = Object.keys(flagReaders) as ControlFlag[]
 
-/** Reads the state of the labelled control and follows its attributes and the user's edits. */
-const useControlState = (label: React.RefObject<HTMLLabelElement | null>, htmlFor: string | undefined) => {
-	const [state, setState] = useState(idleState)
+const readFlags = (control: HTMLElement | null): string =>
+	control ? flags.filter(flag => flagReaders[flag](control)).join(' ') : ''
+
+const toState = (snapshot: string): ControlState => {
+	const active = new Set(snapshot.split(' '))
+	return Object.fromEntries(flags.map(flag => [flag, active.has(flag)])) as ControlState
+}
+
+const findControl = (label: HTMLLabelElement): HTMLElement | null =>
+	label.htmlFor ? label.ownerDocument.getElementById(label.htmlFor) : label.querySelector<HTMLElement>(controlSelector)
+
+const useControl = (label: HTMLLabelElement | null, htmlFor: string | undefined): HTMLElement | null => {
+	const [control, setControl] = useState<HTMLElement | null>(null)
 
 	useEffect(() => {
-		const element = label.current
-		if (!element) return
+		if (!label) return
 
-		let control: HTMLElement | null = null
-		const sync = () => {
-			const next = readState(control)
-			setState(previous => (sameState(previous, next) ? previous : next))
-		}
-		const attributes = new MutationObserver(sync)
-		const connect = () => {
-			const found = findControl(element)
-			if (found !== control) {
-				control = found
-				attributes.disconnect()
-				if (control) attributes.observe(control, { attributes: true, attributeFilter: observedAttributes })
-			}
-			sync()
-		}
-		const onFieldEvent = (event: Event) => {
-			if (control && event.target === control) sync()
-		}
-
-		connect()
-		// A control found by id can mount after the label, so the label looks again on the next frame.
-		const frame = control ? 0 : requestAnimationFrame(connect)
+		const connect = () => setControl(findControl(label))
+		const frame = requestAnimationFrame(connect)
 		const children = new MutationObserver(connect)
-		if (!htmlFor) children.observe(element, { childList: true, subtree: true })
-		window.addEventListener('input', onFieldEvent)
-		window.addEventListener('change', onFieldEvent)
-		window.addEventListener('focusout', onFieldEvent)
-		window.addEventListener('invalid', onFieldEvent, true)
+		if (!htmlFor) children.observe(label, { childList: true, subtree: true })
+		connect()
 
 		return () => {
 			cancelAnimationFrame(frame)
-			attributes.disconnect()
 			children.disconnect()
-			window.removeEventListener('input', onFieldEvent)
-			window.removeEventListener('change', onFieldEvent)
-			window.removeEventListener('focusout', onFieldEvent)
-			window.removeEventListener('invalid', onFieldEvent, true)
 		}
 	}, [label, htmlFor])
 
-	return state
+	return control
+}
+
+const useControlState = (control: HTMLElement | null): ControlState => {
+	const subscribe = useCallback(
+		(notify: () => void) => {
+			if (!control) return () => {}
+
+			const attributes = new MutationObserver(notify)
+			const onFieldEvent = (event: Event) => {
+				if (event.target === control) notify()
+			}
+			attributes.observe(control, { attributes: true, attributeFilter: observedAttributes })
+			for (const name of fieldEvents) window.addEventListener(name, onFieldEvent, true)
+
+			return () => {
+				attributes.disconnect()
+				for (const name of fieldEvents) window.removeEventListener(name, onFieldEvent, true)
+			}
+		},
+		[control],
+	)
+
+	const snapshot = useSyncExternalStore(
+		subscribe,
+		() => readFlags(control),
+		() => '',
+	)
+
+	return toState(snapshot)
 }
 
 const flag = (on: boolean) => (on ? '' : undefined)
 
-/** A label that mirrors its control's state as `data-disabled`, `data-required`, `data-invalid` and `data-readonly`. */
 const Root = ({ htmlFor, ref, ...props }: ComponentPropsWithRef<typeof RadixLabel.Root>): JSX.Element => {
-	const label = useRef<HTMLLabelElement>(null)
-	const state = useControlState(label, htmlFor)
+	const [label, setLabel] = useState<HTMLLabelElement | null>(null)
+	const state = useControlState(useControl(label, htmlFor))
 
 	return (
 		<LabelContext value={{ state }}>
 			<RadixLabel.Root
 				data-slot='label'
 				htmlFor={htmlFor}
-				ref={mergeRefs(label, ref)}
+				ref={useMergedRef(setLabel, ref)}
 				data-disabled={flag(state.disabled)}
 				data-required={flag(state.required)}
 				data-invalid={flag(state.invalid)}
-				data-readonly={flag(state.readOnly)}
+				data-readonly={flag(state.readonly)}
 				{...props}
 			/>
 		</LabelContext>
@@ -140,11 +146,9 @@ const Root = ({ htmlFor, ref, ...props }: ComponentPropsWithRef<typeof RadixLabe
 }
 
 type IndicatorProps = ComponentPropsWithRef<'span'> & {
-	/** `required` shows for a required control. `optional` shows for a control that is not required. */
 	when: 'required' | 'optional'
 }
 
-/** A mark such as `*` or "Optional". Hidden from assistive tech, which reads the required state from the control. */
 const Indicator = ({ when, ...props }: IndicatorProps): ReactNode => {
 	const { state } = useLabel()
 	if (state.required !== (when === 'required')) return null

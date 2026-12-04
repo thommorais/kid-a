@@ -116,9 +116,9 @@ describe('InputGroup', () => {
 	it('shows and hides a password', () => {
 		const onRevealedChange = vi.fn()
 		const { container } = render(
-			<InputGroup.Root>
+			<InputGroup.Root onRevealedChange={onRevealedChange}>
 				<InputGroup.Input aria-label='Password' type='password' />
-				<InputGroup.PasswordToggle onRevealedChange={onRevealedChange}>eye</InputGroup.PasswordToggle>
+				<InputGroup.PasswordToggle>eye</InputGroup.PasswordToggle>
 			</InputGroup.Root>,
 		)
 		const input = container.querySelector('input') as HTMLInputElement

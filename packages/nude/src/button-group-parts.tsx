@@ -20,7 +20,6 @@ const Root = ({ orientation = 'horizontal', ...props }: RootProps): JSX.Element 
 
 const Text: Styled<'div'> = part('div', 'button-group-text')
 
-/** Runs across the group: vertical in a horizontal group, horizontal in a vertical one. */
 const Separator: Styled<typeof RadixSeparator.Root> = props => {
 	const { orientation } = useButtonGroup()
 

@@ -9,7 +9,6 @@ type ToggleProps = ComponentPropsWithRef<'button'> & {
 	onPressedChange?: (pressed: boolean) => void
 }
 
-/** A two-state button. State shows as `aria-pressed` and `data-state` (`on` or `off`). */
 const Toggle = ({
 	pressed: pressedProp,
 	defaultPressed = false,

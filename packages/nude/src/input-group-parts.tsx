@@ -1,20 +1,19 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
+import { useControllableState } from '@journ/lift/use-controllable-state'
 import {
 	useCallback,
 	useEffect,
 	useLayoutEffect,
-	useRef,
 	useState,
 	type ComponentPropsWithRef,
 	type JSX,
 	type KeyboardEvent,
 	type MouseEvent,
-	type RefObject,
 } from 'react'
 import { flushSync } from 'react-dom'
-import { mergeRefs } from './lib/merge-refs'
+import { useMergedRef } from './lib/merge-refs'
 import { part } from './lib/part'
 import { visuallyHidden } from './lib/visually-hidden'
 import type { Styled } from './styled'
@@ -29,17 +28,15 @@ type ControlSnapshot = {
 }
 
 type InputGroupContextValue = {
-	state: ControlSnapshot & { revealed: boolean }
+	state: ControlSnapshot & { revealed: boolean; clearable: boolean }
 	actions: {
-		/** Reads the control again. Parts call it after the control changes. */
+		attach: (control: Control | null) => void
 		sync: () => void
 		reveal: (revealed: boolean) => void
+		clear: () => void
+		registerClear: (onClear: () => void) => () => void
 	}
-	meta: {
-		control: RefObject<Control | null>
-		/** Set by `InputGroup.Clear`. Escape in the control calls it. */
-		clear: RefObject<(() => void) | null>
-	}
+	meta: { control: Control | null }
 }
 
 const [InputGroupContext, useInputGroupContext] = createRequiredContext<InputGroupContextValue>('InputGroup.Root')
@@ -60,95 +57,146 @@ const readControl = (control: Control | null): ControlSnapshot =>
 const sameSnapshot = (a: ControlSnapshot, b: ControlSnapshot): boolean =>
 	a.value === b.value && a.maxLength === b.maxLength && a.disabled === b.disabled && a.readOnly === b.readOnly
 
-const Root = (props: ComponentPropsWithRef<'div'>): JSX.Element => {
-	const control = useRef<Control | null>(null)
-	const clear = useRef<(() => void) | null>(null)
+const insertText = (value: string): boolean => {
+	try {
+		return document.execCommand(value ? 'insertText' : 'delete', false, value)
+	} catch {
+		return false
+	}
+}
+
+const writeValue = (element: Control, value: string) => {
+	const prototype = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
+	Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(element, value)
+	element.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+const setControlValue = (element: Control, value: string) => {
+	element.focus()
+	element.select()
+	if (insertText(value) && element.value === value) return
+	writeValue(element, value)
+}
+
+const useControlEvents = (control: Control | null, sync: () => void) => {
+	useEffect(() => {
+		if (!control) return
+
+		const form = control.form
+		const timers = new Set<ReturnType<typeof setTimeout>>()
+		const onReset = () => timers.add(setTimeout(sync))
+
+		control.addEventListener('input', sync)
+		form?.addEventListener('reset', onReset)
+
+		return () => {
+			control.removeEventListener('input', sync)
+			form?.removeEventListener('reset', onReset)
+			for (const timer of timers) clearTimeout(timer)
+		}
+	}, [control, sync])
+}
+
+const useHideOnSubmit = (control: Control | null, revealed: boolean, reveal: (revealed: boolean) => void) => {
+	useEffect(() => {
+		const form = control?.form
+		if (!form || !revealed) return
+
+		const hide = () => flushSync(() => reveal(false))
+		form.addEventListener('submit', hide)
+
+		return () => form.removeEventListener('submit', hide)
+	}, [control, revealed, reveal])
+}
+
+const useClearRegistry = () => {
+	const [onClear, setOnClear] = useState<(() => void) | null>(null)
+
+	const registerClear = useCallback((handler: () => void) => {
+		setOnClear(() => handler)
+		return () => setOnClear(current => (current === handler ? null : current))
+	}, [])
+
+	return [onClear, registerClear] as const
+}
+
+type RootProps = ComponentPropsWithRef<'div'> & {
+	revealed?: boolean
+	defaultRevealed?: boolean
+	onRevealedChange?: (revealed: boolean) => void
+}
+
+const Root = ({
+	revealed: revealedProp,
+	defaultRevealed = false,
+	onRevealedChange,
+	...props
+}: RootProps): JSX.Element => {
+	const [control, attach] = useState<Control | null>(null)
 	const [snapshot, setSnapshot] = useState(emptySnapshot)
-	const [revealed, reveal] = useState(false)
+	const [onClear, registerClear] = useClearRegistry()
+	const [revealed, reveal] = useControllableState(revealedProp, defaultRevealed, onRevealedChange)
 
 	const sync = useCallback(() => {
-		const next = readControl(control.current)
+		const next = readControl(control)
 		setSnapshot(previous => (sameSnapshot(previous, next) ? previous : next))
-	}, [])
+	}, [control])
+
+	const clear = useCallback(() => {
+		if (!control) return
+		setControlValue(control, '')
+		onClear?.()
+	}, [control, onClear])
+
+	useControlEvents(control, sync)
+	useHideOnSubmit(control, revealed ?? false, reveal)
 
 	return (
 		<InputGroupContext
-			value={{ state: { ...snapshot, revealed }, actions: { sync, reveal }, meta: { control, clear } }}
+			value={{
+				state: { ...snapshot, revealed: revealed ?? false, clearable: onClear !== null },
+				actions: { attach, sync, reveal, clear, registerClear },
+				meta: { control },
+			}}
 		>
 			<div data-slot='input-group' role='group' data-filled={snapshot.value ? '' : undefined} {...props} />
 		</InputGroupContext>
 	)
 }
 
-/** Keeps the group's snapshot of the control current: after renders, typing, form reset and form submit. */
-const useControlSync = (
-	{ actions, meta }: InputGroupContextValue,
-	props: {
-		value?: unknown
-		disabled?: boolean | undefined
-		readOnly?: boolean | undefined
-		maxLength?: number | undefined
-	},
-) => {
-	const { sync, reveal } = actions
-	const { control } = meta
-
-	useLayoutEffect(sync, [sync, props.value, props.disabled, props.readOnly, props.maxLength])
-
-	useEffect(() => {
-		const element = control.current
-		if (!element) return
-
-		const form = element.form
-		let timer: ReturnType<typeof setTimeout> | undefined
-		// The form writes the reset values after the reset event, so the group reads them on the next task.
-		const onReset = () => {
-			clearTimeout(timer)
-			timer = setTimeout(sync)
-		}
-		// The password must be hidden before the browser reads the form, so this state change cannot wait.
-		const onSubmit = () => flushSync(() => reveal(false))
-		const onInput = (event: Event) => {
-			if (event.target === element) sync()
-		}
-
-		window.addEventListener('input', onInput)
-		form?.addEventListener('reset', onReset)
-		form?.addEventListener('submit', onSubmit)
-
-		return () => {
-			window.removeEventListener('input', onInput)
-			form?.removeEventListener('reset', onReset)
-			form?.removeEventListener('submit', onSubmit)
-			clearTimeout(timer)
-		}
-	}, [control, sync, reveal])
+type SyncedProps = {
+	value?: unknown
+	disabled?: boolean | undefined
+	readOnly?: boolean | undefined
+	maxLength?: number | undefined
 }
 
-const clearOnEscape = (event: KeyboardEvent<Control>, { meta }: InputGroupContextValue) => {
-	if (
-		event.key !== 'Escape' ||
-		event.defaultPrevented ||
-		event.nativeEvent.isComposing ||
-		!meta.clear.current ||
-		!event.currentTarget.value ||
-		event.currentTarget.readOnly
-	)
-		return
+const useSyncOnChange = (
+	{ actions }: InputGroupContextValue,
+	{ value, disabled, readOnly, maxLength }: SyncedProps,
+) => {
+	const { sync } = actions
+	useLayoutEffect(sync, [sync, value, disabled, readOnly, maxLength])
+}
+
+const clearOnEscape = (event: KeyboardEvent<Control>, { state, actions }: InputGroupContextValue) => {
+	const { key, defaultPrevented, nativeEvent, currentTarget } = event
+	if (key !== 'Escape' || defaultPrevented || nativeEvent.isComposing) return
+	if (!state.clearable || !currentTarget.value || currentTarget.readOnly) return
 
 	event.preventDefault()
 	event.stopPropagation()
-	meta.clear.current()
+	actions.clear()
 }
 
 const Input = ({ ref, type, onKeyDown, ...props }: ComponentPropsWithRef<'input'>): JSX.Element => {
 	const context = useInputGroup()
-	useControlSync(context, props)
+	useSyncOnChange(context, props)
 
 	return (
 		<input
 			data-slot='input-group-control'
-			ref={mergeRefs(context.meta.control, ref)}
+			ref={useMergedRef(context.actions.attach, ref)}
 			type={type === 'password' && context.state.revealed ? 'text' : type}
 			onKeyDown={event => {
 				onKeyDown?.(event)
@@ -161,12 +209,12 @@ const Input = ({ ref, type, onKeyDown, ...props }: ComponentPropsWithRef<'input'
 
 const Textarea = ({ ref, onKeyDown, ...props }: ComponentPropsWithRef<'textarea'>): JSX.Element => {
 	const context = useInputGroup()
-	useControlSync(context, props)
+	useSyncOnChange(context, props)
 
 	return (
 		<textarea
 			data-slot='input-group-control'
-			ref={mergeRefs(context.meta.control, ref)}
+			ref={useMergedRef(context.actions.attach, ref)}
 			onKeyDown={event => {
 				onKeyDown?.(event)
 				clearOnEscape(event, context)
@@ -178,7 +226,6 @@ const Textarea = ({ ref, onKeyDown, ...props }: ComponentPropsWithRef<'textarea'
 
 const interactive = 'button, a, input, textarea, select, [tabindex]'
 
-/** A press on the addon's empty space or text moves focus to the control, as a press on the field itself would. */
 const focusControl = (event: MouseEvent<HTMLDivElement>, control: Control | null) => {
 	if ((event.target as HTMLElement).closest(interactive)) return
 	if (!control || control.disabled) return
@@ -201,7 +248,7 @@ const Addon = ({ align = 'inline-start', onMouseDown, ...props }: AddonProps): J
 			data-align={align}
 			onMouseDown={event => {
 				onMouseDown?.(event)
-				if (!event.defaultPrevented) focusControl(event, meta.control.current)
+				if (!event.defaultPrevented) focusControl(event, meta.control)
 			}}
 			{...props}
 		/>
@@ -211,47 +258,22 @@ const Addon = ({ align = 'inline-start', onMouseDown, ...props }: AddonProps): J
 const Text: Styled<'span'> = part('span', 'input-group-text')
 const Button: Styled<'button'> = part('button', 'input-group-button', { type: 'button' })
 
-/**
- * Writes a value as if the user typed it, so undo history and React's change handler both see it.
- * `execCommand` is deprecated but still the only way to keep undo history. The setter is the fallback.
- */
-const setControlValue = (element: Control, value: string) => {
-	element.focus()
-	element.select()
-	let done = false
-	try {
-		done =
-			typeof document.execCommand === 'function' && document.execCommand(value ? 'insertText' : 'delete', false, value)
-	} catch {
-		done = false
-	}
-	if (done && element.value === value) return
-
-	const prototype = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
-	Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(element, value)
-	element.dispatchEvent(new Event('input', { bubbles: true }))
-}
+const noop = () => {}
 
 type ClearProps = ComponentPropsWithRef<'button'> & { onClear?: () => void }
 
-/** Empties the control. Present only while there is text to clear, and out of the tab order because Escape does the same. */
-const Clear = ({ onClear, onClick, onMouseDown, 'aria-label': label = 'Clear', ...props }: ClearProps): JSX.Element => {
-	const { state, meta } = useInputGroup()
+const Clear = ({
+	onClear = noop,
+	onClick,
+	onMouseDown,
+	'aria-label': label = 'Clear',
+	...props
+}: ClearProps): JSX.Element => {
+	const { state, actions } = useInputGroup()
+	const { registerClear } = actions
 	const visible = Boolean(state.value && !state.disabled && !state.readOnly)
-	const { control, clear: clearHandler } = meta
 
-	const clear = useCallback(() => {
-		if (!control.current) return
-		setControlValue(control.current, '')
-		onClear?.()
-	}, [control, onClear])
-
-	useLayoutEffect(() => {
-		clearHandler.current = clear
-		return () => {
-			if (clearHandler.current === clear) clearHandler.current = null
-		}
-	}, [clearHandler, clear])
+	useLayoutEffect(() => registerClear(onClear), [registerClear, onClear])
 
 	return (
 		<button
@@ -263,73 +285,55 @@ const Clear = ({ onClear, onClick, onMouseDown, 'aria-label': label = 'Clear', .
 			data-visible={visible ? '' : undefined}
 			onMouseDown={event => {
 				onMouseDown?.(event)
-				// Keeps focus in the control.
 				if (!event.defaultPrevented) event.preventDefault()
 			}}
 			onClick={event => {
 				onClick?.(event)
-				if (!event.defaultPrevented) clear()
+				if (!event.defaultPrevented) actions.clear()
 			}}
 			{...props}
 		/>
 	)
 }
 
-type PasswordToggleProps = ComponentPropsWithRef<'button'> & {
-	revealed?: boolean
-	onRevealedChange?: (revealed: boolean) => void
+const restoreSelection = (control: Control | null, start: number | null, end: number | null) => {
+	if (!control || start === null || end === null) return
+	try {
+		control.setSelectionRange(start, end)
+	} catch {
+		return
+	}
 }
 
-/** Shows the password as text and hides it again. State shows as `aria-pressed` and `data-revealed`. */
 const PasswordToggle = ({
-	revealed: revealedProp,
-	onRevealedChange,
 	onClick,
 	onMouseDown,
 	'aria-label': label = 'Show password',
 	...props
-}: PasswordToggleProps): JSX.Element => {
+}: ComponentPropsWithRef<'button'>): JSX.Element => {
 	const { state, actions, meta } = useInputGroup()
-	const { reveal } = actions
-	const revealed = revealedProp ?? state.revealed
-
-	useLayoutEffect(() => {
-		if (revealedProp !== undefined) reveal(revealedProp)
-	}, [revealedProp, reveal])
-
-	useEffect(() => () => reveal(false), [reveal])
+	const { control } = meta
 
 	return (
 		<button
 			data-slot='input-group-password-toggle'
 			type='button'
 			aria-label={label}
-			aria-pressed={revealed}
+			aria-pressed={state.revealed}
 			disabled={state.disabled}
-			data-revealed={revealed ? '' : undefined}
+			data-revealed={state.revealed ? '' : undefined}
 			onMouseDown={event => {
 				onMouseDown?.(event)
-				// Keeps focus in the control when it already has it.
-				if (!event.defaultPrevented && meta.control.current === document.activeElement) event.preventDefault()
+				if (!event.defaultPrevented && control === document.activeElement) event.preventDefault()
 			}}
 			onClick={event => {
 				onClick?.(event)
 				if (event.defaultPrevented) return
 
-				const element = meta.control.current
-				const start = element?.selectionStart ?? null
-				const end = element?.selectionEnd ?? null
-				const next = !revealed
-				// Changing the input type resets the caret, so the type changes now and the caret goes back after it.
-				if (revealedProp === undefined) flushSync(() => reveal(next))
-				onRevealedChange?.(next)
-				if (element && start !== null && end !== null) {
-					try {
-						element.setSelectionRange(start, end)
-					} catch {
-						// Some input types do not support selection.
-					}
-				}
+				const start = control?.selectionStart ?? null
+				const end = control?.selectionEnd ?? null
+				flushSync(() => actions.reveal(!state.revealed))
+				restoreSelection(control, start, end)
 			}}
 			{...props}
 		/>
@@ -339,26 +343,29 @@ const PasswordToggle = ({
 const defaultAnnouncement = (remaining: number): string =>
 	remaining === 0 ? 'Character limit reached' : `${remaining} ${remaining === 1 ? 'character' : 'characters'} left`
 
+type CountStatus = 'near' | 'limit' | undefined
+
+const countStatus = (remaining: number | null, near: number): CountStatus => {
+	if (remaining === null) return undefined
+	if (remaining === 0) return 'limit'
+	return remaining <= near ? 'near' : undefined
+}
+
 type CountProps = Omit<ComponentPropsWithRef<'span'>, 'children'> & {
-	/** Characters left at which the count turns `near`. Defaults to 10% of the limit, from 1 to 20. */
 	threshold?: number
 	announcement?: (remaining: number) => string
 }
 
-/**
- * Shows `length/max` from the control's `maxLength`. `data-state` is `near` close to the limit and `limit` at it.
- * Screen readers hear a message each time the state changes.
- */
 const Count = ({ threshold, announcement = defaultAnnouncement, ...props }: CountProps): JSX.Element => {
 	const { state } = useInputGroup()
 	const length = state.value.length
 	const max = state.maxLength
 	const remaining = max === null ? null : Math.max(0, max - length)
 	const near = max === null ? Infinity : Math.max(1, threshold ?? Math.ceil(Math.min(max * 0.1, 20)))
-	const status = remaining === null ? undefined : remaining === 0 ? 'limit' : remaining <= near ? 'near' : undefined
+	const status = countStatus(remaining, near)
 
 	const [message, setMessage] = useState('')
-	const [lastStatus, setLastStatus] = useState(status)
+	const [lastStatus, setLastStatus] = useState<CountStatus>(status)
 	if (status !== lastStatus) {
 		setLastStatus(status)
 		setMessage(status && remaining !== null ? announcement(remaining) : '')
@@ -370,12 +377,10 @@ const Count = ({ threshold, announcement = defaultAnnouncement, ...props }: Coun
 				{length}
 				{max !== null && `/${max}`}
 			</span>
-			<span role='status' style={visuallyHidden}>
-				{message}
-			</span>
+			<output style={visuallyHidden}>{message}</output>
 		</span>
 	)
 }
 
 export { Addon, Button, Clear, Count, Input, PasswordToggle, Root, Text, Textarea, useInputGroup }
-export type { AddonProps, ClearProps, CountProps, InputGroupContextValue, PasswordToggleProps }
+export type { AddonProps, ClearProps, CountProps, InputGroupContextValue, RootProps }

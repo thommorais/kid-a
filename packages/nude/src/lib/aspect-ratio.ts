@@ -13,7 +13,6 @@ const readRatio = (ratio: AspectRatioValue): number => {
 	return numberPattern.test(text) ? Number(text) : Number.NaN
 }
 
-/** Width divided by height. A value that is missing, zero, negative or unreadable gives a square. */
 const parseRatio = (ratio: AspectRatioValue | undefined): number => {
 	if (ratio === undefined) return 1
 

@@ -25,7 +25,6 @@ const KeyName = ({ keys, apple }: { keys: string[]; apple: boolean }): ReactNode
 	)
 }
 
-/** The chord this key stands for: from `keys`, or from plain text children such as `Ctrl K`. */
 const ownChord = (keys: string | undefined, children: ReactNode): string[] | null => {
 	if (keys) return parseHotkey(keys)[0] ?? null
 	if (typeof children === 'string' && children.trim())
@@ -34,9 +33,7 @@ const ownChord = (keys: string | undefined, children: ReactNode): string[] | nul
 }
 
 type RootProps = ComponentPropsWithRef<'kbd'> & {
-	/** A chord such as `mod+k`. Printed for the platform, with a spoken copy for screen readers. */
 	keys?: string
-	/** Sets `data-pressed` while the user holds the chord. Inherits from `Kbd.Group`. */
 	listen?: boolean
 }
 
@@ -59,10 +56,8 @@ const Root = ({ keys, listen, children, ...props }: RootProps): JSX.Element => {
 const Separator: Styled<'span'> = part('span', 'kbd-separator')
 
 type GroupProps = ComponentPropsWithRef<'kbd'> & {
-	/** A sequence such as `mod+k g`. Renders one key per part and a separator between chords. */
 	keys?: string
 	listen?: boolean
-	/** Shown between chords of `keys`. */
 	separator?: ReactNode
 }
 

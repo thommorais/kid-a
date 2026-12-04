@@ -19,5 +19,5 @@ export type {
 	ClearProps as InputGroupClearProps,
 	CountProps as InputGroupCountProps,
 	InputGroupContextValue,
-	PasswordToggleProps as InputGroupPasswordToggleProps,
+	RootProps as InputGroupProps,
 } from './input-group-parts'

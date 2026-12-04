@@ -95,10 +95,6 @@ const sortModifiers = (keys: string[]): string[] => {
 	return [...modifiers, keys.at(-1) ?? '']
 }
 
-/**
- * Reads a hotkey such as `mod+shift+k` or a sequence such as `g i`.
- * Returns one array per chord, modifiers first. `mod` is Command on Apple platforms and Control elsewhere.
- */
 const parseHotkey = (hotkey: string): string[][] =>
 	hotkey
 		.trim()
@@ -115,15 +111,12 @@ const parseHotkey = (hotkey: string): string[][] =>
 
 const capitalize = (key: string): string => key.charAt(0).toUpperCase() + key.slice(1)
 
-/** The text printed on a key: a symbol on Apple platforms, a short name elsewhere. */
 const keyLabel = (key: string, apple: boolean): string =>
 	(apple ? appleKeys : otherKeys)[key] ?? sharedKeys[key] ?? capitalize(key)
 
-/** The name a screen reader says for a key. */
 const spokenKey = (key: string, apple: boolean): string =>
 	(apple ? undefined : otherSpokenKeys[key]) ?? spokenKeys[key] ?? sharedKeys[key] ?? keyLabel(key, apple)
 
-/** The key an event comes from, in chord names. Letters and digits come from the key position, so the keyboard layout does not matter. */
 const physicalKey = (event: KeyboardEvent): string => {
 	const modifier = modifierNames[event.key]
 	if (modifier) return modifier

@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AspectRatio } from './aspect-ratio'
 
-// happy-dom never fetches images and reports each one complete at once. A browser reports it incomplete until it loads.
 beforeEach(() => {
 	vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false)
 })

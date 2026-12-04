@@ -1,9 +1,9 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
+import { useLayoutEffect, useState, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { parseRatio, type AspectRatioValue } from './lib/aspect-ratio'
-import { mergeRefs } from './lib/merge-refs'
+import { useMergedRef } from './lib/merge-refs'
 
 type MediaState = 'loading' | 'loaded' | 'error'
 
@@ -11,57 +11,56 @@ const [AspectRatioContext, useAspectRatio] = createRequiredContext<{ state: Medi
 
 const mediaSelector = ':scope > img, :scope > picture > img, :scope > video'
 
-const readMediaState = (media: Element): MediaState => {
-	if (media instanceof HTMLImageElement) {
-		if (!media.getAttribute('src') && !media.getAttribute('srcset')) return 'loading'
-		if (!media.complete) return 'loading'
-		return media.naturalWidth > 0 ? 'loaded' : 'error'
-	}
-	if (media instanceof HTMLVideoElement) {
-		if (media.error || media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) return 'error'
-		return media.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ? 'loaded' : 'loading'
-	}
-	return 'loaded'
+const readImageState = (image: HTMLImageElement): MediaState => {
+	if (!image.getAttribute('src') && !image.getAttribute('srcset')) return 'loading'
+	if (!image.complete) return 'loading'
+	return image.naturalWidth > 0 ? 'loaded' : 'error'
 }
 
-/** Tracks the load state of the image or video that is a direct child of the container. `null` when there is none. */
-const useMediaState = (container: React.RefObject<HTMLElement | null>): MediaState | null => {
+const readVideoState = (video: HTMLVideoElement): MediaState => {
+	if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) return 'error'
+	return video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA ? 'loaded' : 'loading'
+}
+
+const readMediaState = (media: Element | null): MediaState | null => {
+	if (media instanceof HTMLImageElement) return readImageState(media)
+	if (media instanceof HTMLVideoElement) return readVideoState(media)
+	return media ? 'loaded' : null
+}
+
+const isMediaEvent = (media: Element | null, target: EventTarget | null): boolean =>
+	media !== null && (target === media || (target instanceof HTMLSourceElement && target.parentElement === media))
+
+const useMediaState = (container: HTMLElement | null): MediaState | null => {
 	const [state, setState] = useState<MediaState | null>(null)
 
 	useLayoutEffect(() => {
-		const element = container.current
-		if (!element) return
+		if (!container) return
 
-		const findMedia = () => element.querySelector(mediaSelector)
-		const sync = () => {
-			const media = findMedia()
-			setState(media ? readMediaState(media) : null)
+		const findMedia = () => container.querySelector(mediaSelector)
+		const sync = () => setState(readMediaState(findMedia()))
+		const settle = (next: MediaState) => (event: Event) => {
+			if (isMediaEvent(findMedia(), event.target)) setState(next)
 		}
-		const isOwn = (target: EventTarget | null) => {
-			const media = findMedia()
-			return (
-				media !== null && (target === media || (target instanceof HTMLSourceElement && target.parentElement === media))
-			)
-		}
-		const onLoad = (event: Event) => {
-			if (isOwn(event.target)) setState('loaded')
-		}
-		const onError = (event: Event) => {
-			if (isOwn(event.target)) setState('error')
-		}
-
-		// load and error do not bubble, so the container listens in the capture phase.
-		element.addEventListener('load', onLoad, true)
-		element.addEventListener('loadeddata', onLoad, true)
-		element.addEventListener('error', onError, true)
+		const onLoad = settle('loaded')
+		const onError = settle('error')
 		const observer = new MutationObserver(sync)
-		observer.observe(element, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] })
+
+		container.addEventListener('load', onLoad, true)
+		container.addEventListener('loadeddata', onLoad, true)
+		container.addEventListener('error', onError, true)
+		observer.observe(container, {
+			childList: true,
+			subtree: true,
+			attributes: true,
+			attributeFilter: ['src', 'srcset'],
+		})
 		sync()
 
 		return () => {
-			element.removeEventListener('load', onLoad, true)
-			element.removeEventListener('loadeddata', onLoad, true)
-			element.removeEventListener('error', onError, true)
+			container.removeEventListener('load', onLoad, true)
+			container.removeEventListener('loadeddata', onLoad, true)
+			container.removeEventListener('error', onError, true)
 			observer.disconnect()
 		}
 	}, [container])
@@ -70,12 +69,11 @@ const useMediaState = (container: React.RefObject<HTMLElement | null>): MediaSta
 }
 
 type RootProps = ComponentPropsWithRef<'div'> & {
-	/** Width divided by height: `1.5`, `'1.5'`, `'16/9'` or `'4:3'`. Defaults to a square. */
 	ratio?: AspectRatioValue
 }
 
 const Root = ({ ratio, style, ref, ...props }: RootProps): JSX.Element => {
-	const container = useRef<HTMLDivElement>(null)
+	const [container, setContainer] = useState<HTMLDivElement | null>(null)
 	const state = useMediaState(container)
 
 	return (
@@ -84,7 +82,7 @@ const Root = ({ ratio, style, ref, ...props }: RootProps): JSX.Element => {
 				data-slot='aspect-ratio'
 				data-state={state ?? undefined}
 				aria-busy={state === 'loading' || undefined}
-				ref={mergeRefs(container, ref)}
+				ref={useMergedRef(setContainer, ref)}
 				style={{ ...style, aspectRatio: parseRatio(ratio) }}
 				{...props}
 			/>
@@ -92,7 +90,6 @@ const Root = ({ ratio, style, ref, ...props }: RootProps): JSX.Element => {
 	)
 }
 
-/** Fills the box while the media loads, and stays when it fails. */
 const Placeholder = (props: ComponentPropsWithRef<'span'>): ReactNode => {
 	const { state } = useAspectRatio()
 	if (state !== 'loading' && state !== 'error') return null
@@ -100,7 +97,6 @@ const Placeholder = (props: ComponentPropsWithRef<'span'>): ReactNode => {
 	return <span data-slot='aspect-ratio-placeholder' data-state={state} aria-hidden {...props} />
 }
 
-/** Shown over the placeholder when the media fails to load. */
 const Fallback = (props: ComponentPropsWithRef<'span'>): ReactNode => {
 	const { state } = useAspectRatio()
 	if (state !== 'error') return null
