@@ -89,14 +89,22 @@ type DialogContentProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'ope
 const Content = (props: DialogContentProps): JSX.Element => {
 	const context = useDialog()
 	let element: HTMLDialogElement | undefined
+	let wantOpen = false
 	createEffect(
 		() => ({ open: context.state.open, modal: context.meta.modal }),
 		state => {
+			wantOpen = state.open
 			if (!element?.isConnected) return
 			if (state.open && !element.open) {
 				if (state.modal) element.showModal()
 				else element.show()
-			} else if (!state.open && element.open) element.close()
+			} else if (!state.open && element.open) {
+				// Some DOMs fire `close` synchronously; deferring keeps its handler's reads out of this effect.
+				const dialog = element
+				queueMicrotask(() => {
+					if (!wantOpen && dialog.open) dialog.close()
+				})
+			}
 		},
 	)
 	return (
