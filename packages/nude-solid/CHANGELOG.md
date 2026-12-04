@@ -1,3 +1,13 @@
+## 0.1.5 (2026-12-04)
+
+### 🩹 Fixes
+
+- **nude-solid:** close the native dialog outside the effect ([#39](https://github.com/thommorais/kid-a/pull/39))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.4 (2026-12-04)
 
 ### 🚀 Features

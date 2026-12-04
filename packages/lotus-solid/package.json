@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lotus-solid",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "Lotus design system for SolidJS 2, composed over nude-solid primitives.",
 	"license": "MIT",
 	"repository": {

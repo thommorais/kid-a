@@ -1,3 +1,18 @@
+## 0.3.8 (2026-12-04)
+
+### 🚀 Features
+
+- **nude:** add Toggle, NativeSelect, ButtonGroup, AspectRatio, Label, Kbd and InputGroup ([#38](https://github.com/thommorais/kid-a/pull/38))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.7
+- Updated @journ/lift to 0.3.7
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.7 (2026-12-04)
 
 ### 🚀 Features

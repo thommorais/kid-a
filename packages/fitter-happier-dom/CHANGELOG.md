@@ -1,3 +1,7 @@
+## 0.1.7 (2026-12-04)
+
+This was a version bump only for @journ/fitter-happier-dom to align it with other projects, there were no code changes.
+
 ## 0.1.6 (2026-12-04)
 
 ### 🚀 Features

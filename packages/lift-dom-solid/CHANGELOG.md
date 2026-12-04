@@ -1,3 +1,11 @@
+## 0.1.2 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier-dom to 0.1.7
+- Updated @journ/fitter-happier to 0.3.7
+- Updated @journ/lift-solid to 0.1.2
+
 ## 0.1.1 (2026-12-04)
 
 ### 🚀 Features

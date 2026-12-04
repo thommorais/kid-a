@@ -1,3 +1,9 @@
+## 0.1.2 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.7
+
 ## 0.1.1 (2026-12-04)
 
 ### 🚀 Features
