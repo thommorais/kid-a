@@ -5,6 +5,7 @@ import {
 	createSignal,
 	createUniqueId,
 	omit,
+	untrack,
 	useContext,
 	type Accessor,
 	type ParentProps,
@@ -192,7 +193,8 @@ const Content = (props: DropdownMenuContentProps): JSX.Element => {
 		onOpened: root => {
 			const list = items(root)
 			const disabled = list.map(isDisabled)
-			const index = moveFocus({ current: -1, key: context.meta.entry === 'last' ? 'End' : 'Home', disabled })
+			const entry = untrack(() => context.meta.entry)
+			const index = moveFocus({ current: -1, key: entry === 'last' ? 'End' : 'Home', disabled })
 			if (index === undefined || index < 0 || disabled[index]) root.focus({ preventScroll: true })
 			else list[index]?.focus({ preventScroll: true })
 		},
