@@ -1,3 +1,13 @@
+## 0.1.6 (2026-12-05)
+
+### 🩹 Fixes
+
+- **nude-solid:** read the dropdown entry edge without tracking ([#40](https://github.com/thommorais/kid-a/pull/40))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.5 (2026-12-04)
 
 ### 🩹 Fixes

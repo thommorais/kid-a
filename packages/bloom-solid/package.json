@@ -1,6 +1,6 @@
 {
 	"name": "@journ/bloom-solid",
-	"version": "0.1.5",
+	"version": "0.1.6",
 	"description": "Bloom design system for SolidJS 2, composed over nude-solid primitives.",
 	"license": "MIT",
 	"repository": {
