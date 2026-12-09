@@ -6,7 +6,9 @@ import {
 	createSignal,
 	createUniqueId,
 	omit,
+	onCleanup,
 	onSettled,
+	untrack,
 	useContext,
 	type ParentProps,
 } from 'solid-js'
@@ -15,6 +17,7 @@ import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { part } from './part.jsx'
 import { makeEventListener } from './lib/event-listener.js'
+import { createPresence } from './lib/presence.js'
 import { mergeRefs } from './lib/refs.js'
 
 type ComboboxDropdownContextValue = {
@@ -46,6 +49,7 @@ type ComboboxDropdownProps = ParentProps<{
 }>
 const matches = (value: string, keywords: readonly string[], query: string) =>
 	[value, ...keywords].some(text => text.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
+const mountedContents = new WeakMap<ComboboxDropdownContextValue['actions'], number>()
 const Context = createContext<ComboboxDropdownContextValue>()
 const useCombobox = (): ComboboxDropdownContextValue => useContext(Context)
 const Provider = (props: ParentProps<ComboboxDropdownContextValue>): JSX.Element => (
@@ -72,10 +76,31 @@ const Root = (props: ComboboxDropdownProps): JSX.Element => {
 	const changeOpen = (next: boolean) => {
 		if (next && props.disabled) return
 		setOpen(next)
-		if (!next) {
+		if (!next && !mountedContents.get(actions)) {
 			search('')
 			activate(null)
 		}
+	}
+	const actions: ComboboxDropdownContextValue['actions'] = {
+		select: next => {
+			if (props.disabled) return
+			setValue(next)
+			changeOpen(false)
+			trigger?.focus()
+		},
+		setOpen: changeOpen,
+		search: next => {
+			search(next)
+			activate(null)
+		},
+		activate,
+		register: (key, value, keywords) => {
+			setOptions(current => ({ ...current, [key]: { value, keywords } }))
+			return () => setOptions(current => Object.fromEntries(Object.entries(current).filter(([id]) => id !== key)))
+		},
+		setTrigger: element => {
+			trigger = element
+		},
 	}
 	return (
 		<Provider
@@ -96,27 +121,7 @@ const Root = (props: ComboboxDropdownProps): JSX.Element => {
 					return Object.values(options()).filter(option => matches(option.value, option.keywords, query())).length
 				},
 			}}
-			actions={{
-				select: next => {
-					if (props.disabled) return
-					setValue(next)
-					changeOpen(false)
-					trigger?.focus()
-				},
-				setOpen: changeOpen,
-				search: next => {
-					search(next)
-					activate(null)
-				},
-				activate,
-				register: (key, value, keywords) => {
-					setOptions(current => ({ ...current, [key]: { value, keywords } }))
-					return () => setOptions(current => Object.fromEntries(Object.entries(current).filter(([id]) => id !== key)))
-				},
-				setTrigger: element => {
-					trigger = element
-				},
-			}}
+			actions={actions}
 			meta={{
 				id,
 				get disabled() {
@@ -165,15 +170,26 @@ const Content = (props: ContentProps): JSX.Element => {
 		setSide(below ? 'bottom' : 'top')
 		setPosition({ top: `${top}px`, left: `${left}px`, width: `${width}px` })
 	}
+	mountedContents.set(context.actions, (mountedContents.get(context.actions) ?? 0) + 1)
+	onCleanup(() => {
+		mountedContents.set(context.actions, (mountedContents.get(context.actions) ?? 1) - 1)
+		if (!untrack(() => context.state.open)) context.actions.search('')
+	})
+	const presence = createPresence({
+		open: () => context.state.open,
+		element: () => element,
+		returnFocus: () => context.meta.trigger,
+		onExited: () => context.actions.search(''),
+	})
 	createEffect(
-		() => context.state.open,
-		open => {
+		() => ({ open: context.state.open, present: presence.present() }),
+		state => {
 			if (!element?.isConnected) return
-			if (open) {
+			if (state.open) {
 				if (!element.matches(':popover-open')) element.showPopover()
 				positionContent()
 				element.querySelector<HTMLInputElement>('[role=combobox]')?.focus()
-			} else if (element.matches(':popover-open')) element.hidePopover()
+			} else if (!state.present && element.matches(':popover-open')) element.hidePopover()
 		},
 	)
 	onSettled(() => {
@@ -194,6 +210,8 @@ const Content = (props: ContentProps): JSX.Element => {
 				element = next
 			})}
 			data-slot='combobox-dropdown-content'
+			data-state={presence.state()}
+			inert={props.inert || presence.exiting()}
 			data-side={side()}
 			popover='auto'
 			style={

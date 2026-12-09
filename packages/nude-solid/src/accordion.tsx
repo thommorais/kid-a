@@ -3,6 +3,8 @@ import { createContext, createUniqueId, omit, useContext, type ParentProps } fro
 import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
+import { createPresence } from './lib/presence.js'
+import { mergeRefs } from './lib/refs.js'
 import { part } from './part.jsx'
 
 type AccordionContextValue = {
@@ -103,14 +105,25 @@ const Trigger = (props: ButtonProps): JSX.Element => {
 const Content = (props: JSX.HTMLAttributes<HTMLDivElement>): JSX.Element => {
 	const context = useAccordion()
 	const item = useContext(ItemContext)
+	let element: HTMLDivElement | undefined
+	const presence = createPresence({
+		open: () => context.state.value.includes(item.value),
+		element: () => element,
+		returnFocus: () => document.getElementById(`${item.id}-trigger`),
+	})
 	return (
 		<div
-			{...props}
+			{...omit(props, 'ref')}
+			ref={mergeRefs(props.ref, next => {
+				element = next
+			})}
 			data-slot='accordion-content'
+			data-state={presence.state()}
+			inert={props.inert || presence.exiting()}
 			id={`${item.id}-content`}
 			role='region'
 			aria-labelledby={`${item.id}-trigger`}
-			hidden={!context.state.value.includes(item.value)}
+			hidden={!presence.present()}
 		/>
 	)
 }

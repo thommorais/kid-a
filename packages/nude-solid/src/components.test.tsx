@@ -29,6 +29,8 @@ const mount = (component: () => JSX.Element) => {
 	return within(host)
 }
 
+const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+
 afterEach(() => {
 	for (const dispose of [...disposers].reverse()) dispose()
 	disposers = []
@@ -159,6 +161,7 @@ describe('Dialog', () => {
 		expect(dialog.getAttribute('aria-describedby')).toBe('dialog-help')
 		fireEvent.click(ui.getByRole('button', { name: 'Cancel' }))
 		flush()
+		await frame()
 		await Promise.resolve()
 		expect(dialog.open).toBe(false)
 	})
@@ -184,6 +187,7 @@ describe('Dialog', () => {
 		expect(dialog.open).toBe(true)
 		setOpen(false)
 		flush()
+		await frame()
 		await Promise.resolve()
 		flush()
 		expect(dialog.open).toBe(false)
@@ -410,7 +414,7 @@ describe('Tabs', () => {
 })
 
 describe('Accordion', () => {
-	it('opens one item at a time by default', () => {
+	it('opens one item at a time by default', async () => {
 		const ui = mount(() => (
 			<Accordion.Root>
 				<Accordion.Item value='a'>
@@ -431,6 +435,9 @@ describe('Accordion', () => {
 		flush()
 		expect(ui.getByRole('region').textContent).toBe('Alpha')
 		fireEvent.click(ui.getByRole('button', { name: 'B' }))
+		flush()
+		await frame()
+		await Promise.resolve()
 		flush()
 		expect(ui.getByRole('region').textContent).toBe('Beta')
 	})

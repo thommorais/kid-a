@@ -1,5 +1,6 @@
 import { createEffect, createSignal, onSettled, type Accessor } from 'solid-js'
 import { makeEventListener } from './event-listener.js'
+import { createPresence } from './presence.js'
 import { placeFloating, type Align, type FloatingPlacement, type Side } from './floating.js'
 
 type AnchoredOptions = {
@@ -21,6 +22,8 @@ type AnchoredInput = {
 
 type Anchored = {
 	ref: (element: HTMLElement) => void
+	state: Accessor<'open' | 'closed'>
+	exiting: Accessor<boolean>
 	placement: Accessor<FloatingPlacement>
 	style: Accessor<Record<string, string>>
 }
@@ -55,15 +58,17 @@ const createAnchored = (input: AnchoredInput): Anchored => {
 		)
 	}
 
+	const presence = createPresence({ open: input.open, element: () => element, returnFocus: input.anchor })
+
 	createEffect(
-		() => ({ open: input.open(), anchor: input.anchor(), options: input.options() }),
+		() => ({ open: input.open(), present: presence.present(), anchor: input.anchor(), options: input.options() }),
 		state => {
 			if (!element?.isConnected) return
 			if (state.open) {
 				if (!element.matches(':popover-open')) element.showPopover()
 				position(state.anchor, state.options)
 				input.onOpened?.(element)
-			} else if (element.matches(':popover-open')) element.hidePopover()
+			} else if (!state.present && element.matches(':popover-open')) element.hidePopover()
 		},
 	)
 
@@ -91,6 +96,8 @@ const createAnchored = (input: AnchoredInput): Anchored => {
 		ref: next => {
 			element = next
 		},
+		state: presence.state,
+		exiting: presence.exiting,
 		placement,
 		style: () => ({
 			position: 'fixed',

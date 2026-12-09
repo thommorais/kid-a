@@ -3,6 +3,8 @@ import { createEffect, createMemo, createSignal, untrack, type Accessor } from '
 type PresenceOptions = {
 	open: Accessor<boolean>
 	element: Accessor<Element | undefined>
+	returnFocus?: Accessor<HTMLElement | null | undefined>
+	onExited?: () => void
 }
 
 type Presence = {
@@ -52,10 +54,12 @@ const settleAnimations = async (element: AnimationHost, cancelled: () => boolean
 const nextFrame = (): Promise<void> => new Promise(resolve => requestAnimationFrame(() => resolve()))
 
 const createPresence = (options: PresenceOptions): Presence => {
-	const generation = createMemo<number>(previous => {
-		options.open()
-		return previous === undefined ? 0 : previous + 1
+	const transition = createMemo<{ open: boolean; generation: number }>(previous => {
+		const open = options.open()
+		if (previous === undefined) return { open, generation: 0 }
+		return previous.open === open ? previous : { open, generation: previous.generation + 1 }
 	})
+	const generation = () => transition().generation
 	const [exitedIn, setExitedIn] = createSignal(0)
 
 	const present = createMemo(() => options.open() || (generation() > 0 && exitedIn() !== generation()))
@@ -65,15 +69,20 @@ const createPresence = (options: PresenceOptions): Presence => {
 		() => (options.open() ? undefined : generation()),
 		exit => {
 			if (exit === undefined || exit === 0) return
+			const element = untrack(options.element)
+			const target = options.returnFocus && untrack(options.returnFocus)
+			if (target && element?.contains(document.activeElement)) target.focus()
 			let cancelled = false
 			const isCancelled = () => cancelled
 			void nextFrame()
 				.then(() => {
-					const element = untrack(options.element)
-					if (!isCancelled() && canObserve(element)) return settleAnimations(element, isCancelled)
+					const current = untrack(options.element)
+					if (!isCancelled() && canObserve(current)) return settleAnimations(current, isCancelled)
 				})
 				.then(() => {
-					if (!isCancelled()) setExitedIn(exit)
+					if (isCancelled()) return
+					setExitedIn(exit)
+					options.onExited?.()
 				})
 			return () => {
 				cancelled = true

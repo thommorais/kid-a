@@ -3,6 +3,7 @@ import { createContext, createEffect, createUniqueId, omit, useContext, type Par
 import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
+import { createPresence } from './lib/presence.js'
 import { part } from './part.jsx'
 
 type DialogContextValue = {
@@ -86,25 +87,52 @@ type DialogContentProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'ope
 	onClose?: JSX.EventHandler<HTMLDialogElement, Event>
 }
 
+const focusable = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+
+const focusInside = (dialog: HTMLDialogElement) => {
+	const target =
+		dialog.querySelector<HTMLElement>('[autofocus]') ??
+		[...dialog.querySelectorAll<HTMLElement>(focusable)].find(element => !element.matches(':disabled')) ??
+		dialog
+	target.focus()
+	if (document.activeElement !== target) dialog.focus()
+}
+
+const activeElement = (): HTMLElement | undefined =>
+	document.activeElement instanceof HTMLElement ? document.activeElement : undefined
+
 const Content = (props: DialogContentProps): JSX.Element => {
 	const context = useDialog()
 	let element: HTMLDialogElement | undefined
-	let wantOpen = false
+	let wantPresent = false
+	let opener: HTMLElement | undefined
+	let shown = false
+	const presence = createPresence({
+		open: () => context.state.open,
+		element: () => element,
+		returnFocus: () => (context.meta.modal ? undefined : opener),
+	})
 	createEffect(
-		() => ({ open: context.state.open, modal: context.meta.modal }),
+		() => ({ open: context.state.open, present: presence.present(), modal: context.meta.modal }),
 		state => {
-			wantOpen = state.open
+			wantPresent = state.present
 			if (!element?.isConnected) return
 			if (state.open && !element.open) {
+				opener = activeElement()
 				if (state.modal) element.showModal()
 				else element.show()
-			} else if (!state.open && element.open) {
+			} else if (state.open && !shown) {
+				const active = activeElement()
+				if (active && active !== document.body && !element.contains(active)) opener = active
+				focusInside(element)
+			} else if (!state.present && element.open) {
 				// Some DOMs fire `close` synchronously; deferring keeps its handler's reads out of this effect.
 				const dialog = element
 				queueMicrotask(() => {
-					if (!wantOpen && dialog.open) dialog.close()
+					if (!wantPresent && dialog.open) dialog.close()
 				})
 			}
+			shown = state.open
 		},
 	)
 	return (
@@ -117,6 +145,8 @@ const Content = (props: DialogContentProps): JSX.Element => {
 				},
 			]}
 			data-slot='dialog-content'
+			data-state={presence.state()}
+			inert={props.inert || presence.exiting()}
 			id={context.meta.id}
 			aria-labelledby={context.meta.titleId}
 			aria-describedby={context.meta.descriptionId ?? props['aria-describedby']}
