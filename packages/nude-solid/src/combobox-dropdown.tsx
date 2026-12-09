@@ -14,7 +14,8 @@ import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { part } from './part.jsx'
-import { assignRef } from './lib/refs.js'
+import { makeEventListener } from './lib/event-listener.js'
+import { mergeRefs } from './lib/refs.js'
 
 type ComboboxDropdownContextValue = {
 	state: {
@@ -135,10 +136,7 @@ const Trigger = (props: ButtonProps): JSX.Element => {
 	return (
 		<Button
 			{...omit(props, 'onClick', 'ref')}
-			ref={element => {
-				assignRef(props.ref, element)
-				context.actions.setTrigger(element)
-			}}
+			ref={mergeRefs(props.ref, context.actions.setTrigger)}
 			data-slot='combobox-dropdown-trigger'
 			aria-haspopup='listbox'
 			aria-expanded={context.state.open ? 'true' : 'false'}
@@ -179,21 +177,22 @@ const Content = (props: ContentProps): JSX.Element => {
 		},
 	)
 	onSettled(() => {
-		const controller = new AbortController()
 		const update = () => {
 			if (context.state.open) positionContent()
 		}
-		window.addEventListener('resize', update, { signal: controller.signal })
-		document.addEventListener('scroll', update, { signal: controller.signal, capture: true })
-		return () => controller.abort()
+		const stopResize = makeEventListener(window, 'resize', update)
+		const stopScroll = makeEventListener(document, 'scroll', update, { capture: true })
+		return () => {
+			stopResize()
+			stopScroll()
+		}
 	})
 	return (
 		<div
 			{...omit(props, 'ref', 'onToggle', 'style')}
-			ref={next => {
-				assignRef(props.ref, next)
+			ref={mergeRefs(props.ref, next => {
 				element = next
-			}}
+			})}
 			data-slot='combobox-dropdown-content'
 			data-side={side()}
 			popover='auto'

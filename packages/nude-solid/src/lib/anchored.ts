@@ -1,4 +1,5 @@
 import { createEffect, createSignal, onSettled, type Accessor } from 'solid-js'
+import { makeEventListener } from './event-listener.js'
 import { placeFloating, type Align, type FloatingPlacement, type Side } from './floating.js'
 
 type AnchoredOptions = {
@@ -67,24 +68,23 @@ const createAnchored = (input: AnchoredInput): Anchored => {
 	)
 
 	onSettled(() => {
-		const controller = new AbortController()
 		const reposition = () => {
 			if (element?.matches(':popover-open')) position(input.anchor(), input.options())
 		}
-		element?.addEventListener(
-			'toggle',
-			event => {
+		const stops = [
+			makeEventListener(element, 'toggle', event => {
 				if ((event as ToggleEvent).newState !== 'closed' || !input.open()) return
 				const active = document.activeElement
 				const restore = active === document.body || element?.contains(active)
 				input.onDismiss()
 				if (restore) input.anchor()?.focus()
-			},
-			{ signal: controller.signal },
-		)
-		window.addEventListener('resize', reposition, { signal: controller.signal })
-		document.addEventListener('scroll', reposition, { signal: controller.signal, capture: true })
-		return () => controller.abort()
+			}),
+			makeEventListener(window, 'resize', reposition),
+			makeEventListener(document, 'scroll', reposition, { capture: true }),
+		]
+		return () => {
+			for (const stop of stops) stop()
+		}
 	})
 
 	return {

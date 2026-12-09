@@ -12,7 +12,7 @@ import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { createAnchored, type AnchoredOptions } from './lib/anchored.js'
-import { assignRef } from './lib/refs.js'
+import { mergeRefs } from './lib/refs.js'
 
 type PopoverContextValue = {
 	state: { readonly open: boolean }
@@ -85,10 +85,7 @@ const Trigger = (props: ButtonProps): JSX.Element => {
 	return (
 		<Button
 			{...omit(props, 'onClick', 'ref')}
-			ref={element => {
-				assignRef(props.ref, element)
-				trigger.ref(element)
-			}}
+			ref={mergeRefs(props.ref, trigger.ref)}
 			data-slot='popover-trigger'
 			aria-haspopup={trigger['aria-haspopup']}
 			aria-controls={trigger['aria-controls']}
@@ -152,10 +149,7 @@ const Content = (props: PopoverContentProps): JSX.Element => {
 				'avoidCollisions',
 				'collisionPadding',
 			)}
-			ref={element => {
-				assignRef(props.ref, element)
-				anchored.ref(element)
-			}}
+			ref={mergeRefs(props.ref, anchored.ref)}
 			data-slot='popover-content'
 			id={context.meta.id}
 			role='dialog'

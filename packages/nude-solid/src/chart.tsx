@@ -12,7 +12,7 @@ import {
 } from 'solid-js'
 import { composeEventHandlers } from './events.js'
 import { part } from './part.jsx'
-import { assignRef } from './lib/refs.js'
+import { mergeRefs } from './lib/refs.js'
 import { domainFor, numeric, pieArc, scaleY, type ChartDatum } from './lib/chart-layout.js'
 
 type ChartConfig = Readonly<Record<string, { label: JSX.Element; color?: string }>>
@@ -114,10 +114,9 @@ const Container = (props: JSX.HTMLAttributes<HTMLDivElement>): JSX.Element => {
 		>
 			<div
 				{...omit(props, 'ref')}
-				ref={next => {
-					assignRef(props.ref, next)
+				ref={mergeRefs(props.ref, next => {
 					element = next
-				}}
+				})}
 				data-slot='chart-container'
 			/>
 		</SizeContext>
