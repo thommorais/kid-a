@@ -31,7 +31,7 @@ Pressable controls use keyboard focus outlines. Touch layouts provide at least 4
 
 Native dialogs enter the browser's modal top layer. Closed dialogs must retain their native hidden state. Apply flex layout only under the `open` selector. The primitive manages focus and dismissal.
 
-Use transforms and opacity for motion. Pressable parts scale to 96% while pressed. Dialog and popover entry scales from 85% over 200ms. Content reveal lasts 120ms. Gate animations behind `motion-safe` and remove transition motion under reduced motion.
+Use transforms and opacity for motion. Pressable parts scale to 96% while pressed. Dialog and popover entry scales from 85% over 200ms. Content reveal lasts 120ms. Overlays and disclosures animate in and out with the presets in `@journ/nude-solid/motion`, which play nothing under reduced motion. Gate CSS animations behind `motion-safe` and remove transition motion under reduced motion.
 
 ## CSS delivery
 

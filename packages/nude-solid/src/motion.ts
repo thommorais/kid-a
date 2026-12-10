@@ -15,8 +15,8 @@ const pop: MotionPreset = {
 }
 
 const expand: MotionPreset = {
-	enter: element => ({ height: [0, element.scrollHeight], opacity: [0, 1], duration: 200, ease: 'outQuad' }),
-	exit: element => ({ height: [element.offsetHeight, 0], opacity: [1, 0], duration: 150, ease: 'inQuad' }),
+	enter: () => ({ opacity: [0, 1], translateY: [-4, 0], duration: 120, ease: 'outQuad' }),
+	exit: () => ({ opacity: [1, 0], translateY: [0, -4], duration: 100, ease: 'inQuad' }),
 }
 
 const reducedMotion = (): boolean =>

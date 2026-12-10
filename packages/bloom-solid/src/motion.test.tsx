@@ -106,8 +106,9 @@ it.each(Object.entries(fixtures))('animates the forwarded %s content on open and
 	await Promise.resolve()
 	expect(exit.revert).not.toHaveBeenCalled()
 	if (name === 'accordion' || name === 'collapsible') {
-		expect(animate.mock.calls[0]?.[1].height).toEqual([0, 80])
-		expect(animate.mock.calls[1]?.[1].height).toEqual([64, 0])
+		expect(animate.mock.calls[0]?.[1]).not.toHaveProperty('height')
+		expect(animate.mock.calls[0]?.[1].translateY).toEqual([-4, 0])
+		expect(animate.mock.calls[1]?.[1].translateY).toEqual([0, -4])
 	}
 	if (name === 'dialog') {
 		expect(backdrop).toHaveBeenNthCalledWith(
