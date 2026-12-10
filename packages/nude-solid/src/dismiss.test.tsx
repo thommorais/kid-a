@@ -1,7 +1,7 @@
 import { fireEvent, within } from '@testing-library/dom'
 import { render, type JSX } from '@solidjs/web'
 import { createSignal, flush } from 'solid-js'
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ComboboxDropdown } from './combobox-dropdown.jsx'
 import { Dialog } from './dialog.jsx'
 import { DropdownMenu } from './dropdown-menu.jsx'
@@ -525,5 +525,219 @@ describe('dismiss layer', () => {
 		content.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed', oldState: 'open' }))
 		await settle()
 		expect(document.activeElement).toBe(ui.getByRole('button', { name: 'Details' }))
+	})
+
+	describe('close requests', () => {
+		type Watcher = { onclose: (() => void) | null; destroyed: boolean; destroy: () => void; requestClose: () => void }
+		let watchers: Watcher[] = []
+
+		beforeEach(() => {
+			watchers = []
+			vi.stubGlobal(
+				'CloseWatcher',
+				class {
+					onclose: (() => void) | null = null
+					destroyed = false
+					constructor() {
+						watchers.push(this)
+					}
+					destroy() {
+						this.destroyed = true
+					}
+					requestClose() {
+						if (this.destroyed) return
+						this.destroyed = true
+						this.onclose?.()
+					}
+				},
+			)
+		})
+
+		it('closes a popover on a close request that is not the Escape key', async () => {
+			const { host } = mount(() => (
+				<Popover.Root defaultOpen>
+					<Popover.Trigger>Details</Popover.Trigger>
+					<Popover.Content>Body</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			watchers.at(-1)?.requestClose()
+			await settle()
+			expect(slot(host, 'popover-content').dataset.state).toBe('closed')
+		})
+
+		it('destroys the watcher once the popover is gone', async () => {
+			const { ui } = mount(() => (
+				<Popover.Root defaultOpen>
+					<Popover.Trigger>Details</Popover.Trigger>
+					<Popover.Content>
+						<Popover.Close>Done</Popover.Close>
+					</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			fireEvent.click(ui.getByRole('button', { name: 'Done', hidden: true }))
+			await settle()
+			expect(watchers.length).toBeGreaterThan(0)
+			expect(watchers.every(watcher => watcher.destroyed)).toBe(true)
+		})
+
+		it('ignores a close request in the same task as an Escape it handled', async () => {
+			const changed = vi.fn()
+			const { ui } = mount(() => (
+				<Popover.Root defaultOpen onOpenChange={changed}>
+					<Popover.Trigger>Details</Popover.Trigger>
+					<Popover.Content>
+						<button type='button'>Inside</button>
+					</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			const watcher = watchers.at(-1)
+			escape(ui.getByRole('button', { name: 'Inside', hidden: true }))
+			watcher?.requestClose()
+			await settle()
+			expect(changed).toHaveBeenCalledTimes(1)
+		})
+
+		it('watches again when the popover stays open after a close request', async () => {
+			const { host } = mount(() => (
+				<Popover.Root open onOpenChange={() => undefined}>
+					<Popover.Trigger>Details</Popover.Trigger>
+					<Popover.Content>Body</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			watchers.at(-1)?.requestClose()
+			await settle()
+			await new Promise(resolve => setTimeout(resolve))
+			expect(slot(host, 'popover-content').dataset.state).toBe('open')
+			expect(watchers.filter(watcher => !watcher.destroyed)).toHaveLength(1)
+		})
+
+		it('uses one watcher and closes only the top layer on a close request', async () => {
+			const { host } = mount(() => (
+				<Popover.Root defaultOpen>
+					<Popover.Trigger>Outer</Popover.Trigger>
+					<Popover.Content data-testid='outer'>
+						<Popover.Root defaultOpen>
+							<Popover.Trigger>Inner</Popover.Trigger>
+							<Popover.Content data-testid='inner'>Deep</Popover.Content>
+						</Popover.Root>
+					</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			expect(watchers.filter(watcher => !watcher.destroyed)).toHaveLength(1)
+			watchers.find(watcher => !watcher.destroyed)?.requestClose()
+			await settle()
+			expect(host.querySelector<HTMLElement>('[data-testid=outer]')?.dataset.state).toBe('open')
+			expect(host.querySelector<HTMLElement>('[data-testid=inner]')?.dataset.state).toBe('closed')
+		})
+
+		it('ignores a close request for a layer that is already exiting', async () => {
+			const changed = vi.fn()
+			const { ui, host } = mount(() => (
+				<Popover.Root defaultOpen onOpenChange={changed}>
+					<Popover.Trigger>Details</Popover.Trigger>
+					<Popover.Content>
+						<Popover.Close>Done</Popover.Close>
+					</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			const finish = animateExit(slot(host, 'popover-content'))
+			fireEvent.click(ui.getByRole('button', { name: 'Done', hidden: true }))
+			await settle()
+			for (const watcher of watchers.filter(watcher => !watcher.destroyed)) watcher.requestClose()
+			await settle()
+			expect(changed).toHaveBeenCalledTimes(1)
+			finish()
+		})
+
+		it('makes the shared watcher the newest when another layer opens', async () => {
+			let openSecond = () => undefined
+			mount(() => {
+				const [second, setSecond] = createSignal(false)
+				openSecond = () => {
+					setSecond(true)
+				}
+				return (
+					<Popover.Root defaultOpen>
+						<Popover.Trigger>Outer</Popover.Trigger>
+						<Popover.Content>
+							<Popover.Root open={second()} onOpenChange={setSecond}>
+								<Popover.Trigger>Inner</Popover.Trigger>
+								<Popover.Content>Deep</Popover.Content>
+							</Popover.Root>
+						</Popover.Content>
+					</Popover.Root>
+				)
+			})
+			await settle()
+			const first = watchers.find(watcher => !watcher.destroyed)
+			openSecond()
+			await settle()
+			const live = watchers.filter(watcher => !watcher.destroyed)
+			expect(live).toHaveLength(1)
+			expect(live[0]).not.toBe(first)
+		})
+
+		it('drops the watcher while the only layer that wants close requests exits', async () => {
+			const { ui, host } = mount(() => (
+				<Popover.Root defaultOpen>
+					<Popover.Trigger>Details</Popover.Trigger>
+					<Popover.Content>
+						<Popover.Close>Done</Popover.Close>
+					</Popover.Content>
+				</Popover.Root>
+			))
+			await settle()
+			const finish = animateExit(slot(host, 'popover-content'))
+			fireEvent.click(ui.getByRole('button', { name: 'Done', hidden: true }))
+			await settle()
+			expect(slot(host, 'popover-content').dataset.state).toBe('closed')
+			expect(watchers.filter(watcher => !watcher.destroyed)).toHaveLength(0)
+			finish()
+		})
+
+		it('drops the watcher while a modal dialog is the top layer', async () => {
+			let openDialog = () => undefined
+			mount(() => {
+				const [open, setOpen] = createSignal(false)
+				openDialog = () => {
+					setOpen(true)
+				}
+				return (
+					<Popover.Root defaultOpen>
+						<Popover.Trigger>Details</Popover.Trigger>
+						<Popover.Content>
+							<Dialog.Root open={open()} onOpenChange={setOpen}>
+								<Dialog.Content>
+									<Dialog.Title>Confirm</Dialog.Title>
+								</Dialog.Content>
+							</Dialog.Root>
+						</Popover.Content>
+					</Popover.Root>
+				)
+			})
+			await settle()
+			expect(watchers.filter(watcher => !watcher.destroyed)).toHaveLength(1)
+			openDialog()
+			await settle()
+			expect(watchers.filter(watcher => !watcher.destroyed)).toHaveLength(0)
+		})
+
+		it('leaves close requests of a modal dialog to the browser', async () => {
+			mount(() => (
+				<Dialog.Root defaultOpen>
+					<Dialog.Content>
+						<Dialog.Title>Confirm</Dialog.Title>
+					</Dialog.Content>
+				</Dialog.Root>
+			))
+			await settle()
+			expect(watchers).toHaveLength(0)
+		})
 	})
 })
