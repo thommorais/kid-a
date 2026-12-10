@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { moveFocus, typeahead } from './roving.js'
+import { moveFocus, rovingStop, typeahead } from './roving.js'
 
 const none = [false, false, false, false]
 
@@ -76,5 +76,45 @@ describe('typeahead', () => {
 
 	it('returns undefined when nothing matches', () => {
 		expect(typeahead({ labels, disabled, query: 'z', current: 0 })).toBeUndefined()
+	})
+})
+
+describe('rovingStop', () => {
+	const item = (key: string, extra: { disabled?: boolean; preferred?: boolean } = {}) => ({
+		key,
+		disabled: extra.disabled ?? false,
+		preferred: extra.preferred ?? false,
+	})
+
+	it('gives the stop to the remembered item', () => {
+		expect(rovingStop([item('a'), item('b', { preferred: true }), item('c')], 'c')).toBe('c')
+	})
+
+	it('falls back to the first enabled preferred item', () => {
+		expect(rovingStop([item('a'), item('b', { preferred: true }), item('c', { preferred: true })])).toBe('b')
+	})
+
+	it('skips a preferred item that is disabled', () => {
+		expect(rovingStop([item('a', { preferred: true, disabled: true }), item('b')])).toBe('b')
+	})
+
+	it('takes the first enabled item when none is preferred', () => {
+		expect(rovingStop([item('a', { disabled: true }), item('b'), item('c')])).toBe('b')
+	})
+
+	it('skips a remembered item that became disabled', () => {
+		expect(rovingStop([item('a'), item('b', { disabled: true })], 'b')).toBe('a')
+	})
+
+	it('ignores a remembered key that is gone', () => {
+		expect(rovingStop([item('a'), item('b')], 'z')).toBe('a')
+	})
+
+	it('falls back to a disabled item when every item is disabled', () => {
+		expect(rovingStop([item('a', { disabled: true }), item('b', { disabled: true })])).toBe('a')
+	})
+
+	it('has no stop without items', () => {
+		expect(rovingStop([])).toBeNull()
 	})
 })

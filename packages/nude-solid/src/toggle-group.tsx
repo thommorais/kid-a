@@ -3,7 +3,9 @@ import { createContext, createMemo, createSignal, omit, useContext } from 'solid
 import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
+import { mergeRefs } from './lib/refs.js'
 import { moveFocus, type Orientation } from './lib/roving.js'
+import { RovingContext, createRovingGroup, useRovingItem } from './lib/roving-group.js'
 
 type ToggleGroupContextValue = {
 	state: { readonly values: readonly string[]; readonly tabStop: string | undefined }
@@ -68,7 +70,8 @@ const Root = (props: ToggleGroupProps): JSX.Element => {
 			else props.onValueChange?.([...next])
 		},
 	})
-	const tabStop = createMemo(() => focused() ?? values()[0])
+	const group = createRovingGroup({ remember: true })
+	const tabStop = createMemo(() => (group.ready() ? (group.stop() ?? undefined) : (focused() ?? values()[0])))
 
 	const toggle = (value: string) => {
 		if (props.disabled) return
@@ -142,6 +145,7 @@ const Root = (props: ToggleGroupProps): JSX.Element => {
 					'orientation',
 					'dir',
 					'onKeyDown',
+					'children',
 				)}
 				ref={next => {
 					element = next
@@ -152,7 +156,9 @@ const Root = (props: ToggleGroupProps): JSX.Element => {
 				data-orientation={props.orientation}
 				data-disabled={props.disabled ? '' : undefined}
 				onKeyDown={event => composeEventHandlers(props.onKeyDown, onKeyDown)(event)}
-			/>
+			>
+				<RovingContext value={group}>{props.children}</RovingContext>
+			</div>
 		</Context>
 	)
 }
@@ -167,15 +173,27 @@ const Item = (props: ToggleGroupItemProps): JSX.Element => {
 	const on = () => context.state.values.includes(props.value)
 	const disabled = () => context.meta.disabled || props.disabled
 	const single = () => context.meta.type === 'single'
+	let element: HTMLButtonElement | undefined
+	const roving = useRovingItem({
+		key: () => props.value,
+		element: () => element,
+		disabled: () => !!disabled(),
+		preferred: on,
+	})
 	const tabindex = () => {
 		if (!context.meta.rovingFocus) return undefined
-		const stop = context.state.tabStop
-		if (stop === undefined) return undefined
-		return stop === props.value ? 0 : -1
+		return roving.tabindex(() => {
+			const stop = context.state.tabStop
+			if (stop === undefined) return undefined
+			return stop === props.value ? 0 : -1
+		})
 	}
 	return (
 		<Button
-			{...omit(props, 'value', 'onClick', 'onFocus')}
+			{...omit(props, 'value', 'onClick', 'onFocus', 'ref')}
+			ref={mergeRefs(props.ref, next => {
+				element = next
+			})}
 			data-slot='toggle-group-item'
 			role={single() ? 'radio' : undefined}
 			aria-checked={single() ? (on() ? 'true' : 'false') : undefined}
@@ -184,7 +202,12 @@ const Item = (props: ToggleGroupItemProps): JSX.Element => {
 			data-disabled={disabled() ? '' : undefined}
 			disabled={disabled()}
 			tabindex={tabindex()}
-			onFocus={event => composeEventHandlers(props.onFocus, () => context.actions.focus(props.value))(event)}
+			onFocus={event =>
+				composeEventHandlers(props.onFocus, () => {
+					context.actions.focus(props.value)
+					roving.remember()
+				})(event)
+			}
 			onClick={event => composeEventHandlers(props.onClick, () => context.actions.toggle(props.value))(event)}
 		/>
 	)

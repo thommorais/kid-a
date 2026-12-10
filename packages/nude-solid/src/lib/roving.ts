@@ -59,5 +59,13 @@ const typeahead = (input: TypeaheadInput): number | undefined => {
 	return undefined
 }
 
-export { moveFocus, typeahead }
-export type { MoveInput, Orientation, TypeaheadInput }
+type RovingCandidate = { key: string; disabled: boolean; preferred: boolean }
+
+const rovingStop = (items: readonly RovingCandidate[], remembered: string | null = null): string | null => {
+	if (remembered !== null && items.some(item => item.key === remembered && !item.disabled)) return remembered
+	const enabled = items.filter(item => !item.disabled)
+	return enabled.find(item => item.preferred)?.key ?? enabled[0]?.key ?? items[0]?.key ?? null
+}
+
+export { moveFocus, rovingStop, typeahead }
+export type { MoveInput, Orientation, RovingCandidate, TypeaheadInput }

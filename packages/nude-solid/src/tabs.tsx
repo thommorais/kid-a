@@ -3,6 +3,9 @@ import { createContext, createUniqueId, omit, useContext, type ParentProps } fro
 import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
+import { mergeRefs } from './lib/refs.js'
+import { moveFocus } from './lib/roving.js'
+import { RovingContext, createRovingGroup, useRovingItem } from './lib/roving-group.js'
 
 type TabsContextValue = {
 	state: { readonly value: string }
@@ -17,9 +20,14 @@ type TabsContextValue = {
 
 const Context = createContext<TabsContextValue>()
 const useTabs = (): TabsContextValue => useContext(Context)
-const Provider = (props: ParentProps<TabsContextValue>): JSX.Element => (
-	<Context value={props}>{props.children}</Context>
-)
+const Provider = (props: ParentProps<TabsContextValue>): JSX.Element => {
+	const group = createRovingGroup({ remember: false })
+	return (
+		<Context value={props}>
+			<RovingContext value={group}>{props.children}</RovingContext>
+		</Context>
+	)
+}
 
 type TabsProps = ParentProps<{
 	value?: string
@@ -79,21 +87,20 @@ const List = (props: ListProps): JSX.Element => {
 			onKeyDown={event =>
 				composeEventHandlers(props.onKeyDown, () => {
 					if (event.altKey || event.ctrlKey || event.metaKey) return
-					const vertical = context.meta.orientation === 'vertical'
-					const forward = vertical ? 'ArrowDown' : context.meta.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
-					const backward = vertical ? 'ArrowUp' : context.meta.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft'
-					if (![forward, backward, 'Home', 'End'].includes(event.key)) return
-					const tabs = Array.from(
-						event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)'),
-					).filter(tab => tab.closest('[role="tablist"]') === event.currentTarget)
+					const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')).filter(
+						tab => tab.closest('[role="tablist"]') === event.currentTarget,
+					)
 					const index = tabs.findIndex(tab => tab === event.target)
-					if (index < 0 || tabs.length === 0) return
-					const next =
-						event.key === 'Home'
-							? 0
-							: event.key === 'End'
-								? tabs.length - 1
-								: (index + (event.key === forward ? 1 : -1) + tabs.length) % tabs.length
+					if (index < 0) return
+					const next = moveFocus({
+						current: index,
+						key: event.key,
+						disabled: tabs.map(tab => tab.disabled),
+						orientation: context.meta.orientation,
+						dir: context.meta.dir,
+						loop: true,
+					})
+					if (next === undefined) return
 					event.preventDefault()
 					tabs[next]?.focus()
 					if (context.meta.activationMode === 'automatic') tabs[next]?.click()
@@ -107,15 +114,26 @@ type TriggerProps = ButtonProps & { value: string }
 
 const Trigger = (props: TriggerProps): JSX.Element => {
 	const context = useTabs()
+	let element: HTMLButtonElement | undefined
+	const selected = () => context.state.value === props.value
+	const roving = useRovingItem({
+		key: () => props.value,
+		element: () => element,
+		disabled: () => !!props.disabled,
+		preferred: selected,
+	})
 	return (
 		<Button
-			{...omit(props, 'value', 'onClick')}
+			{...omit(props, 'value', 'onClick', 'ref')}
+			ref={mergeRefs(props.ref, next => {
+				element = next
+			})}
 			data-slot='tabs-trigger'
 			role='tab'
 			id={`${context.meta.id}-tab-${encodeURIComponent(props.value)}`}
 			aria-controls={`${context.meta.id}-panel-${encodeURIComponent(props.value)}`}
 			aria-selected={context.state.value === props.value ? 'true' : 'false'}
-			tabindex={context.state.value === props.value ? 0 : -1}
+			tabindex={roving.tabindex(() => (selected() ? 0 : -1))}
 			data-state={context.state.value === props.value ? 'active' : 'inactive'}
 			onClick={event => composeEventHandlers(props.onClick, () => context.actions.select(props.value))(event)}
 		/>
