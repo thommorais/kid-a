@@ -88,6 +88,8 @@ const Content = (props: JSX.HTMLAttributes<HTMLDivElement>): JSX.Element => {
 			data-slot='collapsible-content'
 			data-state={presence.state()}
 			inert={props.inert || presence.exiting()}
+			data-starting-style={presence.starting() ? '' : undefined}
+			data-ending-style={presence.exiting() ? '' : undefined}
 			hidden={!presence.present()}
 		/>
 	)

@@ -10,6 +10,7 @@ type PresenceOptions = {
 type Presence = {
 	present: Accessor<boolean>
 	exiting: Accessor<boolean>
+	starting: Accessor<boolean>
 	state: Accessor<'open' | 'closed'>
 }
 
@@ -61,9 +62,26 @@ const createPresence = (options: PresenceOptions): Presence => {
 	})
 	const generation = () => transition().generation
 	const [exitedIn, setExitedIn] = createSignal(0)
+	const [startedIn, setStartedIn] = createSignal(0)
 
 	const present = createMemo(() => options.open() || (generation() > 0 && exitedIn() !== generation()))
 	const exiting = createMemo(() => present() && !options.open())
+	const starting = createMemo(() => options.open() && startedIn() !== generation())
+
+	createEffect(
+		() => (options.open() ? generation() : undefined),
+		enter => {
+			if (enter === undefined || enter === 0) return
+			let timeout: ReturnType<typeof setTimeout> | undefined
+			const frame = requestAnimationFrame(() => {
+				timeout = setTimeout(() => setStartedIn(enter))
+			})
+			return () => {
+				cancelAnimationFrame(frame)
+				clearTimeout(timeout)
+			}
+		},
+	)
 
 	createEffect(
 		() => (options.open() ? undefined : generation()),
@@ -93,6 +111,7 @@ const createPresence = (options: PresenceOptions): Presence => {
 	return {
 		present,
 		exiting,
+		starting,
 		state: () => (options.open() ? 'open' : 'closed'),
 	}
 }

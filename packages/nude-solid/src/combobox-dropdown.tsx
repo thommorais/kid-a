@@ -17,6 +17,7 @@ import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { part } from './part.jsx'
 import { makeEventListener } from './lib/event-listener.js'
+import { createDismissLayer } from './lib/dismiss.js'
 import { createPresence } from './lib/presence.js'
 import { mergeRefs } from './lib/refs.js'
 
@@ -181,6 +182,14 @@ const Content = (props: ContentProps): JSX.Element => {
 		returnFocus: () => context.meta.trigger,
 		onExited: () => context.actions.search(''),
 	})
+	createDismissLayer({
+		open: () => context.state.open,
+		present: presence.present,
+		exiting: presence.exiting,
+		element: () => element,
+		anchor: () => context.meta.trigger,
+		onDismiss: () => context.actions.setOpen(false),
+	})
 	createEffect(
 		() => ({ open: context.state.open, present: presence.present() }),
 		state => {
@@ -212,22 +221,16 @@ const Content = (props: ContentProps): JSX.Element => {
 			data-slot='combobox-dropdown-content'
 			data-state={presence.state()}
 			inert={props.inert || presence.exiting()}
+			data-starting-style={presence.starting() ? '' : undefined}
+			data-ending-style={presence.exiting() ? '' : undefined}
 			data-side={side()}
-			popover='auto'
+			popover='manual'
 			style={
 				typeof props.style === 'string'
 					? `position:fixed;margin:0;inset:auto;top:${position().top};left:${position().left};width:${position().width};${props.style}`
 					: { position: 'fixed', margin: '0', inset: 'auto', ...position(), ...props.style }
 			}
-			onToggle={event =>
-				composeEventHandlers(props.onToggle, () => {
-					if (event.newState === 'closed' && context.state.open) {
-						const restore = document.activeElement === document.body || element?.contains(document.activeElement)
-						context.actions.setOpen(false)
-						if (restore) context.meta.trigger?.focus()
-					}
-				})(event)
-			}
+			onToggle={event => props.onToggle?.(event)}
 		/>
 	)
 }

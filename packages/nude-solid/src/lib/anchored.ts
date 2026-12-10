@@ -1,5 +1,6 @@
 import { createEffect, createSignal, onSettled, type Accessor } from 'solid-js'
 import { makeEventListener } from './event-listener.js'
+import { createDismissLayer } from './dismiss.js'
 import { createPresence } from './presence.js'
 import { placeFloating, type Align, type FloatingPlacement, type Side } from './floating.js'
 
@@ -24,6 +25,7 @@ type Anchored = {
 	ref: (element: HTMLElement) => void
 	state: Accessor<'open' | 'closed'>
 	exiting: Accessor<boolean>
+	starting: Accessor<boolean>
 	placement: Accessor<FloatingPlacement>
 	style: Accessor<Record<string, string>>
 }
@@ -59,6 +61,14 @@ const createAnchored = (input: AnchoredInput): Anchored => {
 	}
 
 	const presence = createPresence({ open: input.open, element: () => element, returnFocus: input.anchor })
+	createDismissLayer({
+		open: input.open,
+		present: presence.present,
+		exiting: presence.exiting,
+		element: () => element,
+		anchor: input.anchor,
+		onDismiss: input.onDismiss,
+	})
 
 	createEffect(
 		() => ({ open: input.open(), present: presence.present(), anchor: input.anchor(), options: input.options() }),
@@ -77,13 +87,6 @@ const createAnchored = (input: AnchoredInput): Anchored => {
 			if (element?.matches(':popover-open')) position(input.anchor(), input.options())
 		}
 		const stops = [
-			makeEventListener(element, 'toggle', event => {
-				if ((event as ToggleEvent).newState !== 'closed' || !input.open()) return
-				const active = document.activeElement
-				const restore = active === document.body || element?.contains(active)
-				input.onDismiss()
-				if (restore) input.anchor()?.focus()
-			}),
 			makeEventListener(window, 'resize', reposition),
 			makeEventListener(document, 'scroll', reposition, { capture: true }),
 		]
@@ -98,6 +101,7 @@ const createAnchored = (input: AnchoredInput): Anchored => {
 		},
 		state: presence.state,
 		exiting: presence.exiting,
+		starting: presence.starting,
 		placement,
 		style: () => ({
 			position: 'fixed',

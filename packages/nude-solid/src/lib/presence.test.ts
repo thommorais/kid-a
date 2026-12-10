@@ -203,6 +203,25 @@ describe('createPresence', () => {
 		expect(exited).toHaveBeenCalledOnce()
 	})
 
+	it('marks the first frame after opening as starting', async () => {
+		const { presence, setOpen } = setup(false)
+		expect(presence.starting()).toBe(false)
+		setOpen(true)
+		flush()
+		expect(presence.starting()).toBe(true)
+		await frame()
+		flush()
+		expect(presence.starting()).toBe(true)
+		await new Promise(resolve => setTimeout(resolve))
+		flush()
+		expect(presence.starting()).toBe(false)
+	})
+
+	it('does not mark content that is open from the start as starting', () => {
+		const { presence } = setup(true)
+		expect(presence.starting()).toBe(false)
+	})
+
 	it('leaves on the next frame when the element is missing', async () => {
 		const [open, setOpen] = createSignal(true)
 		const presence = createRoot(dispose => {

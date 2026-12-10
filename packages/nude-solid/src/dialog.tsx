@@ -3,7 +3,9 @@ import { createContext, createEffect, createUniqueId, omit, useContext, type Par
 import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
+import { createDismissLayer } from './lib/dismiss.js'
 import { createPresence } from './lib/presence.js'
+import { tabbables } from './lib/tabbable.js'
 import { part } from './part.jsx'
 
 type DialogContextValue = {
@@ -87,13 +89,9 @@ type DialogContentProps = Omit<JSX.DialogHtmlAttributes<HTMLDialogElement>, 'ope
 	onClose?: JSX.EventHandler<HTMLDialogElement, Event>
 }
 
-const focusable = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-
 const focusInside = (dialog: HTMLDialogElement) => {
-	const target =
-		dialog.querySelector<HTMLElement>('[autofocus]') ??
-		[...dialog.querySelectorAll<HTMLElement>(focusable)].find(element => !element.matches(':disabled')) ??
-		dialog
+	const target: HTMLElement | SVGElement =
+		dialog.querySelector<HTMLElement>('[autofocus]') ?? tabbables(dialog)[0] ?? dialog
 	target.focus()
 	if (document.activeElement !== target) dialog.focus()
 }
@@ -111,6 +109,18 @@ const Content = (props: DialogContentProps): JSX.Element => {
 		open: () => context.state.open,
 		element: () => element,
 		returnFocus: () => (context.meta.modal ? undefined : opener),
+	})
+	createDismissLayer({
+		open: () => context.state.open,
+		present: presence.present,
+		exiting: presence.exiting,
+		element: () => element,
+		onDismiss: () => context.actions.setOpen(false),
+		escape: () => (context.meta.modal ? 'native' : 'pass'),
+		outsidePress: false,
+		replaces: () => context.meta.modal,
+		replaceable: false,
+		syncNativeClose: false,
 	})
 	createEffect(
 		() => ({ open: context.state.open, present: presence.present(), modal: context.meta.modal }),
@@ -147,6 +157,8 @@ const Content = (props: DialogContentProps): JSX.Element => {
 			data-slot='dialog-content'
 			data-state={presence.state()}
 			inert={props.inert || presence.exiting()}
+			data-starting-style={presence.starting() ? '' : undefined}
+			data-ending-style={presence.exiting() ? '' : undefined}
 			id={context.meta.id}
 			aria-labelledby={context.meta.titleId}
 			aria-describedby={context.meta.descriptionId ?? props['aria-describedby']}

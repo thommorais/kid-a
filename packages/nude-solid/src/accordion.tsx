@@ -120,6 +120,8 @@ const Content = (props: JSX.HTMLAttributes<HTMLDivElement>): JSX.Element => {
 			data-slot='accordion-content'
 			data-state={presence.state()}
 			inert={props.inert || presence.exiting()}
+			data-starting-style={presence.starting() ? '' : undefined}
+			data-ending-style={presence.exiting() ? '' : undefined}
 			id={`${item.id}-content`}
 			role='region'
 			aria-labelledby={`${item.id}-trigger`}

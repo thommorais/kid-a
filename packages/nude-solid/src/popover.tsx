@@ -154,9 +154,11 @@ const Content = (props: PopoverContentProps): JSX.Element => {
 			id={context.meta.id}
 			role='dialog'
 			tabindex={-1}
-			popover='auto'
+			popover='manual'
 			data-state={anchored.state()}
 			inert={props.inert || anchored.exiting()}
+			data-starting-style={anchored.starting() ? '' : undefined}
+			data-ending-style={anchored.exiting() ? '' : undefined}
 			data-side={anchored.placement().side}
 			data-align={anchored.placement().align}
 			style={{ ...anchored.style(), ...props.style }}

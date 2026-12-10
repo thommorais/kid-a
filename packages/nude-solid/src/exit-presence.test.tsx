@@ -620,4 +620,29 @@ describe('exit presence', () => {
 		flush()
 		expect(document.activeElement).toBe(ui.getByRole('button', { name: 'Toggle' }))
 	})
+
+	it('sets data-starting-style on open and data-ending-style while exiting', async () => {
+		const { ui, host } = mount(() => (
+			<Collapsible.Root>
+				<Collapsible.Trigger>Toggle</Collapsible.Trigger>
+				<Collapsible.Content>Details</Collapsible.Content>
+			</Collapsible.Root>
+		))
+		const region = content(host, 'collapsible-content')
+		const trigger = ui.getByRole('button', { name: 'Toggle' })
+		fireEvent.click(trigger)
+		flush()
+		expect(region.hasAttribute('data-starting-style')).toBe(true)
+		await settle()
+		await new Promise(resolve => setTimeout(resolve))
+		flush()
+		expect(region.hasAttribute('data-starting-style')).toBe(false)
+		const finish = animateExit(region)
+		fireEvent.click(trigger)
+		await settle()
+		expect(region.hasAttribute('data-ending-style')).toBe(true)
+		finish()
+		await settle()
+		expect(region.hasAttribute('data-ending-style')).toBe(false)
+	})
 })
