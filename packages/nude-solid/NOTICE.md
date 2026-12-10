@@ -30,7 +30,7 @@ SOFTWARE.
 
 ## ui-sdk
 
-Parts of `src/lib/layers.ts`, `src/lib/tabbable.ts`, the tab stop rule (`rovingStop`) in `src/lib/roving.ts` and the `data-starting-style` and `data-ending-style` hooks in `src/lib/presence.ts` are adapted from [ui-sdk](https://github.com/vercel-labs/ui) (`@ui-sdk/core`), Copyright 2026 Vercel, Inc., under the Apache License 2.0.
+Parts of `src/lib/layers.ts`, `src/lib/tabbable.ts` and the `data-starting-style` and `data-ending-style` hooks in `src/lib/presence.ts` are adapted from [ui-sdk](https://github.com/vercel-labs/ui) (`@ui-sdk/core`), Copyright 2026 Vercel, Inc., under the Apache License 2.0.
 
 Changes: rewritten for Solid 2 and this package's style. The layer stack keeps Escape, outside press, nesting and modal consumption, and drops persistent layers, shadow DOM and iframe support. Tabbable keeps the light-DOM checks and drops shadow root ordering and tab stop binding.
 

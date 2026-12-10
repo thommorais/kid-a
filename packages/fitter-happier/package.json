@@ -9,7 +9,8 @@
 		"directory": "packages/fitter-happier"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"NOTICE.md"
 	],
 	"type": "module",
 	"sideEffects": false,
@@ -53,6 +54,21 @@
 			"@journ/source": "./src/try-catch.ts",
 			"types": "./dist/try-catch.d.ts",
 			"default": "./dist/try-catch.js"
+		},
+		"./floating": {
+			"@journ/source": "./src/floating.ts",
+			"types": "./dist/floating.d.ts",
+			"default": "./dist/floating.js"
+		},
+		"./roving": {
+			"@journ/source": "./src/roving.ts",
+			"types": "./dist/roving.d.ts",
+			"default": "./dist/roving.js"
+		},
+		"./slider-math": {
+			"@journ/source": "./src/slider-math.ts",
+			"types": "./dist/slider-math.d.ts",
+			"default": "./dist/slider-math.js"
 		},
 		"./package.json": "./package.json"
 	},

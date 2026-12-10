@@ -1,5 +1,5 @@
 import { createContext, createMemo, createSignal, onSettled, useContext, type Accessor } from 'solid-js'
-import { rovingStop } from './roving.js'
+import { rovingStop } from '@journ/fitter-happier/roving'
 
 type RovingItem = {
 	key: Accessor<string>

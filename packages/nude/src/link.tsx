@@ -1,4 +1,4 @@
-import { Slot } from '@radix-ui/react-slot'
+import { Slot } from './lib/slot'
 import type { ComponentPropsWithRef, JSX } from 'react'
 
 type LinkProps = ComponentPropsWithRef<'a'> & { asChild?: boolean }

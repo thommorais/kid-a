@@ -3,7 +3,7 @@
 import { isValidElement, type ReactNode } from 'react'
 import type { Styled } from './styled'
 import { createRequiredContext } from '@journ/lift/required-context'
-import { Slot } from '@radix-ui/react-slot'
+import { Slot } from './lib/slot'
 import type { ComponentPropsWithRef } from 'react'
 import {
 	FormProvider,

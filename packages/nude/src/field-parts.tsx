@@ -2,7 +2,7 @@
 
 import { createRequiredContext } from '@journ/lift/required-context'
 import * as RadixLabel from '@radix-ui/react-label'
-import { Slot } from '@radix-ui/react-slot'
+import { Slot } from './lib/slot'
 import { useId, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { part } from './lib/part'
 import type { Styled } from './styled'

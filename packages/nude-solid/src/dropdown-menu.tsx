@@ -15,7 +15,7 @@ import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { createAnchored, type AnchoredOptions } from './lib/anchored.js'
 import { mergeRefs } from './lib/refs.js'
-import { moveFocus, typeahead } from './lib/roving.js'
+import { moveFocus, typeahead } from '@journ/fitter-happier/roving'
 import { part } from './part.jsx'
 
 type Edge = 'first' | 'last'

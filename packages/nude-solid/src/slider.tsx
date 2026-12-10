@@ -2,7 +2,7 @@ import type { JSX } from '@solidjs/web'
 import { For, createContext, createMemo, omit, useContext } from 'solid-js'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
-import { closestThumb, keyStep, percentOf, setThumb, valueAt } from './lib/slider-math.js'
+import { closestThumb, keyStep, percentOf, setThumb, valueAt } from '@journ/fitter-happier/slider-math'
 
 type Orientation = 'horizontal' | 'vertical'
 

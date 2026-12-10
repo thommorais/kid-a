@@ -347,6 +347,7 @@
 		"test:package": "node verify-package.ts"
 	},
 	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
 		"@types/hast": "catalog:",
 		"@types/mdast": "catalog:",
 		"animejs": "catalog:",
