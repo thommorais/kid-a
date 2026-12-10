@@ -1,3 +1,17 @@
+## 0.1.7 (2026-12-10)
+
+### 🩹 Fixes
+
+- **nude-solid:** reveal disclosures with opacity and transform ([#43](https://github.com/thommorais/kid-a/pull/43))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/nude-solid to 0.1.7
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.6 (2026-12-05)
 
 ### 🧱 Updated Dependencies
