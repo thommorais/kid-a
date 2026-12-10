@@ -1,3 +1,43 @@
+## 0.1.6 (2026-12-05)
+
+### 🩹 Fixes
+
+- **nude-solid:** read the dropdown entry edge without tracking ([#40](https://github.com/thommorais/kid-a/pull/40))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
+## 0.1.5 (2026-12-04)
+
+### 🩹 Fixes
+
+- **nude-solid:** close the native dialog outside the effect ([#39](https://github.com/thommorais/kid-a/pull/39))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
+## 0.1.4 (2026-12-04)
+
+### 🚀 Features
+
+- **solid:** add toast, popover, dropdown menu, toggle group, slider, icon button, markdown and text morph ([#37](https://github.com/thommorais/kid-a/pull/37))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
+## 0.1.3 (2026-11-30)
+
+### 🩹 Fixes
+
+- Midday submit announcements, placeholder contrast and motion ([#32](https://github.com/thommorais/kid-a/pull/32))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.2 (2026-11-29)
 
 ### 🚀 Features

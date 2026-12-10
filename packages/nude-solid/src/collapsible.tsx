@@ -3,6 +3,8 @@ import { createContext, createUniqueId, omit, useContext, type ParentProps } fro
 import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
+import { createPresence } from './lib/presence.js'
+import { mergeRefs } from './lib/refs.js'
 import { part } from './part.jsx'
 
 type CollapsibleContextValue = {
@@ -67,13 +69,28 @@ const Trigger = (props: ButtonProps): JSX.Element => {
 
 const Content = (props: JSX.HTMLAttributes<HTMLDivElement>): JSX.Element => {
 	const context = useCollapsible()
+	let element: HTMLDivElement | undefined
+	const presence = createPresence({
+		open: () => context.state.open,
+		element: () => element,
+		returnFocus: () =>
+			[...document.querySelectorAll<HTMLElement>(`[aria-controls="${context.meta.id}"]`)].find(
+				trigger => !element?.contains(trigger),
+			),
+	})
 	return (
 		<div
-			{...props}
+			{...omit(props, 'ref')}
+			ref={mergeRefs(props.ref, next => {
+				element = next
+			})}
 			id={context.meta.id}
 			data-slot='collapsible-content'
-			data-state={context.state.open ? 'open' : 'closed'}
-			hidden={!context.state.open}
+			data-state={presence.state()}
+			inert={props.inert || presence.exiting()}
+			data-starting-style={presence.starting() ? '' : undefined}
+			data-ending-style={presence.exiting() ? '' : undefined}
+			hidden={!presence.present()}
 		/>
 	)
 }

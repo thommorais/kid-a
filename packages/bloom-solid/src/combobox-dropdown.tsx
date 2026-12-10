@@ -5,6 +5,7 @@ import { button, type ButtonTone, type ButtonSize } from './button.jsx'
 import { field } from './input.jsx'
 import { cn } from './lib/cn.js'
 import { interactive } from './lib/interactive.js'
+import { createMotion, pop } from './lib/motion.js'
 import { styledPart } from './lib/styled-part.jsx'
 import { controlSize, mutedText } from './lib/text-styles.js'
 import { surface } from './lib/theme.js'
@@ -18,16 +19,20 @@ const Trigger = (props: TriggerProps): JSX.Element => (
 		<TouchTarget>{props.children}</TouchTarget>
 	</Nude.Trigger>
 )
-const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
-	<Nude.Content
-		{...props}
-		class={cn(
-			surface,
-			'rounded-bloom max-w-[calc(100vw-2rem)] origin-top-left p-3 text-sm motion-safe:animate-bloom-solid-enter data-[side=top]:origin-bottom-left',
-			props.class,
-		)}
-	/>
-)
+const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
+	const motion = createMotion(pop)
+	return (
+		<Nude.Content
+			{...props}
+			ref={[props.ref, motion]}
+			class={cn(
+				surface,
+				'rounded-bloom max-w-[calc(100vw-2rem)] origin-top-left p-3 text-sm data-[side=top]:origin-bottom-left',
+				props.class,
+			)}
+		/>
+	)
+}
 const Frame = styledPart<'div'>(Nude.Frame, props => cn('flex min-h-0 flex-col gap-3', props.class))
 const Input = (props: ComponentProps<typeof Nude.Input>): JSX.Element => (
 	<Nude.Input {...props} class={cn(field, props.class)} />

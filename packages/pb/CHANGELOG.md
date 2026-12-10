@@ -1,3 +1,21 @@
+## 0.0.7 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.7
+
+## 0.0.6 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.6
+
+## 0.0.5 (2026-11-30)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.5
+
 ## 0.0.4 (2026-11-29)
 
 ### 🧱 Updated Dependencies

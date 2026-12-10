@@ -1,6 +1,6 @@
 {
 	"name": "@journ/pb",
-	"version": "0.0.4",
+	"version": "0.0.7",
 	"description": "Framework-free PocketBase helpers: live lists and records that stay in sync over realtime and report each change to a callback, a client with query-aware auto-cancellation, and a typed filter builder.",
 	"license": "MIT",
 	"repository": {

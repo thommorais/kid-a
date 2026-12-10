@@ -3,6 +3,7 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
 import { button, type ButtonTone, type ButtonSize } from './button.jsx'
 import { cn } from './lib/cn.js'
+import { createMotion, expand } from './lib/motion.js'
 import { TouchTarget } from './touch-target.jsx'
 
 const Root = Nude.Root
@@ -17,11 +18,14 @@ const Trigger = (props: TriggerProps): JSX.Element => (
 		<TouchTarget>{props.children}</TouchTarget>
 	</Nude.Trigger>
 )
-const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
-	<Nude.Content {...omit(props, 'class', 'children')} class='motion-safe:animate-bloom-solid-reveal overflow-hidden'>
-		<div class={cn('py-2', props.class)}>{props.children}</div>
-	</Nude.Content>
-)
+const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
+	const motion = createMotion(expand)
+	return (
+		<Nude.Content {...omit(props, 'class', 'children')} ref={[props.ref, motion]} class='overflow-hidden'>
+			<div class={cn('py-2', props.class)}>{props.children}</div>
+		</Nude.Content>
+	)
+}
 const Collapsible = { Root, Provider, Frame, Trigger, Content }
 
 export { Collapsible, useCollapsible }

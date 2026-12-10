@@ -1,0 +1,19 @@
+## 0.1.2 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.7
+
+## 0.1.1 (2026-12-04)
+
+### 🚀 Features
+
+- **lift-solid:** add Solid 2 state and DOM primitives ([#35](https://github.com/thommorais/kid-a/pull/35))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.6
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais

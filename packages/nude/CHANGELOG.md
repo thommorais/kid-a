@@ -1,3 +1,49 @@
+## 0.3.8 (2026-12-04)
+
+### 🚀 Features
+
+- **nude:** add Toggle, NativeSelect, ButtonGroup, AspectRatio, Label, Kbd and InputGroup ([#38](https://github.com/thommorais/kid-a/pull/38))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.7
+- Updated @journ/lift to 0.3.7
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
+## 0.3.7 (2026-12-04)
+
+### 🚀 Features
+
+- **solid:** add toast, popover, dropdown menu, toggle group, slider, icon button, markdown and text morph ([#37](https://github.com/thommorais/kid-a/pull/37))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.6
+- Updated @journ/lift to 0.3.6
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
+## 0.3.6 (2026-11-30)
+
+### 🩹 Fixes
+
+- Midday submit announcements, placeholder contrast and motion ([#32](https://github.com/thommorais/kid-a/pull/32))
+- **nude:** correct recorder lifecycle and input interactions ([#31](https://github.com/thommorais/kid-a/pull/31))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.5
+- Updated @journ/lift to 0.3.5
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.5 (2026-11-29)
 
 ### 🚀 Features

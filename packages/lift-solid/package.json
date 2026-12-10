@@ -1,0 +1,113 @@
+{
+	"name": "@journ/lift-solid",
+	"version": "0.1.2",
+	"description": "State and timing primitives for SolidJS 2.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/lift-solid"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./prefers-reduced-motion": {
+			"@journ/source": "./src/prefers-reduced-motion.ts",
+			"types": "./dist/prefers-reduced-motion.d.ts",
+			"default": "./dist/prefers-reduced-motion.js"
+		},
+		"./required-context": {
+			"@journ/source": "./src/required-context.ts",
+			"types": "./dist/required-context.d.ts",
+			"default": "./dist/required-context.js"
+		},
+		"./create-callback-ref": {
+			"@journ/source": "./src/create-callback-ref.ts",
+			"types": "./dist/create-callback-ref.d.ts",
+			"default": "./dist/create-callback-ref.js"
+		},
+		"./create-controllable-state": {
+			"@journ/source": "./src/create-controllable-state.ts",
+			"types": "./dist/create-controllable-state.d.ts",
+			"default": "./dist/create-controllable-state.js"
+		},
+		"./create-debounced-state": {
+			"@journ/source": "./src/create-debounced-state.ts",
+			"types": "./dist/create-debounced-state.d.ts",
+			"default": "./dist/create-debounced-state.js"
+		},
+		"./create-debounced-callback": {
+			"@journ/source": "./src/create-debounced-callback.ts",
+			"types": "./dist/create-debounced-callback.d.ts",
+			"default": "./dist/create-debounced-callback.js"
+		},
+		"./create-debounced-value": {
+			"@journ/source": "./src/create-debounced-value.ts",
+			"types": "./dist/create-debounced-value.d.ts",
+			"default": "./dist/create-debounced-value.js"
+		},
+		"./create-did-update": {
+			"@journ/source": "./src/create-did-update.ts",
+			"types": "./dist/create-did-update.d.ts",
+			"default": "./dist/create-did-update.js"
+		},
+		"./create-disclosure": {
+			"@journ/source": "./src/create-disclosure.ts",
+			"types": "./dist/create-disclosure.d.ts",
+			"default": "./dist/create-disclosure.js"
+		},
+		"./create-draft": {
+			"@journ/source": "./src/create-draft.ts",
+			"types": "./dist/create-draft.d.ts",
+			"default": "./dist/create-draft.js"
+		},
+		"./create-map": {
+			"@journ/source": "./src/create-map.ts",
+			"types": "./dist/create-map.d.ts",
+			"default": "./dist/create-map.js"
+		},
+		"./create-pagination": {
+			"@journ/source": "./src/create-pagination.ts",
+			"types": "./dist/create-pagination.d.ts",
+			"default": "./dist/create-pagination.js"
+		},
+		"./create-uncontrolled": {
+			"@journ/source": "./src/create-uncontrolled.ts",
+			"types": "./dist/create-uncontrolled.d.ts",
+			"default": "./dist/create-uncontrolled.js"
+		},
+		"./create-validated-state": {
+			"@journ/source": "./src/create-validated-state.ts",
+			"types": "./dist/create-validated-state.d.ts",
+			"default": "./dist/create-validated-state.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*"
+	},
+	"devDependencies": {
+		"solid-js": "^2.0.4"
+	},
+	"peerDependencies": {
+		"solid-js": "^2.0.4"
+	},
+	"nx": {
+		"tags": [
+			"scope:hooks"
+		]
+	}
+}

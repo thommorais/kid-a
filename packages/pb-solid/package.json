@@ -1,0 +1,74 @@
+{
+	"name": "@journ/pb-solid",
+	"version": "0.1.2",
+	"description": "SolidJS 2 primitives for PocketBase live lists, records, presence, and connection status.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/pb-solid"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./status": {
+			"@journ/source": "./src/status.ts",
+			"types": "./dist/status.d.ts",
+			"default": "./dist/status.js"
+		},
+		"./create-connection-status": {
+			"@journ/source": "./src/create-connection-status.ts",
+			"types": "./dist/create-connection-status.d.ts",
+			"default": "./dist/create-connection-status.js"
+		},
+		"./create-live-list": {
+			"@journ/source": "./src/create-live-list.ts",
+			"types": "./dist/create-live-list.d.ts",
+			"default": "./dist/create-live-list.js"
+		},
+		"./create-live-record": {
+			"@journ/source": "./src/create-live-record.ts",
+			"types": "./dist/create-live-record.d.ts",
+			"default": "./dist/create-live-record.js"
+		},
+		"./create-presence": {
+			"@journ/source": "./src/create-presence.ts",
+			"types": "./dist/create-presence.d.ts",
+			"default": "./dist/create-presence.js"
+		},
+		"./page-visibility": {
+			"@journ/source": "./src/page-visibility.ts",
+			"types": "./dist/page-visibility.d.ts",
+			"default": "./dist/page-visibility.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier-dom": "workspace:*",
+		"@journ/pb": "workspace:*"
+	},
+	"devDependencies": {
+		"solid-js": "^2.0.4"
+	},
+	"peerDependencies": {
+		"solid-js": "^2.0.4"
+	},
+	"nx": {
+		"tags": [
+			"scope:hooks"
+		]
+	}
+}

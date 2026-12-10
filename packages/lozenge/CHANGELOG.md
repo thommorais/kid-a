@@ -1,3 +1,15 @@
+## 0.2.7 (2026-12-04)
+
+This was a version bump only for @journ/lozenge to align it with other projects, there were no code changes.
+
+## 0.2.6 (2026-12-04)
+
+This was a version bump only for @journ/lozenge to align it with other projects, there were no code changes.
+
+## 0.2.5 (2026-11-30)
+
+This was a version bump only for @journ/lozenge to align it with other projects, there were no code changes.
+
 ## 0.2.4 (2026-11-29)
 
 This was a version bump only for @journ/lozenge to align it with other projects, there were no code changes.

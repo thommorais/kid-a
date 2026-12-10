@@ -1,3 +1,37 @@
+## 0.3.8 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.7
+- Updated @journ/nude to 0.3.8
+
+## 0.3.7 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.6
+- Updated @journ/nude to 0.3.7
+
+## 0.3.6 (2026-11-30)
+
+### 🚀 Features
+
+- **lotus-solid:** add Solid 2 library and matching Lotus styles ([#34](https://github.com/thommorais/kid-a/pull/34))
+- **lotus:** add Midday compositions ([#30](https://github.com/thommorais/kid-a/pull/30))
+
+### 🩹 Fixes
+
+- Midday submit announcements, placeholder contrast and motion ([#32](https://github.com/thommorais/kid-a/pull/32))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.5
+- Updated @journ/nude to 0.3.6
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.5 (2026-11-29)
 
 ### 🧱 Updated Dependencies

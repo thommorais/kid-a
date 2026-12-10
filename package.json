@@ -17,7 +17,7 @@
 		"format:check": "oxfmt --check",
 		"typecheck": "nx run-many -t typecheck && tsc -p tools/tsconfig.json",
 		"check-boundaries": "node tools/check-boundaries.ts",
-		"check-design": "node tools/check-design.ts packages/lotus/src && node tools/check-design.ts --prefix bloom packages/bloom/src && node tools/check-design.ts --prefix bloom packages/bloom-solid/src",
+		"check-design": "node tools/check-design.ts packages/lotus/src && node tools/check-design.ts --prefix bloom packages/bloom/src && node tools/check-design.ts --prefix bloom packages/bloom-solid/src && node tools/check-design.ts packages/lotus-solid/src",
 		"graph": "nx graph",
 		"playground:dev": "nx run @journ/playground:dev",
 		"playground:build": "nx run @journ/playground:dev",

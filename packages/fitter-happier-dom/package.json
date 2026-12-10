@@ -1,6 +1,6 @@
 {
 	"name": "@journ/fitter-happier-dom",
-	"version": "0.1.4",
+	"version": "0.1.7",
 	"description": "Zero-dependency TypeScript utilities that need a DOM: browser and Wails webviews only. Not for React Native or Node.",
 	"license": "MIT",
 	"repository": {
@@ -14,10 +14,20 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
+		"./keybindings": {
+			"@journ/source": "./src/keybindings.ts",
+			"types": "./dist/keybindings.d.ts",
+			"default": "./dist/keybindings.js"
+		},
 		"./idle-queue": {
 			"@journ/source": "./src/idle-queue/index.ts",
 			"types": "./dist/idle-queue.d.ts",
 			"default": "./dist/idle-queue.js"
+		},
+		"./page-visibility": {
+			"@journ/source": "./src/page-visibility.ts",
+			"types": "./dist/page-visibility.d.ts",
+			"default": "./dist/page-visibility.js"
 		},
 		"./package.json": "./package.json"
 	},

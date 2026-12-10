@@ -2,11 +2,14 @@ import { transform } from '@solidjs/compiler'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 
-const solidSources = /\/(?:packages\/(?:nude|bloom)-solid\/src|apps\/playground\/src\/(?:nude|bloom)-solid\/solid)\//
+const solidSources =
+	/\/(?:packages\/(?:nude|bloom|lotus)-solid\/src|apps\/playground\/src\/(?:nude|bloom|lotus)-solid\/solid)\//
 const demoModules = new Map([
 	['virtual:nude-solid-demos', './src/nude-solid/solid/demos.tsx'],
 	['virtual:bloom-solid-demos', './src/bloom-solid/solid/demos.tsx'],
 	['virtual:bloom-solid-style-parity', './src/bloom-solid/solid/style-parity.tsx'],
+	['virtual:lotus-solid-demos', './src/lotus-solid/solid/demos.tsx'],
+	['virtual:lotus-solid-style-parity', './src/lotus-solid/solid/style-parity.tsx'],
 ])
 
 const solidStories = (): Plugin => ({

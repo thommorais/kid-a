@@ -1,3 +1,37 @@
+## 0.3.7 (2026-12-04)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.7
+
+## 0.3.6 (2026-12-04)
+
+### 🚀 Features
+
+- **lift-solid:** add Solid 2 state and DOM primitives ([#35](https://github.com/thommorais/kid-a/pull/35))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.6
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
+## 0.3.5 (2026-11-30)
+
+### 🩹 Fixes
+
+- **nude:** correct recorder lifecycle and input interactions ([#31](https://github.com/thommorais/kid-a/pull/31))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.5
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.4 (2026-11-29)
 
 ### 🧱 Updated Dependencies

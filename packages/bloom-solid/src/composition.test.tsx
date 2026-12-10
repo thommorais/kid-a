@@ -308,7 +308,7 @@ describe('compound interaction composition', () => {
 		expect(changed).not.toHaveBeenCalled()
 	})
 
-	it('keeps dialogs closed until their native trigger opens them', () => {
+	it('keeps dialogs closed until their native trigger opens them', async () => {
 		const ui = mount(() => (
 			<Dialog.Root>
 				<Dialog.Trigger>Open</Dialog.Trigger>
@@ -325,6 +325,8 @@ describe('compound interaction composition', () => {
 		expect(dialog.hasAttribute('tone')).toBe(false)
 		fireEvent.click(ui.getByRole('button', { name: 'Cancel' }))
 		flush()
+		await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+		await Promise.resolve()
 		expect(ui.queryByRole('dialog')).toBeNull()
 	})
 })

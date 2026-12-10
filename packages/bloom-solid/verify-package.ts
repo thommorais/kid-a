@@ -45,7 +45,7 @@ await build({
 const css = await readFile(new URL('./build/verify/client/consumer.css', import.meta.url), 'utf8')
 assert.match(css, /--color-bloom-coral/)
 assert.match(css, /\.rounded-bloom/)
-assert.match(css, /bloom-solid-enter/)
+assert.match(css, /@keyframes bloom-solid-reveal/)
 
 const entry = pathToFileURL(`${process.cwd()}/build/verify/server/entry.mjs`)
 const { render } = await import(entry.href)

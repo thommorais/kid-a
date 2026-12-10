@@ -1,0 +1,31 @@
+import { defineConfig } from 'tsdown'
+
+export default defineConfig({
+	entry: {
+		'create-battery': 'src/create-battery.ts',
+		'create-browser': 'src/create-browser.ts',
+		'create-haptic': 'src/create-haptic.ts',
+		'create-headroom': 'src/create-headroom.ts',
+		'create-idle-queue': 'src/create-idle-queue.ts',
+		'create-intersection-observer': 'src/create-intersection-observer.ts',
+		'create-isomorphic-effect': 'src/create-isomorphic-effect.ts',
+		'create-logger': 'src/create-logger.ts',
+		'create-long-press': 'src/create-long-press.ts',
+		'create-keybindings': 'src/create-keybindings.ts',
+		'create-local-storage': 'src/create-local-storage.ts',
+		'create-measure': 'src/create-measure.ts',
+		'create-media-query': 'src/create-media-query.ts',
+		'create-mouse': 'src/create-mouse.ts',
+		'create-network': 'src/create-network.ts',
+		'create-page-leave': 'src/create-page-leave.ts',
+		'create-reduced-motion': 'src/create-reduced-motion.ts',
+		'create-scroll-direction': 'src/create-scroll-direction.ts',
+		'create-window-event': 'src/create-window-event.ts',
+		'create-window-scroll': 'src/create-window-scroll.ts',
+	},
+	format: 'esm',
+	platform: 'neutral',
+	tsconfig: 'tsconfig.lib.json',
+	dts: true,
+	fixedExtension: false,
+})
