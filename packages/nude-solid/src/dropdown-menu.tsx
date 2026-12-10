@@ -14,7 +14,7 @@ import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { createAnchored, type AnchoredOptions } from './lib/anchored.js'
-import { assignRef } from './lib/refs.js'
+import { mergeRefs } from './lib/refs.js'
 import { moveFocus, typeahead } from './lib/roving.js'
 import { part } from './part.jsx'
 
@@ -140,10 +140,7 @@ const Trigger = (props: ButtonProps & { onKeyDown?: JSX.EventHandler<HTMLButtonE
 	return (
 		<Button
 			{...omit(props, 'onClick', 'onKeyDown', 'ref')}
-			ref={element => {
-				assignRef(props.ref, element)
-				trigger.ref(element)
-			}}
+			ref={mergeRefs(props.ref, trigger.ref)}
 			data-slot='dropdown-menu-trigger'
 			id={trigger.id}
 			aria-haspopup={trigger['aria-haspopup']}
@@ -247,11 +244,9 @@ const Content = (props: DropdownMenuContentProps): JSX.Element => {
 				'avoidCollisions',
 				'collisionPadding',
 			)}
-			ref={next => {
+			ref={mergeRefs(props.ref, anchored.ref, next => {
 				element = next
-				assignRef(props.ref, next)
-				anchored.ref(next)
-			}}
+			})}
 			data-slot='dropdown-menu-content'
 			id={context.meta.id}
 			role='menu'
@@ -259,8 +254,11 @@ const Content = (props: DropdownMenuContentProps): JSX.Element => {
 			aria-orientation='vertical'
 			dir={context.meta.dir}
 			tabindex={-1}
-			popover='auto'
-			data-state={context.state.open ? 'open' : 'closed'}
+			popover='manual'
+			data-state={anchored.state()}
+			inert={props.inert || anchored.exiting()}
+			data-starting-style={anchored.starting() ? '' : undefined}
+			data-ending-style={anchored.exiting() ? '' : undefined}
 			data-side={anchored.placement().side}
 			data-align={anchored.placement().align}
 			style={{ ...anchored.style(), ...props.style }}

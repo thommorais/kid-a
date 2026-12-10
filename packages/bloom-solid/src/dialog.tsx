@@ -3,6 +3,7 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
 import { button, type ButtonTone, type ButtonSize } from './button.jsx'
 import { cn } from './lib/cn.js'
+import { createMotion, panel } from './lib/motion.js'
 import { nativeDialogBackdrop } from './lib/theme.js'
 import { displayTitle, mutedText } from './lib/text-styles.js'
 import { surfaceTones, type SurfaceTone } from './lib/tones.js'
@@ -29,14 +30,21 @@ const Close = (props: TriggerProps): JSX.Element => (
 	</Nude.Close>
 )
 const dialog = tv({
-	base: `open:motion-safe:animate-bloom-solid-enter scrollbar-bloom rounded-bloom fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto p-6 outline-none open:flex open:flex-col open:gap-4 ${nativeDialogBackdrop}`,
+	base: `scrollbar-bloom rounded-bloom fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto p-6 outline-none open:flex open:flex-col open:gap-4 ${nativeDialogBackdrop}`,
 	variants: { tone: surfaceTones },
 	defaultVariants: { tone: 'surface' },
 })
 type DialogContentProps = ComponentProps<typeof Nude.Content> & { tone?: SurfaceTone }
-const Content = (props: DialogContentProps): JSX.Element => (
-	<Nude.Content {...omit(props, 'tone', 'class')} class={dialog({ tone: props.tone, class: cn(props.class) })} />
-)
+const Content = (props: DialogContentProps): JSX.Element => {
+	const motion = createMotion(panel)
+	return (
+		<Nude.Content
+			{...omit(props, 'tone', 'class')}
+			ref={[props.ref, motion]}
+			class={dialog({ tone: props.tone, class: cn(props.class) })}
+		/>
+	)
+}
 const Title = (props: ComponentProps<typeof Nude.Title>): JSX.Element => (
 	<Nude.Title {...props} class={cn(displayTitle, props.class)} />
 )

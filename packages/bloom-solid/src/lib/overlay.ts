@@ -1,7 +1,7 @@
 import { controlSize } from './text-styles.js'
 import { raised } from './theme.js'
 
-const floatingSurface: string = `${raised} rounded-bloom z-50 min-w-40 p-1 shadow-md outline-none open:motion-safe:animate-bloom-solid-enter`
+const floatingSurface: string = `${raised} rounded-bloom z-50 min-w-40 p-1 shadow-md outline-none`
 
 const floatingCard: string = `${floatingSurface} w-72 flex-col gap-2 p-4 open:flex`
 

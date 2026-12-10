@@ -50,7 +50,7 @@ catalog:
   '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@webgpu/types': ^0.1.74
-  animejs: ^4.5.0
+  animejs: ^5.0.1
   cmdk: ^1.1.1
   comma-separated-tokens: ^2.0.3
   embla-carousel-react: ^8.6.0

@@ -28,6 +28,7 @@ import {
 	type ToastStore,
 	type ToastType,
 } from './toast-store.js'
+import { makeEventListener } from './lib/event-listener.js'
 import { createToastTimer } from './toast-timer.js'
 
 const TOAST_LIFETIME = 4000
@@ -84,9 +85,7 @@ const media = (query: string, apply: (matches: boolean) => void): (() => void) =
 	if (typeof window === 'undefined' || !window.matchMedia) return () => undefined
 	const list = window.matchMedia(query)
 	apply(list.matches)
-	const listener = (event: MediaQueryListEvent) => apply(event.matches)
-	list.addEventListener('change', listener)
-	return () => list.removeEventListener('change', listener)
+	return makeEventListener(list, 'change', event => apply(event.matches))
 }
 
 const documentDirection = (): 'ltr' | 'rtl' => {
@@ -501,34 +500,30 @@ const Toaster = (props: ToasterProps): JSX.Element => {
 		})
 
 	onSettled(() => {
-		const controller = new AbortController()
 		const unsubscribe = store().subscribe(event => {
 			if (event.type === 'show') upsert(event.toast)
 			else setToasts(current => current.map(toast => (toast.id === event.id ? { ...toast, deleting: true } : toast)))
 		})
 		setHidden(document.hidden)
-		document.addEventListener('visibilitychange', () => setHidden(document.hidden), { signal: controller.signal })
-		document.addEventListener(
-			'keydown',
-			event => {
-				const keys = hotkey()
-				const pressed =
-					keys.length > 0 &&
-					keys.every(key => (event as unknown as Record<string, unknown>)[key] === true || event.code === key)
-				if (pressed) {
-					setExpanded(true)
-					list?.focus()
-				}
-				const active = document.activeElement
-				if (event.code === 'Escape' && list && (active === list || list.contains(active))) setExpanded(false)
-			},
-			{ signal: controller.signal },
-		)
+		const stopVisibility = makeEventListener(document, 'visibilitychange', () => setHidden(document.hidden))
+		const stopKeys = makeEventListener(document, 'keydown', event => {
+			const keys = hotkey()
+			const pressed =
+				keys.length > 0 &&
+				keys.every(key => (event as unknown as Record<string, unknown>)[key] === true || event.code === key)
+			if (pressed) {
+				setExpanded(true)
+				list?.focus()
+			}
+			const active = document.activeElement
+			if (event.code === 'Escape' && list && (active === list || list.contains(active))) setExpanded(false)
+		})
 		const stopMobile = media('(max-width: 600px)', setMobile)
 		const stopMotion = media('(prefers-reduced-motion: reduce)', setReducedMotion)
 		const stopDark = media('(prefers-color-scheme: dark)', setPrefersDark)
 		return () => {
-			controller.abort()
+			stopVisibility()
+			stopKeys()
 			unsubscribe()
 			stopMobile()
 			stopMotion()

@@ -346,6 +346,7 @@
 	},
 	"dependencies": {
 		"@journ/nude-solid": "workspace:*",
+		"animejs": "catalog:",
 		"tailwind-variants": "catalog:"
 	},
 	"devDependencies": {

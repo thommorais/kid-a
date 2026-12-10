@@ -1,3 +1,4 @@
+import { createMotion, pop } from '@journ/nude-solid/motion'
 import { ComboboxDropdown as Nude, useCombobox } from '@journ/nude-solid/combobox-dropdown'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
@@ -18,16 +19,20 @@ const Trigger = (props: TriggerProps): JSX.Element => (
 		<TouchTarget>{props.children}</TouchTarget>
 	</Nude.Trigger>
 )
-const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
-	<Nude.Content
-		{...props}
-		class={cn(
-			raised,
-			'max-w-[calc(100vw-2rem)] origin-top-left rounded-2xl p-4 text-sm shadow-lg motion-safe:animate-journ-enter data-[side=top]:origin-bottom-left',
-			props.class,
-		)}
-	/>
-)
+const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
+	const motion = createMotion(pop)
+	return (
+		<Nude.Content
+			{...props}
+			ref={[props.ref, motion]}
+			class={cn(
+				raised,
+				'max-w-[calc(100vw-2rem)] origin-top-left rounded-2xl p-4 text-sm shadow-lg data-[side=top]:origin-bottom-left',
+				props.class,
+			)}
+		/>
+	)
+}
 const Frame = styledPart<'div'>(Nude.Frame, props => cn('flex min-h-0 flex-col gap-3', props.class))
 const Input = (props: ComponentProps<typeof Nude.Input>): JSX.Element => (
 	<Nude.Input {...props} class={cn(field, 'rounded-full', props.class)} />

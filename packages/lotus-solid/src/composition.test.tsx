@@ -325,6 +325,7 @@ describe('compound interaction composition', () => {
 		expect(dialog.hasAttribute('tone')).toBe(false)
 		fireEvent.click(ui.getByRole('button', { name: 'Cancel' }))
 		flush()
+		await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
 		await Promise.resolve()
 		expect(ui.queryByRole('dialog')).toBeNull()
 	})
