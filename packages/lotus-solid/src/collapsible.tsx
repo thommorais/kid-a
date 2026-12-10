@@ -1,3 +1,4 @@
+import { createMotion, expand } from '@journ/nude-solid/motion'
 import { Collapsible as Nude, useCollapsible } from '@journ/nude-solid/collapsible'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
@@ -17,11 +18,14 @@ const Trigger = (props: TriggerProps): JSX.Element => (
 		<TouchTarget>{props.children}</TouchTarget>
 	</Nude.Trigger>
 )
-const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
-	<Nude.Content {...omit(props, 'class', 'children')} class='motion-safe:animate-journ-reveal overflow-hidden'>
-		<div class={cn('py-2', props.class)}>{props.children}</div>
-	</Nude.Content>
-)
+const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
+	const motion = createMotion(expand)
+	return (
+		<Nude.Content {...omit(props, 'class', 'children')} ref={[props.ref, motion]} class='overflow-hidden'>
+			<div class={cn('py-2', props.class)}>{props.children}</div>
+		</Nude.Content>
+	)
+}
 const Collapsible = { Root, Provider, Frame, Trigger, Content }
 
 export { Collapsible, useCollapsible }

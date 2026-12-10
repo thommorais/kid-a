@@ -1,3 +1,4 @@
+import { createMotion, expand } from '@journ/nude-solid/motion'
 import { Accordion as Nude, useAccordion } from '@journ/nude-solid/accordion'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
@@ -31,11 +32,14 @@ const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
 		<ChevronDown class='size-5 shrink-0 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none' />
 	</Nude.Trigger>
 )
-const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
-	<Nude.Content {...omit(props, 'class', 'children')} class='motion-safe:animate-journ-reveal overflow-hidden'>
-		<div class={cn('pb-3 text-sm/5', props.class)}>{props.children}</div>
-	</Nude.Content>
-)
+const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
+	const motion = createMotion(expand)
+	return (
+		<Nude.Content {...omit(props, 'class', 'children')} ref={[props.ref, motion]} class='overflow-hidden'>
+			<div class={cn('pb-3 text-sm/5', props.class)}>{props.children}</div>
+		</Nude.Content>
+	)
+}
 const Accordion = { Root, Provider, Frame, Item, Header, Trigger, Content }
 
 export { Accordion, useAccordion }

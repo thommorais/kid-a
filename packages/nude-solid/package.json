@@ -147,6 +147,12 @@
 			"solid": "./dist/page.jsx",
 			"default": "./dist/page.jsx"
 		},
+		"./motion": {
+			"@journ/source": "./src/motion.ts",
+			"types": "./dist/motion.d.ts",
+			"solid": "./dist/motion.js",
+			"default": "./dist/motion.js"
+		},
 		"./part": {
 			"@journ/source": "./src/part.tsx",
 			"types": "./dist/part.d.ts",
