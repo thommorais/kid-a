@@ -6,12 +6,13 @@ type Presence = { present: boolean; state: 'open' | 'closed' }
 
 const usePresence = (open: boolean, ref: RefObject<HTMLElement | null>): Presence => {
 	const [present, setPresent] = useState(open)
+	const [previousOpen, setPreviousOpen] = useState(open)
+	if (open !== previousOpen) {
+		setPreviousOpen(open)
+		if (open) setPresent(true)
+	}
 	useLayoutEffect(() => {
-		if (open) {
-			setPresent(true)
-			return
-		}
-		if (!present) return
+		if (open || !present) return
 		let active = true
 		const frame = requestAnimationFrame(() => {
 			const animations = (ref.current?.getAnimations?.({ subtree: true }) ?? []).filter(
