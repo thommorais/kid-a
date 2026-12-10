@@ -1,0 +1,8 @@
+checks:
+  test:
+    run:
+      - sh
+      - -c
+      - 'pnpm exec vitest run "$@" && if [ $# -eq 0 ]; then pnpm nx run @journ/bloom-solid:test:package; fi'
+      - sh
+    paths: true
