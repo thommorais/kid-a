@@ -1,3 +1,13 @@
+## 0.1.8 (2026-12-11)
+
+### 🩹 Fixes
+
+- **nude-solid:** move the roving tab stop on reorders and hidden items ([#46](https://github.com/thommorais/kid-a/pull/46))
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.7 (2026-12-10)
 
 ### 🩹 Fixes
