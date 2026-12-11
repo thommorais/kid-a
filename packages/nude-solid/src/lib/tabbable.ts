@@ -31,7 +31,7 @@ type Focusable = HTMLElement | SVGElement
 
 const isVisible = (element: Focusable): boolean =>
 	typeof element.checkVisibility === 'function'
-		? element.checkVisibility({ visibilityProperty: true })
+		? element.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })
 		: element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden'
 
 const tabIndexOf = (element: Focusable): number =>

@@ -59,12 +59,14 @@ const typeahead = (input: TypeaheadInput): number | undefined => {
 	return undefined
 }
 
-type RovingCandidate = { key: string; disabled: boolean; preferred: boolean }
+type RovingCandidate = { key: string; disabled: boolean; preferred: boolean; focusable?: boolean }
 
 const rovingStop = (items: readonly RovingCandidate[], remembered: string | null = null): string | null => {
-	if (remembered !== null && items.some(item => item.key === remembered && !item.disabled)) return remembered
-	const enabled = items.filter(item => !item.disabled)
-	return enabled.find(item => item.preferred)?.key ?? enabled[0]?.key ?? items[0]?.key ?? null
+	const focusable = items.filter(item => item.focusable !== false)
+	const reachable = focusable.length > 0 ? focusable : items
+	if (remembered !== null && reachable.some(item => item.key === remembered && !item.disabled)) return remembered
+	const enabled = reachable.filter(item => !item.disabled)
+	return enabled.find(item => item.preferred)?.key ?? enabled[0]?.key ?? reachable[0]?.key ?? null
 }
 
 export { moveFocus, rovingStop, typeahead }
