@@ -6,17 +6,24 @@ import {
 	Badge,
 	BulkBar,
 	Button,
+	Calendar,
 	Card,
 	Checkbox,
 	Collapsible,
 	Composer,
+	DateInput,
+	DatePicker,
+	DateRangePicker,
 	DescriptionList,
 	Dialog,
 	Divider,
+	Drawer,
 	EmptyState,
 	Field,
 	Input,
 	ListRow,
+	MonthPicker,
+	MonthStepper,
 	NavBar,
 	Page,
 	PageHeader,
@@ -37,7 +44,68 @@ import {
 } from '@journ/lotus-solid'
 import { render } from '@solidjs/web'
 import { For, Show, createComponent, createSignal, type Component } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { DemoArgs, DemoName, MountDemo } from '../types'
+
+const CalendarDays = (props: JSX.SvgSVGAttributes<SVGSVGElement>) => (
+	<svg
+		viewBox='0 0 24 24'
+		fill='none'
+		stroke='currentColor'
+		stroke-width='2'
+		stroke-linecap='round'
+		stroke-linejoin='round'
+		aria-hidden='true'
+		{...props}
+	>
+		<path d='M8 2v3' />
+		<path d='M16 2v3' />
+		<rect x='3' y='3' width='18' height='18' rx='2' />
+		<path d='M3 9h18' />
+		<path d='M8 13h.01' />
+		<path d='M12 13h.01' />
+		<path d='M16 13h.01' />
+		<path d='M8 17h.01' />
+		<path d='M12 17h.01' />
+		<path d='M16 17h.01' />
+	</svg>
+)
+
+const CalendarRange = (props: JSX.SvgSVGAttributes<SVGSVGElement>) => (
+	<svg
+		viewBox='0 0 24 24'
+		fill='none'
+		stroke='currentColor'
+		stroke-width='2'
+		stroke-linecap='round'
+		stroke-linejoin='round'
+		aria-hidden='true'
+		{...props}
+	>
+		<rect x='3' y='3' width='18' height='18' rx='2' />
+		<path d='M16 2v3' />
+		<path d='M3 9h18' />
+		<path d='M8 2v3' />
+		<path d='M17 13h-6' />
+		<path d='M13 17H7' />
+		<path d='M7 13h.01' />
+		<path d='M17 17h.01' />
+	</svg>
+)
+
+const MonthCalendar = () => (
+	<Calendar.Frame>
+		<Calendar.Header>
+			<Calendar.Heading />
+			<Calendar.Previous />
+			<Calendar.Next />
+		</Calendar.Header>
+		<Calendar.Weekdays />
+		<Calendar.Days />
+		<Calendar.Months />
+		<Calendar.Years />
+	</Calendar.Frame>
+)
 
 const demos: Record<DemoName, Component<DemoArgs>> = {
 	...createMiddayDemos({
@@ -133,6 +201,13 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 			</div>
 		)
 	},
+	calendar: props => (
+		<Card.Root tone='yellow'>
+			<Calendar.Root weekStartsOn={1} locale={props.locale} defaultMonth={new Date(2026, 9, 1)}>
+				<MonthCalendar />
+			</Calendar.Root>
+		</Card.Root>
+	),
 	card: props => (
 		<Card.Root as='article' tone={props.surfaceTone}>
 			<Card.Header>
@@ -213,6 +288,51 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 			</div>
 		)
 	},
+	'date-input': props => {
+		const [date, setDate] = createSignal<Date | null>(null)
+		return (
+			<DateInput.Root locale={props.locale} onValueChange={setDate}>
+				<Field.Root id='lotus-solid-date-input'>
+					<Field.Label>First run</Field.Label>
+					<DateInput.Field id='lotus-solid-date-input' disabled={props.disabled} />
+					<Field.Description>
+						{date()
+							? `Parsed: ${new Intl.DateTimeFormat(props.locale, { dateStyle: 'full' }).format(date() as Date)}`
+							: 'Type a date and press Enter.'}
+					</Field.Description>
+				</Field.Root>
+			</DateInput.Root>
+		)
+	},
+	'date-picker': props => (
+		<DatePicker.Root locale={props.locale}>
+			<DatePicker.Trigger class='w-full'>
+				<CalendarDays />
+				<DatePicker.Value placeholder='First run' />
+			</DatePicker.Trigger>
+			<DatePicker.Content>
+				<DatePicker.Title>First run</DatePicker.Title>
+				<DatePicker.Calendar weekStartsOn={1} defaultMonth={new Date(2026, 9, 1)}>
+					<MonthCalendar />
+				</DatePicker.Calendar>
+			</DatePicker.Content>
+		</DatePicker.Root>
+	),
+	'date-range-picker': props => (
+		<DateRangePicker.Root locale={props.locale}>
+			<DateRangePicker.Trigger class='w-full'>
+				<CalendarRange />
+				<DateRangePicker.Value placeholder='Pick a period' />
+			</DateRangePicker.Trigger>
+			<DateRangePicker.Content>
+				<DateRangePicker.Title>Period</DateRangePicker.Title>
+				<DateRangePicker.Description>Pick the first and last day.</DateRangePicker.Description>
+				<DateRangePicker.Calendar weekStartsOn={1} defaultMonth={new Date(2026, 9, 1)}>
+					<MonthCalendar />
+				</DateRangePicker.Calendar>
+			</DateRangePicker.Content>
+		</DateRangePicker.Root>
+	),
 	'description-list': () => (
 		<DescriptionList.Root>
 			<DescriptionList.Term>Project</DescriptionList.Term>
@@ -248,6 +368,23 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 			<Divider />
 			<Text>Notification preferences</Text>
 		</div>
+	),
+	drawer: () => (
+		<Drawer.Root>
+			<Drawer.Trigger class='self-start'>Open report</Drawer.Trigger>
+			<Drawer.Content>
+				<Drawer.Title>Prime cost</Drawer.Title>
+				<Drawer.Description>Labor is 28% of revenue, 3 points above target.</Drawer.Description>
+				<Drawer.Body>
+					<div class='flex flex-wrap gap-2'>
+						<For each={['finance', 'weekly']}>{tag => <Badge>{tag}</Badge>}</For>
+					</div>
+				</Drawer.Body>
+				<Drawer.Actions>
+					<Drawer.Close tone='neutral'>Close</Drawer.Close>
+				</Drawer.Actions>
+			</Drawer.Content>
+		</Drawer.Root>
 	),
 	'empty-state': () => (
 		<EmptyState.Root>
@@ -312,6 +449,36 @@ const demos: Record<DemoName, Component<DemoArgs>> = {
 				</ListRow.Content>
 			</ListRow.Link>
 		</div>
+	),
+	'month-picker': props => {
+		const [month, setMonth] = createSignal<Date | null>(null)
+		return (
+			<>
+				<MonthPicker.Root locale={props.locale} defaultMonth={new Date(2026, 9, 1)} onValueChange={setMonth}>
+					<MonthPicker.Frame>
+						<MonthPicker.Header>
+							<MonthPicker.Heading />
+							<MonthPicker.Previous />
+							<MonthPicker.Next />
+						</MonthPicker.Header>
+						<MonthPicker.Months />
+						<MonthPicker.Years />
+					</MonthPicker.Frame>
+				</MonthPicker.Root>
+				<p class='text-sm/5 opacity-70'>
+					{month()
+						? `Picked ${new Intl.DateTimeFormat(props.locale, { month: 'long', year: 'numeric' }).format(month() as Date)}`
+						: 'Pick a month.'}
+				</p>
+			</>
+		)
+	},
+	'month-stepper': props => (
+		<MonthStepper.Root defaultValue={new Date(2026, 9, 1)} locale={props.locale} class='self-start'>
+			<MonthStepper.Previous />
+			<MonthStepper.Label />
+			<MonthStepper.Next />
+		</MonthStepper.Root>
 	),
 	'nav-bar': () => {
 		const [active, setActive] = createSignal('Overview')
