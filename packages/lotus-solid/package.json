@@ -53,6 +53,12 @@
 			"solid": "./dist/button.jsx",
 			"default": "./dist/button.jsx"
 		},
+		"./calendar": {
+			"@journ/source": "./src/calendar.tsx",
+			"types": "./dist/calendar.d.ts",
+			"solid": "./dist/calendar.jsx",
+			"default": "./dist/calendar.jsx"
+		},
 		"./card": {
 			"@journ/source": "./src/card.tsx",
 			"types": "./dist/card.d.ts",
@@ -77,6 +83,24 @@
 			"solid": "./dist/composer.jsx",
 			"default": "./dist/composer.jsx"
 		},
+		"./date-input": {
+			"@journ/source": "./src/date-input.tsx",
+			"types": "./dist/date-input.d.ts",
+			"solid": "./dist/date-input.jsx",
+			"default": "./dist/date-input.jsx"
+		},
+		"./date-picker": {
+			"@journ/source": "./src/date-picker.tsx",
+			"types": "./dist/date-picker.d.ts",
+			"solid": "./dist/date-picker.jsx",
+			"default": "./dist/date-picker.jsx"
+		},
+		"./date-range-picker": {
+			"@journ/source": "./src/date-range-picker.tsx",
+			"types": "./dist/date-range-picker.d.ts",
+			"solid": "./dist/date-range-picker.jsx",
+			"default": "./dist/date-range-picker.jsx"
+		},
 		"./description-list": {
 			"@journ/source": "./src/description-list.tsx",
 			"types": "./dist/description-list.d.ts",
@@ -94,6 +118,12 @@
 			"types": "./dist/divider.d.ts",
 			"solid": "./dist/divider.jsx",
 			"default": "./dist/divider.jsx"
+		},
+		"./drawer": {
+			"@journ/source": "./src/drawer.tsx",
+			"types": "./dist/drawer.d.ts",
+			"solid": "./dist/drawer.jsx",
+			"default": "./dist/drawer.jsx"
 		},
 		"./empty-state": {
 			"@journ/source": "./src/empty-state.tsx",
@@ -118,6 +148,18 @@
 			"types": "./dist/list-row.d.ts",
 			"solid": "./dist/list-row.jsx",
 			"default": "./dist/list-row.jsx"
+		},
+		"./month-picker": {
+			"@journ/source": "./src/month-picker.tsx",
+			"types": "./dist/month-picker.d.ts",
+			"solid": "./dist/month-picker.jsx",
+			"default": "./dist/month-picker.jsx"
+		},
+		"./month-stepper": {
+			"@journ/source": "./src/month-stepper.tsx",
+			"types": "./dist/month-stepper.d.ts",
+			"solid": "./dist/month-stepper.jsx",
+			"default": "./dist/month-stepper.jsx"
 		},
 		"./nav-bar": {
 			"@journ/source": "./src/nav-bar.tsx",
