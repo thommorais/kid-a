@@ -63,7 +63,9 @@ const mount = (fixture: Fixture) => {
 	const element = ref.mock.calls[0]![0]
 	element.showPopover = vi.fn()
 	element.hidePopover = vi.fn()
-	const backdrop = vi.fn()
+	const backdrop = vi.fn<HTMLElement['animate']>(
+		() => ({ finished: new Promise<Animation>(() => undefined), cancel: vi.fn() }) as unknown as Animation,
+	)
 	element.animate = backdrop
 	const toggle = async (next: boolean) => {
 		// Wait for delivery of the state mutation to the component's observer.

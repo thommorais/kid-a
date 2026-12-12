@@ -22,8 +22,14 @@ const expand: MotionPreset = {
 const reducedMotion = (): boolean =>
 	typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const fadeBackdrop = (element: HTMLElement, duration: number, open: boolean): Animation =>
-	element.animate({ opacity: open ? [0, 1] : [1, 0] }, { duration, easing: 'ease-out', pseudoElement: '::backdrop' })
+const fadeBackdrop = (element: HTMLElement, duration: number, open: boolean): Animation | undefined => {
+	const animation = element.animate(
+		{ opacity: open ? [0, 1] : [1, 0] },
+		{ duration, easing: 'ease-out', pseudoElement: '::backdrop' },
+	) as Animation | undefined
+	Promise.resolve(animation?.finished).catch(() => undefined)
+	return animation
+}
 
 const stop = (animation: WAAPIAnimation | undefined): void => {
 	if (!animation) return
