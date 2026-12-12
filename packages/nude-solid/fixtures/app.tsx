@@ -1,6 +1,6 @@
 import { Chart, Form, SubmitButton, ComboboxDropdown, PlanCards, ChatDemoRail, PhoneMock } from '@journ/nude-solid'
 import { createSignal } from 'solid-js'
-import { Card, Checkbox, Dialog, Field, Tabs, TagInput } from '@journ/nude-solid'
+import { Calendar, Card, Checkbox, DatePicker, Dialog, Field, Tabs, TagInput } from '@journ/nude-solid'
 import { Button } from '@journ/nude-solid/button'
 
 const App = () => {
@@ -29,6 +29,25 @@ const App = () => {
 				<TagInput.Tags />
 				<TagInput.Field aria-label='Tags' />
 			</TagInput.Root>
+			<Calendar.Root defaultMonth={new Date(2024, 2, 1)}>
+				<Calendar.Frame>
+					<Calendar.Header>
+						<Calendar.Heading />
+						<Calendar.Previous>Previous</Calendar.Previous>
+						<Calendar.Next>Next</Calendar.Next>
+					</Calendar.Header>
+					<Calendar.Weekdays />
+					<Calendar.Days />
+				</Calendar.Frame>
+			</Calendar.Root>
+			<DatePicker.Root>
+				<DatePicker.Trigger>
+					<DatePicker.Value placeholder='Pick a date' />
+				</DatePicker.Trigger>
+				<DatePicker.Content>
+					<DatePicker.Title>Start date</DatePicker.Title>
+				</DatePicker.Content>
+			</DatePicker.Root>
 			<Dialog.Root>
 				<Dialog.Trigger>Open dialog</Dialog.Trigger>
 				<Dialog.Content>

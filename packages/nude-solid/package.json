@@ -51,6 +51,12 @@
 			"solid": "./dist/card.jsx",
 			"default": "./dist/card.jsx"
 		},
+		"./calendar": {
+			"@journ/source": "./src/calendar.tsx",
+			"types": "./dist/calendar.d.ts",
+			"solid": "./dist/calendar.jsx",
+			"default": "./dist/calendar.jsx"
+		},
 		"./checkbox": {
 			"@journ/source": "./src/checkbox.tsx",
 			"types": "./dist/checkbox.d.ts",
@@ -75,6 +81,24 @@
 			"solid": "./dist/controllable.js",
 			"default": "./dist/controllable.js"
 		},
+		"./date-input": {
+			"@journ/source": "./src/date-input.tsx",
+			"types": "./dist/date-input.d.ts",
+			"solid": "./dist/date-input.jsx",
+			"default": "./dist/date-input.jsx"
+		},
+		"./date-picker": {
+			"@journ/source": "./src/date-picker.tsx",
+			"types": "./dist/date-picker.d.ts",
+			"solid": "./dist/date-picker.jsx",
+			"default": "./dist/date-picker.jsx"
+		},
+		"./date-range-picker": {
+			"@journ/source": "./src/date-range-picker.tsx",
+			"types": "./dist/date-range-picker.d.ts",
+			"solid": "./dist/date-range-picker.jsx",
+			"default": "./dist/date-range-picker.jsx"
+		},
 		"./description-list": {
 			"@journ/source": "./src/description-list.tsx",
 			"types": "./dist/description-list.d.ts",
@@ -92,6 +116,12 @@
 			"types": "./dist/divider.d.ts",
 			"solid": "./dist/divider.jsx",
 			"default": "./dist/divider.jsx"
+		},
+		"./drawer": {
+			"@journ/source": "./src/drawer.tsx",
+			"types": "./dist/drawer.d.ts",
+			"solid": "./dist/drawer.jsx",
+			"default": "./dist/drawer.jsx"
 		},
 		"./empty-state": {
 			"@journ/source": "./src/empty-state.tsx",
@@ -292,6 +322,12 @@
 			"solid": "./dist/phone-mock.jsx",
 			"default": "./dist/phone-mock.jsx"
 		},
+		"./picker": {
+			"@journ/source": "./src/picker.tsx",
+			"types": "./dist/picker.d.ts",
+			"solid": "./dist/picker.jsx",
+			"default": "./dist/picker.jsx"
+		},
 		"./dropdown-menu": {
 			"@journ/source": "./src/dropdown-menu.tsx",
 			"types": "./dist/dropdown-menu.d.ts",
@@ -322,6 +358,24 @@
 			"solid": "./dist/markdown.jsx",
 			"default": "./dist/markdown.jsx"
 		},
+		"./modal": {
+			"@journ/source": "./src/modal.tsx",
+			"types": "./dist/modal.d.ts",
+			"solid": "./dist/modal.jsx",
+			"default": "./dist/modal.jsx"
+		},
+		"./month-picker": {
+			"@journ/source": "./src/month-picker.tsx",
+			"types": "./dist/month-picker.d.ts",
+			"solid": "./dist/month-picker.jsx",
+			"default": "./dist/month-picker.jsx"
+		},
+		"./month-stepper": {
+			"@journ/source": "./src/month-stepper.tsx",
+			"types": "./dist/month-stepper.d.ts",
+			"solid": "./dist/month-stepper.jsx",
+			"default": "./dist/month-stepper.jsx"
+		},
 		"./slider": {
 			"@journ/source": "./src/slider.tsx",
 			"types": "./dist/slider.d.ts",
@@ -347,6 +401,7 @@
 		"test:package": "node verify-package.ts"
 	},
 	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
 		"@types/hast": "catalog:",
 		"@types/mdast": "catalog:",
 		"animejs": "catalog:",

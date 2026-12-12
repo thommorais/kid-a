@@ -1,6 +1,13 @@
 import { Chart, Form, SubmitButton, ComboboxDropdown, PlanCards, ChatDemoRail, PhoneMock } from '@journ/nude-solid'
 import { createMiddayDemos } from '../../bloom-solid/solid/midday'
 import {
+	Calendar,
+	DateInput,
+	DatePicker,
+	DateRangePicker,
+	Drawer,
+	MonthPicker,
+	MonthStepper,
 	Accordion,
 	Alert,
 	Badge,
@@ -56,7 +63,108 @@ const CustomTags = () => {
 	)
 }
 
+const MonthCalendar = () => (
+	<Calendar.Frame>
+		<Calendar.Header>
+			<Calendar.Heading />
+			<Calendar.Previous>‹</Calendar.Previous>
+			<Calendar.Next>›</Calendar.Next>
+		</Calendar.Header>
+		<Calendar.Weekdays />
+		<Calendar.Days />
+		<Calendar.Months />
+		<Calendar.Years />
+	</Calendar.Frame>
+)
+
+const dateDemos = {
+	drawer: () => (
+		<Drawer.Root>
+			<Drawer.Trigger>Open drawer</Drawer.Trigger>
+			<Drawer.Content>
+				<Drawer.Title>Move to folder</Drawer.Title>
+				<Drawer.Description>Drag down to close, or press Escape.</Drawer.Description>
+				<Drawer.Body>
+					<Field.Root>
+						<Field.Label>Folder name</Field.Label>
+						<Field.Control placeholder='Archive' />
+					</Field.Root>
+				</Drawer.Body>
+				<Drawer.Actions>
+					<Drawer.Close>Cancel</Drawer.Close>
+					<Drawer.Close>Move</Drawer.Close>
+				</Drawer.Actions>
+			</Drawer.Content>
+		</Drawer.Root>
+	),
+	calendar: () => (
+		<Calendar.Root weekStartsOn={1} defaultMonth={new Date(2026, 9, 1)}>
+			<MonthCalendar />
+		</Calendar.Root>
+	),
+	'date-picker': () => (
+		<DatePicker.Root>
+			<DatePicker.Trigger>
+				<DatePicker.Value placeholder='First run' />
+			</DatePicker.Trigger>
+			<DatePicker.Content>
+				<DatePicker.Title>First run</DatePicker.Title>
+				<DatePicker.Calendar weekStartsOn={1} defaultMonth={new Date(2026, 9, 1)}>
+					<MonthCalendar />
+				</DatePicker.Calendar>
+			</DatePicker.Content>
+		</DatePicker.Root>
+	),
+	'date-range-picker': () => (
+		<DateRangePicker.Root>
+			<DateRangePicker.Trigger>
+				<DateRangePicker.Value placeholder='Trip dates' />
+			</DateRangePicker.Trigger>
+			<DateRangePicker.Content>
+				<DateRangePicker.Title>Trip dates</DateRangePicker.Title>
+				<DateRangePicker.Description>Pick the first day, then the last.</DateRangePicker.Description>
+				<DateRangePicker.Calendar weekStartsOn={1} defaultMonth={new Date(2026, 9, 1)}>
+					<MonthCalendar />
+				</DateRangePicker.Calendar>
+			</DateRangePicker.Content>
+		</DateRangePicker.Root>
+	),
+	'date-input': props => {
+		const [value, setValue] = createSignal<Date | null>(null)
+		return (
+			<div class='stack'>
+				<label for='solid-date-input'>Start date</label>
+				<DateInput.Root value={value()} onValueChange={setValue}>
+					<DateInput.Field id='solid-date-input' disabled={props.disabled} />
+				</DateInput.Root>
+				<output aria-live='polite'>{value()?.toDateString() ?? 'No date'}</output>
+			</div>
+		)
+	},
+	'month-picker': () => (
+		<MonthPicker.Root defaultMonth={new Date(2026, 9, 1)}>
+			<MonthPicker.Frame>
+				<MonthPicker.Header>
+					<MonthPicker.Heading />
+					<MonthPicker.Previous>‹</MonthPicker.Previous>
+					<MonthPicker.Next>›</MonthPicker.Next>
+				</MonthPicker.Header>
+				<MonthPicker.Months />
+				<MonthPicker.Years />
+			</MonthPicker.Frame>
+		</MonthPicker.Root>
+	),
+	'month-stepper': () => (
+		<MonthStepper.Root defaultValue={new Date(2026, 9, 1)}>
+			<MonthStepper.Previous>‹</MonthStepper.Previous>
+			<MonthStepper.Label />
+			<MonthStepper.Next>›</MonthStepper.Next>
+		</MonthStepper.Root>
+	),
+} satisfies Partial<Record<DemoName, Component<DemoArgs>>>
+
 const demos: Record<DemoName, Component<DemoArgs>> = {
+	...dateDemos,
 	...createMiddayDemos({
 		Chart,
 		Form,
