@@ -47,6 +47,13 @@ const demoNames = [
 	'plan-cards',
 	'chat-demo-rail',
 	'phone-mock',
+	'drawer',
+	'calendar',
+	'date-picker',
+	'date-range-picker',
+	'date-input',
+	'month-picker',
+	'month-stepper',
 ] as const
 
 type DemoName = (typeof demoNames)[number]
@@ -67,6 +74,9 @@ type DemoArgs = {
 	richColors?: boolean
 	closeButton?: boolean
 	expand?: boolean
+	defaultOpen?: boolean
+	locale?: 'en' | 'pt'
+	weekStartsOn?: 0 | 1
 }
 type MountDemo = (name: DemoName, element: HTMLElement, args: DemoArgs) => () => void
 
