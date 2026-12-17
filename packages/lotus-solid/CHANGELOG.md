@@ -1,3 +1,9 @@
+## 0.1.7 (2026-12-17)
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/nude-solid to 0.1.9
+
 ## 0.1.6 (2026-12-11)
 
 ### 🧱 Updated Dependencies
