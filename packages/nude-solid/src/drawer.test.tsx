@@ -31,11 +31,11 @@ afterEach(() => {
 	flush()
 })
 
-const mountDrawer = () => {
+const mountDrawer = (side?: 'bottom' | 'right') => {
 	const ui = mount(() => (
 		<Drawer.Root>
 			<Drawer.Trigger>Open</Drawer.Trigger>
-			<Drawer.Content>
+			<Drawer.Content side={side}>
 				<Drawer.Title>Move to folder</Drawer.Title>
 				<Drawer.Description>Pick a folder.</Drawer.Description>
 				<input aria-label='Folder' />
@@ -238,5 +238,59 @@ describe('Drawer', () => {
 
 		expect(drawer.open).toBe(true)
 		expect(drawer.style.translate).toBe('')
+	})
+})
+
+describe('Drawer on the right side', () => {
+	const pull = (target: Element, distance: number, duration: number) => {
+		let now = 1000
+		const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
+		fireEvent.pointerDown(target, { pointerId: 1, button: 0, clientX: 100, clientY: 100 })
+		for (let step = 1; step <= 4; step++) {
+			now += duration / 4
+			fireEvent.pointerMove(target, { pointerId: 1, clientX: 100 + (distance * step) / 4, clientY: 100 })
+		}
+		flush()
+		const translate = (target.closest('dialog') as HTMLDialogElement).style.translate
+		fireEvent.pointerUp(target, { pointerId: 1, clientX: 100 + distance, clientY: 100 })
+		flush()
+		clock.mockRestore()
+		return translate
+	}
+
+	it('marks its side and follows the pointer to the right while dragged', () => {
+		const { ui, drawer } = mountDrawer('right')
+
+		expect(drawer.dataset.side).toBe('right')
+		expect(pull(ui.getByText('Move to folder'), 60, 1000)).toBe('60px 0')
+		expect(drawer.open).toBe(true)
+	})
+
+	it('closes when pulled a quarter of its width', async () => {
+		const { ui, drawer } = mountDrawer('right')
+
+		pull(ui.getByText('Move to folder'), 90, 1000)
+		await settle()
+
+		expect(drawer.open).toBe(false)
+	})
+
+	it('leaves a vertical gesture to scrolling', () => {
+		const { ui, drawer } = mountDrawer('right')
+		const title = ui.getByText('Move to folder')
+
+		fireEvent.pointerDown(title, { pointerId: 1, button: 0, clientX: 100, clientY: 100 })
+		fireEvent.pointerMove(title, { pointerId: 1, clientX: 100, clientY: 200 })
+		fireEvent.pointerMove(title, { pointerId: 1, clientX: 200, clientY: 200 })
+		flush()
+
+		expect(drawer.style.translate).toBe('')
+		expect(drawer.hasAttribute('data-dragging')).toBe(false)
+	})
+
+	it('marks the bottom side by default', () => {
+		const { drawer } = mountDrawer()
+
+		expect(drawer.dataset.side).toBe('bottom')
 	})
 })
