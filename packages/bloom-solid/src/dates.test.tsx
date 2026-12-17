@@ -132,6 +132,28 @@ describe('styled drawer', () => {
 	})
 })
 
+describe('styled drawer on the right side', () => {
+	it('sits on the right edge at full height, without the handle', () => {
+		const ui = mount(() => (
+			<Drawer.Root>
+				<Drawer.Trigger>Open</Drawer.Trigger>
+				<Drawer.Content side='right'>
+					<Drawer.Title>Move</Drawer.Title>
+				</Drawer.Content>
+			</Drawer.Root>
+		))
+
+		click(ui.getByRole('button', { name: 'Open' }))
+		const drawer = ui.getByRole('dialog', { name: 'Move' }) as HTMLDialogElement
+
+		expect(drawer.dataset.side).toBe('right')
+		expect(drawer.querySelector('[data-slot="drawer-handle"]')).toBeNull()
+		expect(drawer.className).toContain('right-0')
+		expect(drawer.className).toContain('h-dvh')
+		expect(drawer.className).not.toContain('bottom-0')
+	})
+})
+
 describe('styled pickers', () => {
 	it('opens the date picker from the styled trigger and shows the picked day', () => {
 		const onValueChange = vi.fn()

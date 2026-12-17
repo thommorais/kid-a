@@ -1,16 +1,24 @@
 import type { JSX } from '@solidjs/web'
-import { createEffect, createSignal } from 'solid-js'
+import { createEffect, createSignal, omit } from 'solid-js'
 import { canDrag, dragIntent, dragOffset, releaseOutcome } from './lib/drawer-drag.js'
 import { createModal, type ModalContentProps, type ModalContextValue, type ModalProps } from './modal.jsx'
 
 type DrawerContextValue = ModalContextValue
 type DrawerProps = ModalProps
-type DrawerContentProps = ModalContentProps
+type DrawerSide = 'bottom' | 'right'
+type DrawerContentProps = ModalContentProps & { side?: DrawerSide }
 
 const modal = createModal('drawer')
 const useDrawer = modal.useModal
 
-type Gesture = { pointerId: number; startY: number; startTime: number; offset: number; moving: boolean }
+type Gesture = {
+	pointerId: number
+	startX: number
+	startY: number
+	startTime: number
+	offset: number
+	moving: boolean
+}
 
 const selectedText = () => (typeof window === 'undefined' ? '' : (window.getSelection()?.toString() ?? ''))
 
@@ -20,9 +28,12 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 	let element: HTMLDialogElement | undefined
 	let gesture: Gesture | undefined
 	let suppressClick = false
+	const side = () => props.side ?? 'bottom'
+	const horizontal = () => side() === 'right'
 
 	const place = (offset: number) => {
-		if (element) element.style.translate = offset > 0 ? `0 ${offset}px` : ''
+		if (!element) return
+		element.style.translate = offset > 0 ? (horizontal() ? `${offset}px 0` : `0 ${offset}px`) : ''
 	}
 
 	createEffect(
@@ -48,10 +59,11 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 	const release = (event: PointerEvent) => {
 		const current = stop(event)
 		if (!current || !element) return
+		const rect = element.getBoundingClientRect()
 		const outcome = releaseOutcome({
 			offset: current.offset,
-			height: element.getBoundingClientRect().height,
-			viewport: window.innerHeight,
+			height: horizontal() ? rect.width : rect.height,
+			viewport: horizontal() ? window.innerWidth : window.innerHeight,
 			elapsed: event.timeStamp - current.startTime,
 		})
 		if (outcome === 'close') context.actions.setOpen(false)
@@ -66,9 +78,10 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 		element = next
 		next.addEventListener('pointerdown', event => {
 			if (event.button !== 0 || !(event.target instanceof Element)) return
-			if (!canDrag(event.target, next) || selectedText()) return
+			if (!canDrag(event.target, next, horizontal() ? 'x' : 'y') || selectedText()) return
 			gesture = {
 				pointerId: event.pointerId,
+				startX: event.clientX,
 				startY: event.clientY,
 				startTime: event.timeStamp,
 				offset: 0,
@@ -77,9 +90,11 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 		})
 		next.addEventListener('pointermove', event => {
 			if (!gesture || event.pointerId !== gesture.pointerId) return
-			const delta = event.clientY - gesture.startY
+			const dx = event.clientX - gesture.startX
+			const dy = event.clientY - gesture.startY
+			const delta = horizontal() ? dx : dy
 			if (!gesture.moving) {
-				const intent = dragIntent(delta)
+				const intent = dragIntent(delta, horizontal() ? dy : dx)
 				if (intent === 'pending') return
 				if (intent === 'scroll') {
 					gesture = undefined
@@ -113,7 +128,14 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 		)
 	}
 
-	return <modal.Content {...props} ref={[props.ref, attach]} data-dragging={dragging() ? '' : undefined} />
+	return (
+		<modal.Content
+			{...omit(props, 'side')}
+			ref={[props.ref, attach]}
+			data-side={side()}
+			data-dragging={dragging() ? '' : undefined}
+		/>
+	)
 }
 
 const Drawer = {
@@ -129,4 +151,4 @@ const Drawer = {
 }
 
 export { Drawer, useDrawer }
-export type { DrawerContentProps, DrawerContextValue, DrawerProps }
+export type { DrawerContentProps, DrawerContextValue, DrawerProps, DrawerSide }

@@ -6,6 +6,7 @@ type ReleaseInput = {
 }
 
 type ReleaseOutcome = 'close' | 'settle'
+type DragAxis = 'x' | 'y'
 type DragIntent = 'pending' | 'drag' | 'scroll'
 
 const VELOCITY_THRESHOLD = 0.4
@@ -22,19 +23,19 @@ const releaseOutcome = ({ offset, height, elapsed, viewport = Infinity }: Releas
 	return offset >= Math.min(height, viewport) * CLOSE_THRESHOLD ? 'close' : 'settle'
 }
 
-const dragIntent = (delta: number): DragIntent => {
-	if (Math.abs(delta) < DRAG_SLOP) return 'pending'
-	return delta > 0 ? 'drag' : 'scroll'
+const dragIntent = (along: number, across = 0): DragIntent => {
+	if (Math.max(Math.abs(along), Math.abs(across)) < DRAG_SLOP) return 'pending'
+	return along > 0 && Math.abs(along) >= Math.abs(across) ? 'drag' : 'scroll'
 }
 
-const canDrag = (target: Element, root: Element): boolean => {
+const canDrag = (target: Element, root: Element, axis: DragAxis = 'y'): boolean => {
 	if (target.closest(NO_DRAG)) return false
 	for (let element: Element | null = target; element; element = element.parentElement) {
-		if (element.scrollTop > 0) return false
+		if ((axis === 'y' ? element.scrollTop : element.scrollLeft) > 0) return false
 		if (element === root) break
 	}
 	return true
 }
 
 export { canDrag, dragIntent, dragOffset, releaseOutcome }
-export type { DragIntent, ReleaseInput, ReleaseOutcome }
+export type { DragAxis, DragIntent, ReleaseInput, ReleaseOutcome }

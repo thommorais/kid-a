@@ -8,9 +8,11 @@ const panel: MotionPreset = {
 
 const sheetEase = 'cubic-bezier(0.32, 0.72, 0, 1)'
 
+const offscreen = (element: HTMLElement) => (element.dataset.side === 'right' ? 'translateX' : 'translateY')
+
 const sheet: MotionPreset = {
-	enter: () => ({ translateY: ['100%', '0%'], duration: 500, ease: sheetEase }),
-	exit: () => ({ translateY: ['0%', '100%'], duration: 500, ease: sheetEase }),
+	enter: element => ({ [offscreen(element)]: ['100%', '0%'], duration: 500, ease: sheetEase }),
+	exit: element => ({ [offscreen(element)]: ['0%', '100%'], duration: 500, ease: sheetEase }),
 	backdrop: 500,
 }
 

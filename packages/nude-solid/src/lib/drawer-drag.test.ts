@@ -51,6 +51,12 @@ describe('dragIntent', () => {
 	it('leaves the gesture to scrolling when the first movement is up', () => {
 		expect(dragIntent(-4)).toBe('scroll')
 	})
+
+	it('leaves the gesture to scrolling when it moves more across the axis than along it', () => {
+		expect(dragIntent(4, 10)).toBe('scroll')
+		expect(dragIntent(10, -4)).toBe('drag')
+		expect(dragIntent(2, 3)).toBe('pending')
+	})
 })
 
 describe('canDrag', () => {
@@ -89,5 +95,14 @@ describe('canDrag', () => {
 		if (!scroller) throw new Error('missing scroller')
 		Object.defineProperty(scroller, 'scrollTop', { value: 20 })
 		expect(canDrag(target, root)).toBe(false)
+	})
+
+	it('checks only the scroll position along the drag axis', () => {
+		const { root, target } = mount('<div data-root><div data-scroller><p data-target>Hello</p></div></div>')
+		const scroller = document.querySelector<HTMLElement>('[data-scroller]')!
+		scroller.scrollTop = 40
+		expect(canDrag(target, root, 'x')).toBe(true)
+		scroller.scrollLeft = 40
+		expect(canDrag(target, root, 'x')).toBe(false)
 	})
 })

@@ -3,6 +3,7 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
 import { button, type ButtonTone, type ButtonSize } from './button.jsx'
 import { cn } from './lib/cn.js'
+import { attachRef } from './lib/refs.js'
 import { createMotion, panel } from './lib/motion.js'
 import { nativeDialogBackdrop } from './lib/theme.js'
 import { displayTitle, mutedText } from './lib/text-styles.js'
@@ -40,7 +41,10 @@ const Content = (props: DialogContentProps): JSX.Element => {
 	return (
 		<Nude.Content
 			{...omit(props, 'tone', 'class')}
-			ref={[props.ref, motion]}
+			ref={element => {
+				motion(element)
+				attachRef(props.ref, element)
+			}}
 			class={dialog({ tone: props.tone, class: cn(props.class) })}
 		/>
 	)
