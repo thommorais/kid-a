@@ -3,7 +3,6 @@ import { fireEvent, within } from '@testing-library/dom'
 import { createSignal, flush } from 'solid-js'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import {
-	ChainOfThought,
 	Chat,
 	Checkpoint,
 	Confirmation,
@@ -17,9 +16,7 @@ import {
 	Queue,
 	Sources,
 	StackTrace,
-	Subagent,
 	Suggestions,
-	Task,
 	Terminal,
 	TestResults,
 	Tool,
@@ -45,26 +42,6 @@ const mount = (component: () => JSX.Element) => {
 	return { host, ui, button, click }
 }
 
-it('keeps nested disclosures mounted while summarizing a completed task', () => {
-	const [running, setRunning] = createSignal(true)
-	const { button, click } = mount(() => (
-		<ChainOfThought summary='Steps' defaultOpen>
-			<Task title='Search' status={running() ? 'running' : 'done'}>
-				<Subagent name='reader' status='done'>
-					<Terminal command='ls' output='src' exitCode={0} />
-				</Subagent>
-			</Task>
-		</ChainOfThought>
-	))
-	click(/Ran reader/)
-	click('Steps')
-	click('Steps')
-	expect(button(/Ran reader/).getAttribute('aria-expanded')).toBe('true')
-	expect(button(/Ran ls/)).toBeDefined()
-	setRunning(false)
-	flush()
-	expect(button(/Search/).getAttribute('aria-expanded')).toBe('false')
-})
 it('counts plan steps and separates pending work from completed todos', () => {
 	const [done, setDone] = createSignal(false)
 	const { button, host } = mount(() => (

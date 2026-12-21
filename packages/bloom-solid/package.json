@@ -385,6 +385,24 @@
 			"types": "./dist/trace.d.ts",
 			"solid": "./dist/trace.jsx",
 			"default": "./dist/trace.jsx"
+		},
+		"./chain-of-thought": {
+			"@journ/source": "./src/chain-of-thought.tsx",
+			"types": "./dist/chain-of-thought.d.ts",
+			"solid": "./dist/chain-of-thought.jsx",
+			"default": "./dist/chain-of-thought.jsx"
+		},
+		"./subagent": {
+			"@journ/source": "./src/subagent.tsx",
+			"types": "./dist/subagent.d.ts",
+			"solid": "./dist/subagent.jsx",
+			"default": "./dist/subagent.jsx"
+		},
+		"./task": {
+			"@journ/source": "./src/task.tsx",
+			"types": "./dist/task.d.ts",
+			"solid": "./dist/task.jsx",
+			"default": "./dist/task.jsx"
 		}
 	},
 	"publishConfig": {

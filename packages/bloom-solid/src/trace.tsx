@@ -2,11 +2,7 @@ import { Trace as Nude, useTraceLine, type TraceStatus } from '@journ/ok-compute
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, Show } from 'solid-js'
 import { cn } from './lib/cn.js'
-import { ChevronRight } from './lib/icons.jsx'
-import { interactive } from './lib/interactive.js'
-import { createMotion, expand } from './lib/motion.js'
-import { line } from './lib/theme.js'
-import { TouchTarget } from './touch-target.jsx'
+import { styledContent, styledTrigger } from './lib/trace-parts.jsx'
 
 const glyphs: Record<TraceStatus, string> = {
 	pending: '○',
@@ -57,25 +53,8 @@ const Description = (props: ComponentProps<typeof Nude.Description>): JSX.Elemen
 		class={cn('shrink-0 font-mono text-xs/6 tabular-nums opacity-60', props.class)}
 	/>
 )
-const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
-	<Nude.Trigger
-		{...omit(props, 'class', 'children')}
-		class={cn(interactive, 'group flex w-full min-w-0 items-center gap-2 rounded-bloom text-left', props.class)}
-	>
-		<TouchTarget>
-			<span class='min-w-0 flex-1'>{props.children}</span>
-			<ChevronRight class='size-3.5 shrink-0 opacity-60 transition-transform group-aria-expanded:rotate-90 motion-reduce:transition-none' />
-		</TouchTarget>
-	</Nude.Trigger>
-)
-const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
-	const motion = createMotion(expand)
-	return (
-		<Nude.Content {...omit(props, 'class', 'children')} ref={[props.ref, motion]} class='overflow-hidden'>
-			<div class={cn('ml-2 flex min-w-0 flex-col gap-1 border-l py-1 pl-4', line, props.class)}>{props.children}</div>
-		</Nude.Content>
-	)
-}
+const Trigger = styledTrigger(Nude.Trigger)
+const Content = styledContent(Nude.Content)
 
 const Trace = {
 	Root,

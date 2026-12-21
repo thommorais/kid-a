@@ -10,8 +10,6 @@ import {
 	InlineCitation,
 	Suggestions,
 	Sources,
-	ChainOfThought,
-	Task,
 	TraceList,
 	TraceLine,
 	Terminal,
@@ -21,12 +19,11 @@ import {
 	FileTree,
 	Plan,
 	Queue,
-	Subagent,
 	Questionnaire,
 	type Prompt,
 	type ToolState,
 } from '@journ/ok-computer-solid'
-import { Reasoning } from '@journ/bloom-solid/reasoning'
+import { ChainOfThought, Reasoning, Subagent, Task, Trace } from '@journ/bloom-solid'
 import { AiSdkConversation } from './ai-sdk-demo'
 
 const docs = {
@@ -146,20 +143,32 @@ const Work = () => {
 		<Chat>
 			<Message role='user' text='Review the session changes and check for regressions.' />
 			<TraceList>
-				<ChainOfThought summary='Reviewed two files' defaultOpen>
-					<Task title='Inspect session handling' status='done' defaultOpen>
-						<TraceLine title='Read src/session.ts' status='done' />
-						<TraceLine title='Read tests/session.test.ts' status='done' />
-					</Task>
-					<Subagent
-						name='test reviewer'
-						status='done'
-						task='Find uncovered branches'
-						result='The expiry path has no test.'
-					>
-						<Terminal command='rg expires tests' exitCode={0} output='tests/session.test.ts' />
-					</Subagent>
-				</ChainOfThought>
+				<ChainOfThought.Root defaultOpen>
+					<ChainOfThought.Trigger>Reviewed two files</ChainOfThought.Trigger>
+					<ChainOfThought.Content>
+						<Task.Root status='done' defaultOpen>
+							<Task.Trigger>Inspect session handling</Task.Trigger>
+							<Task.Content>
+								<Trace.Line status='done'>
+									<Trace.Mark />
+									<Trace.Title>Read src/session.ts</Trace.Title>
+								</Trace.Line>
+								<Trace.Line status='done'>
+									<Trace.Mark />
+									<Trace.Title>Read tests/session.test.ts</Trace.Title>
+								</Trace.Line>
+							</Task.Content>
+						</Task.Root>
+						<Subagent.Root status='done'>
+							<Subagent.Trigger>Ran test reviewer</Subagent.Trigger>
+							<Subagent.Content>
+								<Subagent.Task>Find uncovered branches</Subagent.Task>
+								<Terminal command='rg expires tests' exitCode={0} output='tests/session.test.ts' />
+								<Subagent.Result>The expiry path has no test.</Subagent.Result>
+							</Subagent.Content>
+						</Subagent.Root>
+					</ChainOfThought.Content>
+				</ChainOfThought.Root>
 				<FileTree
 					selected={selected()}
 					onSelect={setSelected}

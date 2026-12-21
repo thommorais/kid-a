@@ -56,6 +56,7 @@ const demoNames = [
 	'month-stepper',
 	'trace',
 	'reasoning',
+	'steps',
 ] as const
 
 type DemoName = (typeof demoNames)[number]

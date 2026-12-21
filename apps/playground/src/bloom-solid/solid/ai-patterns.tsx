@@ -1,4 +1,4 @@
-import { Button, Reasoning, Trace } from '@journ/bloom-solid'
+import { Button, ChainOfThought, Reasoning, Subagent, Task, Trace } from '@journ/bloom-solid'
 import { createSignal } from 'solid-js'
 
 const TraceDemo = () => (
@@ -59,4 +59,36 @@ const ReasoningDemo = () => {
 	)
 }
 
-export const aiPatternDemos = { trace: TraceDemo, reasoning: ReasoningDemo }
+const StepsDemo = () => {
+	const [running, setRunning] = createSignal(true)
+	return (
+		<>
+			<ChainOfThought.Root status={running() ? 'running' : 'done'}>
+				<ChainOfThought.Trigger>Review the session patch</ChainOfThought.Trigger>
+				<ChainOfThought.Content>
+					<Task.Root status='done'>
+						<Task.Trigger>Inspect session handling</Task.Trigger>
+						<Task.Content>
+							<Trace.Line status='done'>
+								<Trace.Mark />
+								<Trace.Title>Read src/session.ts</Trace.Title>
+							</Trace.Line>
+						</Task.Content>
+					</Task.Root>
+					<Subagent.Root status={running() ? 'running' : 'done'}>
+						<Subagent.Trigger>{running() ? 'Running test reviewer' : 'Ran test reviewer'}</Subagent.Trigger>
+						<Subagent.Content>
+							<Subagent.Task>Find uncovered branches</Subagent.Task>
+							<Subagent.Result>{running() ? 'Reading tests…' : 'The expiry path has no test.'}</Subagent.Result>
+						</Subagent.Content>
+					</Subagent.Root>
+				</ChainOfThought.Content>
+			</ChainOfThought.Root>
+			<Button tone='outline' onClick={() => setRunning(value => !value)}>
+				{running() ? 'Finish the review' : 'Run again'}
+			</Button>
+		</>
+	)
+}
+
+export const aiPatternDemos = { trace: TraceDemo, reasoning: ReasoningDemo, steps: StepsDemo }
