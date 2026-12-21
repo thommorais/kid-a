@@ -373,6 +373,18 @@
 			"types": "./dist/text-morph.d.ts",
 			"solid": "./dist/text-morph.jsx",
 			"default": "./dist/text-morph.jsx"
+		},
+		"./reasoning": {
+			"@journ/source": "./src/reasoning.tsx",
+			"types": "./dist/reasoning.d.ts",
+			"solid": "./dist/reasoning.jsx",
+			"default": "./dist/reasoning.jsx"
+		},
+		"./trace": {
+			"@journ/source": "./src/trace.tsx",
+			"types": "./dist/trace.d.ts",
+			"solid": "./dist/trace.jsx",
+			"default": "./dist/trace.jsx"
 		}
 	},
 	"publishConfig": {
@@ -388,6 +400,7 @@
 	},
 	"dependencies": {
 		"@journ/nude-solid": "workspace:*",
+		"@journ/ok-computer-solid": "workspace:*",
 		"animejs": "catalog:",
 		"tailwind-variants": "catalog:"
 	},

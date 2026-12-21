@@ -1,0 +1,228 @@
+import { render } from '@solidjs/web'
+import { createSignal, For, onCleanup, Show } from 'solid-js'
+import {
+	Chat,
+	Message,
+	Checkpoint,
+	ModelSelector,
+	PromptInput,
+	Context,
+	InlineCitation,
+	Suggestions,
+	Sources,
+	ChainOfThought,
+	Task,
+	TraceList,
+	TraceLine,
+	Terminal,
+	StackTrace,
+	Tool,
+	TestResults,
+	FileTree,
+	Plan,
+	Queue,
+	Subagent,
+	Questionnaire,
+	type Prompt,
+	type ToolState,
+} from '@journ/ok-computer-solid'
+import { Reasoning } from '@journ/bloom-solid/reasoning'
+import { AiSdkConversation } from './ai-sdk-demo'
+
+const docs = {
+	title: 'Solid documentation',
+	url: 'https://docs.solidjs.com',
+	description: 'Components, signals and fine-grained updates.',
+}
+const models = [
+	{ value: 'quick', label: 'Quick' },
+	{ value: 'deep', label: 'Deep' },
+]
+const Conversation = () => {
+	const [model, setModel] = createSignal('quick')
+	const [effort, setEffort] = createSignal('medium')
+	const [turns, setTurns] = createSignal<string[]>([])
+	const [reply, setReply] = createSignal('')
+	const [busy, setBusy] = createSignal(false)
+	let timer: ReturnType<typeof setInterval> | undefined
+	const stop = () => {
+		clearInterval(timer)
+		setBusy(false)
+	}
+	onCleanup(() => clearInterval(timer))
+	const answer = () => {
+		stop()
+		const response =
+			'This is a **local demo** using ' +
+			model() +
+			' mode and ' +
+			effort() +
+			' effort. Your message stayed in the browser.'
+		setBusy(true)
+		setReply('')
+		let index = 0
+		timer = setInterval(() => {
+			index += 2
+			setReply(response.slice(0, index))
+			if (index >= response.length) stop()
+		}, 55)
+	}
+	const send = ({ text, files }: Prompt) => {
+		setTurns(list => [...list, text, ...files.map(file => file.name)].filter(Boolean))
+		answer()
+	}
+	return (
+		<Chat
+			footer={
+				<>
+					<Suggestions
+						disabled={busy()}
+						prompts={['Show the diff', 'Run the tests', 'Explain the change']}
+						onSelect={text => send({ text, files: [] })}
+					/>
+					<PromptInput streaming={busy()} onStop={stop} onSubmit={send}>
+						<ModelSelector
+							models={models}
+							model={model()}
+							onModelChange={setModel}
+							effort={effort()}
+							onEffortChange={setEffort}
+						/>
+						<Context limit={8192} used={1730} />
+					</PromptInput>
+				</>
+			}
+		>
+			<Message role='user' text='How can we track unread messages in Solid?' />
+			<Message
+				role='assistant'
+				text={
+					'Use a **signal** for the unread count. Call the accessor in JSX so the badge updates when the count changes.\n\n~~~tsx\nconst [unread, setUnread] = createSignal(0)\nconst badge = <span>{unread()}</span>\n~~~'
+				}
+			>
+				<Reasoning.Root duration={3}>
+					<Reasoning.Trigger />
+					<Reasoning.Content>Checked how the badge reads the current count.</Reasoning.Content>
+				</Reasoning.Root>
+			</Message>
+			<div>
+				More on signals <InlineCitation {...docs} />
+			</div>
+			<Sources sources={[docs]} />
+			<Checkpoint
+				label='Initial answer'
+				disabled={!turns().length}
+				onRestore={() => {
+					stop()
+					setTurns([])
+				}}
+			/>
+			<For each={turns()}>
+				{(text, index) => (
+					<>
+						<Message role='user' text={text} />
+						<Show
+							when={index() === turns().length - 1}
+							fallback={<Message role='assistant' text='Local demo complete.' />}
+						>
+							<Message role='assistant' text={reply()} onRetry={answer}>
+								<Show when={busy()}>
+									<TraceLine title='Responding' status='running' />
+								</Show>
+							</Message>
+						</Show>
+					</>
+				)}
+			</For>
+		</Chat>
+	)
+}
+
+const Work = () => {
+	const [state, setState] = createSignal<ToolState>('approval-requested')
+	const [selected, setSelected] = createSignal('src/session.ts')
+	const [format, setFormat] = createSignal('')
+	return (
+		<Chat>
+			<Message role='user' text='Review the session changes and check for regressions.' />
+			<TraceList>
+				<ChainOfThought summary='Reviewed two files' defaultOpen>
+					<Task title='Inspect session handling' status='done' defaultOpen>
+						<TraceLine title='Read src/session.ts' status='done' />
+						<TraceLine title='Read tests/session.test.ts' status='done' />
+					</Task>
+					<Subagent
+						name='test reviewer'
+						status='done'
+						task='Find uncovered branches'
+						result='The expiry path has no test.'
+					>
+						<Terminal command='rg expires tests' exitCode={0} output='tests/session.test.ts' />
+					</Subagent>
+				</ChainOfThought>
+				<FileTree
+					selected={selected()}
+					onSelect={setSelected}
+					files={[
+						{ path: 'src', children: [{ path: 'src/session.ts', status: 'modified' }] },
+						{ path: 'tests', children: [{ path: 'tests/session.test.ts', status: 'added' }] },
+					]}
+				/>
+				<Plan
+					title='Verify the patch'
+					steps={[
+						{ title: 'Read changes', status: 'done' },
+						{ title: 'Run tests', status: 'done' },
+						{ title: 'Fix expiry', status: 'pending' },
+					]}
+				/>
+				<Terminal command='pnpm test' output='1 test failed' exitCode={1} />
+				<TestResults
+					suites={[
+						{
+							name: 'session.test.ts',
+							tests: [
+								{ name: 'Creates a session', status: 'passed' },
+								{ name: 'Expires an old session', status: 'failed', error: 'Expected false, received true' },
+							],
+						},
+					]}
+				/>
+				<StackTrace
+					error={'AssertionError: stale session\n at tests/session.test.ts:18\n at node_modules/test/runner.js:42'}
+				/>
+				<Queue
+					todos={[
+						{ title: 'Check expiry comparison', status: 'pending' },
+						{ title: 'Verify session tests', status: 'completed' },
+					]}
+				/>
+			</TraceList>
+			<Tool
+				name='edit expiry check'
+				state={state()}
+				input={{ file: selected() }}
+				approval={{ id: 'demo' }}
+				onRespond={({ approved }) => setState(approved ? 'output-available' : 'output-denied')}
+				output={state() === 'output-available' ? 'Demo accepted' : undefined}
+			/>
+			<Show when={!format()} fallback={<Message role='user' text={format()} />}>
+				<Questionnaire
+					questions={[
+						{
+							id: 'detail',
+							question: 'How much detail should the report include?',
+							options: ['Summary', 'Full test log'],
+						},
+					]}
+					onSubmit={answers => setFormat(answers.detail?.[0] ?? '')}
+				/>
+			</Show>
+		</Chat>
+	)
+}
+const demos = { chat: Conversation, work: Work, 'ai-sdk': AiSdkConversation }
+export const mountDemo = (host: HTMLElement, example: keyof typeof demos) => {
+	const Demo = demos[example]
+	return render(() => <Demo />, host)
+}

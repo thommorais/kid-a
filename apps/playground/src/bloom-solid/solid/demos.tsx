@@ -1,4 +1,5 @@
 import { Chart, Form, SubmitButton, ComboboxDropdown, PlanCards, ChatDemoRail, PhoneMock } from '@journ/bloom-solid'
+import { aiPatternDemos } from './ai-patterns'
 import { createMiddayDemos, middayNames } from './midday'
 import {
 	Calendar,
@@ -197,6 +198,7 @@ const dateDemos = {
 
 const demos: Record<DemoName, Component<DemoArgs>> = {
 	...dateDemos,
+	...aiPatternDemos,
 	...createMiddayDemos({
 		Chart,
 		Form,

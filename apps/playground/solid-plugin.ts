@@ -3,8 +3,9 @@ import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 
 const solidSources =
-	/\/(?:packages\/(?:nude|bloom|lotus)-solid\/src|apps\/playground\/src\/(?:nude|bloom|lotus)-solid\/solid)\//
+	/\/(?:packages\/(?:nude|bloom|lotus|ok-computer)-solid\/src|apps\/playground\/src\/(?:nude|bloom|lotus|ok-computer)-solid\/solid)\//
 const demoModules = new Map([
+	['virtual:ok-computer-solid-demos', './src/ok-computer-solid/solid/demos.tsx'],
 	['virtual:nude-solid-demos', './src/nude-solid/solid/demos.tsx'],
 	['virtual:bloom-solid-demos', './src/bloom-solid/solid/demos.tsx'],
 	['virtual:bloom-solid-style-parity', './src/bloom-solid/solid/style-parity.tsx'],
