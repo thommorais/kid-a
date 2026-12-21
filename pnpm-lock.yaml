@@ -586,6 +586,9 @@ importers:
       '@journ/nude-solid':
         specifier: workspace:*
         version: link:../nude-solid
+      '@journ/ok-computer-solid':
+        specifier: workspace:*
+        version: link:../ok-computer-solid
       tailwind-variants:
         specifier: 'catalog:'
         version: 3.3.1(tailwindcss@4.3.3)

@@ -1,4 +1,5 @@
 import { Chart, Form, SubmitButton, ComboboxDropdown, PlanCards, ChatDemoRail, PhoneMock } from '@journ/lotus-solid'
+import { aiPatternDemos } from './ai-patterns'
 import { createMiddayDemos, middayNames } from './midday'
 import {
 	Accordion,
@@ -108,6 +109,7 @@ const MonthCalendar = () => (
 )
 
 const demos: Record<DemoName, Component<DemoArgs>> = {
+	...aiPatternDemos,
 	...createMiddayDemos({
 		Chart,
 		Form,
