@@ -1,14 +1,7 @@
-import {
-	Chat,
-	Checkpoint,
-	Message,
-	PromptInput,
-	Sources,
-	Suggestions,
-	type ApprovalResponse,
-} from '@journ/ok-computer-solid'
+import { Chat, Checkpoint, Message, PromptInput, Suggestions, type ApprovalResponse } from '@journ/ok-computer-solid'
 import { createAiChat, createChat } from '@journ/ok-computer-solid/ai-sdk'
-import { Reasoning, Tool, type ToolState } from '@journ/bloom-solid'
+import { Reasoning, Sources, Tool, type ToolState } from '@journ/bloom-solid'
+import { SourceList } from './compose'
 import { getToolName, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, type UIMessage } from 'ai'
 import { For, Show } from 'solid-js'
 
@@ -91,7 +84,12 @@ const Turn = (props: { message: UIMessage; streaming: boolean; onRespond: (respo
 				</For>
 			</Message>
 			<Show when={sources().length}>
-				<Sources sources={sources()} />
+				<Sources.Root sources={sources()}>
+					<Sources.Trigger />
+					<Sources.Content>
+						<SourceList />
+					</Sources.Content>
+				</Sources.Root>
 			</Show>
 		</>
 	)

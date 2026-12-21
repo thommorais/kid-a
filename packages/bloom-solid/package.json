@@ -421,6 +421,42 @@
 			"types": "./dist/tool.d.ts",
 			"solid": "./dist/tool.jsx",
 			"default": "./dist/tool.jsx"
+		},
+		"./plan": {
+			"@journ/source": "./src/plan.tsx",
+			"types": "./dist/plan.d.ts",
+			"solid": "./dist/plan.jsx",
+			"default": "./dist/plan.jsx"
+		},
+		"./queue": {
+			"@journ/source": "./src/queue.tsx",
+			"types": "./dist/queue.d.ts",
+			"solid": "./dist/queue.jsx",
+			"default": "./dist/queue.jsx"
+		},
+		"./sources": {
+			"@journ/source": "./src/sources.tsx",
+			"types": "./dist/sources.d.ts",
+			"solid": "./dist/sources.jsx",
+			"default": "./dist/sources.jsx"
+		},
+		"./stack-trace": {
+			"@journ/source": "./src/stack-trace.tsx",
+			"types": "./dist/stack-trace.d.ts",
+			"solid": "./dist/stack-trace.jsx",
+			"default": "./dist/stack-trace.jsx"
+		},
+		"./terminal": {
+			"@journ/source": "./src/terminal.tsx",
+			"types": "./dist/terminal.d.ts",
+			"solid": "./dist/terminal.jsx",
+			"default": "./dist/terminal.jsx"
+		},
+		"./test-results": {
+			"@journ/source": "./src/test-results.tsx",
+			"types": "./dist/test-results.d.ts",
+			"solid": "./dist/test-results.jsx",
+			"default": "./dist/test-results.jsx"
 		}
 	},
 	"publishConfig": {

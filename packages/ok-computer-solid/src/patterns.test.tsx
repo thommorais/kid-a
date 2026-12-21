@@ -1,6 +1,6 @@
 import { render, type JSX } from '@solidjs/web'
 import { fireEvent, within } from '@testing-library/dom'
-import { createSignal, flush } from 'solid-js'
+import { flush } from 'solid-js'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import {
 	Chat,
@@ -10,14 +10,8 @@ import {
 	InlineCitation,
 	Message,
 	ModelSelector,
-	Plan,
 	PromptInput,
-	Queue,
-	Sources,
-	StackTrace,
 	Suggestions,
-	Terminal,
-	TestResults,
 	Questionnaire,
 } from './index.js'
 
@@ -39,64 +33,13 @@ const mount = (component: () => JSX.Element) => {
 	return { host, ui, button, click }
 }
 
-it('counts plan steps and separates pending work from completed todos', () => {
-	const [done, setDone] = createSignal(false)
-	const { button, host } = mount(() => (
-		<>
-			<Plan title='Build' steps={[{ title: 'Test', status: done() ? 'done' : 'running' }]} />
-			<Queue streaming todos={[{ title: 'Update docs', status: done() ? 'completed' : 'in_progress' }]} />
-		</>
-	))
-	expect(button(/Build/).textContent).toContain('0 of 1 done')
-	expect(host.querySelectorAll('[data-status=running]')).toHaveLength(2)
-	setDone(true)
-	flush()
-	expect(button(/Build/).textContent).toContain('1 of 1 done')
-	expect(button(/Completed/).textContent).toContain('1')
-	expect(host.querySelectorAll('[data-status=running]')).toHaveLength(0)
-})
-it('renders streamed output, errors and failed suites as plain text', () => {
-	const [code, setCode] = createSignal<number>()
-	const { button, host, click } = mount(() => (
-		<>
-			<Terminal command='check' output='<img src=x>' exitCode={code()} />
-			<StackTrace error={'Oops\napp.ts:3\nnode_modules/pkg:1'} defaultOpen />
-			<TestResults
-				defaultOpen
-				suites={[
-					{
-						name: 'api.ts',
-						tests: [
-							{ name: 'connect', status: 'failed', error: 'Timeout' },
-							{ name: 'read', status: 'skipped' },
-						],
-					},
-				]}
-			/>
-		</>
-	))
-	expect(button(/Running check/).getAttribute('aria-expanded')).toBe('true')
-	expect(button(/api.ts/).getAttribute('aria-expanded')).toBe('true')
-	expect(host.textContent).toContain('Timeout')
-	expect(host.querySelector('img')).toBeNull()
-	click(/Framework frames/)
-	setCode(2)
-	flush()
-	expect(button(/exited with code 2/)).toBeDefined()
-})
-it('deduplicates sources, filters unsafe links and dismisses inline details with Escape', () => {
+it('dismisses inline details with Escape and caps context use', () => {
 	const { host, button, click } = mount(() => (
 		<>
 			<Context used={120} limit={100} />
 			<InlineCitation url='https://example.org' title='Example' />
-			<Sources
-				defaultOpen
-				sources={[{ url: 'javascript:alert(1)' }, { url: 'https://example.org' }, { url: 'https://example.org' }]}
-			/>
 		</>
 	))
-	expect(button(/Used 1 source/)).toBeDefined()
-	expect(host.querySelector('a[href^="javascript"]')).toBeNull()
 	click('example.org')
 	expect(button('example.org').getAttribute('aria-expanded')).toBe('true')
 	fireEvent.keyDown(document, { key: 'Escape' })

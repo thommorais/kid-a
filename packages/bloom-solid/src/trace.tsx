@@ -1,6 +1,7 @@
 import { Trace as Nude, useTraceLine, type TraceStatus } from '@journ/ok-computer-solid/trace'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, Show } from 'solid-js'
+import { traceLine } from './lib/ai-classes.js'
 import { cn } from './lib/cn.js'
 import { styledContent, styledTrigger } from './lib/trace-parts.jsx'
 
@@ -25,10 +26,7 @@ const Root = (props: ComponentProps<typeof Nude.Root>): JSX.Element => (
 	<Nude.Root {...omit(props, 'class')} class={cn('flex min-w-0 flex-col gap-1', props.class)} />
 )
 const Line = (props: ComponentProps<typeof Nude.Line>): JSX.Element => (
-	<Nude.Line
-		{...omit(props, 'class')}
-		class={cn('flex min-w-0 items-baseline gap-2 text-sm/6 data-[status=skipped]:opacity-60', props.class)}
-	/>
+	<Nude.Line {...omit(props, 'class')} class={cn(traceLine, props.class)} />
 )
 const Mark = (props: ComponentProps<typeof Nude.Mark>): JSX.Element => {
 	const context = useTraceLine()

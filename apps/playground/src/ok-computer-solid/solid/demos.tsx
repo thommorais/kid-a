@@ -9,19 +9,27 @@ import {
 	Context,
 	InlineCitation,
 	Suggestions,
-	Sources,
-	TraceList,
-	TraceLine,
-	Terminal,
-	StackTrace,
-	TestResults,
 	FileTree,
-	Plan,
-	Queue,
 	Questionnaire,
 	type Prompt,
 } from '@journ/ok-computer-solid'
-import { ChainOfThought, Reasoning, Subagent, Task, Tool, Trace, type ToolState } from '@journ/bloom-solid'
+import {
+	ChainOfThought,
+	Plan,
+	Queue,
+	Reasoning,
+	Sources,
+	StackTrace,
+	Subagent,
+	Task,
+	Terminal,
+	TestResults,
+	Tool,
+	Trace,
+	type TestSuite,
+	type ToolState,
+} from '@journ/bloom-solid'
+import { QueueSections, SourceList, StackFrames } from './compose'
 import { AiSdkConversation } from './ai-sdk-demo'
 
 const docs = {
@@ -103,7 +111,12 @@ const Conversation = () => {
 			<div>
 				More on signals <InlineCitation {...docs} />
 			</div>
-			<Sources sources={[docs]} />
+			<Sources.Root sources={[docs]}>
+				<Sources.Trigger />
+				<Sources.Content>
+					<SourceList />
+				</Sources.Content>
+			</Sources.Root>
 			<Checkpoint
 				label='Initial answer'
 				disabled={!turns().length}
@@ -122,7 +135,10 @@ const Conversation = () => {
 						>
 							<Message role='assistant' text={reply()} onRetry={answer}>
 								<Show when={busy()}>
-									<TraceLine title='Responding' status='running' />
+									<Trace.Line status='running'>
+										<Trace.Mark />
+										<Trace.Title>Responding</Trace.Title>
+									</Trace.Line>
 								</Show>
 							</Message>
 						</Show>
@@ -133,6 +149,33 @@ const Conversation = () => {
 	)
 }
 
+const steps = [
+	{ title: 'Read changes', status: 'done' },
+	{ title: 'Run tests', status: 'done' },
+	{ title: 'Fix expiry', status: 'pending' },
+] as const
+const suites: TestSuite[] = [
+	{
+		name: 'session.test.ts',
+		tests: [
+			{ name: 'Creates a session', status: 'passed' },
+			{ name: 'Expires an old session', status: 'failed', error: 'Expected false, received true' },
+		],
+	},
+]
+const todos = [
+	{ title: 'Check expiry comparison', status: 'pending' },
+	{ title: 'Verify session tests', status: 'completed' },
+] as const
+const Run = (props: { command: string; output: string; exitCode: number }) => (
+	<Terminal.Root command={props.command} output={props.output} exitCode={props.exitCode}>
+		<Terminal.Trigger />
+		<Terminal.Content>
+			<Terminal.Output />
+		</Terminal.Content>
+	</Terminal.Root>
+)
+
 const Work = () => {
 	const [state, setState] = createSignal<ToolState>('approval-requested')
 	const [selected, setSelected] = createSignal('src/session.ts')
@@ -140,7 +183,7 @@ const Work = () => {
 	return (
 		<Chat>
 			<Message role='user' text='Review the session changes and check for regressions.' />
-			<TraceList>
+			<Trace.Root>
 				<ChainOfThought.Root defaultOpen>
 					<ChainOfThought.Trigger>Reviewed two files</ChainOfThought.Trigger>
 					<ChainOfThought.Content>
@@ -161,7 +204,7 @@ const Work = () => {
 							<Subagent.Trigger>Ran test reviewer</Subagent.Trigger>
 							<Subagent.Content>
 								<Subagent.Task>Find uncovered branches</Subagent.Task>
-								<Terminal command='rg expires tests' exitCode={0} output='tests/session.test.ts' />
+								<Run command='rg expires tests' exitCode={0} output='tests/session.test.ts' />
 								<Subagent.Result>The expiry path has no test.</Subagent.Result>
 							</Subagent.Content>
 						</Subagent.Root>
@@ -175,36 +218,47 @@ const Work = () => {
 						{ path: 'tests', children: [{ path: 'tests/session.test.ts', status: 'added' }] },
 					]}
 				/>
-				<Plan
-					title='Verify the patch'
-					steps={[
-						{ title: 'Read changes', status: 'done' },
-						{ title: 'Run tests', status: 'done' },
-						{ title: 'Fix expiry', status: 'pending' },
-					]}
-				/>
-				<Terminal command='pnpm test' output='1 test failed' exitCode={1} />
-				<TestResults
-					suites={[
-						{
-							name: 'session.test.ts',
-							tests: [
-								{ name: 'Creates a session', status: 'passed' },
-								{ name: 'Expires an old session', status: 'failed', error: 'Expected false, received true' },
-							],
-						},
-					]}
-				/>
-				<StackTrace
+				<Plan.Root steps={steps}>
+					<Plan.Trigger>Verify the patch</Plan.Trigger>
+					<Plan.Content>
+						<For each={steps}>{step => <Plan.Step step={step} />}</For>
+					</Plan.Content>
+				</Plan.Root>
+				<Run command='pnpm test' output='1 test failed' exitCode={1} />
+				<TestResults.Root suites={suites}>
+					<TestResults.Trigger />
+					<TestResults.Content>
+						<For each={suites}>
+							{suite => (
+								<TestResults.Suite suite={suite}>
+									<TestResults.SuiteTrigger />
+									<TestResults.SuiteContent>
+										<For each={suite.tests}>
+											{test => (
+												<>
+													<TestResults.Case test={test} />
+													<TestResults.Failure test={test} />
+												</>
+											)}
+										</For>
+									</TestResults.SuiteContent>
+								</TestResults.Suite>
+							)}
+						</For>
+					</TestResults.Content>
+				</TestResults.Root>
+				<StackTrace.Root
 					error={'AssertionError: stale session\n at tests/session.test.ts:18\n at node_modules/test/runner.js:42'}
-				/>
-				<Queue
-					todos={[
-						{ title: 'Check expiry comparison', status: 'pending' },
-						{ title: 'Verify session tests', status: 'completed' },
-					]}
-				/>
-			</TraceList>
+				>
+					<StackTrace.Trigger />
+					<StackTrace.Content>
+						<StackFrames />
+					</StackTrace.Content>
+				</StackTrace.Root>
+				<Queue.Root todos={todos}>
+					<QueueSections />
+				</Queue.Root>
+			</Trace.Root>
 			<Tool.Root
 				name='edit expiry check'
 				state={state()}

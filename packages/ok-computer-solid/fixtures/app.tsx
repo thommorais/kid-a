@@ -8,7 +8,7 @@ import {
 	Context,
 	Sources,
 	ModelSelector,
-	TraceList,
+	Trace,
 	FileTree,
 } from '@journ/ok-computer-solid'
 import { PromptInput } from '@journ/ok-computer-solid/prompt-input'
@@ -32,12 +32,17 @@ export const App = () => {
 		>
 			<Message role='user' text='Review this patch' />
 			<Message role='assistant' text={'**Ready** ' + text()}>
-				<TraceList>
+				<Trace.Root>
 					<Reasoning.Root duration={3}>
 						<Reasoning.Trigger>Thought</Reasoning.Trigger>
 						<Reasoning.Content>Read the patch.</Reasoning.Content>
 					</Reasoning.Root>
-					<Plan title='Review' steps={[{ title: 'Read patch', status: 'done' }]} />
+					<Plan.Root steps={[{ title: 'Read patch', status: 'done' }]}>
+						<Plan.Trigger>Review</Plan.Trigger>
+						<Plan.Content>
+							<Plan.Step step={{ title: 'Read patch', status: 'done' }}>Read patch</Plan.Step>
+						</Plan.Content>
+					</Plan.Root>
 					<Tool.Root name='list' state='output-available' output={{ count: 1 }}>
 						<Tool.Trigger>Ran list</Tool.Trigger>
 						<Tool.Content>
@@ -46,9 +51,14 @@ export const App = () => {
 							</Tool.Output>
 						</Tool.Content>
 					</Tool.Root>
-				</TraceList>
+				</Trace.Root>
 				<FileTree files={[{ path: 'docs', children: [{ path: 'docs/index.md' }] }]} />
-				<Sources sources={[{ url: 'https://example.org' }]} />
+				<Sources.Root sources={[{ url: 'https://example.org' }]}>
+					<Sources.Trigger>Sources</Sources.Trigger>
+					<Sources.Content>
+						<Sources.Source source={{ url: 'https://example.org' }} />
+					</Sources.Content>
+				</Sources.Root>
 				<Context used={10} limit={100} />
 			</Message>
 		</Chat>
