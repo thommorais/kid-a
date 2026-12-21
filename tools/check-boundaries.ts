@@ -8,7 +8,7 @@ const ALLOWED: Record<string, string[]> = {
 	'scope:utils': [],
 	'scope:data': ['scope:utils'],
 	'scope:hooks': ['scope:hooks', 'scope:data', 'scope:utils'],
-	'scope:primitives': ['scope:hooks', 'scope:data', 'scope:utils'],
+	'scope:primitives': ['scope:primitives', 'scope:hooks', 'scope:data', 'scope:utils'],
 	'scope:ui': ['scope:primitives', 'scope:hooks', 'scope:data', 'scope:utils'],
 	'scope:app': ['scope:ui', 'scope:primitives', 'scope:hooks', 'scope:data', 'scope:utils'],
 }
