@@ -48,6 +48,8 @@ const toolStatus = (state: ToolState, approval: ToolApproval | undefined, stream
 			return 'error'
 		case 'output-denied':
 			return 'denied'
+		case 'approval-requested':
+			return 'pending'
 		case 'approval-responded':
 			return approval?.approved ? 'running' : 'denied'
 		default:

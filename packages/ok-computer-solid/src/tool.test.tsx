@@ -142,6 +142,7 @@ describe('Tool', () => {
 	it('derives a trace status from the tool state', () => {
 		expect(statusFor('input-streaming')).toBe('running')
 		expect(statusFor('input-available', { streaming: false })).toBe('error')
+		expect(statusFor('approval-requested', { streaming: false })).toBe('pending')
 		expect(statusFor('output-available')).toBe('done')
 		expect(statusFor('output-error')).toBe('error')
 		expect(statusFor('output-denied')).toBe('denied')
