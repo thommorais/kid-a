@@ -18,7 +18,10 @@ const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
 	/>
 )
 const Content = (props: ComponentProps<typeof Popover.Content>): JSX.Element => (
-	<Popover.Content {...omit(props, 'class')} class={cn('flex w-64 flex-col gap-1 text-sm/6', props.class)} />
+	<Popover.Content
+		{...omit(props, 'class')}
+		class={cn('w-64 text-sm/6 open:flex open:flex-col open:gap-1', props.class)}
+	/>
 )
 const Link = (props: ComponentProps<typeof Nude.Link>): JSX.Element => (
 	<Nude.Link {...omit(props, 'class')} class={cn('font-medium underline-offset-2 hover:underline', props.class)} />
