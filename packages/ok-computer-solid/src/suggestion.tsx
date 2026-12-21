@@ -1,21 +1,47 @@
+import { Button, type ButtonProps } from '@journ/nude-solid/button'
 import type { JSX } from '@solidjs/web'
-import { For } from 'solid-js'
-export type SuggestionProps = { prompt: string; onSelect: (prompt: string) => void; disabled?: boolean; class?: string }
-export const Suggestion = (props: SuggestionProps): JSX.Element => (
-	<button
-		type='button'
-		class={'ok-chip ' + (props.class ?? '')}
-		disabled={props.disabled}
-		onClick={() => props.onSelect(props.prompt)}
+import { omit } from 'solid-js'
+import { createPartContext } from './lib/part-context.jsx'
+
+type SuggestionsContextValue = {
+	state: { readonly disabled: boolean }
+	actions: { select: (prompt: string) => void }
+}
+type SuggestionsProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'onSelect'> & {
+	onSelect: (prompt: string) => void
+	disabled?: boolean
+}
+
+const { Provider, use: useSuggestions } = createPartContext<SuggestionsContextValue>()
+
+const Root = (props: SuggestionsProps): JSX.Element => (
+	<Provider
+		state={{
+			get disabled() {
+				return props.disabled ?? false
+			},
+		}}
+		actions={{ select: prompt => props.onSelect(prompt) }}
 	>
-		{props.prompt}
-	</button>
+		<div {...omit(props, 'onSelect', 'disabled')} data-slot='suggestions' />
+	</Provider>
 )
-export type SuggestionsProps = Omit<SuggestionProps, 'prompt'> & { prompts: readonly string[] }
-export const Suggestions = (props: SuggestionsProps): JSX.Element => (
-	<div class={props.class} data-slot='ok-suggestions'>
-		<For each={props.prompts}>
-			{prompt => <Suggestion prompt={prompt} disabled={props.disabled} onSelect={props.onSelect} />}
-		</For>
-	</div>
-)
+
+const Item = (props: Omit<ButtonProps, 'onClick'> & { prompt: string }): JSX.Element => {
+	const context = useSuggestions()
+	return (
+		<Button
+			{...omit(props, 'prompt', 'children')}
+			data-slot='suggestion'
+			disabled={context.state.disabled || props.disabled}
+			onClick={() => context.actions.select(props.prompt)}
+		>
+			{props.children ?? props.prompt}
+		</Button>
+	)
+}
+
+const Suggestions = { Root, Provider, Item }
+
+export { Suggestions, useSuggestions }
+export type { SuggestionsContextValue, SuggestionsProps }

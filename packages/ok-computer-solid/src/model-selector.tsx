@@ -1,43 +1,37 @@
+import { part } from '@journ/nude-solid/part'
 import type { JSX } from '@solidjs/web'
-import { For } from 'solid-js'
-export type ModelOption = { value: string; label: string; disabled?: boolean }
-export type ModelSelectorProps = {
-	models: readonly ModelOption[]
-	model: string
-	onModelChange: (model: string) => void
-	efforts?: readonly ModelOption[]
-	effort: string
-	onEffortChange: (effort: string) => void
-	disabled?: boolean
-	class?: string
+import { For, omit } from 'solid-js'
+
+type ModelOption = { value: string; label: string; disabled?: boolean }
+type ModelSelectProps = Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange'> & {
+	/** Defaults to the low, medium and high reasoning efforts. */
+	options?: readonly ModelOption[]
+	value: string
+	onValueChange: (value: string) => void
 }
-const defaults = ['Low', 'Medium', 'High'].map(label => ({ value: label.toLowerCase(), label }))
-export const ModelSelector = (props: ModelSelectorProps): JSX.Element => {
-	const choices = (options: readonly ModelOption[], value: string) => (
-		<For each={options}>
+
+const defaultEfforts: readonly ModelOption[] = ['Low', 'Medium', 'High'].map(label => ({
+	value: label.toLowerCase(),
+	label,
+}))
+
+const Select = (props: ModelSelectProps): JSX.Element => (
+	<select
+		{...omit(props, 'options', 'value', 'onValueChange')}
+		data-slot='model-selector-select'
+		onChange={event => props.onValueChange(event.currentTarget.value)}
+	>
+		<For each={props.options ?? defaultEfforts}>
 			{option => (
-				<option disabled={option.disabled} selected={option.value === value} value={option.value}>
+				<option disabled={option.disabled} selected={option.value === props.value} value={option.value}>
 					{option.label}
 				</option>
 			)}
 		</For>
-	)
-	return (
-		<span data-slot='ok-model' class={props.class}>
-			<select
-				aria-label='Model'
-				disabled={props.disabled}
-				onChange={event => props.onModelChange(event.currentTarget.value)}
-			>
-				{choices(props.models, props.model)}
-			</select>
-			<select
-				aria-label='Reasoning effort'
-				disabled={props.disabled}
-				onChange={event => props.onEffortChange(event.currentTarget.value)}
-			>
-				{choices(props.efforts ?? defaults, props.effort)}
-			</select>
-		</span>
-	)
-}
+	</select>
+)
+
+const ModelSelector = { Root: part('div', 'model-selector'), Select }
+
+export { defaultEfforts, ModelSelector }
+export type { ModelOption, ModelSelectProps }

@@ -457,6 +457,42 @@
 			"types": "./dist/test-results.d.ts",
 			"solid": "./dist/test-results.jsx",
 			"default": "./dist/test-results.jsx"
+		},
+		"./attachment": {
+			"@journ/source": "./src/attachment.tsx",
+			"types": "./dist/attachment.d.ts",
+			"solid": "./dist/attachment.jsx",
+			"default": "./dist/attachment.jsx"
+		},
+		"./checkpoint": {
+			"@journ/source": "./src/checkpoint.tsx",
+			"types": "./dist/checkpoint.d.ts",
+			"solid": "./dist/checkpoint.jsx",
+			"default": "./dist/checkpoint.jsx"
+		},
+		"./model-selector": {
+			"@journ/source": "./src/model-selector.tsx",
+			"types": "./dist/model-selector.d.ts",
+			"solid": "./dist/model-selector.jsx",
+			"default": "./dist/model-selector.jsx"
+		},
+		"./prompt-input": {
+			"@journ/source": "./src/prompt-input.tsx",
+			"types": "./dist/prompt-input.d.ts",
+			"solid": "./dist/prompt-input.jsx",
+			"default": "./dist/prompt-input.jsx"
+		},
+		"./questionnaire": {
+			"@journ/source": "./src/questionnaire.tsx",
+			"types": "./dist/questionnaire.d.ts",
+			"solid": "./dist/questionnaire.jsx",
+			"default": "./dist/questionnaire.jsx"
+		},
+		"./suggestion": {
+			"@journ/source": "./src/suggestion.tsx",
+			"types": "./dist/suggestion.d.ts",
+			"solid": "./dist/suggestion.jsx",
+			"default": "./dist/suggestion.jsx"
 		}
 	},
 	"publishConfig": {

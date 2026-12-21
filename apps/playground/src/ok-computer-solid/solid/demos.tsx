@@ -1,21 +1,11 @@
 import { render } from '@solidjs/web'
 import { createSignal, For, onCleanup, Show } from 'solid-js'
-import {
-	Chat,
-	Message,
-	Checkpoint,
-	ModelSelector,
-	PromptInput,
-	Context,
-	InlineCitation,
-	Suggestions,
-	FileTree,
-	Questionnaire,
-	type Prompt,
-} from '@journ/ok-computer-solid'
+import { Chat, Message, Context, InlineCitation, FileTree } from '@journ/ok-computer-solid'
 import {
 	ChainOfThought,
+	ModelSelector,
 	Plan,
+	Questionnaire,
 	Queue,
 	Reasoning,
 	Sources,
@@ -26,10 +16,11 @@ import {
 	TestResults,
 	Tool,
 	Trace,
+	type Prompt,
 	type TestSuite,
 	type ToolState,
 } from '@journ/bloom-solid'
-import { QueueSections, SourceList, StackFrames } from './compose'
+import { Composer, Prompts, QueueSections, Restore, SourceList, StackFrames } from './compose'
 import { AiSdkConversation } from './ai-sdk-demo'
 
 const docs = {
@@ -78,21 +69,18 @@ const Conversation = () => {
 		<Chat
 			footer={
 				<>
-					<Suggestions
+					<Prompts
 						disabled={busy()}
 						prompts={['Show the diff', 'Run the tests', 'Explain the change']}
 						onSelect={text => send({ text, files: [] })}
 					/>
-					<PromptInput streaming={busy()} onStop={stop} onSubmit={send}>
-						<ModelSelector
-							models={models}
-							model={model()}
-							onModelChange={setModel}
-							effort={effort()}
-							onEffortChange={setEffort}
-						/>
+					<Composer streaming={busy()} onStop={stop} onSubmit={send}>
+						<ModelSelector.Root>
+							<ModelSelector.Select aria-label='Model' options={models} value={model()} onValueChange={setModel} />
+							<ModelSelector.Select aria-label='Reasoning effort' value={effort()} onValueChange={setEffort} />
+						</ModelSelector.Root>
 						<Context limit={8192} used={1730} />
-					</PromptInput>
+					</Composer>
 				</>
 			}
 		>
@@ -117,7 +105,7 @@ const Conversation = () => {
 					<SourceList />
 				</Sources.Content>
 			</Sources.Root>
-			<Checkpoint
+			<Restore
 				label='Initial answer'
 				disabled={!turns().length}
 				onRestore={() => {
@@ -175,6 +163,10 @@ const Run = (props: { command: string; output: string; exitCode: number }) => (
 		</Terminal.Content>
 	</Terminal.Root>
 )
+
+const questions = [
+	{ id: 'detail', question: 'How much detail should the report include?', options: ['Summary', 'Full test log'] },
+]
 
 const Work = () => {
 	const [state, setState] = createSignal<ToolState>('approval-requested')
@@ -276,16 +268,17 @@ const Work = () => {
 				</Tool.Content>
 			</Tool.Root>
 			<Show when={!format()} fallback={<Message role='user' text={format()} />}>
-				<Questionnaire
-					questions={[
-						{
-							id: 'detail',
-							question: 'How much detail should the report include?',
-							options: ['Summary', 'Full test log'],
-						},
-					]}
-					onSubmit={answers => setFormat(answers.detail?.[0] ?? '')}
-				/>
+				<Questionnaire.Root questions={questions} onSubmit={answers => setFormat(answers.detail?.[0] ?? '')}>
+					<For each={questions}>
+						{question => (
+							<Questionnaire.Question question={question}>
+								<Questionnaire.Legend />
+								<For each={question.options}>{option => <Questionnaire.Option option={option} />}</For>
+							</Questionnaire.Question>
+						)}
+					</For>
+					<Questionnaire.Submit />
+				</Questionnaire.Root>
 			</Show>
 		</Chat>
 	)

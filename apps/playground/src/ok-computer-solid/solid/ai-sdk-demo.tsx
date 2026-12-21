@@ -1,7 +1,7 @@
-import { Chat, Checkpoint, Message, PromptInput, Suggestions, type ApprovalResponse } from '@journ/ok-computer-solid'
+import { Chat, Message } from '@journ/ok-computer-solid'
 import { createAiChat, createChat } from '@journ/ok-computer-solid/ai-sdk'
-import { Reasoning, Sources, Tool, type ToolState } from '@journ/bloom-solid'
-import { SourceList } from './compose'
+import { Reasoning, Sources, Tool, type ApprovalResponse, type ToolState } from '@journ/bloom-solid'
+import { Composer, Prompts, Restore, SourceList } from './compose'
 import { getToolName, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, type UIMessage } from 'ai'
 import { For, Show } from 'solid-js'
 
@@ -114,8 +114,8 @@ export const AiSdkConversation = () => {
 		<Chat
 			footer={
 				<>
-					<Suggestions disabled={busy()} prompts={next()} onSelect={send} />
-					<PromptInput
+					<Prompts disabled={busy()} prompts={next()} onSelect={send} />
+					<Composer
 						attachments={false}
 						streaming={busy()}
 						onStop={() => void chat.stop()}
@@ -124,7 +124,7 @@ export const AiSdkConversation = () => {
 				</>
 			}
 		>
-			<Checkpoint
+			<Restore
 				label='Start of the scripted chat'
 				disabled={!chat.messages.length}
 				onRestore={() => {

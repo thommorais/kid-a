@@ -19,15 +19,19 @@ export const App = () => {
 	return (
 		<Chat
 			footer={
-				<PromptInput onSubmit={prompt => setText(prompt.text)}>
-					<ModelSelector
-						models={[{ value: 'small', label: 'Small' }]}
-						model='small'
-						effort='medium'
-						onEffortChange={() => {}}
-						onModelChange={() => {}}
-					/>
-				</PromptInput>
+				<PromptInput.Root onSubmit={prompt => setText(prompt.text)}>
+					<PromptInput.Textarea />
+					<ModelSelector.Root>
+						<ModelSelector.Select
+							aria-label='Model'
+							options={[{ value: 'small', label: 'Small' }]}
+							value='small'
+							onValueChange={() => {}}
+						/>
+						<ModelSelector.Select aria-label='Reasoning effort' value='medium' onValueChange={() => {}} />
+					</ModelSelector.Root>
+					<PromptInput.Submit>Send</PromptInput.Submit>
+				</PromptInput.Root>
 			}
 		>
 			<Message role='user' text='Review this patch' />
