@@ -15,7 +15,8 @@ const glyphs: Record<TraceStatus, string> = {
 }
 const statusText: Record<TraceStatus, string> = {
 	pending: 'opacity-60',
-	running: 'text-bloom-indigo motion-safe:animate-pulse',
+	running:
+		'text-bloom-indigo motion-safe:animate-[pulse_3s_ease-in-out_infinite] motion-safe:in-[[data-slot=collapsible-content][data-status=running]]:animate-none',
 	done: 'opacity-60',
 	error: 'text-bloom-coral',
 	skipped: 'opacity-40',
