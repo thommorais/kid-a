@@ -3,24 +3,17 @@ import {
 	CopyButton as NudeCopyButton,
 	useCodeBlock,
 	useCopyButton,
-	type CopyStatus,
 } from '@journ/ok-computer-solid/code-block'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, Show } from 'solid-js'
 import { cn } from './lib/cn.js'
-import { interactive } from './lib/interactive.js'
+import { CopyLabel, smallAction } from './lib/copy.jsx'
 import { codeFrame } from './lib/ai-classes.js'
 import { line } from './lib/theme.js'
 import { TouchTarget } from './touch-target.jsx'
 
-const copyLabels: Record<CopyStatus, string> = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' }
-const CopyLabel = (): JSX.Element => {
-	const context = useCopyButton()
-	return <>{copyLabels[context.state.status]}</>
-}
-const copyClass = cn(interactive, 'rounded-bloom px-2 py-0.5 font-mono text-xs/5')
 const CopyButton = (props: ComponentProps<typeof NudeCopyButton>): JSX.Element => (
-	<NudeCopyButton {...omit(props, 'class', 'children')} class={cn(copyClass, props.class)}>
+	<NudeCopyButton {...omit(props, 'class', 'children')} class={cn(smallAction, props.class)}>
 		<TouchTarget>
 			<Show when={props.children} fallback={<CopyLabel />}>
 				{props.children}
@@ -42,7 +35,7 @@ const Language = (props: ComponentProps<typeof Nude.Language>): JSX.Element => (
 	<Nude.Language {...omit(props, 'class')} class={cn('font-mono text-xs/5 opacity-60', props.class)} />
 )
 const Copy = (props: ComponentProps<typeof Nude.Copy>): JSX.Element => (
-	<Nude.Copy {...omit(props, 'class', 'children')} class={cn(copyClass, props.class)}>
+	<Nude.Copy {...omit(props, 'class', 'children')} class={cn(smallAction, props.class)}>
 		<TouchTarget>
 			<Show when={props.children} fallback={<CopyLabel />}>
 				{props.children}

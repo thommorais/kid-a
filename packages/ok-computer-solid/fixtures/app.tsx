@@ -17,8 +17,44 @@ import { createSignal } from 'solid-js'
 export const App = () => {
 	const [text, setText] = createSignal('')
 	return (
-		<Chat
-			footer={
+		<Chat.Root>
+			<Chat.Log>
+				<Message.Root role='user' text='Review this patch'>
+					<Message.Content />
+				</Message.Root>
+				<Message.Root role='assistant' text={'**Ready** ' + text()}>
+					<Trace.Root>
+						<Reasoning.Root duration={3}>
+							<Reasoning.Trigger>Thought</Reasoning.Trigger>
+							<Reasoning.Content>Read the patch.</Reasoning.Content>
+						</Reasoning.Root>
+						<Plan.Root steps={[{ title: 'Read patch', status: 'done' }]}>
+							<Plan.Trigger>Review</Plan.Trigger>
+							<Plan.Content>
+								<Plan.Step step={{ title: 'Read patch', status: 'done' }}>Read patch</Plan.Step>
+							</Plan.Content>
+						</Plan.Root>
+						<Tool.Root name='list' state='output-available' output={{ count: 1 }}>
+							<Tool.Trigger>Ran list</Tool.Trigger>
+							<Tool.Content>
+								<Tool.Output>
+									<CodeBlock.Code />
+								</Tool.Output>
+							</Tool.Content>
+						</Tool.Root>
+					</Trace.Root>
+					<FileTree files={[{ path: 'docs', children: [{ path: 'docs/index.md' }] }]} />
+					<Sources.Root sources={[{ url: 'https://example.org' }]}>
+						<Sources.Trigger>Sources</Sources.Trigger>
+						<Sources.Content>
+							<Sources.Source source={{ url: 'https://example.org' }} />
+						</Sources.Content>
+					</Sources.Root>
+					<Context used={10} limit={100} />
+					<Message.Content />
+				</Message.Root>
+			</Chat.Log>
+			<Chat.Footer>
 				<PromptInput.Root onSubmit={prompt => setText(prompt.text)}>
 					<PromptInput.Textarea />
 					<ModelSelector.Root>
@@ -32,39 +68,7 @@ export const App = () => {
 					</ModelSelector.Root>
 					<PromptInput.Submit>Send</PromptInput.Submit>
 				</PromptInput.Root>
-			}
-		>
-			<Message role='user' text='Review this patch' />
-			<Message role='assistant' text={'**Ready** ' + text()}>
-				<Trace.Root>
-					<Reasoning.Root duration={3}>
-						<Reasoning.Trigger>Thought</Reasoning.Trigger>
-						<Reasoning.Content>Read the patch.</Reasoning.Content>
-					</Reasoning.Root>
-					<Plan.Root steps={[{ title: 'Read patch', status: 'done' }]}>
-						<Plan.Trigger>Review</Plan.Trigger>
-						<Plan.Content>
-							<Plan.Step step={{ title: 'Read patch', status: 'done' }}>Read patch</Plan.Step>
-						</Plan.Content>
-					</Plan.Root>
-					<Tool.Root name='list' state='output-available' output={{ count: 1 }}>
-						<Tool.Trigger>Ran list</Tool.Trigger>
-						<Tool.Content>
-							<Tool.Output>
-								<CodeBlock.Code />
-							</Tool.Output>
-						</Tool.Content>
-					</Tool.Root>
-				</Trace.Root>
-				<FileTree files={[{ path: 'docs', children: [{ path: 'docs/index.md' }] }]} />
-				<Sources.Root sources={[{ url: 'https://example.org' }]}>
-					<Sources.Trigger>Sources</Sources.Trigger>
-					<Sources.Content>
-						<Sources.Source source={{ url: 'https://example.org' }} />
-					</Sources.Content>
-				</Sources.Root>
-				<Context used={10} limit={100} />
-			</Message>
-		</Chat>
+			</Chat.Footer>
+		</Chat.Root>
 	)
 }

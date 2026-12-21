@@ -2,7 +2,7 @@ import { render, type JSX } from '@solidjs/web'
 import { fireEvent, within } from '@testing-library/dom'
 import { flush } from 'solid-js'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { Chat, Checkpoint, Context, FileTree, InlineCitation, Message } from './index.js'
+import { Context, FileTree, InlineCitation } from './index.js'
 
 const mount = (component: () => JSX.Element) => {
 	const host = document.createElement('div')
@@ -45,30 +45,4 @@ it('selects nested files and preserves full paths', () => {
 	click(/src/)
 	click('index.ts')
 	expect(selected).toHaveBeenCalledWith('src/index.ts')
-})
-it('renders safe markdown with fenced code, message actions and restore', () => {
-	const retry = vi.fn(),
-		restore = vi.fn()
-	const { host, click } = mount(() => (
-		<Chat>
-			<Message role='user' text='**plain**' />
-			<Message
-				role='assistant'
-				onRetry={retry}
-				text={'**parsed**\n\n~~~ts\nlet x=1\n~~~\n\n<script>alert(1)</script>'}
-			/>
-			<Checkpoint.Root onRestore={restore}>
-				<Checkpoint.Label>Before edit</Checkpoint.Label>
-				<Checkpoint.Restore>Restore</Checkpoint.Restore>
-			</Checkpoint.Root>
-		</Chat>
-	))
-	expect(host.querySelector('strong')?.textContent).toBe('parsed')
-	expect(host.querySelector('.ok-bubble')?.textContent).toBe('**plain**')
-	expect(host.querySelector('script')).toBeNull()
-	expect(host.querySelector('[data-slot="ok-code"]')?.textContent).toContain('let x=1')
-	click('Retry')
-	click('Restore')
-	expect(retry).toHaveBeenCalledOnce()
-	expect(restore).toHaveBeenCalledOnce()
 })

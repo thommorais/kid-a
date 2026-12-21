@@ -1,7 +1,6 @@
-import { Chat, Message } from '@journ/ok-computer-solid'
 import { createAiChat, createChat } from '@journ/ok-computer-solid/ai-sdk'
 import { Reasoning, Sources, Tool, type ApprovalResponse, type ToolState } from '@journ/bloom-solid'
-import { Composer, Prompts, Restore, SourceList } from './compose'
+import { Composer, Prompts, Restore, Say, Shell, SourceList } from './compose'
 import { getToolName, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, type UIMessage } from 'ai'
 import { For, Show } from 'solid-js'
 
@@ -78,11 +77,11 @@ const Turn = (props: { message: UIMessage; streaming: boolean; onRespond: (respo
 		props.message.parts.flatMap(part => (part.type === 'source-url' ? [{ url: part.url, title: part.title }] : []))
 	return (
 		<>
-			<Message role={props.message.role} text={textOf(props.message)}>
+			<Say role={props.message.role} text={textOf(props.message)}>
 				<For each={props.message.parts}>
 					{part => <PartView part={part} streaming={props.streaming} onRespond={props.onRespond} />}
 				</For>
-			</Message>
+			</Say>
 			<Show when={sources().length}>
 				<Sources.Root sources={sources()}>
 					<Sources.Trigger />
@@ -111,7 +110,7 @@ export const AiSdkConversation = () => {
 	const send = (text: string) => void chat.sendMessage({ text })
 	const respond = (response: ApprovalResponse) => void chat.addToolApprovalResponse(response)
 	return (
-		<Chat
+		<Shell
 			footer={
 				<>
 					<Prompts disabled={busy()} prompts={next()} onSelect={send} />
@@ -137,7 +136,7 @@ export const AiSdkConversation = () => {
 					<Turn message={message} streaming={busy() && index() === chat.messages.length - 1} onRespond={respond} />
 				)}
 			</For>
-			<Show when={chat.error}>{error => <Message role='assistant' text={error().message} />}</Show>
-		</Chat>
+			<Show when={chat.error}>{error => <Say role='assistant' text={error().message} />}</Show>
+		</Shell>
 	)
 }

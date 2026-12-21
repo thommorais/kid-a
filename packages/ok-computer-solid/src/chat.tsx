@@ -1,35 +1,76 @@
+import { Button, type ButtonProps } from '@journ/nude-solid/button'
+import { part } from '@journ/nude-solid/part'
 import type { JSX } from '@solidjs/web'
-import { createSignal, onSettled, Show } from 'solid-js'
+import { createSignal, omit, onSettled, Show } from 'solid-js'
+import { createPartContext } from './lib/part-context.jsx'
 
-export type ChatProps = {
-	children: JSX.Element
-	footer?: JSX.Element
-	class?: string
-	label?: string
+type ChatContextValue = {
+	state: { readonly away: boolean }
+	actions: { latest: () => void }
+	meta: { readonly autoScroll: boolean; attach: (viewport: HTMLElement) => void; setAway: (away: boolean) => void }
+}
+type ChatProps = JSX.HTMLAttributes<HTMLDivElement> & {
+	/** Follow new content while the reader stays at the end. Defaults to true. */
 	autoScroll?: boolean
 }
-export const Chat = (props: ChatProps): JSX.Element => {
-	let viewport: HTMLDivElement
-	let content: HTMLDivElement
-	let spacer: HTMLDivElement
+
+const { Provider, use: useChat } = createPartContext<ChatContextValue>()
+
+const Root = (props: ChatProps): JSX.Element => {
 	const [away, setAway] = createSignal(false)
-	const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 4
-	const latest = () => {
-		viewport.scrollTop = viewport.scrollHeight
-		setAway(false)
-	}
+	let viewport: HTMLElement | undefined
+	return (
+		<Provider
+			state={{
+				get away() {
+					return away()
+				},
+			}}
+			actions={{
+				latest: () => {
+					if (!viewport) return
+					viewport.scrollTop = viewport.scrollHeight
+					setAway(false)
+				},
+			}}
+			meta={{
+				get autoScroll() {
+					return props.autoScroll ?? true
+				},
+				attach: element => {
+					viewport = element
+				},
+				setAway,
+			}}
+		>
+			<div {...omit(props, 'autoScroll')} data-slot='chat' />
+		</Provider>
+	)
+}
+
+/**
+ * The scrolling log. A spacer under a short reply keeps the latest user turn at the top,
+ * and new content follows the end until the reader scrolls away.
+ */
+const Log = (props: JSX.HTMLAttributes<HTMLDivElement>): JSX.Element => {
+	const context = useChat()
+	let viewport: HTMLDivElement | undefined
+	let content: HTMLDivElement | undefined
+	let spacer: HTMLDivElement | undefined
+	const atEnd = () => !viewport || viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 4
 	onSettled(() => {
+		if (!viewport || !content || !spacer) return
 		let anchor: Element | undefined
 		const update = () => {
-			const users = content.querySelectorAll('[data-slot="ok-message"][data-role="user"]')
+			if (!viewport || !content || !spacer) return
+			const users = content.querySelectorAll('[data-slot="message"][data-role="user"]')
 			const last = users[users.length - 1]
 			const fresh = last && last !== anchor
 			anchor = last
-			// Reserve space under a short reply so its user turn sits at the top.
 			const height = last ? content.getBoundingClientRect().bottom - last.getBoundingClientRect().top : 0
-			spacer.style.height = last ? Math.max(0, viewport.clientHeight - height) + 'px' : '0px'
-			if (props.autoScroll !== false && (fresh || !away())) latest()
-			else setAway(!atEnd())
+			spacer.style.height = last ? `${Math.max(0, viewport.clientHeight - height)}px` : '0px'
+			if (context.meta.autoScroll && (fresh || !context.state.away)) context.actions.latest()
+			else context.meta.setAway(!atEnd())
 		}
 		const mutations = new MutationObserver(update)
 		mutations.observe(content, { childList: true, subtree: true, characterData: true })
@@ -43,40 +84,47 @@ export const Chat = (props: ChatProps): JSX.Element => {
 		}
 	})
 	return (
-		<div data-slot='ok-chat' class={props.class}>
+		<div
+			{...omit(props, 'children')}
+			role='log'
+			aria-label={props['aria-label'] ?? 'Conversation'}
+			tabindex={0}
+			data-slot='chat-log'
+			ref={element => {
+				viewport = element
+				context.meta.attach(element)
+			}}
+			onScroll={() => context.meta.setAway(!atEnd())}
+		>
 			<div
-				class='ok-log'
-				role='log'
-				aria-label={props.label ?? 'Conversation'}
-				tabindex={0}
-				ref={el => {
-					viewport = el
+				data-slot='chat-turns'
+				ref={element => {
+					content = element
 				}}
-				onScroll={() => setAway(!atEnd())}
 			>
-				<div
-					class='ok-turns'
-					ref={el => {
-						content = el
-					}}
-				>
-					{props.children}
-				</div>
-				<div
-					aria-hidden='true'
-					ref={el => {
-						spacer = el
-					}}
-				/>
+				{props.children}
 			</div>
-			<div class='ok-footer'>
-				<Show when={away()}>
-					<button type='button' class='ok-chip ok-jump' onClick={latest}>
-						↓ Latest
-					</button>
-				</Show>
-				{props.footer}
-			</div>
+			<div
+				aria-hidden='true'
+				data-slot='chat-spacer'
+				ref={element => {
+					spacer = element
+				}}
+			/>
 		</div>
 	)
 }
+
+const Latest = (props: Omit<ButtonProps, 'onClick'>): JSX.Element => {
+	const context = useChat()
+	return (
+		<Show when={context.state.away}>
+			<Button {...props} data-slot='chat-latest' onClick={() => context.actions.latest()} />
+		</Show>
+	)
+}
+
+const Chat = { Root, Provider, Log, Footer: part('div', 'chat-footer'), Latest }
+
+export { Chat, useChat }
+export type { ChatContextValue, ChatProps }

@@ -1,6 +1,8 @@
 import {
 	Attachment,
+	Chat,
 	Checkpoint,
+	Message,
 	PromptInput,
 	Queue,
 	Sources,
@@ -11,6 +13,7 @@ import {
 	useQueue,
 	useSources,
 	useStackTrace,
+	type MessageRole,
 	type Prompt,
 } from '@journ/bloom-solid'
 import type { JSX } from '@solidjs/web'
@@ -120,4 +123,29 @@ export const Restore = (props: { label: string; disabled: boolean; onRestore: ()
 		<Checkpoint.Label>{props.label}</Checkpoint.Label>
 		<Checkpoint.Restore />
 	</Checkpoint.Root>
+)
+
+export const Shell = (props: { footer?: JSX.Element; children: JSX.Element }) => (
+	<Chat.Root>
+		<Chat.Log>{props.children}</Chat.Log>
+		<Chat.Footer>
+			<Chat.Latest />
+			{props.footer}
+		</Chat.Footer>
+	</Chat.Root>
+)
+
+export const Say = (props: { role: MessageRole; text?: string; onRetry?: () => void; children?: JSX.Element }) => (
+	<Message.Root role={props.role} text={props.text}>
+		{props.children}
+		<Message.Content />
+		<Message.Actions>
+			<Show when={props.role === 'assistant'}>
+				<Message.Copy />
+			</Show>
+			<Show when={props.onRetry}>
+				<Message.Action onClick={() => props.onRetry?.()}>Retry</Message.Action>
+			</Show>
+		</Message.Actions>
+	</Message.Root>
 )

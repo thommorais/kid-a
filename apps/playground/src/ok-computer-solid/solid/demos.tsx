@@ -1,6 +1,6 @@
 import { render } from '@solidjs/web'
 import { createSignal, For, onCleanup, Show } from 'solid-js'
-import { Chat, Message, Context, InlineCitation, FileTree } from '@journ/ok-computer-solid'
+import { Context, InlineCitation, FileTree } from '@journ/ok-computer-solid'
 import {
 	ChainOfThought,
 	ModelSelector,
@@ -20,7 +20,7 @@ import {
 	type TestSuite,
 	type ToolState,
 } from '@journ/bloom-solid'
-import { Composer, Prompts, QueueSections, Restore, SourceList, StackFrames } from './compose'
+import { Composer, Prompts, QueueSections, Restore, Say, Shell, SourceList, StackFrames } from './compose'
 import { AiSdkConversation } from './ai-sdk-demo'
 
 const docs = {
@@ -66,7 +66,7 @@ const Conversation = () => {
 		answer()
 	}
 	return (
-		<Chat
+		<Shell
 			footer={
 				<>
 					<Prompts
@@ -84,8 +84,8 @@ const Conversation = () => {
 				</>
 			}
 		>
-			<Message role='user' text='How can we track unread messages in Solid?' />
-			<Message
+			<Say role='user' text='How can we track unread messages in Solid?' />
+			<Say
 				role='assistant'
 				text={
 					'Use a **signal** for the unread count. Call the accessor in JSX so the badge updates when the count changes.\n\n~~~tsx\nconst [unread, setUnread] = createSignal(0)\nconst badge = <span>{unread()}</span>\n~~~'
@@ -95,7 +95,7 @@ const Conversation = () => {
 					<Reasoning.Trigger />
 					<Reasoning.Content>Checked how the badge reads the current count.</Reasoning.Content>
 				</Reasoning.Root>
-			</Message>
+			</Say>
 			<div>
 				More on signals <InlineCitation {...docs} />
 			</div>
@@ -116,24 +116,21 @@ const Conversation = () => {
 			<For each={turns()}>
 				{(text, index) => (
 					<>
-						<Message role='user' text={text} />
-						<Show
-							when={index() === turns().length - 1}
-							fallback={<Message role='assistant' text='Local demo complete.' />}
-						>
-							<Message role='assistant' text={reply()} onRetry={answer}>
+						<Say role='user' text={text} />
+						<Show when={index() === turns().length - 1} fallback={<Say role='assistant' text='Local demo complete.' />}>
+							<Say role='assistant' text={reply()} onRetry={answer}>
 								<Show when={busy()}>
 									<Trace.Line status='running'>
 										<Trace.Mark />
 										<Trace.Title>Responding</Trace.Title>
 									</Trace.Line>
 								</Show>
-							</Message>
+							</Say>
 						</Show>
 					</>
 				)}
 			</For>
-		</Chat>
+		</Shell>
 	)
 }
 
@@ -173,8 +170,8 @@ const Work = () => {
 	const [selected, setSelected] = createSignal('src/session.ts')
 	const [format, setFormat] = createSignal('')
 	return (
-		<Chat>
-			<Message role='user' text='Review the session changes and check for regressions.' />
+		<Shell>
+			<Say role='user' text='Review the session changes and check for regressions.' />
 			<Trace.Root>
 				<ChainOfThought.Root defaultOpen>
 					<ChainOfThought.Trigger>Reviewed two files</ChainOfThought.Trigger>
@@ -267,7 +264,7 @@ const Work = () => {
 					<Tool.Error />
 				</Tool.Content>
 			</Tool.Root>
-			<Show when={!format()} fallback={<Message role='user' text={format()} />}>
+			<Show when={!format()} fallback={<Say role='user' text={format()} />}>
 				<Questionnaire.Root questions={questions} onSubmit={answers => setFormat(answers.detail?.[0] ?? '')}>
 					<For each={questions}>
 						{question => (
@@ -280,7 +277,7 @@ const Work = () => {
 					<Questionnaire.Submit />
 				</Questionnaire.Root>
 			</Show>
-		</Chat>
+		</Shell>
 	)
 }
 const demos = { chat: Conversation, work: Work, 'ai-sdk': AiSdkConversation }

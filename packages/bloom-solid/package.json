@@ -493,6 +493,18 @@
 			"types": "./dist/suggestion.d.ts",
 			"solid": "./dist/suggestion.jsx",
 			"default": "./dist/suggestion.jsx"
+		},
+		"./chat": {
+			"@journ/source": "./src/chat.tsx",
+			"types": "./dist/chat.d.ts",
+			"solid": "./dist/chat.jsx",
+			"default": "./dist/chat.jsx"
+		},
+		"./message": {
+			"@journ/source": "./src/message.tsx",
+			"types": "./dist/message.d.ts",
+			"solid": "./dist/message.jsx",
+			"default": "./dist/message.jsx"
 		}
 	},
 	"publishConfig": {
