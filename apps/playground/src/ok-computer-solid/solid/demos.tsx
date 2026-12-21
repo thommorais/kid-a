@@ -1,9 +1,12 @@
 import { render } from '@solidjs/web'
 import { createSignal, For, onCleanup, Show } from 'solid-js'
-import { Context, InlineCitation, FileTree } from '@journ/ok-computer-solid'
 import {
 	ChainOfThought,
+	Context,
+	FileTree,
+	InlineCitation,
 	ModelSelector,
+	Page,
 	Plan,
 	Questionnaire,
 	Queue,
@@ -79,7 +82,13 @@ const Conversation = () => {
 							<ModelSelector.Select aria-label='Model' options={models} value={model()} onValueChange={setModel} />
 							<ModelSelector.Select aria-label='Reasoning effort' value={effort()} onValueChange={setEffort} />
 						</ModelSelector.Root>
-						<Context limit={8192} used={1730} />
+						<Context.Root limit={8192} used={1730}>
+							<Context.Trigger />
+							<Context.Content>
+								<Context.Summary />
+								<Context.Meter />
+							</Context.Content>
+						</Context.Root>
 					</Composer>
 				</>
 			}
@@ -97,7 +106,14 @@ const Conversation = () => {
 				</Reasoning.Root>
 			</Say>
 			<div>
-				More on signals <InlineCitation {...docs} />
+				More on signals{' '}
+				<InlineCitation.Root url={docs.url} title={docs.title} description={docs.description}>
+					<InlineCitation.Trigger />
+					<InlineCitation.Content>
+						<InlineCitation.Link />
+						<InlineCitation.Description />
+					</InlineCitation.Content>
+				</InlineCitation.Root>
 			</div>
 			<Sources.Root sources={[docs]}>
 				<Sources.Trigger />
@@ -199,14 +215,14 @@ const Work = () => {
 						</Subagent.Root>
 					</ChainOfThought.Content>
 				</ChainOfThought.Root>
-				<FileTree
-					selected={selected()}
-					onSelect={setSelected}
-					files={[
-						{ path: 'src', children: [{ path: 'src/session.ts', status: 'modified' }] },
-						{ path: 'tests', children: [{ path: 'tests/session.test.ts', status: 'added' }] },
-					]}
-				/>
+				<FileTree.Root selected={selected()} onSelect={setSelected}>
+					<FileTree.Nodes
+						nodes={[
+							{ path: 'src', children: [{ path: 'src/session.ts', status: 'modified' }] },
+							{ path: 'tests', children: [{ path: 'tests/session.test.ts', status: 'added' }] },
+						]}
+					/>
+				</FileTree.Root>
 				<Plan.Root steps={steps}>
 					<Plan.Trigger>Verify the patch</Plan.Trigger>
 					<Plan.Content>
@@ -283,5 +299,12 @@ const Work = () => {
 const demos = { chat: Conversation, work: Work, 'ai-sdk': AiSdkConversation }
 export const mountDemo = (host: HTMLElement, example: keyof typeof demos) => {
 	const Demo = demos[example]
-	return render(() => <Demo />, host)
+	return render(
+		() => (
+			<Page.Root class='h-full'>
+				<Demo />
+			</Page.Root>
+		),
+		host,
+	)
 }

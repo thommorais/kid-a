@@ -37,7 +37,7 @@ fitter-happier  <-  lift-solid  <-  lift-dom-solid
 fitter-happier-dom  <-  lift-dom-solid
 fitter-happier  <-  pb  <-  pb-react
 fitter-happier  <-  pb  <-  pb-solid
-nude-solid  <-  ok-computer-solid  <-  playground
+nude-solid  <-  ok-computer-solid  <-  bloom-solid, playground
 fitter-happier-dom  <-  pb-react, pb-solid
 lift  <-  nude  <-  bloom  <-  playground
                                     <-  lotus  <-

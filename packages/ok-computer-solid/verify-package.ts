@@ -24,7 +24,7 @@ await build({
 	plugins: [solid({ ssr: true })],
 	build: {
 		outDir: 'build/verify/client',
-		lib: { entry: 'fixtures/client.tsx', formats: ['es'], fileName: 'entry', cssFileName: 'consumer' },
+		lib: { entry: 'fixtures/client.tsx', formats: ['es'], fileName: 'entry' },
 		rolldownOptions: { external: ['solid-js', '@solidjs/web'] },
 	},
 })
@@ -42,8 +42,6 @@ await build({
 	},
 })
 
-const css = await readFile(new URL('./build/verify/client/consumer.css', import.meta.url), 'utf8')
-assert.match(css, /ok-prompt/)
 const entry = pathToFileURL(`${process.cwd()}/build/verify/server/entry.mjs`)
 const { render } = await import(entry.href)
 const html = await render()
@@ -51,6 +49,8 @@ assert.match(html, /Review this patch/)
 assert.match(html, /<strong[^>]*>Ready<\/strong>/)
 assert.match(html, /docs/)
 assert.match(html, /aria-expanded="false"/)
+for (const slot of ['chat-log', 'message', 'message-content', 'trace', 'trace-line', 'file-tree', 'prompt-input'])
+	assert.match(html, new RegExp(`data-slot="${slot}"`))
 assert.doesNotMatch(html, /\[object Object\]|react/)
 await writeFile(new URL('./build/verify/server.html', import.meta.url), html)
 const hydration = await promisify(execFile)(process.execPath, ['--conditions=browser', 'verify-hydration.ts'])

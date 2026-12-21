@@ -505,6 +505,24 @@
 			"types": "./dist/message.d.ts",
 			"solid": "./dist/message.jsx",
 			"default": "./dist/message.jsx"
+		},
+		"./context": {
+			"@journ/source": "./src/context.tsx",
+			"types": "./dist/context.d.ts",
+			"solid": "./dist/context.jsx",
+			"default": "./dist/context.jsx"
+		},
+		"./file-tree": {
+			"@journ/source": "./src/file-tree.tsx",
+			"types": "./dist/file-tree.d.ts",
+			"solid": "./dist/file-tree.jsx",
+			"default": "./dist/file-tree.jsx"
+		},
+		"./inline-citation": {
+			"@journ/source": "./src/inline-citation.tsx",
+			"types": "./dist/inline-citation.d.ts",
+			"solid": "./dist/inline-citation.jsx",
+			"default": "./dist/inline-citation.jsx"
 		}
 	},
 	"publishConfig": {

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { mountDemo } from 'virtual:ok-computer-solid-demos'
-import '@journ/ok-computer-solid/styles.css'
 const Example = ({ example }: { example: 'chat' | 'work' | 'ai-sdk' }) => {
 	const ref = useRef<HTMLDivElement>(null)
 	useEffect(() => {

@@ -11,7 +11,7 @@ const Label = (): JSX.Element => {
 			<Trace.Mark />
 			<Trace.Title>{context.state.streaming ? 'Thinking' : 'Thought'}</Trace.Title>
 			<Show when={context.state.duration !== undefined}>
-				<Trace.Description>{context.state.duration}s</Trace.Description>
+				<Trace.Description>{`${context.state.duration}s`}</Trace.Description>
 			</Show>
 		</Trace.Line>
 	)

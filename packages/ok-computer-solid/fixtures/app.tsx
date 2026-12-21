@@ -43,14 +43,30 @@ export const App = () => {
 							</Tool.Content>
 						</Tool.Root>
 					</Trace.Root>
-					<FileTree files={[{ path: 'docs', children: [{ path: 'docs/index.md' }] }]} />
+					<FileTree.Root>
+						<FileTree.List>
+							<FileTree.Folder node={{ path: 'docs' }}>
+								<FileTree.FolderTrigger />
+								<FileTree.FolderContent>
+									<FileTree.List>
+										<FileTree.File node={{ path: 'docs/index.md' }} />
+									</FileTree.List>
+								</FileTree.FolderContent>
+							</FileTree.Folder>
+						</FileTree.List>
+					</FileTree.Root>
 					<Sources.Root sources={[{ url: 'https://example.org' }]}>
 						<Sources.Trigger>Sources</Sources.Trigger>
 						<Sources.Content>
 							<Sources.Source source={{ url: 'https://example.org' }} />
 						</Sources.Content>
 					</Sources.Root>
-					<Context used={10} limit={100} />
+					<Context.Root used={10} limit={100}>
+						<Context.Trigger>Context</Context.Trigger>
+						<Context.Content>
+							<Context.Meter />
+						</Context.Content>
+					</Context.Root>
 					<Message.Content />
 				</Message.Root>
 			</Chat.Log>

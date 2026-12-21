@@ -13,9 +13,7 @@
 		"NOTICE.md"
 	],
 	"type": "module",
-	"sideEffects": [
-		"**/*.css"
-	],
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"@journ/source": "./src/index.ts",
@@ -179,17 +177,13 @@
 			"solid": "./dist/ai-sdk/index.js",
 			"default": "./dist/ai-sdk/index.js"
 		},
-		"./styles.css": {
-			"@journ/source": "./src/styles.css",
-			"default": "./dist/styles.css"
-		},
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
+		"build": "tsc -p tsconfig.build.json",
 		"test": "vitest run",
 		"typecheck": "tsc -b",
 		"lint": "oxlint",

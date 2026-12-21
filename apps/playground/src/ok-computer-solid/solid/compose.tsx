@@ -35,7 +35,7 @@ export const StackFrames = () => {
 						<Trace.Line>
 							<Trace.Mark />
 							<Trace.Title>Framework frames</Trace.Title>
-							<Trace.Description>{trace.state.frameworkFrames.length}</Trace.Description>
+							<Trace.Description>{String(trace.state.frameworkFrames.length)}</Trace.Description>
 						</Trace.Line>
 					</Trace.Trigger>
 					<Trace.Content>
@@ -55,7 +55,7 @@ export const QueueSections = () => {
 				<Trace.Line>
 					<Trace.Mark>{open ? '○' : '✓'}</Trace.Mark>
 					<Trace.Title>{title}</Trace.Title>
-					<Trace.Description>{todos().length}</Trace.Description>
+					<Trace.Description>{String(todos().length)}</Trace.Description>
 				</Trace.Line>
 			</Trace.Trigger>
 			<Trace.Content>
