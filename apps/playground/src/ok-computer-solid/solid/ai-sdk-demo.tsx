@@ -1,6 +1,7 @@
 import { createAiChat, createChat } from '@journ/ok-computer-solid/ai-sdk'
-import { Reasoning, Sources, Tool, type ApprovalResponse, type ToolState } from '@journ/bloom-solid'
-import { Composer, Prompts, Restore, Say, Shell, SourceList } from './compose'
+import type { ApprovalResponse, ToolState } from '@journ/bloom-solid'
+import type { Compose } from './compose'
+import type { Kit } from './kit'
 import { getToolName, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, type UIMessage } from 'ai'
 import { For, Show } from 'solid-js'
 
@@ -33,110 +34,116 @@ const script = createChat()
 		writer.text(toolCall?.approved ? 'Done. The expiry test passes now.' : 'I left `src/session.ts` as it was.')
 	})
 
-const textOf = (message: UIMessage) => message.parts.flatMap(part => (part.type === 'text' ? [part.text] : [])).join('')
+const textOf = (message: UIMessage) =>
+	message.parts.flatMap(part => (part.type === 'text' ? [part.text] : [])).join('\n\n')
 
 type Part = UIMessage['parts'][number]
 
-const PartView = (props: { part: Part; streaming: boolean; onRespond: (response: ApprovalResponse) => void }) => (
-	<>
-		<Show when={props.part.type === 'reasoning' ? props.part : undefined}>
-			{part => (
-				<Reasoning.Root streaming={part().state === 'streaming'}>
-					<Reasoning.Trigger />
-					<Reasoning.Content>{part().text}</Reasoning.Content>
-				</Reasoning.Root>
-			)}
-		</Show>
-		<Show when={isToolUIPart(props.part) ? props.part : undefined}>
-			{part => (
-				<Tool.Root
-					name={getToolName(part())}
-					state={part().state as ToolState}
-					streaming={props.streaming}
-					input={part().input}
-					output={part().state === 'output-available' ? part().output : undefined}
-					errorText={part().errorText}
-					approval={part().approval}
-					onRespond={props.onRespond}
-				>
-					<Tool.Trigger />
-					<Tool.Approval />
-					<Tool.Content>
-						<Tool.Input />
-						<Tool.Output />
-						<Tool.Error />
-					</Tool.Content>
-				</Tool.Root>
-			)}
-		</Show>
-	</>
-)
-
-const Turn = (props: { message: UIMessage; streaming: boolean; onRespond: (response: ApprovalResponse) => void }) => {
-	const sources = () =>
-		props.message.parts.flatMap(part => (part.type === 'source-url' ? [{ url: part.url, title: part.title }] : []))
-	return (
+export const createAiSdkConversation = (ui: Kit, parts: Compose) => {
+	const { Reasoning, Sources, Tool } = ui
+	const { Composer, Prompts, Restore, Say, Shell, SourceList } = parts
+	const PartView = (props: { part: Part; streaming: boolean; onRespond: (response: ApprovalResponse) => void }) => (
 		<>
-			<Say role={props.message.role} text={textOf(props.message)}>
-				<For each={props.message.parts}>
-					{part => <PartView part={part} streaming={props.streaming} onRespond={props.onRespond} />}
-				</For>
-			</Say>
-			<Show when={sources().length}>
-				<Sources.Root sources={sources()}>
-					<Sources.Trigger />
-					<Sources.Content>
-						<SourceList />
-					</Sources.Content>
-				</Sources.Root>
+			<Show when={props.part.type === 'reasoning' ? props.part : undefined}>
+				{part => (
+					<Reasoning.Root streaming={part().state === 'streaming'}>
+						<Reasoning.Trigger />
+						<Reasoning.Content>{part().text}</Reasoning.Content>
+					</Reasoning.Root>
+				)}
+			</Show>
+			<Show when={isToolUIPart(props.part) ? props.part : undefined}>
+				{part => (
+					<Tool.Root
+						name={getToolName(part())}
+						state={part().state as ToolState}
+						streaming={props.streaming}
+						input={part().input}
+						output={part().state === 'output-available' ? part().output : undefined}
+						errorText={part().errorText}
+						approval={part().approval}
+						onRespond={props.onRespond}
+					>
+						<Tool.Trigger />
+						<Tool.Approval />
+						<Tool.Content>
+							<Tool.Input />
+							<Tool.Output />
+							<Tool.Error />
+						</Tool.Content>
+					</Tool.Root>
+				)}
 			</Show>
 		</>
 	)
-}
 
-export const AiSdkConversation = () => {
-	const chat = createAiChat({
-		transport: script.transport({
-			delayMs: 40,
-			fallback: 'This scripted demo has no more turns. Restore the start to play it again.',
-		}),
-		sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
-	})
-	const busy = () => chat.status === 'submitted' || chat.status === 'streaming'
-	const next = () => {
-		const message = script.next(chat.messages)
-		return message ? [textOf(message)] : []
+	const Turn = (props: { message: UIMessage; streaming: boolean; onRespond: (response: ApprovalResponse) => void }) => {
+		const sources = () =>
+			props.message.parts.flatMap(part => (part.type === 'source-url' ? [{ url: part.url, title: part.title }] : []))
+		return (
+			<>
+				<Say role={props.message.role} text={textOf(props.message)}>
+					<For each={props.message.parts}>
+						{part => <PartView part={part} streaming={props.streaming} onRespond={props.onRespond} />}
+					</For>
+				</Say>
+				<Show when={sources().length}>
+					<Sources.Root sources={sources()}>
+						<Sources.Trigger />
+						<Sources.Content>
+							<SourceList />
+						</Sources.Content>
+					</Sources.Root>
+				</Show>
+			</>
+		)
 	}
-	const send = (text: string) => void chat.sendMessage({ text })
-	const respond = (response: ApprovalResponse) => void chat.addToolApprovalResponse(response)
-	return (
-		<Shell
-			footer={
-				<>
-					<Prompts disabled={busy()} prompts={next()} onSelect={send} />
-					<Composer
-						attachments={false}
-						streaming={busy()}
-						onStop={() => void chat.stop()}
-						onSubmit={({ text }) => send(text)}
-					/>
-				</>
-			}
-		>
-			<Restore
-				label='Start of the scripted chat'
-				disabled={!chat.messages.length}
-				onRestore={() => {
-					void chat.stop()
-					chat.setMessages([])
-				}}
-			/>
-			<For each={chat.messages}>
-				{(message, index) => (
-					<Turn message={message} streaming={busy() && index() === chat.messages.length - 1} onRespond={respond} />
-				)}
-			</For>
-			<Show when={chat.error}>{error => <Say role='assistant' text={error().message} />}</Show>
-		</Shell>
-	)
+
+	const AiSdkConversation = () => {
+		const chat = createAiChat({
+			transport: script.transport({
+				delayMs: 40,
+				fallback: 'This scripted demo has no more turns. Restore the start to play it again.',
+			}),
+			sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+		})
+		const busy = () => chat.status === 'submitted' || chat.status === 'streaming'
+		const next = () => {
+			const message = script.next(chat.messages)
+			return message ? [textOf(message)] : []
+		}
+		const send = (text: string) => void chat.sendMessage({ text })
+		const respond = (response: ApprovalResponse) => void chat.addToolApprovalResponse(response)
+		return (
+			<Shell
+				footer={
+					<>
+						<Prompts disabled={busy()} prompts={next()} onSelect={send} />
+						<Composer
+							attachments={false}
+							streaming={busy()}
+							onStop={() => void chat.stop()}
+							onSubmit={({ text }) => send(text)}
+						/>
+					</>
+				}
+			>
+				<Restore
+					label='Start of the scripted chat'
+					disabled={!chat.messages.length}
+					onRestore={() => {
+						void chat.stop()
+						chat.setMessages([])
+					}}
+				/>
+				<For each={chat.messages}>
+					{(message, index) => (
+						<Turn message={message} streaming={busy() && index() === chat.messages.length - 1} onRespond={respond} />
+					)}
+				</For>
+				<Show when={chat.error}>{error => <Say role='assistant' text={error().message} />}</Show>
+			</Shell>
+		)
+	}
+	return AiSdkConversation
 }
