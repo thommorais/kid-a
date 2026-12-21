@@ -23,7 +23,10 @@ const Log = (props: ComponentProps<typeof Nude.Log>): JSX.Element => (
 	/>
 )
 const Footer = (props: ComponentProps<typeof Nude.Footer>): JSX.Element => (
-	<Nude.Footer {...omit(props, 'class')} class={cn('relative flex flex-col gap-2 p-4 pt-2', props.class)} />
+	<Nude.Footer
+		{...omit(props, 'class')}
+		class={cn('relative flex flex-col gap-2 p-4 pt-2 empty:hidden', props.class)}
+	/>
 )
 
 const Chat = {
@@ -33,7 +36,13 @@ const Chat = {
 	Footer,
 	Latest: labelledButton(
 		Nude.Latest,
-		button({ tone: 'outline', class: cn('absolute -top-10 left-1/2 -translate-x-1/2', surfaceFill) }),
+		button({
+			tone: 'outline',
+			class: cn(
+				'absolute -top-10 left-1/2 -translate-x-1/2 only:static only:translate-x-0 only:self-center',
+				surfaceFill,
+			),
+		}),
 		'↓ Latest',
 		'Jump to the latest message',
 	),

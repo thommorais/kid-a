@@ -16,7 +16,7 @@ const glyphs: Record<TraceStatus, string> = {
 }
 const chips: Record<TraceStatus, string> = {
 	pending: 'ring-1 ring-current/30',
-	running: `${solidTones.indigo} motion-safe:animate-pulse`,
+	running: `${solidTones.indigo} motion-safe:animate-[pulse_3s_ease-in-out_infinite] motion-safe:in-[[data-slot=collapsible-content][data-status=running]]:animate-none`,
 	done: solidTones.mint,
 	error: solidTones.coral,
 	skipped: 'ring-1 ring-current/20 opacity-60',
