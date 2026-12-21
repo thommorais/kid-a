@@ -5,7 +5,6 @@ import { expect, it, onTestFinished, vi } from 'vitest'
 import {
 	Chat,
 	Checkpoint,
-	Confirmation,
 	Context,
 	FileTree,
 	InlineCitation,
@@ -19,9 +18,7 @@ import {
 	Suggestions,
 	Terminal,
 	TestResults,
-	Tool,
 	Questionnaire,
-	type ToolState,
 } from './index.js'
 
 const mount = (component: () => JSX.Element) => {
@@ -57,37 +54,6 @@ it('counts plan steps and separates pending work from completed todos', () => {
 	expect(button(/Build/).textContent).toContain('1 of 1 done')
 	expect(button(/Completed/).textContent).toContain('1')
 	expect(host.querySelectorAll('[data-status=running]')).toHaveLength(0)
-})
-it('routes approval IDs and displays denied, failed and successful tools', () => {
-	const respond = vi.fn()
-	const [state, setState] = createSignal<ToolState>('approval-requested')
-	const { click, host, button } = mount(() => (
-		<Tool name='save' approval={{ id: 'a' }} state={state()} input={{ path: 'a' }} onRespond={respond} output={0} />
-	))
-	click('Approve')
-	expect(respond).toHaveBeenCalledWith({ id: 'a', approved: true })
-	setState('output-denied')
-	flush()
-	expect(button(/Denied save/)).toBeDefined()
-	setState('output-error')
-	flush()
-	expect(button(/Failed to run save/)).toBeDefined()
-	setState('output-available')
-	flush()
-	click(/Ran save/)
-	expect(host.querySelectorAll('pre')[1]?.textContent).toContain('0')
-})
-it('offers explicit denial and refuses to approve a missing request ID', () => {
-	const respond = vi.fn()
-	const { ui } = mount(() => (
-		<>
-			<Confirmation question='Write?' id='a' onRespond={respond} />
-			<Tool name='other' state='approval-requested' onRespond={respond} />
-		</>
-	))
-	fireEvent.click(ui.getAllByRole('button', { name: 'Deny' })[0]!)
-	expect(respond).toHaveBeenCalledWith({ id: 'a', approved: false })
-	expect(ui.getAllByRole('button', { name: 'Approve' })[1]?.hasAttribute('disabled')).toBe(true)
 })
 it('renders streamed output, errors and failed suites as plain text', () => {
 	const [code, setCode] = createSignal<number>()

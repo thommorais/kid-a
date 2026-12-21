@@ -5,12 +5,10 @@ import {
 	PromptInput,
 	Sources,
 	Suggestions,
-	Tool,
 	type ApprovalResponse,
-	type ToolState,
 } from '@journ/ok-computer-solid'
 import { createAiChat, createChat } from '@journ/ok-computer-solid/ai-sdk'
-import { Reasoning } from '@journ/bloom-solid/reasoning'
+import { Reasoning, Tool, type ToolState } from '@journ/bloom-solid'
 import { getToolName, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, type UIMessage } from 'ai'
 import { For, Show } from 'solid-js'
 
@@ -59,7 +57,7 @@ const PartView = (props: { part: Part; streaming: boolean; onRespond: (response:
 		</Show>
 		<Show when={isToolUIPart(props.part) ? props.part : undefined}>
 			{part => (
-				<Tool
+				<Tool.Root
 					name={getToolName(part())}
 					state={part().state as ToolState}
 					streaming={props.streaming}
@@ -68,7 +66,15 @@ const PartView = (props: { part: Part; streaming: boolean; onRespond: (response:
 					errorText={part().errorText}
 					approval={part().approval}
 					onRespond={props.onRespond}
-				/>
+				>
+					<Tool.Trigger />
+					<Tool.Approval />
+					<Tool.Content>
+						<Tool.Input />
+						<Tool.Output />
+						<Tool.Error />
+					</Tool.Content>
+				</Tool.Root>
 			)}
 		</Show>
 	</>

@@ -14,16 +14,14 @@ import {
 	TraceLine,
 	Terminal,
 	StackTrace,
-	Tool,
 	TestResults,
 	FileTree,
 	Plan,
 	Queue,
 	Questionnaire,
 	type Prompt,
-	type ToolState,
 } from '@journ/ok-computer-solid'
-import { ChainOfThought, Reasoning, Subagent, Task, Trace } from '@journ/bloom-solid'
+import { ChainOfThought, Reasoning, Subagent, Task, Tool, Trace, type ToolState } from '@journ/bloom-solid'
 import { AiSdkConversation } from './ai-sdk-demo'
 
 const docs = {
@@ -207,14 +205,22 @@ const Work = () => {
 					]}
 				/>
 			</TraceList>
-			<Tool
+			<Tool.Root
 				name='edit expiry check'
 				state={state()}
 				input={{ file: selected() }}
 				approval={{ id: 'demo' }}
 				onRespond={({ approved }) => setState(approved ? 'output-available' : 'output-denied')}
 				output={state() === 'output-available' ? 'Demo accepted' : undefined}
-			/>
+			>
+				<Tool.Trigger />
+				<Tool.Approval />
+				<Tool.Content>
+					<Tool.Input />
+					<Tool.Output />
+					<Tool.Error />
+				</Tool.Content>
+			</Tool.Root>
 			<Show when={!format()} fallback={<Message role='user' text={format()} />}>
 				<Questionnaire
 					questions={[

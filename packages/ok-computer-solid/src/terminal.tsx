@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web'
 import { Show } from 'solid-js'
-import { CodeBlock } from './code-block.jsx'
+import { LegacyCodeBlock as CodeBlock } from './lib/legacy-code.jsx'
 import { TraceCollapsible, TraceLine, type DisclosureProps } from './trace.jsx'
 export type TerminalProps = DisclosureProps & { command: string; output?: string; exitCode?: number }
 export const Terminal = (props: TerminalProps): JSX.Element => {

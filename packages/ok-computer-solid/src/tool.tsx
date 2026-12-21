@@ -1,10 +1,10 @@
-import type { JSX } from '@solidjs/web'
-import { Show } from 'solid-js'
+import type { ComponentProps, JSX } from '@solidjs/web'
+import { createContext, omit, Show, useContext, type ParentProps } from 'solid-js'
 import { CodeBlock } from './code-block.jsx'
 import { Confirmation, type ApprovalResponse } from './confirmation.jsx'
-import { TraceCollapsible, TraceLine, type DisclosureProps } from './trace.jsx'
+import { Trace, type TraceStatus } from './trace.jsx'
 
-export type ToolState =
+type ToolState =
 	| 'input-streaming'
 	| 'input-available'
 	| 'approval-requested'
@@ -12,18 +12,50 @@ export type ToolState =
 	| 'output-available'
 	| 'output-error'
 	| 'output-denied'
-export type ToolProps = DisclosureProps & {
+type ToolApproval = { id: string; approved?: boolean }
+type ToolContextValue = {
+	state: {
+		readonly name: string
+		readonly state: ToolState
+		readonly status: TraceStatus
+		readonly input: unknown
+		readonly output: unknown
+		readonly errorText: string | undefined
+		readonly approval: ToolApproval | undefined
+	}
+	actions: { respond: ((response: ApprovalResponse) => void) | undefined }
+}
+type ToolProps = ParentProps<{
 	name: string
 	state: ToolState
-	streaming?: boolean
 	input?: unknown
 	output?: unknown
 	errorText?: string
-	approval?: { id: string; approved?: boolean }
+	approval?: ToolApproval
+	/** `false` once the stream ended, so a call still waiting for output counts as failed. */
+	streaming?: boolean
 	onRespond?: (response: ApprovalResponse) => void
-	children?: JSX.Element
+	open?: boolean
+	defaultOpen?: boolean
+	onOpenChange?: (open: boolean) => void
+}>
+
+const toolStatus = (state: ToolState, approval: ToolApproval | undefined, streaming: boolean | undefined) => {
+	switch (state) {
+		case 'output-available':
+			return 'done'
+		case 'output-error':
+			return 'error'
+		case 'output-denied':
+			return 'denied'
+		case 'approval-responded':
+			return approval?.approved ? 'running' : 'denied'
+		default:
+			return streaming === false ? 'error' : 'running'
+	}
 }
-const format = (value: unknown) => {
+
+const formatToolValue = (value: unknown): string => {
 	if (typeof value === 'string') return value
 	try {
 		return JSON.stringify(value, null, 2) ?? String(value)
@@ -31,57 +63,91 @@ const format = (value: unknown) => {
 		return 'Unable to display value'
 	}
 }
-export const Tool = (props: ToolProps): JSX.Element => {
-	const status = () => {
-		switch (props.state) {
-			case 'output-available':
-				return 'done'
-			case 'output-error':
-				return 'error'
-			case 'output-denied':
-				return 'denied'
-			case 'approval-responded':
-				return props.approval?.approved ? 'running' : 'denied'
-			default:
-				return props.streaming === false ? 'error' : 'running'
-		}
-	}
-	const title = () =>
-		({ running: 'Running ', error: 'Failed to run ', denied: 'Denied ', done: 'Ran ' })[status()] + props.name
-	const input = () => (
-		<Show when={props.input !== undefined}>
-			<CodeBlock language='Input' code={format(props.input)} />
-		</Show>
-	)
+
+const Context = createContext<ToolContextValue>()
+const useTool = (): ToolContextValue => useContext(Context)
+const Provider = (props: ParentProps<ToolContextValue>): JSX.Element => (
+	<Context value={props}>{props.children}</Context>
+)
+
+const Root = (props: ToolProps): JSX.Element => (
+	<Provider
+		state={{
+			get name() {
+				return props.name
+			},
+			get state() {
+				return props.state
+			},
+			get status() {
+				return toolStatus(props.state, props.approval, props.streaming)
+			},
+			get input() {
+				return props.input
+			},
+			get output() {
+				return props.output
+			},
+			get errorText() {
+				return props.errorText
+			},
+			get approval() {
+				return props.approval
+			},
+		}}
+		actions={{
+			get respond() {
+				return props.onRespond
+			},
+		}}
+	>
+		<Trace.Disclosure open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+			{props.children}
+		</Trace.Disclosure>
+	</Provider>
+)
+
+const Trigger = (props: ComponentProps<typeof Trace.Trigger>): JSX.Element => {
+	const context = useTool()
+	return <Trace.Trigger {...props} data-status={context.state.status} data-tool-state={context.state.state} />
+}
+const Content = (props: ComponentProps<typeof Trace.Content>): JSX.Element => {
+	const context = useTool()
+	return <Trace.Content {...props} data-status={context.state.status} />
+}
+const Approval = (props: Omit<ComponentProps<typeof Confirmation.Root>, 'approvalId' | 'onRespond'>): JSX.Element => {
+	const context = useTool()
 	return (
-		<Show
-			when={props.state !== 'approval-requested'}
-			fallback={
-				<Confirmation
-					question={'Allow ' + props.name + '?'}
-					id={props.approval?.id ?? ''}
-					disabled={!props.approval?.id || !props.onRespond}
-					onRespond={response => props.onRespond?.(response)}
-				>
-					{input()}
-				</Confirmation>
-			}
-		>
-			<Show
-				when={props.input !== undefined || props.output !== undefined || !!props.errorText || !!props.children}
-				fallback={<TraceLine title={title()} status={status()} />}
-			>
-				<TraceCollapsible {...props} title={title()} status={status()}>
-					{input()}
-					<Show when={props.output !== undefined}>
-						<CodeBlock language='Output' code={format(props.output)} />
-					</Show>
-					<Show when={props.errorText}>
-						<CodeBlock language='Error' code={props.errorText ?? ''} />
-					</Show>
-					{props.children}
-				</TraceCollapsible>
-			</Show>
+		<Show when={context.state.state === 'approval-requested'}>
+			<Confirmation.Root {...props} approvalId={context.state.approval?.id} onRespond={context.actions.respond} />
 		</Show>
 	)
 }
+
+type ValuePartProps = Omit<ComponentProps<typeof CodeBlock.Root>, 'code'>
+const valuePart = (name: 'input' | 'output' | 'error', read: (context: ToolContextValue) => unknown) => {
+	const Part = (props: ValuePartProps): JSX.Element => {
+		const context = useTool()
+		return (
+			<Show when={name === 'error' ? !!read(context) : read(context) !== undefined}>
+				<CodeBlock.Root {...omit(props)} code={formatToolValue(read(context))} data-tool-part={name} />
+			</Show>
+		)
+	}
+	return Part
+}
+
+const Tool = {
+	Root,
+	Provider,
+	Frame: Trace.Frame,
+	Trigger,
+	Content,
+	Approval,
+	Input: valuePart('input', context => context.state.input),
+	Output: valuePart('output', context => context.state.output),
+	Error: valuePart('error', context => context.state.errorText),
+}
+
+export { formatToolValue, Tool, toolStatus, useTool }
+export type { ToolApproval, ToolContextValue, ToolProps, ToolState }

@@ -35,11 +35,13 @@ export const createStatusDisclosure = () => {
 			</Trace.Disclosure>
 		</Provider>
 	)
-	const Trigger = (props: ComponentProps<typeof Trace.Trigger>): JSX.Element => (
-		<Trace.Trigger {...props} data-status={use().state.status} />
-	)
-	const Content = (props: ComponentProps<typeof Trace.Content>): JSX.Element => (
-		<Trace.Content {...props} data-status={use().state.status} />
-	)
+	const Trigger = (props: ComponentProps<typeof Trace.Trigger>): JSX.Element => {
+		const context = use()
+		return <Trace.Trigger {...props} data-status={context.state.status} />
+	}
+	const Content = (props: ComponentProps<typeof Trace.Content>): JSX.Element => {
+		const context = use()
+		return <Trace.Content {...props} data-status={context.state.status} />
+	}
 	return { compound: { Root, Provider, Frame: Trace.Frame, Trigger, Content }, use }
 }

@@ -1,7 +1,7 @@
 import { Markdown, type MarkdownComponents } from '@journ/nude-solid/markdown'
 import type { JSX } from '@solidjs/web'
 import { Show } from 'solid-js'
-import { CodeBlock, CopyButton } from './code-block.jsx'
+import { LegacyCodeBlock as CodeBlock, LegacyCopyButton as CopyButton } from './lib/legacy-code.jsx'
 
 const components: MarkdownComponents = {
 	pre: props => {

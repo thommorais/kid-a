@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web'
 import { For, Show } from 'solid-js'
-import { CodeBlock } from './code-block.jsx'
+import { LegacyCodeBlock as CodeBlock } from './lib/legacy-code.jsx'
 import { TraceList, TraceCollapsible, TraceLine, type DisclosureProps } from './trace.jsx'
 export type TestCase = { name: string; status: 'passed' | 'failed' | 'skipped'; error?: string }
 export type TestSuite = { name: string; tests: readonly TestCase[] }

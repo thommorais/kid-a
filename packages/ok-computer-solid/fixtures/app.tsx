@@ -4,6 +4,7 @@ import {
 	Reasoning,
 	Plan,
 	Tool,
+	CodeBlock,
 	Context,
 	Sources,
 	ModelSelector,
@@ -37,7 +38,14 @@ export const App = () => {
 						<Reasoning.Content>Read the patch.</Reasoning.Content>
 					</Reasoning.Root>
 					<Plan title='Review' steps={[{ title: 'Read patch', status: 'done' }]} />
-					<Tool name='list' state='output-available' output={{ count: 1 }} />
+					<Tool.Root name='list' state='output-available' output={{ count: 1 }}>
+						<Tool.Trigger>Ran list</Tool.Trigger>
+						<Tool.Content>
+							<Tool.Output>
+								<CodeBlock.Code />
+							</Tool.Output>
+						</Tool.Content>
+					</Tool.Root>
 				</TraceList>
 				<FileTree files={[{ path: 'docs', children: [{ path: 'docs/index.md' }] }]} />
 				<Sources sources={[{ url: 'https://example.org' }]} />

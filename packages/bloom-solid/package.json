@@ -403,6 +403,24 @@
 			"types": "./dist/task.d.ts",
 			"solid": "./dist/task.jsx",
 			"default": "./dist/task.jsx"
+		},
+		"./code-block": {
+			"@journ/source": "./src/code-block.tsx",
+			"types": "./dist/code-block.d.ts",
+			"solid": "./dist/code-block.jsx",
+			"default": "./dist/code-block.jsx"
+		},
+		"./confirmation": {
+			"@journ/source": "./src/confirmation.tsx",
+			"types": "./dist/confirmation.d.ts",
+			"solid": "./dist/confirmation.jsx",
+			"default": "./dist/confirmation.jsx"
+		},
+		"./tool": {
+			"@journ/source": "./src/tool.tsx",
+			"types": "./dist/tool.d.ts",
+			"solid": "./dist/tool.jsx",
+			"default": "./dist/tool.jsx"
 		}
 	},
 	"publishConfig": {

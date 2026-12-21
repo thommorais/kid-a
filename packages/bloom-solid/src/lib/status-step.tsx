@@ -8,14 +8,17 @@ type NudeStep = typeof NudeTask
 
 const statusStep = (nude: NudeStep, use: () => TaskContextValue) => {
 	const Shell = styledTrigger(nude.Trigger)
-	const Trigger = (props: ComponentProps<NudeStep['Trigger']>): JSX.Element => (
-		<Shell {...omit(props, 'children')}>
-			<Trace.Line status={use().state.status}>
-				<Trace.Mark />
-				<Trace.Title>{props.children}</Trace.Title>
-			</Trace.Line>
-		</Shell>
-	)
+	const Trigger = (props: ComponentProps<NudeStep['Trigger']>): JSX.Element => {
+		const context = use()
+		return (
+			<Shell {...omit(props, 'children')}>
+				<Trace.Line status={context.state.status}>
+					<Trace.Mark />
+					<Trace.Title>{props.children}</Trace.Title>
+				</Trace.Line>
+			</Shell>
+		)
+	}
 	return {
 		Root: nude.Root,
 		Provider: nude.Provider,
