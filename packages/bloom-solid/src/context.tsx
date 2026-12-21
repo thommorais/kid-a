@@ -20,7 +20,10 @@ const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => {
 	)
 }
 const Content = (props: ComponentProps<typeof Popover.Content>): JSX.Element => (
-	<Popover.Content {...omit(props, 'class')} class={cn('flex w-56 flex-col gap-2 text-sm/6', props.class)} />
+	<Popover.Content
+		{...omit(props, 'class')}
+		class={cn('w-56 text-sm/6 open:flex open:flex-col open:gap-2', props.class)}
+	/>
 )
 const Meter = (props: ComponentProps<typeof Nude.Meter>): JSX.Element => (
 	<Nude.Meter
