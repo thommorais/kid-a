@@ -3,23 +3,24 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, Show } from 'solid-js'
 import { traceLine } from './lib/ai-classes.js'
 import { cn } from './lib/cn.js'
+import { solidTones } from './lib/tones.js'
 import { styledContent, styledTrigger } from './lib/trace-parts.jsx'
 
 const glyphs: Record<TraceStatus, string> = {
-	pending: '○',
-	running: '◉',
+	pending: '',
+	running: '',
 	done: '✓',
 	error: '!',
 	skipped: '–',
 	denied: '×',
 }
-const statusText: Record<TraceStatus, string> = {
-	pending: 'opacity-60',
-	running: 'text-journ-indigo motion-safe:animate-pulse',
-	done: 'opacity-60',
-	error: 'text-journ-coral',
-	skipped: 'opacity-40',
-	denied: 'text-journ-coral',
+const chips: Record<TraceStatus, string> = {
+	pending: 'ring-1 ring-current/30',
+	running: `${solidTones.indigo} motion-safe:animate-pulse`,
+	done: solidTones.mint,
+	error: solidTones.coral,
+	skipped: 'ring-1 ring-current/20 opacity-60',
+	denied: solidTones.coral,
 }
 
 const Root = (props: ComponentProps<typeof Nude.Root>): JSX.Element => (
@@ -34,7 +35,11 @@ const Mark = (props: ComponentProps<typeof Nude.Mark>): JSX.Element => {
 	return (
 		<Nude.Mark
 			{...omit(props, 'class', 'children')}
-			class={cn('w-4 shrink-0 text-center font-mono text-xs/6', status() && statusText[status()!], props.class)}
+			class={cn(
+				'inline-flex size-5 shrink-0 items-center justify-center rounded-full font-mono text-xs/none',
+				status() && chips[status()!],
+				props.class,
+			)}
 		>
 			<Show when={props.children} fallback={status() ? glyphs[status()!] : '·'}>
 				{props.children}
@@ -48,7 +53,7 @@ const Title = (props: ComponentProps<typeof Nude.Title>): JSX.Element => (
 const Description = (props: ComponentProps<typeof Nude.Description>): JSX.Element => (
 	<Nude.Description
 		{...omit(props, 'class')}
-		class={cn('shrink-0 font-mono text-xs/6 tabular-nums opacity-60', props.class)}
+		class={cn('shrink-0 font-mono text-xs/6 tracking-wide uppercase tabular-nums opacity-70', props.class)}
 	/>
 )
 const Trigger = styledTrigger(Nude.Trigger)

@@ -11,7 +11,7 @@ import { valueFrame } from './lib/value-frame.jsx'
 
 const Trigger = lineTrigger(Nude.Trigger, () => {
 	const context = useTool()
-	return { status: () => context.state.status, title: () => context.state.name }
+	return { status: () => context.state.status, title: () => context.state.name, code: true }
 })
 const Approval = (props: ComponentProps<typeof Nude.Approval>): JSX.Element => {
 	const context = useTool()

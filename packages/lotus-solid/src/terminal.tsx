@@ -11,7 +11,8 @@ const Terminal = {
 		const context = useTerminal()
 		return {
 			status: () => context.state.status,
-			title: () => <span class='font-mono'>{context.state.command}</span>,
+			title: () => context.state.command,
+			code: true,
 			description: () => (context.state.status === 'error' ? `exit ${context.state.exitCode}` : undefined),
 		}
 	}),

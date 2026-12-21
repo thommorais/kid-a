@@ -26,7 +26,7 @@ const StackTrace = {
 	Provider: Nude.Provider,
 	Trigger: lineTrigger(Nude.Trigger, () => {
 		const context = useStackTrace()
-		return { status: () => context.state.status, title: () => context.state.message }
+		return { status: () => context.state.status, title: () => context.state.message, code: true }
 	}),
 	Content: styledContent(Nude.Content),
 	Details,
