@@ -8,11 +8,11 @@ This was a version bump only for @journ/fitter-happier to align it with other pr
 
 ## 0.3.6 (2026-12-04)
 
-### 🚀 Features
+### Features
 
 - **lift-solid:** add Solid 2 state and DOM primitives ([#35](https://github.com/thommorais/kid-a/pull/35))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
@@ -46,11 +46,11 @@ This was a version bump only for @journ/fitter-happier to align it with other pr
 
 ## 0.2.0 (2026-10-09)
 
-### 🚀 Features
+### Features
 
 - **fitter-happier:** add idle-queue, safe-return and try-catch ([70203f7](https://github.com/thommorais/kid-a/commit/70203f7))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
