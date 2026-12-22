@@ -1,3 +1,10 @@
+## 0.1.2 (2026-12-22)
+
+### Updated Dependencies
+
+- Updated @journ/ok-computer-core to 0.1.1
+- Updated @journ/nude-solid to 0.1.11
+
 ## 0.1.1 (2026-12-22)
 
 ### Features

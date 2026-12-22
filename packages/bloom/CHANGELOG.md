@@ -1,3 +1,22 @@
+## 0.3.10 (2026-12-22)
+
+### Features
+
+- **bloom:** style the ok-computer context, citation and file tree ([767b4e7](https://github.com/thommorais/kid-a/commit/767b4e7))
+- **bloom:** style the ok-computer chat, message and input parts ([590ecfe](https://github.com/thommorais/kid-a/commit/590ecfe))
+- **bloom:** style the ok-computer step and result patterns ([2e3a9cd](https://github.com/thommorais/kid-a/commit/2e3a9cd))
+- **bloom:** style the ok-computer Trace and Reasoning ([6c38ff8](https://github.com/thommorais/kid-a/commit/6c38ff8))
+
+### Updated Dependencies
+
+- Updated @journ/ok-computer to 0.1.1
+- Updated @journ/lift to 0.3.9
+- Updated @journ/nude to 0.3.10
+
+### Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.9 (2026-12-22)
 
 ### Features

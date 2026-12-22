@@ -1,3 +1,18 @@
+## 0.1.9 (2026-12-22)
+
+### Fixes
+
+- use the focus colour on the Solid chat log and prompt input ([#53](https://github.com/thommorais/kid-a/pull/53))
+
+### Updated Dependencies
+
+- Updated @journ/ok-computer-solid to 0.1.2
+- Updated @journ/nude-solid to 0.1.11
+
+### Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.8 (2026-12-22)
 
 ### Features

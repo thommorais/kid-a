@@ -1,6 +1,6 @@
 {
 	"name": "@journ/ok-computer-core",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Framework-free AI SDK helpers shared by the ok-computer packages: scripted chats and the pending rule.",
 	"license": "MIT",
 	"repository": {
