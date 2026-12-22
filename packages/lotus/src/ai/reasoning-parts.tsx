@@ -4,11 +4,10 @@ import type { Styled } from '@journ/nude/styled'
 import * as Nude from '@journ/ok-computer/reasoning-parts'
 import type { JSX } from 'react'
 import { cn } from '../lib/cn'
+import { styledRoot } from './lib/shell'
 import * as Trace from './trace-parts'
 
-const Root: typeof Nude.Root = ({ className, ...props }) => (
-	<Nude.Root {...props} className={cn('flex min-w-0 flex-col gap-1', className)} />
-)
+const Root: typeof Nude.Root = styledRoot(Nude.Root)
 
 const Label = (): JSX.Element => {
 	const { streaming, duration } = Nude.useReasoning().state
