@@ -21,6 +21,7 @@
 		"@journ/lotus-solid": "workspace:*",
 		"@journ/lozenge": "workspace:*",
 		"@journ/nude-solid": "workspace:*",
+		"@journ/ok-computer": "workspace:*",
 		"@journ/ok-computer-solid": "workspace:*",
 		"@journ/reckoner": "workspace:*",
 		"@solidjs/web": "^2.0.4",
