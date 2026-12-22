@@ -1,7 +1,7 @@
 import { Button, type ButtonProps } from '@journ/nude-solid/button'
 import type { JSX } from '@solidjs/web'
 import { omit, Show } from 'solid-js'
-import { safeUrl } from './lib/links.js'
+import { safeUrl } from '@journ/ok-computer-core/rules'
 import { createPartContext } from './lib/part-context.jsx'
 
 type AttachmentContextValue = {

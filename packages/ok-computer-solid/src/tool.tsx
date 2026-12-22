@@ -1,18 +1,16 @@
+import {
+	formatToolValue,
+	toolStatus,
+	type ToolApproval,
+	type ToolState,
+	type TraceStatus,
+} from '@journ/ok-computer-core/rules'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { createContext, omit, Show, useContext, type ParentProps } from 'solid-js'
 import { CodeBlock } from './code-block.jsx'
 import { Confirmation, type ApprovalResponse } from './confirmation.jsx'
-import { Trace, type TraceStatus } from './trace.jsx'
+import { Trace } from './trace.jsx'
 
-type ToolState =
-	| 'input-streaming'
-	| 'input-available'
-	| 'approval-requested'
-	| 'approval-responded'
-	| 'output-available'
-	| 'output-error'
-	| 'output-denied'
-type ToolApproval = { id: string; approved?: boolean }
 type ToolContextValue = {
 	state: {
 		readonly name: string
@@ -39,32 +37,6 @@ type ToolProps = ParentProps<{
 	defaultOpen?: boolean
 	onOpenChange?: (open: boolean) => void
 }>
-
-const toolStatus = (state: ToolState, approval: ToolApproval | undefined, streaming: boolean | undefined) => {
-	switch (state) {
-		case 'output-available':
-			return 'done'
-		case 'output-error':
-			return 'error'
-		case 'output-denied':
-			return 'denied'
-		case 'approval-requested':
-			return 'pending'
-		case 'approval-responded':
-			return approval?.approved ? 'running' : 'denied'
-		default:
-			return streaming === false ? 'error' : 'running'
-	}
-}
-
-const formatToolValue = (value: unknown): string => {
-	if (typeof value === 'string') return value
-	try {
-		return JSON.stringify(value, null, 2) ?? String(value)
-	} catch {
-		return 'Unable to display value'
-	}
-}
 
 const Context = createContext<ToolContextValue>()
 const useTool = (): ToolContextValue => useContext(Context)

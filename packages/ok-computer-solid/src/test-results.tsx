@@ -1,20 +1,17 @@
+import {
+	countTests,
+	testStatus,
+	type TestCase,
+	type TestCounts,
+	type TestSuite,
+	type TraceStatus,
+} from '@journ/ok-computer-core/rules'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, Show, type ParentProps } from 'solid-js'
 import { CodeBlock } from './code-block.jsx'
 import { createPartContext } from './lib/part-context.jsx'
 import { createStatusParts } from './lib/status-disclosure.jsx'
-import { Trace, type TraceStatus } from './trace.jsx'
-
-type TestCase = { name: string; status: 'passed' | 'failed' | 'skipped'; error?: string }
-type TestSuite = { name: string; tests: readonly TestCase[] }
-type TestCounts = { passed: number; failed: number; skipped: number; total: number }
-
-const countTests = (tests: readonly TestCase[]): TestCounts => {
-	const count = (status: TestCase['status']) => tests.filter(test => test.status === status).length
-	return { passed: count('passed'), failed: count('failed'), skipped: count('skipped'), total: tests.length }
-}
-const testStatus = (test: TestCase): TraceStatus =>
-	test.status === 'passed' ? 'done' : test.status === 'failed' ? 'error' : 'skipped'
+import { Trace } from './trace.jsx'
 
 type DisclosureProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }
 type TestResultsContextValue = {

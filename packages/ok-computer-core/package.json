@@ -20,6 +20,11 @@
 			"types": "./dist/index.d.ts",
 			"default": "./dist/index.js"
 		},
+		"./rules": {
+			"@journ/source": "./src/rules.ts",
+			"types": "./dist/rules.d.ts",
+			"default": "./dist/rules.js"
+		},
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {

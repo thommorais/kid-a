@@ -1,11 +1,10 @@
+import { isExternalFrame, parseStack, safeUrl, type StackFrame, type TraceStatus } from '@journ/ok-computer-core/rules'
 import type { JSX } from '@solidjs/web'
 import { omit, Show, type ParentProps } from 'solid-js'
-import { safeUrl } from './lib/links.js'
 import { createPartContext } from './lib/part-context.jsx'
 import { createStatusParts } from './lib/status-disclosure.jsx'
-import { Trace, type TraceStatus } from './trace.jsx'
+import { Trace } from './trace.jsx'
 
-type StackFrame = { text: string; url?: string; external?: boolean }
 type StackTraceContextValue = {
 	state: {
 		readonly message: string
@@ -25,34 +24,27 @@ type StackTraceProps = ParentProps<{
 	onOpenChange?: (open: boolean) => void
 }>
 
-const isExternal = (frame: StackFrame) => frame.external ?? frame.text.includes('node_modules')
 const { Provider, use: useStackTrace } = createPartContext<StackTraceContextValue>()
 
 const Root = (props: StackTraceProps): JSX.Element => {
-	const message = () => props.error.split('\n')[0] ?? ''
-	const frames = () =>
-		props.frames ??
-		props.error
-			.split('\n')
-			.slice(1)
-			.map((text): StackFrame => ({ text }))
+	const stack = () => parseStack(props.error, props.frames)
 	return (
 		<Provider
 			state={{
 				get message() {
-					return message()
+					return stack().message
 				},
 				get details() {
-					return props.frames ? props.error : message()
+					return stack().details
 				},
 				get frames() {
-					return frames()
+					return stack().frames
 				},
 				get appFrames() {
-					return frames().filter(frame => !isExternal(frame))
+					return stack().appFrames
 				},
 				get frameworkFrames() {
-					return frames().filter(isExternal)
+					return stack().frameworkFrames
 				},
 				status: 'error',
 			}}
@@ -77,7 +69,7 @@ const Frame = (props: JSX.HTMLAttributes<HTMLDivElement> & { frame: StackFrame }
 	<div
 		{...omit(props, 'frame', 'children')}
 		data-slot='stack-trace-frame'
-		data-external={isExternal(props.frame) ? '' : undefined}
+		data-external={isExternalFrame(props.frame) ? '' : undefined}
 	>
 		<Show when={props.frame.url && safeUrl(props.frame.url)} fallback={props.children ?? props.frame.text}>
 			{href => <a href={href()}>{props.children ?? props.frame.text}</a>}
