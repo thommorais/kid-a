@@ -3,6 +3,7 @@
 import * as Collapsible from '@journ/nude/collapsible-parts'
 import { part } from '@journ/nude/lib/part'
 import type { Styled } from '@journ/nude/styled'
+import type { TraceStatus } from '@journ/ok-computer-core/rules'
 import {
 	createContext,
 	use,
@@ -13,7 +14,6 @@ import {
 	type JSX,
 } from 'react'
 
-type TraceStatus = 'pending' | 'running' | 'done' | 'error' | 'skipped' | 'denied'
 type TraceLineContextValue = { state: { status: TraceStatus | undefined } }
 
 const LineContext: Context<TraceLineContextValue> = createContext<TraceLineContextValue>({
