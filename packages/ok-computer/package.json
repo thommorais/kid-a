@@ -14,6 +14,11 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
+		"./ai-sdk": {
+			"@journ/source": "./src/ai-sdk.ts",
+			"types": "./dist/ai-sdk.d.ts",
+			"default": "./dist/ai-sdk.js"
+		},
 		"./*": {
 			"@journ/source": "./src/*.tsx",
 			"types": "./dist/*.d.ts",
@@ -33,11 +38,27 @@
 	},
 	"dependencies": {
 		"@journ/lift": "workspace:*",
-		"@journ/nude": "workspace:*"
+		"@journ/nude": "workspace:*",
+		"@journ/ok-computer-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@ai-sdk/react": "catalog:",
+		"ai": "catalog:",
+		"zod": "catalog:"
 	},
 	"peerDependencies": {
+		"@ai-sdk/react": "catalog:peer",
+		"ai": "catalog:peer",
 		"react": "catalog:peer",
 		"react-dom": "catalog:peer"
+	},
+	"peerDependenciesMeta": {
+		"@ai-sdk/react": {
+			"optional": true
+		},
+		"ai": {
+			"optional": true
+		}
 	},
 	"nx": {
 		"tags": [
