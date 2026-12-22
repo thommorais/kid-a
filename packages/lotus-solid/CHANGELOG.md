@@ -1,3 +1,22 @@
+## 0.1.8 (2026-12-22)
+
+### 🚀 Features
+
+- ok-computer-solid AI parts with bloom and lotus styles ([#49](https://github.com/thommorais/kid-a/pull/49))
+
+### 🩹 Fixes
+
+- show keyboard focus rings in the Solid packages ([#50](https://github.com/thommorais/kid-a/pull/50))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/ok-computer-solid to 0.1.1
+- Updated @journ/nude-solid to 0.1.10
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.7 (2026-12-17)
 
 ### 🧱 Updated Dependencies

@@ -1,3 +1,17 @@
+## 0.1.10 (2026-12-22)
+
+### 🚀 Features
+
+- add a right side to the Solid Drawer ([#48](https://github.com/thommorais/kid-a/pull/48))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/fitter-happier to 0.3.8
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.9 (2026-12-17)
 
 This was a version bump only for @journ/nude-solid to align it with other projects, there were no code changes.

@@ -1,6 +1,6 @@
 {
 	"name": "@journ/lift-solid",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "State and timing primitives for SolidJS 2.",
 	"license": "MIT",
 	"repository": {

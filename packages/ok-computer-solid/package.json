@@ -1,6 +1,6 @@
 {
 	"name": "@journ/ok-computer-solid",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Unstyled chat and agent parts for SolidJS 2, plus AI SDK helpers.",
 	"license": "MIT",
 	"repository": {

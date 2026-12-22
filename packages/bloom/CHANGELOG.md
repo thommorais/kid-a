@@ -1,3 +1,18 @@
+## 0.3.9 (2026-12-22)
+
+### 🚀 Features
+
+- ok-computer-solid AI parts with bloom and lotus styles ([#49](https://github.com/thommorais/kid-a/pull/49))
+
+### 🧱 Updated Dependencies
+
+- Updated @journ/lift to 0.3.8
+- Updated @journ/nude to 0.3.9
+
+### ❤️ Thank You
+
+- Thom Morais @thommorais
+
 ## 0.3.8 (2026-12-04)
 
 ### 🧱 Updated Dependencies
