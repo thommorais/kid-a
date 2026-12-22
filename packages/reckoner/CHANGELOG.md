@@ -1,91 +1,91 @@
 ## 0.2.12 (2026-12-22)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.8
 - Updated @journ/lift to 0.3.8
 
 ## 0.2.11 (2026-12-04)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.7
 - Updated @journ/lift to 0.3.7
 
 ## 0.2.10 (2026-12-04)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.6
 - Updated @journ/lift to 0.3.6
 
 ## 0.2.9 (2026-11-30)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.5
 - Updated @journ/lift to 0.3.5
 
 ## 0.2.8 (2026-11-29)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.4
 - Updated @journ/lift to 0.3.4
 
 ## 0.2.7 (2026-11-28)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.3
 - Updated @journ/lift to 0.3.3
 
 ## 0.2.6 (2026-11-21)
 
-### 🚀 Features
+### Features
 
 - **reckoner:** rework mesh-wave camera, waves and pointer lift ([ce1c59e](https://github.com/thommorais/kid-a/commit/ce1c59e))
 - **reckoner:** refine mesh-wave depth and add bokeh particles ([98dfad8](https://github.com/thommorais/kid-a/commit/98dfad8))
 - **reckoner:** add mesh-wave shader ([3459eb5](https://github.com/thommorais/kid-a/commit/3459eb5))
 
-### 🔥 Performance
+### Performance
 
 - **reckoner:** hoist per-frame math out of mesh-wave nodes ([16ebe46](https://github.com/thommorais/kid-a/commit/16ebe46))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
 ## 0.2.5 (2026-10-29)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.2
 - Updated @journ/lift to 0.3.2
 
 ## 0.2.4 (2026-10-16)
 
-### 🩹 Fixes
+### Fixes
 
 - **reckoner:** smooth chaotic circles settings transitions ([feee49a](https://github.com/thommorais/kid-a/commit/feee49a))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
 ## 0.2.3 (2026-10-16)
 
-### 🚀 Features
+### Features
 
 - **reckoner:** add store-driven shader updates without rerenders ([127e884](https://github.com/thommorais/kid-a/commit/127e884))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
 ## 0.2.2 (2026-10-13)
 
-### 🚀 Features
+### Features
 
 - **reckoner:** rework Molnar pieces from references, add four, drop five ([cc0a962](https://github.com/thommorais/kid-a/commit/cc0a962))
 - **reckoner:** add Molnar squares gradient line art ([9419b9b](https://github.com/thommorais/kid-a/commit/9419b9b))
@@ -101,13 +101,13 @@
 - **reckoner:** add Molnar quadrilaterals line art ([6fa07d6](https://github.com/thommorais/kid-a/commit/6fa07d6))
 - **reckoner:** add Molnar interruptions line art ([bb969e1](https://github.com/thommorais/kid-a/commit/bb969e1))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
 ## 0.2.1 (2026-10-09)
 
-### 🚀 Features
+### Features
 
 - **reckoner:** give the orrery volume with smaller particles ([ad62922](https://github.com/thommorais/kid-a/commit/ad62922))
 - **reckoner:** add orrery particle art ([8670431](https://github.com/thommorais/kid-a/commit/8670431))
@@ -125,37 +125,37 @@
 - **reckoner:** add strands shader art ([bc4feab](https://github.com/thommorais/kid-a/commit/bc4feab))
 - **reckoner:** add triangles shader art ([00b8ddc](https://github.com/thommorais/kid-a/commit/00b8ddc))
 
-### 🩹 Fixes
+### Fixes
 
 - **reckoner:** reset modules so the hook mock applies without test isolation ([1e81091](https://github.com/thommorais/kid-a/commit/1e81091))
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/fitter-happier to 0.3.1
 - Updated @journ/lift to 0.3.1
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
 ## 0.2.0 (2026-10-09)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/lift to 0.3.0
 
 ## 0.1.2 (2026-10-09)
 
-### 🧱 Updated Dependencies
+### Updated Dependencies
 
 - Updated @journ/lift to 0.2.1
 
 ## 0.1.1 (2026-10-09)
 
-### 🚀 Features
+### Features
 
 - **reckoner:** add shader art package with chaotic circles ([4ff1b9e](https://github.com/thommorais/kid-a/commit/4ff1b9e))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
