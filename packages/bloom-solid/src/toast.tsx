@@ -15,7 +15,7 @@ import { Spinner } from './spinner.jsx'
 
 type ToasterProps = Omit<NudeToasterProps, 'theme'> & { theme?: 'light' | 'dark' }
 
-const surface = `${raised} rounded-bloom flex items-center gap-3 p-4 shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky`
+const surface = `${raised} rounded-bloom flex items-center gap-3 p-4 shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-focus`
 
 const stacked =
 	'*:transition-opacity *:duration-400 data-[front=false]:data-[expanded=false]:*:opacity-0 motion-reduce:*:transition-none'

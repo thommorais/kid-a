@@ -12,7 +12,7 @@ const insetLabel =
 const insetControl =
 	'[&_:is(input,textarea)]:w-full [&_:is(input,textarea)]:border-0 [&_:is(input,textarea)]:bg-transparent [&_:is(input,textarea)]:p-0 [&_:is(input,textarea)]:text-[0.9375rem]/5 [&_:is(input,textarea)]:outline-none [&_:is(input,textarea)]:focus-visible:outline-none [&_:is(input,textarea)]:aria-invalid:outline-none'
 const fieldFrame = tv({
-	base: `rounded-bloom has-focus-visible:outline-bloom-sky has-[[aria-invalid=true]]:border-bloom-coral grid grid-cols-1 items-center gap-x-2.5 gap-y-0.5 px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-[[data-slot=field-action]]:grid-cols-[1fr_auto] ${insetLabel} ${insetControl}`,
+	base: `rounded-bloom has-focus-visible:outline-bloom-focus has-[[aria-invalid=true]]:border-bloom-coral grid grid-cols-1 items-center gap-x-2.5 gap-y-0.5 px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-[[data-slot=field-action]]:grid-cols-[1fr_auto] ${insetLabel} ${insetControl}`,
 	variants: { tone: surfaceTones },
 	defaultVariants: { tone: 'surface' },
 })
