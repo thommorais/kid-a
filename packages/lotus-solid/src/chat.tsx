@@ -5,6 +5,7 @@ import { button } from './button.jsx'
 import { cn } from './lib/cn.js'
 import { labelledButton } from './lib/labelled-button.jsx'
 import { surfaceFill } from './lib/theme.js'
+import { Trace } from './trace.jsx'
 
 const turns =
 	'[&>[data-slot=chat-turns]]:flex [&>[data-slot=chat-turns]]:min-w-0 [&>[data-slot=chat-turns]]:flex-col [&>[data-slot=chat-turns]]:gap-6 [&>[data-slot=chat-turns]]:p-4'
@@ -16,11 +17,26 @@ const Log = (props: ComponentProps<typeof Nude.Log>): JSX.Element => (
 	<Nude.Log
 		{...omit(props, 'class')}
 		class={cn(
-			'scrollbar-journ min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-journ-sky',
+			'scrollbar-journ min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-journ-sky',
 			turns,
 			props.class,
 		)}
 	/>
+)
+/** Stands in for the reply until it has something to show. A quick reply arrives before it fades in. */
+const Pending = (props: ComponentProps<typeof Nude.Pending>): JSX.Element => (
+	<Nude.Pending
+		{...omit(props, 'class', 'children')}
+		class={cn(
+			'motion-safe:animate-journ-reveal motion-safe:[animation-delay:300ms] motion-safe:[animation-fill-mode:backwards]',
+			props.class,
+		)}
+	>
+		<Trace.Line status='running'>
+			<Trace.Mark />
+			<Trace.Title>{props.children ?? 'Thinking…'}</Trace.Title>
+		</Trace.Line>
+	</Nude.Pending>
 )
 const Footer = (props: ComponentProps<typeof Nude.Footer>): JSX.Element => (
 	<Nude.Footer
@@ -33,6 +49,7 @@ const Chat = {
 	Root,
 	Provider: Nude.Provider,
 	Log,
+	Pending,
 	Footer,
 	Latest: labelledButton(
 		Nude.Latest,
