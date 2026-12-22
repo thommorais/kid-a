@@ -99,3 +99,9 @@ export const uniqueSources = (sources: readonly Source[]): Source[] => {
 	for (const source of sources) if (safeUrl(source.url) && !first.has(source.url)) first.set(source.url, source)
 	return [...first.values()]
 }
+
+export const formatBytes = (bytes: number): string => {
+	if (bytes < 1024) return `${bytes} B`
+	if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+	return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}

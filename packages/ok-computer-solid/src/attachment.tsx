@@ -1,7 +1,7 @@
 import { Button, type ButtonProps } from '@journ/nude-solid/button'
 import type { JSX } from '@solidjs/web'
 import { omit, Show } from 'solid-js'
-import { safeUrl } from '@journ/ok-computer-core/rules'
+import { formatBytes, safeUrl } from '@journ/ok-computer-core/rules'
 import { createPartContext } from './lib/part-context.jsx'
 
 type AttachmentContextValue = {
@@ -19,12 +19,6 @@ type AttachmentProps = JSX.HTMLAttributes<HTMLSpanElement> & {
 	/** Bytes. */
 	size?: number
 	onRemove?: () => void
-}
-
-const formatBytes = (bytes: number): string => {
-	if (bytes < 1024) return `${bytes} B`
-	if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
-	return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
 const { Provider, use: useAttachment } = createPartContext<AttachmentContextValue>()

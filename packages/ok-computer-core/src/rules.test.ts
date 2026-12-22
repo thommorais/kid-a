@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
 	countTests,
+	formatBytes,
 	formatToolValue,
 	parseStack,
 	safeUrl,
@@ -74,5 +75,11 @@ describe('parseStack', () => {
 		const stack = parseStack('TypeError: x\nfull details', frames)
 		expect(stack.details).toBe('TypeError: x\nfull details')
 		expect(stack.frameworkFrames).toEqual(frames)
+	})
+})
+
+describe('formatBytes', () => {
+	it('uses the largest fitting unit', () => {
+		expect([512, 2048, 1_572_864].map(formatBytes)).toEqual(['512 B', '2 KB', '1.5 MB'])
 	})
 })
