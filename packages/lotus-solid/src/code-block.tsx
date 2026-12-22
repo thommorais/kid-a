@@ -32,7 +32,7 @@ const Header = (props: ComponentProps<typeof Nude.Header>): JSX.Element => (
 	/>
 )
 const Language = (props: ComponentProps<typeof Nude.Language>): JSX.Element => (
-	<Nude.Language {...omit(props, 'class')} class={cn('font-mono text-xs/5 opacity-60', props.class)} />
+	<Nude.Language {...omit(props, 'class')} class={cn('font-mono text-xs/5 opacity-70', props.class)} />
 )
 const Copy = (props: ComponentProps<typeof Nude.Copy>): JSX.Element => (
 	<Nude.Copy {...omit(props, 'class', 'children')} class={cn(smallAction, props.class)}>

@@ -5,18 +5,24 @@ import { cn } from './lib/cn.js'
 import { interactive } from './lib/interactive.js'
 import { dim } from './lib/theme.js'
 import { Popover } from './lib/floating.jsx'
+import { TouchTarget } from './touch-target.jsx'
 
-const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
-	<Nude.Trigger
-		{...omit(props, 'class')}
-		class={cn(
-			interactive,
-			'inline-flex items-center rounded-full px-2 align-baseline font-mono text-xs/5',
-			dim,
-			props.class,
-		)}
-	/>
-)
+const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => {
+	const context = useInlineCitation()
+	return (
+		<Nude.Trigger
+			{...omit(props, 'class', 'children')}
+			class={cn(
+				interactive,
+				'inline-flex items-center rounded-full px-2 align-baseline font-mono text-xs/5',
+				dim,
+				props.class,
+			)}
+		>
+			<TouchTarget>{props.children ?? context.state.name}</TouchTarget>
+		</Nude.Trigger>
+	)
+}
 const Content = (props: ComponentProps<typeof Popover.Content>): JSX.Element => (
 	<Popover.Content
 		{...omit(props, 'class')}
@@ -27,7 +33,7 @@ const Link = (props: ComponentProps<typeof Nude.Link>): JSX.Element => (
 	<Nude.Link {...omit(props, 'class')} class={cn('font-medium underline-offset-2 hover:underline', props.class)} />
 )
 const Description = (props: ComponentProps<typeof Nude.Description>): JSX.Element => (
-	<Nude.Description {...omit(props, 'class')} class={cn('opacity-60', props.class)} />
+	<Nude.Description {...omit(props, 'class')} class={cn('opacity-70', props.class)} />
 )
 
 const InlineCitation = { Root: Nude.Root, Provider: Nude.Provider, Trigger, Content, Link, Description }

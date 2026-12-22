@@ -15,7 +15,7 @@ const Root = (props: ComponentProps<typeof Nude.Root>): JSX.Element => (
 const Label = (props: ComponentProps<typeof Nude.Label>): JSX.Element => (
 	<Nude.Label
 		{...omit(props, 'class')}
-		class={cn('min-w-0 flex-1 truncate font-mono text-xs/5 opacity-60', props.class)}
+		class={cn('min-w-0 flex-1 truncate font-mono text-xs/5 opacity-70', props.class)}
 	/>
 )
 

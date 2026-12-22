@@ -6,7 +6,7 @@ import { lineItem, lineTrigger } from './lib/line-parts.jsx'
 import { styledContent } from './lib/trace-parts.jsx'
 
 const Description = (props: ComponentProps<typeof Nude.Description>): JSX.Element => (
-	<Nude.Description {...omit(props, 'class')} class={cn('text-sm/6 opacity-60', props.class)} />
+	<Nude.Description {...omit(props, 'class')} class={cn('text-sm/6 opacity-70', props.class)} />
 )
 
 const Plan = {

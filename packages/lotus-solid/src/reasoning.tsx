@@ -32,7 +32,7 @@ const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => {
 		<Trace.Content
 			{...omit(props, 'class')}
 			data-streaming={context.state.streaming ? '' : undefined}
-			class={cn('text-sm/6 whitespace-pre-wrap opacity-60', props.class)}
+			class={cn('text-sm/6 whitespace-pre-wrap opacity-70', props.class)}
 		/>
 	)
 }

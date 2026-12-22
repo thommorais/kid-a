@@ -23,7 +23,7 @@ const Name = (props: ComponentProps<typeof Nude.Name>): JSX.Element => (
 	/>
 )
 const Size = (props: ComponentProps<typeof Nude.Size>): JSX.Element => (
-	<Nude.Size {...omit(props, 'class')} class={cn('shrink-0 font-mono tabular-nums opacity-60', props.class)} />
+	<Nude.Size {...omit(props, 'class')} class={cn('shrink-0 font-mono tabular-nums opacity-70', props.class)} />
 )
 
 const Attachment = {

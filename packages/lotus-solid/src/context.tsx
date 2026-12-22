@@ -10,7 +10,11 @@ import { TouchTarget } from './touch-target.jsx'
 const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => {
 	const context = useContextUsage()
 	return (
-		<Nude.Trigger {...omit(props, 'class', 'children')} class={cn(smallAction, 'tabular-nums', props.class)}>
+		<Nude.Trigger
+			{...omit(props, 'class', 'children')}
+			aria-label={props['aria-label'] ?? (props.children ? undefined : `${context.state.percent}% context used`)}
+			class={cn(smallAction, 'tabular-nums', props.class)}
+		>
 			<TouchTarget>
 				<Show when={props.children} fallback={`${context.state.percent}%`}>
 					{props.children}
@@ -40,7 +44,7 @@ const Summary = (): JSX.Element => {
 	return (
 		<span class='flex items-baseline justify-between gap-2'>
 			<span class='font-medium'>Context</span>
-			<span class='font-mono text-xs/6 tabular-nums opacity-60'>{`${context.state.used} / ${context.state.limit}`}</span>
+			<span class='font-mono text-xs/6 tabular-nums opacity-70'>{`${context.state.used} / ${context.state.limit}`}</span>
 		</span>
 	)
 }

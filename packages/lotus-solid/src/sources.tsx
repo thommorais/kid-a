@@ -11,7 +11,7 @@ const Source = (props: ComponentProps<typeof Nude.Source>): JSX.Element => (
 			{...omit(props, 'class')}
 			class={cn('min-w-0 truncate underline-offset-2 hover:underline', props.class)}
 		/>
-		<span class='shrink-0 font-mono text-xs/6 opacity-60'>{sourceName(props.source.url)}</span>
+		<span class='shrink-0 font-mono text-xs/6 opacity-70'>{sourceName(props.source.url)}</span>
 	</span>
 )
 
