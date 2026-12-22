@@ -1,3 +1,4 @@
+import type { FileNode } from '@journ/ok-computer/file-tree'
 import type { Question } from '@journ/ok-computer/questionnaire'
 import { useQueue, type Todo } from '@journ/ok-computer/queue'
 import { useStackTrace } from '@journ/ok-computer/stack-trace'
@@ -27,6 +28,10 @@ const todos: Todo[] = [
 ]
 const docs = [{ url: 'https://react.dev', title: 'React documentation' }]
 
+const files: FileNode[] = [
+	{ path: 'src', children: [{ path: 'src/session.ts', status: 'modified' }] },
+	{ path: 'tests', children: [{ path: 'tests/session.test.ts', status: 'added' }] },
+]
 const questions: Question[] = [
 	{ id: 'detail', question: 'How much detail should the report include?', options: ['Summary', 'Full test log'] },
 ]
@@ -88,9 +93,22 @@ const QueueSections = ({ ui }: KitProps) => {
 
 const AgentWork = ({ library }: { library: Library }) => {
 	const ui = kits[library]
-	const { ChainOfThought, Plan, Questionnaire, Queue, Sources, StackTrace, Subagent, Task, TestResults, Tool, Trace } =
-		ui
+	const {
+		ChainOfThought,
+		FileTree,
+		Plan,
+		Questionnaire,
+		Queue,
+		Sources,
+		StackTrace,
+		Subagent,
+		Task,
+		TestResults,
+		Tool,
+		Trace,
+	} = ui
 	const [state, setState] = useState<ToolState>('approval-requested')
+	const [selected, setSelected] = useState('src/session.ts')
 	const [format, setFormat] = useState('')
 	return (
 		<Shell ui={ui}>
@@ -122,6 +140,9 @@ const AgentWork = ({ library }: { library: Library }) => {
 						</Subagent.Root>
 					</ChainOfThought.Content>
 				</ChainOfThought.Root>
+				<FileTree.Root selected={selected} onSelect={setSelected}>
+					<FileTree.Nodes nodes={files} />
+				</FileTree.Root>
 				<Plan.Root steps={steps}>
 					<Plan.Trigger>Verify the patch</Plan.Trigger>
 					<Plan.Content>
@@ -170,7 +191,7 @@ const AgentWork = ({ library }: { library: Library }) => {
 			<Tool.Root
 				name='edit expiry check'
 				state={state}
-				input={{ file: 'src/session.ts' }}
+				input={{ file: selected }}
 				approval={{ id: 'demo' }}
 				onRespond={({ approved }) => setState(approved ? 'output-available' : 'output-denied')}
 				output={state === 'output-available' ? 'Demo accepted' : undefined}

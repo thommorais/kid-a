@@ -18,6 +18,9 @@ import { Terminal as BloomTerminal } from '@journ/bloom/ai/terminal'
 import { TestResults as BloomTestResults } from '@journ/bloom/ai/test-results'
 import { Tool as BloomTool } from '@journ/bloom/ai/tool'
 import { Trace as BloomTrace } from '@journ/bloom/ai/trace'
+import { Context as BloomContext } from '@journ/bloom/ai/context'
+import { FileTree as BloomFileTree } from '@journ/bloom/ai/file-tree'
+import { InlineCitation as BloomInlineCitation } from '@journ/bloom/ai/inline-citation'
 import { Page as BloomPage } from '@journ/bloom/page'
 import { Attachment as LotusAttachment } from '@journ/lotus/ai/attachment'
 import { ChainOfThought as LotusChainOfThought } from '@journ/lotus/ai/chain-of-thought'
@@ -39,6 +42,9 @@ import { Terminal as LotusTerminal } from '@journ/lotus/ai/terminal'
 import { TestResults as LotusTestResults } from '@journ/lotus/ai/test-results'
 import { Tool as LotusTool } from '@journ/lotus/ai/tool'
 import { Trace as LotusTrace } from '@journ/lotus/ai/trace'
+import { Context as LotusContext } from '@journ/lotus/ai/context'
+import { FileTree as LotusFileTree } from '@journ/lotus/ai/file-tree'
+import { InlineCitation as LotusInlineCitation } from '@journ/lotus/ai/inline-citation'
 import { Page as LotusPage } from '@journ/lotus/page'
 
 const bloom = {
@@ -62,6 +68,9 @@ const bloom = {
 	TestResults: BloomTestResults,
 	Tool: BloomTool,
 	Trace: BloomTrace,
+	Context: BloomContext,
+	FileTree: BloomFileTree,
+	InlineCitation: BloomInlineCitation,
 	Page: BloomPage,
 }
 type Kit = typeof bloom
@@ -86,6 +95,9 @@ const lotus: Kit = {
 	TestResults: LotusTestResults,
 	Tool: LotusTool,
 	Trace: LotusTrace,
+	Context: LotusContext,
+	FileTree: LotusFileTree,
+	InlineCitation: LotusInlineCitation,
 	Page: LotusPage,
 }
 

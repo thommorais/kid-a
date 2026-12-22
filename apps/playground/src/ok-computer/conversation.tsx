@@ -3,7 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Composer, Prompts, Restore, Say, Shell, SourceList } from './compose'
 import { kits, type Library } from './kit'
 
-const docs = [{ url: 'https://react.dev', title: 'React documentation' }]
+const docs = {
+	url: 'https://react.dev',
+	title: 'React documentation',
+	description: 'Components, state and hooks.',
+}
+const sources = [docs]
 const models = [
 	{ value: 'quick', label: 'Quick' },
 	{ value: 'deep', label: 'Deep' },
@@ -13,7 +18,7 @@ const answerText =
 
 const Conversation = ({ library }: { library: Library }) => {
 	const ui = kits[library]
-	const { ModelSelector, Reasoning, Sources } = ui
+	const { Context, InlineCitation, ModelSelector, Reasoning, Sources } = ui
 	const [model, setModel] = useState('quick')
 	const [effort, setEffort] = useState('medium')
 	const [turns, setTurns] = useState<readonly string[]>([])
@@ -59,6 +64,13 @@ const Conversation = ({ library }: { library: Library }) => {
 							<ModelSelector.Select aria-label='Model' options={models} value={model} onValueChange={setModel} />
 							<ModelSelector.Select aria-label='Reasoning effort' value={effort} onValueChange={setEffort} />
 						</ModelSelector.Root>
+						<Context.Root limit={8192} used={1730}>
+							<Context.Trigger />
+							<Context.Content>
+								<Context.Summary />
+								<Context.Meter />
+							</Context.Content>
+						</Context.Root>
 					</Composer>
 				</>
 			}
@@ -70,7 +82,17 @@ const Conversation = ({ library }: { library: Library }) => {
 					<Reasoning.Content>Checked how the badge reads the current count.</Reasoning.Content>
 				</Reasoning.Root>
 			</Say>
-			<Sources.Root sources={docs}>
+			<div>
+				More on state{' '}
+				<InlineCitation.Root {...docs}>
+					<InlineCitation.Trigger />
+					<InlineCitation.Content>
+						<InlineCitation.Link />
+						<InlineCitation.Description />
+					</InlineCitation.Content>
+				</InlineCitation.Root>
+			</div>
+			<Sources.Root sources={sources}>
 				<Sources.Trigger />
 				<Sources.Content>
 					<SourceList ui={ui} />
