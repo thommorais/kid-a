@@ -72,6 +72,16 @@ class SolidChat<M extends UIMessage> extends AbstractChat<M> {
 	}
 }
 
+const hasContent = (part: UIMessage['parts'][number]) =>
+	part.type === 'text' || part.type === 'reasoning' ? part.text.length > 0 : part.type !== 'step-start'
+
+/** The current step starts after the last `step-start`, so earlier steps do not count as an answer. */
+const showsReply = (message: UIMessage | undefined) => {
+	if (message?.role !== 'assistant') return false
+	const step = message.parts.map(part => part.type).lastIndexOf('step-start')
+	return message.parts.slice(step + 1).some(hasContent)
+}
+
 export type AiChat<M extends UIMessage = UIMessage> = Pick<
 	AbstractChat<M>,
 	'sendMessage' | 'regenerate' | 'stop' | 'resumeStream' | 'clearError' | 'addToolOutput' | 'addToolApprovalResponse'
@@ -80,6 +90,8 @@ export type AiChat<M extends UIMessage = UIMessage> = Pick<
 	/** A store: reads inside JSX or effects track each message and part. */
 	readonly messages: M[]
 	readonly status: ChatStatus
+	/** True while a reply is on its way and its current step has nothing to show yet. */
+	readonly pending: boolean
 	readonly error: Error | undefined
 	setMessages(messages: M[] | ((messages: M[]) => M[])): void
 }
@@ -100,6 +112,10 @@ export const createAiChat = <M extends UIMessage = UIMessage>(init: ChatInit<M> 
 		},
 		get status() {
 			return chat.view.status
+		},
+		get pending() {
+			if (chat.view.status === 'submitted') return true
+			return chat.view.status === 'streaming' && !showsReply(chat.view.messages.at(-1))
 		},
 		get error() {
 			return chat.view.error

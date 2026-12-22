@@ -125,6 +125,59 @@ describe('createAiChat', () => {
 		})
 	})
 
+	it('is pending from the send until the reply has something to show', async () => {
+		let stream: ReadableStreamDefaultController<UIMessageChunk> | undefined
+		const transport: ChatTransport<UIMessage> = {
+			async sendMessages() {
+				return new ReadableStream<UIMessageChunk>({
+					start: controller => {
+						stream = controller
+					},
+				})
+			},
+			async reconnectToStream() {
+				return null
+			},
+		}
+		const { chat } = mount(() => createAiChat({ transport }))
+		expect(chat.pending).toBe(false)
+		const sent = chat.sendMessage({ text: 'Hi' })
+		await vi.waitFor(() => expect(stream).toBeDefined())
+		flush()
+		expect(chat.pending).toBe(true)
+
+		stream!.enqueue({ type: 'start', messageId: 'reply' })
+		stream!.enqueue({ type: 'start-step' })
+		stream!.enqueue({ type: 'text-start', id: 'text' })
+		await vi.waitFor(() => {
+			flush()
+			expect(chat.messages[1]?.parts.some(part => part.type === 'text')).toBe(true)
+		})
+		expect(chat.status).toBe('streaming')
+		expect(chat.pending).toBe(true)
+
+		stream!.enqueue({ type: 'text-delta', id: 'text', delta: 'Hello' })
+		await vi.waitFor(() => {
+			flush()
+			expect(text(chat.messages[1])).toBe('Hello')
+		})
+		expect(chat.pending).toBe(false)
+
+		stream!.enqueue({ type: 'text-end', id: 'text' })
+		stream!.enqueue({ type: 'finish-step' })
+		stream!.enqueue({ type: 'start-step' })
+		stream!.enqueue({ type: 'text-start', id: 'second' })
+		await vi.waitFor(() => {
+			flush()
+			expect(chat.pending).toBe(true)
+		})
+
+		stream!.close()
+		await sent
+		flush()
+		expect(chat.pending).toBe(false)
+	})
+
 	it('stops the stream when its owner is disposed', async () => {
 		let signal: AbortSignal | undefined
 		const transport: ChatTransport<UIMessage> = {

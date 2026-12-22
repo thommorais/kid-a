@@ -124,7 +124,7 @@ const Latest = (props: Omit<ButtonProps, 'onClick'>): JSX.Element => {
 	)
 }
 
-const Chat = { Root, Provider, Log, Footer: part('div', 'chat-footer'), Latest }
+const Chat = { Root, Provider, Log, Pending: part('div', 'chat-pending'), Footer: part('div', 'chat-footer'), Latest }
 
 export { Chat, useChat }
 export type { ChatContextValue, ChatProps }
