@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
 	countTests,
+	fileName,
 	formatBytes,
 	formatToolValue,
 	parseStack,
@@ -9,6 +10,7 @@ import {
 	testStatus,
 	toolStatus,
 	uniqueSources,
+	usagePercent,
 } from './rules.js'
 
 describe('toolStatus', () => {
@@ -81,5 +83,20 @@ describe('parseStack', () => {
 describe('formatBytes', () => {
 	it('uses the largest fitting unit', () => {
 		expect([512, 2048, 1_572_864].map(formatBytes)).toEqual(['512 B', '2 KB', '1.5 MB'])
+	})
+})
+
+describe('usagePercent', () => {
+	it('stays between 0 and 100, and counts a zero limit as no usage', () => {
+		expect([usagePercent(21, 100), usagePercent(120, 100), usagePercent(-5, 100), usagePercent(5, 0)]).toEqual([
+			21, 100, 0, 0,
+		])
+	})
+})
+
+describe('fileName', () => {
+	it('prefers the given name over the end of the path', () => {
+		expect(fileName({ path: 'src/index.ts' })).toBe('index.ts')
+		expect(fileName({ path: 'src/index.ts', name: 'Entry' })).toBe('Entry')
 	})
 })

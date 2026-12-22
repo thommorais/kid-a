@@ -105,3 +105,16 @@ export const formatBytes = (bytes: number): string => {
 	if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
 	return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
+
+/** Whole percent between 0 and 100. A zero limit counts as no usage. */
+export const usagePercent = (used: number, limit: number): number =>
+	limit > 0 ? Math.max(0, Math.min(100, Math.round((100 * used) / limit))) : 0
+
+export type FileNode = {
+	path: string
+	name?: string
+	children?: readonly FileNode[]
+	status?: 'added' | 'modified' | 'deleted'
+}
+
+export const fileName = (node: FileNode): string => node.name ?? node.path.split('/').pop() ?? node.path
