@@ -1,7 +1,7 @@
 import { Popover, type PopoverProps } from '@journ/nude-solid/popover'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
-import { safeUrl, sourceName } from './lib/links.js'
+import { safeUrl, sourceName } from '@journ/ok-computer-core/rules'
 import { createPartContext } from './lib/part-context.jsx'
 
 type InlineCitationContextValue = {

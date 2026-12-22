@@ -1,9 +1,9 @@
+import type { TraceStatus } from '@journ/ok-computer-core/rules'
 import { Collapsible, type CollapsibleProps } from '@journ/nude-solid/collapsible'
 import { part } from '@journ/nude-solid/part'
 import type { JSX } from '@solidjs/web'
 import { createContext, createSignal, omit, Show, untrack, useContext } from 'solid-js'
 
-export type TraceStatus = 'pending' | 'running' | 'done' | 'error' | 'skipped' | 'denied'
 const visuallyHidden =
 	'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0'
 
@@ -64,4 +64,5 @@ export const Trace = {
 	Trigger: Collapsible.Trigger,
 	Content: Collapsible.Content,
 }
+export type { TraceStatus }
 export type { DisclosureRootProps as TraceDisclosureProps, LineProps as TraceLineRootProps, TraceLineContextValue }

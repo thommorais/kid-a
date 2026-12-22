@@ -1,3 +1,4 @@
+import { fileName, type FileNode } from '@journ/ok-computer-core/rules'
 import { Button, type ButtonProps } from '@journ/nude-solid/button'
 import { Collapsible } from '@journ/nude-solid/collapsible'
 import { part } from '@journ/nude-solid/part'
@@ -5,12 +6,6 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
 import { createPartContext } from './lib/part-context.jsx'
 
-type FileNode = {
-	path: string
-	name?: string
-	children?: readonly FileNode[]
-	status?: 'added' | 'modified' | 'deleted'
-}
 type FileTreeContextValue = {
 	state: { readonly selected: string | undefined; readonly defaultOpen: boolean }
 	actions: { select: (path: string) => void }
@@ -21,8 +16,6 @@ type FileTreeProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, 'onSelect'> & {
 	/** Whether folders start open. Defaults to true. */
 	defaultOpen?: boolean
 }
-
-const fileName = (node: FileNode): string => node.name ?? node.path.split('/').pop() ?? node.path
 
 const { Provider, use: useFileTree } = createPartContext<FileTreeContextValue>()
 const { Provider: NodeProvider, use: useFileNode } = createPartContext<{ state: { readonly node: FileNode } }>()

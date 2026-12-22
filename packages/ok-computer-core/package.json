@@ -1,0 +1,57 @@
+{
+	"name": "@journ/ok-computer-core",
+	"version": "0.1.0",
+	"description": "Framework-free AI SDK helpers shared by the ok-computer packages: scripted chats and the pending rule.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/ok-computer-core"
+	},
+	"files": [
+		"dist",
+		"NOTICE.md"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./rules": {
+			"@journ/source": "./src/rules.ts",
+			"types": "./dist/rules.d.ts",
+			"default": "./dist/rules.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"devDependencies": {
+		"ai": "catalog:",
+		"zod": "catalog:"
+	},
+	"peerDependencies": {
+		"ai": "catalog:peer"
+	},
+	"peerDependenciesMeta": {
+		"ai": {
+			"optional": true
+		}
+	},
+	"nx": {
+		"tags": [
+			"scope:data"
+		]
+	}
+}

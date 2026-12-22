@@ -14,6 +14,9 @@
 		},
 		{
 			"path": "../nude-solid/tsconfig.lib.json"
+		},
+		{
+			"path": "../ok-computer-core/tsconfig.lib.json"
 		}
 	]
 }

@@ -1,3 +1,4 @@
+import { usagePercent } from '@journ/ok-computer-core/rules'
 import { Popover, type PopoverProps } from '@journ/nude-solid/popover'
 import type { JSX } from '@solidjs/web'
 import { omit } from 'solid-js'
@@ -19,7 +20,7 @@ const Root = (props: ContextProps): JSX.Element => (
 				return props.limit
 			},
 			get percent() {
-				return props.limit > 0 ? Math.max(0, Math.min(100, Math.round((100 * props.used) / props.limit))) : 0
+				return usagePercent(props.used, props.limit)
 			},
 		}}
 	>

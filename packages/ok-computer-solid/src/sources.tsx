@@ -1,10 +1,9 @@
 import type { JSX } from '@solidjs/web'
 import { omit, type ParentProps } from 'solid-js'
-import { safeUrl, sourceName } from './lib/links.js'
+import { safeUrl, sourceName, uniqueSources, type Source } from '@journ/ok-computer-core/rules'
 import { createPartContext } from './lib/part-context.jsx'
 import { Trace } from './trace.jsx'
 
-type Source = { url: string; title?: string; description?: string }
 type SourcesContextValue = { state: { readonly sources: readonly Source[] } }
 type SourcesProps = ParentProps<{
 	sources: readonly Source[]
@@ -16,11 +15,7 @@ type SourcesProps = ParentProps<{
 const { Provider, use: useSources } = createPartContext<SourcesContextValue>()
 
 const Root = (props: SourcesProps): JSX.Element => {
-	const sources = () => {
-		const first = new Map<string, Source>()
-		for (const source of props.sources) if (safeUrl(source.url) && !first.has(source.url)) first.set(source.url, source)
-		return [...first.values()]
-	}
+	const sources = () => uniqueSources(props.sources)
 	return (
 		<Provider
 			state={{

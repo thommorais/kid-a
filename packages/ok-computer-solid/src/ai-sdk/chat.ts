@@ -1,3 +1,4 @@
+import { isReplyPending } from '@journ/ok-computer-core'
 import { AbstractChat, type ChatInit, type ChatState, type ChatStatus, type UIMessage } from 'ai'
 import { createStore, getOwner, onCleanup, reconcile } from 'solid-js'
 
@@ -72,16 +73,6 @@ class SolidChat<M extends UIMessage> extends AbstractChat<M> {
 	}
 }
 
-const hasContent = (part: UIMessage['parts'][number]) =>
-	part.type === 'text' || part.type === 'reasoning' ? part.text.length > 0 : part.type !== 'step-start'
-
-/** The current step starts after the last `step-start`, so earlier steps do not count as an answer. */
-const showsReply = (message: UIMessage | undefined) => {
-	if (message?.role !== 'assistant') return false
-	const step = message.parts.map(part => part.type).lastIndexOf('step-start')
-	return message.parts.slice(step + 1).some(hasContent)
-}
-
 export type AiChat<M extends UIMessage = UIMessage> = Pick<
 	AbstractChat<M>,
 	'sendMessage' | 'regenerate' | 'stop' | 'resumeStream' | 'clearError' | 'addToolOutput' | 'addToolApprovalResponse'
@@ -114,8 +105,7 @@ export const createAiChat = <M extends UIMessage = UIMessage>(init: ChatInit<M> 
 			return chat.view.status
 		},
 		get pending() {
-			if (chat.view.status === 'submitted') return true
-			return chat.view.status === 'streaming' && !showsReply(chat.view.messages.at(-1))
+			return isReplyPending(chat.view)
 		},
 		get error() {
 			return chat.view.error

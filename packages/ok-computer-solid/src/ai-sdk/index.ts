@@ -1,5 +1,5 @@
 export { createAiChat, type AiChat } from './chat.js'
-export { createChat } from './script.js'
+export { createChat } from '@journ/ok-computer-core'
 export type {
 	AiSdkChat,
 	AssistantInput,
@@ -21,4 +21,4 @@ export type {
 	ToolHandle,
 	ToolOutputOptions,
 	ToolWriterOptions,
-} from './types.js'
+} from '@journ/ok-computer-core'

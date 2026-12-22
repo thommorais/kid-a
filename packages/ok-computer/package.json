@@ -1,0 +1,68 @@
+{
+	"name": "@journ/ok-computer",
+	"version": "0.1.0",
+	"description": "Unstyled chat and agent parts for React.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/ok-computer"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./ai-sdk": {
+			"@journ/source": "./src/ai-sdk.ts",
+			"types": "./dist/ai-sdk.d.ts",
+			"default": "./dist/ai-sdk.js"
+		},
+		"./*": {
+			"@journ/source": "./src/*.tsx",
+			"types": "./dist/*.d.ts",
+			"default": "./dist/*.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/lift": "workspace:*",
+		"@journ/nude": "workspace:*",
+		"@journ/ok-computer-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@ai-sdk/react": "catalog:",
+		"ai": "catalog:",
+		"zod": "catalog:"
+	},
+	"peerDependencies": {
+		"@ai-sdk/react": "catalog:peer",
+		"ai": "catalog:peer",
+		"react": "catalog:peer",
+		"react-dom": "catalog:peer"
+	},
+	"peerDependenciesMeta": {
+		"@ai-sdk/react": {
+			"optional": true
+		},
+		"ai": {
+			"optional": true
+		}
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}
