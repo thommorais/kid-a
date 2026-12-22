@@ -433,6 +433,9 @@ importers:
       '@journ/nude':
         specifier: workspace:*
         version: link:../nude
+      '@journ/ok-computer':
+        specifier: workspace:*
+        version: link:../ok-computer
       animejs:
         specifier: 'catalog:'
         version: 5.0.1
@@ -555,6 +558,9 @@ importers:
       '@journ/nude':
         specifier: workspace:*
         version: link:../nude
+      '@journ/ok-computer':
+        specifier: workspace:*
+        version: link:../ok-computer
       animejs:
         specifier: 'catalog:'
         version: 5.0.1
@@ -817,6 +823,21 @@ importers:
       vite:
         specifier: ^8.3.2
         version: 8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0)
+
+  packages/ok-computer:
+    dependencies:
+      '@journ/lift':
+        specifier: workspace:*
+        version: link:../lift
+      '@journ/nude':
+        specifier: workspace:*
+        version: link:../nude
+      react:
+        specifier: catalog:peer
+        version: 19.3.1
+      react-dom:
+        specifier: catalog:peer
+        version: 19.3.1(react@19.3.1)
 
   packages/ok-computer-solid:
     dependencies:

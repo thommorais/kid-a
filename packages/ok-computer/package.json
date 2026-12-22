@@ -1,0 +1,47 @@
+{
+	"name": "@journ/ok-computer",
+	"version": "0.1.0",
+	"description": "Unstyled chat and agent parts for React.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/ok-computer"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		"./*": {
+			"@journ/source": "./src/*.tsx",
+			"types": "./dist/*.d.ts",
+			"default": "./dist/*.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/lift": "workspace:*",
+		"@journ/nude": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "catalog:peer",
+		"react-dom": "catalog:peer"
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}
