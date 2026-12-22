@@ -2,7 +2,7 @@
 
 ## shadcn/ui helpers
 
-`src/ai-sdk/` is adapted from the AI SDK helper in [shadcn/ui](https://github.com/shadcn-ui/ui) (`@shadcn/helpers/ai-sdk` 0.3.0), under the MIT License:
+`src/` is adapted from the AI SDK helper in [shadcn/ui](https://github.com/shadcn-ui/ui) (`@shadcn/helpers/ai-sdk` 0.3.0), under the MIT License:
 
 ```
 MIT License

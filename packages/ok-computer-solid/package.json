@@ -9,8 +9,7 @@
 		"directory": "packages/ok-computer-solid"
 	},
 	"files": [
-		"dist",
-		"NOTICE.md"
+		"dist"
 	],
 	"type": "module",
 	"sideEffects": false,
@@ -191,7 +190,8 @@
 		"test:package": "node verify-package.ts"
 	},
 	"dependencies": {
-		"@journ/nude-solid": "workspace:*"
+		"@journ/nude-solid": "workspace:*",
+		"@journ/ok-computer-core": "workspace:*"
 	},
 	"devDependencies": {
 		"@solidjs/vite-plugin": "^3.0.1",

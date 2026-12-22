@@ -54,12 +54,15 @@ export const unhandled = (value: never): never => {
 	throw new Error(`Unhandled variant: ${JSON.stringify(value)}`)
 }
 
-export const warn = (message: string) => {
+export const warn = (message: string): void => {
 	// oxlint-disable-next-line no-console
-	console.warn(`[ok-computer-solid/ai-sdk] ${message}`)
+	console.warn(`[ok-computer/ai-sdk] ${message}`)
 }
 
-const sequence = (prefix: string) => {
+type Sequence = { reserve: (id: string) => void; take: (explicit?: string) => string }
+export type ChatIds = { message: Sequence; toolCall: Sequence; source: Sequence; approval: Sequence }
+
+const sequence = (prefix: string): Sequence => {
 	const used = new Set<string>()
 	let count = 0
 	const reserve = (id: string) => {
@@ -88,13 +91,12 @@ const sequence = (prefix: string) => {
 	}
 }
 
-export type ChatIds = ReturnType<typeof createIds>
 export const createIds = (prefixes: {
 	messageIdPrefix?: string
 	toolCallIdPrefix?: string
 	sourceIdPrefix?: string
 	approvalIdPrefix?: string
-}) => ({
+}): ChatIds => ({
 	message: sequence(prefixes.messageIdPrefix ?? 'msg'),
 	toolCall: sequence(prefixes.toolCallIdPrefix ?? 'call'),
 	source: sequence(prefixes.sourceIdPrefix ?? 'source'),
@@ -102,7 +104,7 @@ export const createIds = (prefixes: {
 })
 
 /** Keeps generated ids from colliding with ids the log already holds. */
-export const reserveIds = (ids: ChatIds, events: readonly ScriptEvent[]) => {
+export const reserveIds = (ids: ChatIds, events: readonly ScriptEvent[]): void => {
 	for (const event of events) {
 		switch (event.kind) {
 			case 'tool-approval-request':
@@ -124,7 +126,9 @@ export const reserveIds = (ids: ChatIds, events: readonly ScriptEvent[]) => {
 }
 
 /** Tool inputs with no final output, error or denial yet, with their approval request if any. */
-export const pendingTools = (events: readonly ScriptEvent[]) => {
+export const pendingTools = (
+	events: readonly ScriptEvent[],
+): Array<{ input: ToolInputEvent; approval: ApprovalEvent | undefined }> => {
 	const settled = new Set<string>()
 	for (const event of events) {
 		if (

@@ -179,7 +179,7 @@ export const toolCalls = (message: UIMessage): ToolCallSummary[] =>
 			: undefined,
 	}))
 
-export const messageText = (message: UIMessage) =>
+export const messageText = (message: UIMessage): string =>
 	(message.parts as Part[])
 		.filter(part => part.type === 'text')
 		.map(part => part.text)

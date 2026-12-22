@@ -137,7 +137,7 @@ const wait = (delayMs: number, signal?: AbortSignal) =>
 	})
 
 /** Plays the steps in real time. An abort after `start` ends the stream with an `abort` chunk. */
-export const play = (steps: readonly Step[], signal?: AbortSignal) => {
+export const play = (steps: readonly Step[], signal?: AbortSignal): ReadableStream<UIMessageChunk> => {
 	let cancelled = false
 	return new ReadableStream<UIMessageChunk>({
 		async start(controller) {

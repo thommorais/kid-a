@@ -3,6 +3,8 @@ packages:
   - apps/*
 
 catalog:
+  # Each release pins one exact `ai`. Move both together, or two copies of `ai` get installed.
+  '@ai-sdk/react': 4.0.211
   '@clack/prompts': ^1.8.1
   '@fontsource/barlow-condensed': ^5.3.0
   '@fontsource/hedvig-letters-sans': ^5.3.0
@@ -90,6 +92,7 @@ catalog:
 
 catalogs:
   peer:
+    '@ai-sdk/react': ^4.0.0
     '@iconify-json/radix-icons': ^1.2.0
     '@material-design-icons/svg': ^0.14.0
     '@phosphor-icons/core': ^2.0.0
