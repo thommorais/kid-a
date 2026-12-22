@@ -2,12 +2,9 @@
 
 import type { Styled } from '@journ/nude/styled'
 import * as Nude from '@journ/ok-computer/trace-parts'
-import { ChevronRight } from 'lucide-react'
 import { cn } from '../lib/cn'
-import { interactive } from '../lib/interactive'
-import { line } from '../lib/theme'
-import { useExpand } from '../lib/use-enter'
-import { TouchTarget } from '../touch-target'
+import { stack, traceLine } from './lib/classes'
+import { styledContent, styledRoot, styledTrigger } from './lib/shell'
 
 const glyphs: Record<Nude.TraceStatus, string> = {
 	pending: '○',
@@ -27,19 +24,14 @@ const marks: Record<Nude.TraceStatus, string> = {
 	denied: 'text-bloom-coral',
 }
 
-const Disclosure: typeof Nude.Disclosure = ({ className, ...props }) => (
-	<Nude.Disclosure {...props} className={cn('flex min-w-0 flex-col gap-1', className)} />
-)
+const Disclosure: typeof Nude.Disclosure = styledRoot(Nude.Disclosure)
 
 const Root: Styled<typeof Nude.Root> = ({ className, ...props }) => (
-	<Nude.Root {...props} className={cn('flex min-w-0 flex-col gap-1', className)} />
+	<Nude.Root {...props} className={cn(stack, className)} />
 )
 
 const Line: typeof Nude.Line = ({ className, ...props }) => (
-	<Nude.Line
-		{...props}
-		className={cn('flex min-w-0 items-baseline gap-2 text-sm/6 data-[status=skipped]:opacity-60', className)}
-	/>
+	<Nude.Line {...props} className={cn(traceLine, className)} />
 )
 
 const Mark: Styled<typeof Nude.Mark> = ({ className, children, ...props }) => {
@@ -62,25 +54,7 @@ const Description: Styled<typeof Nude.Description> = ({ className, ...props }) =
 	<Nude.Description {...props} className={cn('shrink-0 font-mono text-xs/6 tabular-nums opacity-60', className)} />
 )
 
-const Trigger: Styled<typeof Nude.Trigger> = ({ className, children, ...props }) => (
-	<Nude.Trigger
-		{...props}
-		className={cn(interactive, 'group flex w-full min-w-0 items-center gap-2 rounded-bloom text-left', className)}
-	>
-		<TouchTarget>
-			<span className='min-w-0 flex-1'>{children}</span>
-			<ChevronRight className='size-3.5 shrink-0 opacity-60 transition-transform group-aria-expanded:rotate-90 motion-reduce:transition-none' />
-		</TouchTarget>
-	</Nude.Trigger>
-)
-
-const Content: Styled<typeof Nude.Content> = ({ className, children, ...props }) => {
-	const element = useExpand<HTMLDivElement>()
-	return (
-		<Nude.Content ref={element} {...props} className='overflow-hidden'>
-			<div className={cn('ml-2 flex min-w-0 flex-col gap-1 border-l py-1 pl-4', line, className)}>{children}</div>
-		</Nude.Content>
-	)
-}
+const Trigger: Styled<typeof Nude.Trigger> = styledTrigger(Nude.Trigger)
+const Content: Styled<typeof Nude.Content> = styledContent(Nude.Content)
 
 export { Content, Description, Disclosure, Line, Mark, Root, Title, Trigger }
