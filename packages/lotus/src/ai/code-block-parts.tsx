@@ -8,7 +8,7 @@ import { TouchTarget } from '../touch-target'
 import { codeFrame, smallAction } from './lib/classes'
 
 const copyLabels: Record<Nude.CopyStatus, string> = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' }
-const CopyLabel = () => copyLabels[Nude.useCopyButton().state.status]
+const CopyLabel = (): string => copyLabels[Nude.useCopyButton().state.status]
 
 const CopyButton: typeof Nude.CopyButton = ({ className, children, ...props }) => (
 	<Nude.CopyButton {...props} className={cn(smallAction, className)}>
@@ -47,4 +47,4 @@ const Code: typeof Nude.Code = ({ className, ...props }) => (
 	/>
 )
 
-export { Code, Copy, CopyButton, Header, Language, Root }
+export { Code, Copy, CopyButton, CopyLabel, Header, Language, Root }
