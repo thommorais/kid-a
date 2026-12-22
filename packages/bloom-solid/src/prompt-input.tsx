@@ -11,7 +11,7 @@ const Root = (props: ComponentProps<typeof Nude.Root>): JSX.Element => (
 	<Nude.Root
 		{...omit(props, 'class')}
 		class={cn(
-			'flex min-w-0 flex-col gap-2 rounded-bloom p-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-bloom-sky',
+			'flex min-w-0 flex-col gap-2 rounded-bloom p-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-bloom-focus',
 			surface,
 			props.class,
 		)}

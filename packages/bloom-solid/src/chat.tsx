@@ -17,7 +17,7 @@ const Log = (props: ComponentProps<typeof Nude.Log>): JSX.Element => (
 	<Nude.Log
 		{...omit(props, 'class')}
 		class={cn(
-			'scrollbar-bloom min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-bloom-sky',
+			'scrollbar-bloom min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-bloom-focus',
 			turns,
 			props.class,
 		)}
