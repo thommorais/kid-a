@@ -373,6 +373,156 @@
 			"types": "./dist/text-morph.d.ts",
 			"solid": "./dist/text-morph.jsx",
 			"default": "./dist/text-morph.jsx"
+		},
+		"./reasoning": {
+			"@journ/source": "./src/reasoning.tsx",
+			"types": "./dist/reasoning.d.ts",
+			"solid": "./dist/reasoning.jsx",
+			"default": "./dist/reasoning.jsx"
+		},
+		"./trace": {
+			"@journ/source": "./src/trace.tsx",
+			"types": "./dist/trace.d.ts",
+			"solid": "./dist/trace.jsx",
+			"default": "./dist/trace.jsx"
+		},
+		"./chain-of-thought": {
+			"@journ/source": "./src/chain-of-thought.tsx",
+			"types": "./dist/chain-of-thought.d.ts",
+			"solid": "./dist/chain-of-thought.jsx",
+			"default": "./dist/chain-of-thought.jsx"
+		},
+		"./subagent": {
+			"@journ/source": "./src/subagent.tsx",
+			"types": "./dist/subagent.d.ts",
+			"solid": "./dist/subagent.jsx",
+			"default": "./dist/subagent.jsx"
+		},
+		"./task": {
+			"@journ/source": "./src/task.tsx",
+			"types": "./dist/task.d.ts",
+			"solid": "./dist/task.jsx",
+			"default": "./dist/task.jsx"
+		},
+		"./code-block": {
+			"@journ/source": "./src/code-block.tsx",
+			"types": "./dist/code-block.d.ts",
+			"solid": "./dist/code-block.jsx",
+			"default": "./dist/code-block.jsx"
+		},
+		"./confirmation": {
+			"@journ/source": "./src/confirmation.tsx",
+			"types": "./dist/confirmation.d.ts",
+			"solid": "./dist/confirmation.jsx",
+			"default": "./dist/confirmation.jsx"
+		},
+		"./tool": {
+			"@journ/source": "./src/tool.tsx",
+			"types": "./dist/tool.d.ts",
+			"solid": "./dist/tool.jsx",
+			"default": "./dist/tool.jsx"
+		},
+		"./plan": {
+			"@journ/source": "./src/plan.tsx",
+			"types": "./dist/plan.d.ts",
+			"solid": "./dist/plan.jsx",
+			"default": "./dist/plan.jsx"
+		},
+		"./queue": {
+			"@journ/source": "./src/queue.tsx",
+			"types": "./dist/queue.d.ts",
+			"solid": "./dist/queue.jsx",
+			"default": "./dist/queue.jsx"
+		},
+		"./sources": {
+			"@journ/source": "./src/sources.tsx",
+			"types": "./dist/sources.d.ts",
+			"solid": "./dist/sources.jsx",
+			"default": "./dist/sources.jsx"
+		},
+		"./stack-trace": {
+			"@journ/source": "./src/stack-trace.tsx",
+			"types": "./dist/stack-trace.d.ts",
+			"solid": "./dist/stack-trace.jsx",
+			"default": "./dist/stack-trace.jsx"
+		},
+		"./terminal": {
+			"@journ/source": "./src/terminal.tsx",
+			"types": "./dist/terminal.d.ts",
+			"solid": "./dist/terminal.jsx",
+			"default": "./dist/terminal.jsx"
+		},
+		"./test-results": {
+			"@journ/source": "./src/test-results.tsx",
+			"types": "./dist/test-results.d.ts",
+			"solid": "./dist/test-results.jsx",
+			"default": "./dist/test-results.jsx"
+		},
+		"./attachment": {
+			"@journ/source": "./src/attachment.tsx",
+			"types": "./dist/attachment.d.ts",
+			"solid": "./dist/attachment.jsx",
+			"default": "./dist/attachment.jsx"
+		},
+		"./checkpoint": {
+			"@journ/source": "./src/checkpoint.tsx",
+			"types": "./dist/checkpoint.d.ts",
+			"solid": "./dist/checkpoint.jsx",
+			"default": "./dist/checkpoint.jsx"
+		},
+		"./model-selector": {
+			"@journ/source": "./src/model-selector.tsx",
+			"types": "./dist/model-selector.d.ts",
+			"solid": "./dist/model-selector.jsx",
+			"default": "./dist/model-selector.jsx"
+		},
+		"./prompt-input": {
+			"@journ/source": "./src/prompt-input.tsx",
+			"types": "./dist/prompt-input.d.ts",
+			"solid": "./dist/prompt-input.jsx",
+			"default": "./dist/prompt-input.jsx"
+		},
+		"./questionnaire": {
+			"@journ/source": "./src/questionnaire.tsx",
+			"types": "./dist/questionnaire.d.ts",
+			"solid": "./dist/questionnaire.jsx",
+			"default": "./dist/questionnaire.jsx"
+		},
+		"./suggestion": {
+			"@journ/source": "./src/suggestion.tsx",
+			"types": "./dist/suggestion.d.ts",
+			"solid": "./dist/suggestion.jsx",
+			"default": "./dist/suggestion.jsx"
+		},
+		"./chat": {
+			"@journ/source": "./src/chat.tsx",
+			"types": "./dist/chat.d.ts",
+			"solid": "./dist/chat.jsx",
+			"default": "./dist/chat.jsx"
+		},
+		"./message": {
+			"@journ/source": "./src/message.tsx",
+			"types": "./dist/message.d.ts",
+			"solid": "./dist/message.jsx",
+			"default": "./dist/message.jsx"
+		},
+		"./context": {
+			"@journ/source": "./src/context.tsx",
+			"types": "./dist/context.d.ts",
+			"solid": "./dist/context.jsx",
+			"default": "./dist/context.jsx"
+		},
+		"./file-tree": {
+			"@journ/source": "./src/file-tree.tsx",
+			"types": "./dist/file-tree.d.ts",
+			"solid": "./dist/file-tree.jsx",
+			"default": "./dist/file-tree.jsx"
+		},
+		"./inline-citation": {
+			"@journ/source": "./src/inline-citation.tsx",
+			"types": "./dist/inline-citation.d.ts",
+			"solid": "./dist/inline-citation.jsx",
+			"default": "./dist/inline-citation.jsx"
 		}
 	},
 	"publishConfig": {
@@ -388,6 +538,7 @@
 	},
 	"dependencies": {
 		"@journ/nude-solid": "workspace:*",
+		"@journ/ok-computer-solid": "workspace:*",
 		"animejs": "catalog:",
 		"tailwind-variants": "catalog:"
 	},

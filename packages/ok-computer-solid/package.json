@@ -1,0 +1,232 @@
+{
+	"name": "@journ/ok-computer-solid",
+	"version": "0.1.0",
+	"description": "Unstyled chat and agent parts for SolidJS 2, plus AI SDK helpers.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/ok-computer-solid"
+	},
+	"files": [
+		"dist",
+		"NOTICE.md"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"solid": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./chain-of-thought": {
+			"@journ/source": "./src/chain-of-thought.tsx",
+			"types": "./dist/chain-of-thought.d.ts",
+			"solid": "./dist/chain-of-thought.jsx",
+			"default": "./dist/chain-of-thought.jsx"
+		},
+		"./chat": {
+			"@journ/source": "./src/chat.tsx",
+			"types": "./dist/chat.d.ts",
+			"solid": "./dist/chat.jsx",
+			"default": "./dist/chat.jsx"
+		},
+		"./checkpoint": {
+			"@journ/source": "./src/checkpoint.tsx",
+			"types": "./dist/checkpoint.d.ts",
+			"solid": "./dist/checkpoint.jsx",
+			"default": "./dist/checkpoint.jsx"
+		},
+		"./confirmation": {
+			"@journ/source": "./src/confirmation.tsx",
+			"types": "./dist/confirmation.d.ts",
+			"solid": "./dist/confirmation.jsx",
+			"default": "./dist/confirmation.jsx"
+		},
+		"./context": {
+			"@journ/source": "./src/context.tsx",
+			"types": "./dist/context.d.ts",
+			"solid": "./dist/context.jsx",
+			"default": "./dist/context.jsx"
+		},
+		"./file-tree": {
+			"@journ/source": "./src/file-tree.tsx",
+			"types": "./dist/file-tree.d.ts",
+			"solid": "./dist/file-tree.jsx",
+			"default": "./dist/file-tree.jsx"
+		},
+		"./inline-citation": {
+			"@journ/source": "./src/inline-citation.tsx",
+			"types": "./dist/inline-citation.d.ts",
+			"solid": "./dist/inline-citation.jsx",
+			"default": "./dist/inline-citation.jsx"
+		},
+		"./message": {
+			"@journ/source": "./src/message.tsx",
+			"types": "./dist/message.d.ts",
+			"solid": "./dist/message.jsx",
+			"default": "./dist/message.jsx"
+		},
+		"./model-selector": {
+			"@journ/source": "./src/model-selector.tsx",
+			"types": "./dist/model-selector.d.ts",
+			"solid": "./dist/model-selector.jsx",
+			"default": "./dist/model-selector.jsx"
+		},
+		"./plan": {
+			"@journ/source": "./src/plan.tsx",
+			"types": "./dist/plan.d.ts",
+			"solid": "./dist/plan.jsx",
+			"default": "./dist/plan.jsx"
+		},
+		"./prompt-input": {
+			"@journ/source": "./src/prompt-input.tsx",
+			"types": "./dist/prompt-input.d.ts",
+			"solid": "./dist/prompt-input.jsx",
+			"default": "./dist/prompt-input.jsx"
+		},
+		"./queue": {
+			"@journ/source": "./src/queue.tsx",
+			"types": "./dist/queue.d.ts",
+			"solid": "./dist/queue.jsx",
+			"default": "./dist/queue.jsx"
+		},
+		"./reasoning": {
+			"@journ/source": "./src/reasoning.tsx",
+			"types": "./dist/reasoning.d.ts",
+			"solid": "./dist/reasoning.jsx",
+			"default": "./dist/reasoning.jsx"
+		},
+		"./sources": {
+			"@journ/source": "./src/sources.tsx",
+			"types": "./dist/sources.d.ts",
+			"solid": "./dist/sources.jsx",
+			"default": "./dist/sources.jsx"
+		},
+		"./stack-trace": {
+			"@journ/source": "./src/stack-trace.tsx",
+			"types": "./dist/stack-trace.d.ts",
+			"solid": "./dist/stack-trace.jsx",
+			"default": "./dist/stack-trace.jsx"
+		},
+		"./subagent": {
+			"@journ/source": "./src/subagent.tsx",
+			"types": "./dist/subagent.d.ts",
+			"solid": "./dist/subagent.jsx",
+			"default": "./dist/subagent.jsx"
+		},
+		"./suggestion": {
+			"@journ/source": "./src/suggestion.tsx",
+			"types": "./dist/suggestion.d.ts",
+			"solid": "./dist/suggestion.jsx",
+			"default": "./dist/suggestion.jsx"
+		},
+		"./task": {
+			"@journ/source": "./src/task.tsx",
+			"types": "./dist/task.d.ts",
+			"solid": "./dist/task.jsx",
+			"default": "./dist/task.jsx"
+		},
+		"./terminal": {
+			"@journ/source": "./src/terminal.tsx",
+			"types": "./dist/terminal.d.ts",
+			"solid": "./dist/terminal.jsx",
+			"default": "./dist/terminal.jsx"
+		},
+		"./test-results": {
+			"@journ/source": "./src/test-results.tsx",
+			"types": "./dist/test-results.d.ts",
+			"solid": "./dist/test-results.jsx",
+			"default": "./dist/test-results.jsx"
+		},
+		"./tool": {
+			"@journ/source": "./src/tool.tsx",
+			"types": "./dist/tool.d.ts",
+			"solid": "./dist/tool.jsx",
+			"default": "./dist/tool.jsx"
+		},
+		"./trace": {
+			"@journ/source": "./src/trace.tsx",
+			"types": "./dist/trace.d.ts",
+			"solid": "./dist/trace.jsx",
+			"default": "./dist/trace.jsx"
+		},
+		"./attachment": {
+			"@journ/source": "./src/attachment.tsx",
+			"types": "./dist/attachment.d.ts",
+			"solid": "./dist/attachment.jsx",
+			"default": "./dist/attachment.jsx"
+		},
+		"./code-block": {
+			"@journ/source": "./src/code-block.tsx",
+			"types": "./dist/code-block.d.ts",
+			"solid": "./dist/code-block.jsx",
+			"default": "./dist/code-block.jsx"
+		},
+		"./questionnaire": {
+			"@journ/source": "./src/questionnaire.tsx",
+			"types": "./dist/questionnaire.d.ts",
+			"solid": "./dist/questionnaire.jsx",
+			"default": "./dist/questionnaire.jsx"
+		},
+		"./ai-sdk": {
+			"@journ/source": "./src/ai-sdk/index.ts",
+			"types": "./dist/ai-sdk/index.d.ts",
+			"solid": "./dist/ai-sdk/index.js",
+			"default": "./dist/ai-sdk/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check",
+		"test:package": "node verify-package.ts"
+	},
+	"dependencies": {
+		"@journ/nude-solid": "workspace:*"
+	},
+	"devDependencies": {
+		"@solidjs/vite-plugin": "^3.0.1",
+		"@solidjs/web": "^2.0.4",
+		"ai": "catalog:",
+		"solid-js": "^2.0.4",
+		"vite": "^8.3.2",
+		"zod": "catalog:"
+	},
+	"peerDependencies": {
+		"@solidjs/web": "^2.0.4",
+		"ai": "catalog:peer",
+		"solid-js": "^2.0.4"
+	},
+	"peerDependenciesMeta": {
+		"ai": {
+			"optional": true
+		}
+	},
+	"nx": {
+		"sourceRoot": "packages/ok-computer-solid/src",
+		"projectType": "library",
+		"tags": [
+			"scope:primitives"
+		],
+		"targets": {
+			"test:package": {
+				"dependsOn": [
+					"build"
+				],
+				"cache": true,
+				"outputs": [
+					"{projectRoot}/build/verify"
+				]
+			}
+		}
+	}
+}
