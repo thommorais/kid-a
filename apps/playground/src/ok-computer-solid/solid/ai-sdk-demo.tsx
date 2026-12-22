@@ -8,6 +8,7 @@ import { For, Show } from 'solid-js'
 const script = createChat()
 	.user('Why does the session test fail?')
 	.assistant(({ writer }) => {
+		writer.sleep(1500)
 		writer.reasoning('The failure names the expiry branch, so I should read the comparison first.')
 		writer
 			.tool('read_file', { input: { path: 'src/session.ts' } })
@@ -37,10 +38,14 @@ const script = createChat()
 const textOf = (message: UIMessage) =>
 	message.parts.flatMap(part => (part.type === 'text' ? [part.text] : [])).join('\n\n')
 
+const isEmptyReply = (message: UIMessage) =>
+	message.role === 'assistant' &&
+	message.parts.every(part => part.type === 'step-start' || ('text' in part && !part.text))
+
 type Part = UIMessage['parts'][number]
 
 export const createAiSdkConversation = (ui: Kit, parts: Compose) => {
-	const { Reasoning, Sources, Tool } = ui
+	const { Chat, Reasoning, Sources, Tool } = ui
 	const { Composer, Prompts, Restore, Say, Shell, SourceList } = parts
 	const PartView = (props: { part: Part; streaming: boolean; onRespond: (response: ApprovalResponse) => void }) => (
 		<>
@@ -138,9 +143,14 @@ export const createAiSdkConversation = (ui: Kit, parts: Compose) => {
 				/>
 				<For each={chat.messages}>
 					{(message, index) => (
-						<Turn message={message} streaming={busy() && index() === chat.messages.length - 1} onRespond={respond} />
+						<Show when={!(chat.pending && isEmptyReply(message))}>
+							<Turn message={message} streaming={busy() && index() === chat.messages.length - 1} onRespond={respond} />
+						</Show>
 					)}
 				</For>
+				<Show when={chat.pending}>
+					<Chat.Pending />
+				</Show>
 				<Show when={chat.error}>{error => <Say role='assistant' text={error().message} />}</Show>
 			</Shell>
 		)
