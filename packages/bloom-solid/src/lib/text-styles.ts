@@ -11,7 +11,7 @@ const controlSize = 'py-2.5 text-base/6 sm:py-1.5 sm:text-sm/6'
 const fieldText = 'placeholder:text-current/60 scheme-light dark:scheme-dark'
 
 const fieldRing =
-	'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky aria-invalid:border-bloom-coral disabled:opacity-50'
+	'outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-bloom-focus aria-invalid:border-bloom-coral disabled:opacity-50'
 
 const selectedWhenActive = 'data-[state=active]:bg-bloom-canvas dark:data-[state=active]:bg-bloom-canvas-dark'
 const selectedWhenOn = 'data-[state=on]:bg-bloom-canvas dark:data-[state=on]:bg-bloom-canvas-dark'

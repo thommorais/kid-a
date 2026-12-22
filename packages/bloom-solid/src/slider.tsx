@@ -24,7 +24,7 @@ const Thumb = (props: ComponentProps<typeof Nude.Thumb>): JSX.Element => (
 		{...props}
 		class={cn(
 			canvasFill,
-			'block size-5 rounded-full border-2 border-current outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky',
+			'block size-5 rounded-full border-2 border-current outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-bloom-focus',
 			props.class,
 		)}
 	>

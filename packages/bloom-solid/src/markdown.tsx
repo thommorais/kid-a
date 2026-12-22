@@ -17,7 +17,7 @@ const components: MarkdownComponents = {
 		<a
 			{...omit(props, 'node')}
 			class={cn(
-				'rounded-sm underline decoration-current/40 underline-offset-4 outline-none hover:decoration-current focus-visible:outline-2 focus-visible:outline-bloom-sky',
+				'rounded-sm underline decoration-current/40 underline-offset-4 outline-none hover:decoration-current focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-bloom-focus',
 				props.class,
 			)}
 		/>

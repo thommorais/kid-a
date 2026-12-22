@@ -19,7 +19,7 @@ const Control = (props: ComponentProps<typeof Nude.Control>): JSX.Element => (
 		<Nude.Control
 			{...props}
 			class={cn(
-				'peer absolute inset-0 size-6 appearance-none rounded-full border-2 border-current/30 outline-none transition-colors checked:border-journ-coral focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky disabled:cursor-not-allowed',
+				'peer absolute inset-0 size-6 appearance-none rounded-full border-2 border-current/30 outline-none transition-colors checked:border-journ-coral focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-journ-focus disabled:cursor-not-allowed',
 				props.class,
 			)}
 		/>
