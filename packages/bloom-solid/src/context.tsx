@@ -10,7 +10,11 @@ import { TouchTarget } from './touch-target.jsx'
 const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => {
 	const context = useContextUsage()
 	return (
-		<Nude.Trigger {...omit(props, 'class', 'children')} class={cn(smallAction, 'tabular-nums', props.class)}>
+		<Nude.Trigger
+			{...omit(props, 'class', 'children')}
+			aria-label={props['aria-label'] ?? (props.children ? undefined : `${context.state.percent}% context used`)}
+			class={cn(smallAction, 'tabular-nums', props.class)}
+		>
 			<TouchTarget>
 				<Show when={props.children} fallback={`${context.state.percent}%`}>
 					{props.children}

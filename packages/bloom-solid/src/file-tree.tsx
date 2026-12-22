@@ -5,11 +5,15 @@ import { cn } from './lib/cn.js'
 import { ChevronRight } from './lib/icons.jsx'
 import { interactive } from './lib/interactive.js'
 import { createMotion, expand } from './lib/motion.js'
+import { labelTones } from './lib/tones.js'
 import { TouchTarget } from './touch-target.jsx'
 
 const row = cn(interactive, 'group flex w-full min-w-0 items-center gap-1.5 rounded-bloom px-1.5 text-left text-sm/6')
-const statusText =
-	'data-[status=added]:text-bloom-mint data-[status=deleted]:text-bloom-coral data-[status=deleted]:line-through'
+const statusTones: Record<NonNullable<FileNode['status']>, string> = {
+	added: labelTones.mint,
+	modified: labelTones.neutral,
+	deleted: labelTones.coral,
+}
 
 const List = (props: ComponentProps<typeof Nude.List>): JSX.Element => (
 	<Nude.List
@@ -41,12 +45,18 @@ const FolderContent = (props: ComponentProps<typeof Nude.FolderContent>): JSX.El
 const File = (props: ComponentProps<typeof Nude.File>): JSX.Element => (
 	<Nude.File
 		{...omit(props, 'class', 'children')}
-		class={cn(row, 'pl-6 aria-current:font-medium aria-current:after:bg-current/10', statusText, props.class)}
+		class={cn(row, 'pl-6 aria-current:font-medium aria-current:after:bg-current/10', props.class)}
 	>
 		<TouchTarget>
-			<span class='min-w-0 truncate'>{props.children ?? fileName(props.node)}</span>
+			<span class='min-w-0 truncate group-data-[status=deleted]:line-through'>
+				{props.children ?? fileName(props.node)}
+			</span>
 			<Show when={props.node.status}>
-				{status => <span class='ml-auto shrink-0 font-mono text-xs/5 opacity-60'>{status()}</span>}
+				{status => (
+					<span class={cn('ml-auto shrink-0 px-1.5 font-mono text-xs/5 rounded-bloom', statusTones[status()])}>
+						{status()}
+					</span>
+				)}
 			</Show>
 		</TouchTarget>
 	</Nude.File>

@@ -5,18 +5,24 @@ import { cn } from './lib/cn.js'
 import { interactive } from './lib/interactive.js'
 import { labelTones } from './lib/tones.js'
 import { Popover } from './popover.jsx'
+import { TouchTarget } from './touch-target.jsx'
 
-const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
-	<Nude.Trigger
-		{...omit(props, 'class')}
-		class={cn(
-			interactive,
-			'inline-flex items-center rounded-full px-2 align-baseline font-mono text-xs/5',
-			labelTones.neutral,
-			props.class,
-		)}
-	/>
-)
+const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => {
+	const context = useInlineCitation()
+	return (
+		<Nude.Trigger
+			{...omit(props, 'class', 'children')}
+			class={cn(
+				interactive,
+				'inline-flex items-center rounded-full px-2 align-baseline font-mono text-xs/5',
+				labelTones.neutral,
+				props.class,
+			)}
+		>
+			<TouchTarget>{props.children ?? context.state.name}</TouchTarget>
+		</Nude.Trigger>
+	)
+}
 const Content = (props: ComponentProps<typeof Popover.Content>): JSX.Element => (
 	<Popover.Content
 		{...omit(props, 'class')}
