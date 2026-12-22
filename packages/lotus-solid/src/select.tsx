@@ -12,7 +12,7 @@ const Root = (props: ComponentProps<typeof Nude.Root>): JSX.Element => (
 			class={cn(
 				pressReset,
 				control,
-				'peer col-start-1 row-start-1 cursor-default appearance-none rounded-full py-2.5 pr-10 pl-4 text-base/6 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky disabled:opacity-50 sm:py-1.5 sm:text-sm/6',
+				'peer col-start-1 row-start-1 cursor-default appearance-none rounded-full py-2.5 pr-10 pl-4 text-base/6 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-journ-focus disabled:opacity-50 sm:py-1.5 sm:text-sm/6',
 				props.class,
 			)}
 		/>
