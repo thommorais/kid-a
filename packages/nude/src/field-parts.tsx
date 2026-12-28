@@ -1,7 +1,7 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
-import * as RadixLabel from '@radix-ui/react-label'
+import { Label as BaseLabel } from './lib/label'
 import { Slot } from './lib/slot'
 import { useId, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { part } from './lib/part'
@@ -28,10 +28,10 @@ const Root = ({ invalid = false, ...props }: RootProps): JSX.Element => {
 	)
 }
 
-const Label: Styled<typeof RadixLabel.Root> = props => {
+const Label: Styled<typeof BaseLabel> = props => {
 	const { id } = useField()
 
-	return <RadixLabel.Root data-slot='field-label' htmlFor={id} {...props} />
+	return <BaseLabel data-slot='field-label' htmlFor={id} {...props} />
 }
 
 const Description: Styled<'p'> = props => {

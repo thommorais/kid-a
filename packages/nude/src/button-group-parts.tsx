@@ -1,7 +1,7 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
-import * as RadixSeparator from '@radix-ui/react-separator'
+import { Divider } from './divider'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
 import type { Styled } from './styled'
@@ -20,11 +20,11 @@ const Root = ({ orientation = 'horizontal', ...props }: RootProps): JSX.Element 
 
 const Text: Styled<'div'> = part('div', 'button-group-text')
 
-const Separator: Styled<typeof RadixSeparator.Root> = props => {
+const Separator: Styled<typeof Divider> = props => {
 	const { orientation } = useButtonGroup()
 
 	return (
-		<RadixSeparator.Root
+		<Divider
 			data-slot='button-group-separator'
 			decorative
 			orientation={orientation === 'horizontal' ? 'vertical' : 'horizontal'}

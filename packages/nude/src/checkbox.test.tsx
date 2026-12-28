@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { Checkbox } from './checkbox'
 
@@ -38,4 +38,44 @@ describe('Checkbox', () => {
 
 		expect(onCheckedChange).not.toHaveBeenCalled()
 	})
+})
+
+it('submits only checked values and restores the mixed state on form reset', () => {
+	const change = vi.fn()
+	render(
+		<form aria-label='Choices' onChange={change}>
+			<Checkbox.Root name='pick' value='all' required defaultChecked='indeterminate'>
+				<Checkbox.Indicator data-testid='mark' />
+			</Checkbox.Root>
+		</form>,
+	)
+	const form = screen.getByRole<HTMLFormElement>('form')
+	const control = screen.getByRole('checkbox')
+	const input = form.querySelector('input')!
+	expect(input.indeterminate).toBe(true)
+	expect(input.required).toBe(true)
+	expect(new FormData(form).has('pick')).toBe(false)
+	expect(screen.getByTestId('mark').dataset.state).toBe('indeterminate')
+	expect(fireEvent.keyDown(control, { key: 'Enter' })).toBe(false)
+	fireEvent.click(control)
+	expect(new FormData(form).get('pick')).toBe('all')
+	expect(change).toHaveBeenCalledOnce()
+	act(() => form.reset())
+	expect(control.getAttribute('aria-checked')).toBe('mixed')
+	expect(input.indeterminate).toBe(true)
+	expect(new FormData(form).has('pick')).toBe(false)
+})
+
+it('keeps a forced indicator mounted and respects a cancelled child click', () => {
+	const change = vi.fn()
+	render(
+		<Checkbox.Root asChild onCheckedChange={change}>
+			<button onClick={event => event.preventDefault()}>
+				<Checkbox.Indicator forceMount data-testid='mark' />
+			</button>
+		</Checkbox.Root>,
+	)
+	fireEvent.click(screen.getByRole('checkbox'))
+	expect(change).not.toHaveBeenCalled()
+	expect(screen.getByTestId('mark').dataset.state).toBe('unchecked')
 })

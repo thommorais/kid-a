@@ -32,3 +32,27 @@ describe('Progress', () => {
 		spy.mockRestore()
 	})
 })
+
+it('shares the value and completion state with a slotted indicator', () => {
+	render(
+		<Progress.Root value={4} max={4} getValueLabel={(value, max) => `${value} of ${max}`}>
+			<Progress.Indicator asChild>
+				<span data-testid='meter' />
+			</Progress.Indicator>
+		</Progress.Root>,
+	)
+	const bar = screen.getByRole('progressbar')
+	expect(bar.getAttribute('aria-valuetext')).toBe('4 of 4')
+	for (const node of [bar, screen.getByTestId('meter')]) {
+		expect(node.dataset.state).toBe('complete')
+		expect(node.dataset.value).toBe('4')
+		expect(node.dataset.max).toBe('4')
+	}
+})
+
+it('uses the clamped value for both the bar and accessible label', () => {
+	render(<Progress.Root value={150} max={100} />)
+	const bar = screen.getByRole('progressbar')
+	expect(bar.getAttribute('aria-valuenow')).toBe('100')
+	expect(bar.getAttribute('aria-valuetext')).toBe('100%')
+})

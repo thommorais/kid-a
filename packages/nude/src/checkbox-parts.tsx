@@ -1,12 +1,35 @@
 'use client'
 
-import * as RadixCheckbox from '@radix-ui/react-checkbox'
-import { part } from './lib/part'
-import type { Styled } from './styled'
+import { useRef, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
+import { createCheckControl, type CheckedState, type CheckProps } from './lib/check-control'
+import { useMergedRef } from './lib/merge-refs'
+import { usePresence } from './lib/presence'
+import { Slot } from './lib/slot'
 
-const Root: Styled<typeof RadixCheckbox.Root> = part(RadixCheckbox.Root, 'checkbox')
+const control = createCheckControl('checkbox')
+const Root: (props: CheckProps<CheckedState>) => JSX.Element = control.Root
+const useCheckbox = control.useCheck
 
-/** Shown while the root is checked or indeterminate. */
-const Indicator: Styled<typeof RadixCheckbox.Indicator> = part(RadixCheckbox.Indicator, 'checkbox-indicator')
+type IndicatorProps = ComponentPropsWithRef<'span'> & { asChild?: boolean; forceMount?: boolean }
+
+const Indicator = ({ asChild, forceMount, ref, style, ...props }: IndicatorProps): ReactNode => {
+	const Component = asChild ? Slot : 'span'
+	const state = useCheckbox()
+	const element = useRef<HTMLSpanElement>(null)
+	const mergedRef = useMergedRef(element, ref)
+	const { present } = usePresence(state['data-state'] !== 'unchecked', element)
+	if (!present && !forceMount) return null
+
+	return (
+		<Component
+			ref={mergedRef}
+			data-slot='checkbox-indicator'
+			aria-hidden
+			style={{ pointerEvents: 'none', ...style }}
+			{...state}
+			{...props}
+		/>
+	)
+}
 
 export { Root, Indicator }
