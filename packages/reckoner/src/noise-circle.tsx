@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { noiseCircle, type NoiseCircleSettings } from './domain/arts/noise-circle'
-import { createArtComponent } from './react/create-art-component'
+import { noiseCircle, type NoiseCircleSettings } from '@journ/reckoner-core/arts/noise-circle'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type NoiseCircleProps = ArtProps<NoiseCircleSettings>
 

@@ -1,7 +1,7 @@
 {
 	"name": "@journ/reckoner",
 	"version": "0.2.13",
-	"description": "WebGL shader art for React. Each art is one canvas component that draws with a small GLSL program. Web only.",
+	"description": "WebGPU shader art for React with a WebGL2 fallback.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -32,11 +32,8 @@
 		"format:check": "oxfmt --check"
 	},
 	"dependencies": {
-		"@journ/fitter-happier": "workspace:*",
-		"@journ/lift": "workspace:*"
-	},
-	"devDependencies": {
-		"@webgpu/types": "catalog:"
+		"@journ/lift": "workspace:*",
+		"@journ/reckoner-core": "workspace:*"
 	},
 	"peerDependencies": {
 		"react": "catalog:peer"

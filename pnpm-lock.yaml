@@ -369,6 +369,9 @@ importers:
       '@journ/reckoner':
         specifier: workspace:*
         version: link:../../packages/reckoner
+      '@journ/reckoner-solid':
+        specifier: workspace:*
+        version: link:../../packages/reckoner-solid
       '@solidjs/web':
         specifier: ^2.0.4
         version: 2.0.4(solid-js@2.0.4)
@@ -932,19 +935,47 @@ importers:
 
   packages/reckoner:
     dependencies:
-      '@journ/fitter-happier':
-        specifier: workspace:*
-        version: link:../fitter-happier
       '@journ/lift':
         specifier: workspace:*
         version: link:../lift
+      '@journ/reckoner-core':
+        specifier: workspace:*
+        version: link:../reckoner-core
       react:
         specifier: catalog:peer
         version: 19.3.1
+
+  packages/reckoner-core:
+    dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
     devDependencies:
       '@webgpu/types':
         specifier: 'catalog:'
         version: 0.1.74
+
+  packages/reckoner-solid:
+    dependencies:
+      '@journ/lift-solid':
+        specifier: workspace:*
+        version: link:../lift-solid
+      '@journ/reckoner-core':
+        specifier: workspace:*
+        version: link:../reckoner-core
+    devDependencies:
+      '@solidjs/vite-plugin':
+        specifier: ^3.0.1
+        version: 3.0.1(@babel/core@7.29.7)(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.0.3(@types/node@24.19.0)(happy-dom@20.14.5)(jsdom@30.1.1)(msw@2.15.0(@types/node@24.19.0)(typescript@7.0.2))(vite@8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0))))(solid-js@2.0.4)(vite@8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0))
+      '@solidjs/web':
+        specifier: ^2.0.4
+        version: 2.0.4(solid-js@2.0.4)
+      solid-js:
+        specifier: ^2.0.4
+        version: 2.0.4
+      vite:
+        specifier: ^8.3.2
+        version: 8.3.2(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.0)
 
 packages:
 

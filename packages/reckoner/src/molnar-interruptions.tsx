@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { molnarInterruptions, type MolnarInterruptionsSettings } from './domain/arts/molnar-interruptions'
-import { createArtComponent } from './react/create-art-component'
+import { molnarInterruptions, type MolnarInterruptionsSettings } from '@journ/reckoner-core/arts/molnar-interruptions'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type MolnarInterruptionsProps = ArtProps<MolnarInterruptionsSettings>
 

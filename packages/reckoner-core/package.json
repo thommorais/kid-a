@@ -1,0 +1,50 @@
+{
+	"name": "@journ/reckoner-core",
+	"version": "0.1.0",
+	"description": "Shared WebGPU and WebGL2 shaders and canvas playback for Reckoner.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/reckoner-core"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./arts/*": {
+			"@journ/source": "./src/domain/arts/*.ts",
+			"types": "./dist/domain/arts/*.d.ts",
+			"default": "./dist/domain/arts/*.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/fitter-happier": "workspace:*"
+	},
+	"devDependencies": {
+		"@webgpu/types": "catalog:"
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}

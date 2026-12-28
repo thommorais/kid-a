@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import type { Art } from '../domain/art'
+import type { Art } from '@journ/reckoner-core'
 
 const useShaderCanvas = vi.fn()
 
@@ -23,7 +23,7 @@ type Settings = { readonly amount: number; readonly wave: boolean; readonly appe
 
 const art: Art<Settings> = {
 	name: 'Test',
-	shader: { vertex: 'v', fragment: 'f' },
+	shader: { vertex: 'v', fragment: 'f', wgsl: { code: '', layout: [] } },
 	defaults: { amount: 3, wave: true, appearance: 'light' },
 	uniforms: ({ amount, wave }) => ({ amount, wave: wave ? 1 : 0 }),
 	draw: ({ amount }) => ({ primitive: 'points', vertices: amount }),
