@@ -17,6 +17,7 @@
 		"src/bloom-solid/types.ts",
 		"src/lotus-solid/solid/**/*.tsx",
 		"src/lotus-solid/types.ts",
-		"src/ok-computer-solid/solid/**/*.tsx"
+		"src/ok-computer-solid/solid/**/*.tsx",
+		"src/reckoner-solid/solid/**/*.tsx"
 	]
 }

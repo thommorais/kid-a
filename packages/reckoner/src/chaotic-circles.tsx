@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { chaoticCircles, type ChaoticCirclesSettings } from './domain/arts/chaotic-circles'
-import { createArtComponent } from './react/create-art-component'
+import { chaoticCircles, type ChaoticCirclesSettings } from '@journ/reckoner-core/arts/chaotic-circles'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type ChaoticCirclesProps = ArtProps<ChaoticCirclesSettings>
 

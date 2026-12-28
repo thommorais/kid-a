@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { orrery, type OrrerySettings } from './domain/arts/orrery'
-import { createArtComponent } from './react/create-art-component'
+import { orrery, type OrrerySettings } from '@journ/reckoner-core/arts/orrery'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type OrreryProps = ArtProps<OrrerySettings>
 

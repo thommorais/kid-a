@@ -23,7 +23,9 @@ Journ's frontend monorepo. Every package is published to npm under `@journ`. Go 
 | `packages/pb`                 | `@journ/pb`                 | PocketBase live lists, records and presence. No React, no DOM.               | web, React Native |
 | `packages/pb-react`           | `@journ/pb-react`           | React hooks for pb, plus a browser page visibility source.                   | web, React Native |
 | `packages/pb-solid`           | `@journ/pb-solid`           | SolidJS 2 primitives for pb, plus a browser page visibility source.          | web               |
-| `packages/reckoner`           | `@journ/reckoner`           | WebGL shader art components. Starts with chaotic circles.                    | web               |
+| `packages/reckoner`           | `@journ/reckoner`           | WebGPU and WebGL2 shader art for React.                                      | web               |
+| `packages/reckoner-core`      | `@journ/reckoner-core`      | Shared shaders and canvas playback for Reckoner.                             | web               |
+| `packages/reckoner-solid`     | `@journ/reckoner-solid`     | WebGPU and WebGL2 shader art for SolidJS 2.                                  | web               |
 | `apps/playground`             | private                     | Ladle previews for React and Solid UI packages, including ok-computer-solid. | web               |
 
 Web means PWAs and Wails webviews.
@@ -37,22 +39,23 @@ fitter-happier  <-  lift-solid  <-  lift-dom-solid
 fitter-happier-dom  <-  lift-dom-solid
 fitter-happier  <-  pb  <-  pb-react
 fitter-happier  <-  pb  <-  pb-solid
+fitter-happier  <-  reckoner-core  <-  reckoner, reckoner-solid  <-  playground
 nude-solid  <-  ok-computer-solid  <-  bloom-solid, playground
 fitter-happier-dom  <-  pb-react, pb-solid
 lift  <-  nude  <-  bloom  <-  playground
                                     <-  lotus  <-
 ```
 
-reckoner uses lift and has no other dependency here, and the playground uses it. nude also uses fitter-happier directly, and bloom and lotus use lift. lozenge depends on no other package here; the playground uses it.
+reckoner uses lift and reckoner-solid uses lift-solid for reduced motion. nude also uses fitter-happier directly, and bloom and lotus use lift. lozenge depends on no other package here; the playground uses it.
 
-| Tag                | Project                                                        | May depend on                      |
-| ------------------ | -------------------------------------------------------------- | ---------------------------------- |
-| `scope:utils`      | fitter-happier, fitter-happier-dom                             | nothing                            |
-| `scope:data`       | pb                                                             | utils                              |
-| `scope:hooks`      | lift, lift-dom, lift-solid, lift-dom-solid, pb-react, pb-solid | hooks, data, utils                 |
-| `scope:primitives` | nude, lozenge, ok-computer-solid                               | primitives, hooks, data, utils     |
-| `scope:ui`         | bloom, lotus                                                   | primitives, hooks, data, utils     |
-| `scope:app`        | playground                                                     | ui, primitives, hooks, data, utils |
+| Tag                | Project                                                                   | May depend on                      |
+| ------------------ | ------------------------------------------------------------------------- | ---------------------------------- |
+| `scope:utils`      | fitter-happier, fitter-happier-dom                                        | nothing                            |
+| `scope:data`       | pb                                                                        | utils                              |
+| `scope:hooks`      | lift, lift-dom, lift-solid, lift-dom-solid, pb-react, pb-solid            | hooks, data, utils                 |
+| `scope:primitives` | nude, lozenge, ok-computer-solid, reckoner, reckoner-core, reckoner-solid | primitives, hooks, data, utils     |
+| `scope:ui`         | bloom, lotus                                                              | primitives, hooks, data, utils     |
+| `scope:app`        | playground                                                                | ui, primitives, hooks, data, utils |
 
 `pnpm check-boundaries` (`tools/check-boundaries.ts`) reads the Nx project graph and fails when:
 

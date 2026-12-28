@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { topographic, type TopographicSettings } from './domain/arts/topographic'
-import { createArtComponent } from './react/create-art-component'
+import { topographic, type TopographicSettings } from '@journ/reckoner-core/arts/topographic'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type TopographicProps = ArtProps<TopographicSettings>
 

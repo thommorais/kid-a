@@ -1,0 +1,102 @@
+{
+	"name": "@journ/reckoner-solid",
+	"version": "0.1.0",
+	"description": "WebGPU shader art for SolidJS 2 with a WebGL2 fallback.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thommorais/kid-a.git",
+		"directory": "packages/reckoner-solid"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"@journ/source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"solid": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./chaotic-circles": {
+			"@journ/source": "./src/chaotic-circles.ts",
+			"types": "./dist/chaotic-circles.d.ts",
+			"solid": "./dist/chaotic-circles.js",
+			"default": "./dist/chaotic-circles.js"
+		},
+		"./mesh-wave": {
+			"@journ/source": "./src/mesh-wave.ts",
+			"types": "./dist/mesh-wave.d.ts",
+			"solid": "./dist/mesh-wave.js",
+			"default": "./dist/mesh-wave.js"
+		},
+		"./molnar-interruptions": {
+			"@journ/source": "./src/molnar-interruptions.ts",
+			"types": "./dist/molnar-interruptions.d.ts",
+			"solid": "./dist/molnar-interruptions.js",
+			"default": "./dist/molnar-interruptions.js"
+		},
+		"./noise-circle": {
+			"@journ/source": "./src/noise-circle.ts",
+			"types": "./dist/noise-circle.d.ts",
+			"solid": "./dist/noise-circle.js",
+			"default": "./dist/noise-circle.js"
+		},
+		"./orrery": {
+			"@journ/source": "./src/orrery.ts",
+			"types": "./dist/orrery.d.ts",
+			"solid": "./dist/orrery.js",
+			"default": "./dist/orrery.js"
+		},
+		"./sticks": {
+			"@journ/source": "./src/sticks.ts",
+			"types": "./dist/sticks.d.ts",
+			"solid": "./dist/sticks.js",
+			"default": "./dist/sticks.js"
+		},
+		"./topographic": {
+			"@journ/source": "./src/topographic.ts",
+			"types": "./dist/topographic.d.ts",
+			"solid": "./dist/topographic.js",
+			"default": "./dist/topographic.js"
+		},
+		"./triangles": {
+			"@journ/source": "./src/triangles.ts",
+			"types": "./dist/triangles.d.ts",
+			"solid": "./dist/triangles.js",
+			"default": "./dist/triangles.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"test": "vitest run",
+		"typecheck": "tsc -b",
+		"lint": "oxlint",
+		"format:check": "oxfmt --check"
+	},
+	"dependencies": {
+		"@journ/lift-solid": "workspace:*",
+		"@journ/reckoner-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@solidjs/vite-plugin": "^3.0.1",
+		"@solidjs/web": "^2.0.4",
+		"solid-js": "^2.0.4",
+		"vite": "^8.3.2"
+	},
+	"peerDependencies": {
+		"@solidjs/web": "^2.0.4",
+		"solid-js": "^2.0.4"
+	},
+	"nx": {
+		"tags": [
+			"scope:primitives"
+		]
+	}
+}
