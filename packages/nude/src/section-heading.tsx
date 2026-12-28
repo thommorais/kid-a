@@ -1,4 +1,4 @@
-import * as Separator from '@radix-ui/react-separator'
+import { Divider } from './divider'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
 import type { Styled } from './styled'
@@ -13,10 +13,7 @@ const Title = ({ level = 2, ...props }: TitleProps): JSX.Element => {
 	return <Element data-slot='section-heading-title' {...props} />
 }
 
-const Rule: Styled<typeof Separator.Root> = part(Separator.Root, 'section-heading-rule', {
-	orientation: 'horizontal',
-	decorative: true,
-})
+const Rule: Styled<typeof Divider> = part(Divider, 'section-heading-rule')
 
 const Action: Styled<'div'> = part('div', 'section-heading-action')
 

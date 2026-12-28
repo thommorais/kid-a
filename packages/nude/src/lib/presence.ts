@@ -13,6 +13,10 @@ const usePresence = (open: boolean, ref: RefObject<HTMLElement | null>): Presenc
 	}
 	useLayoutEffect(() => {
 		if (open || !present) return
+		if (!ref.current?.getAnimations?.({ subtree: true }).length) {
+			setPresent(false)
+			return
+		}
 		let active = true
 		const frame = requestAnimationFrame(() => {
 			const animations = (ref.current?.getAnimations?.({ subtree: true }) ?? []).filter(

@@ -53,3 +53,11 @@ describe('Donut', () => {
 		spy.mockRestore()
 	})
 })
+
+it('labels the clamped value and preserves the donut slot', () => {
+	render(<Donut.Root value={-1} max={5} getValueLabel={value => `${value} items`} />)
+	const bar = screen.getByRole('progressbar')
+	expect(bar.dataset.slot).toBe('donut')
+	expect(bar.dataset.state).toBe('loading')
+	expect(bar.getAttribute('aria-valuetext')).toBe('0 items')
+})
