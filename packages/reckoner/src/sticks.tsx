@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { sticks, type SticksSettings } from './domain/arts/sticks'
-import { createArtComponent } from './react/create-art-component'
+import { sticks, type SticksSettings } from '@journ/reckoner-core/arts/sticks'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type SticksProps = ArtProps<SticksSettings>
 

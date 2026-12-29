@@ -5,7 +5,7 @@ import './stories.css'
 
 type SolidStory = ((args: DemoArgs) => ReactElement) & {
 	args?: DemoArgs
-	argTypes?: Record<string, { options: string[]; control: { type: 'select' } }>
+	argTypes?: Record<string, { options: readonly (string | number)[]; control: { type: 'select' | 'radio' } }>
 }
 
 const createSolidStory = (name: DemoName): SolidStory => {

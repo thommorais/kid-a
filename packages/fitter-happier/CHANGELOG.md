@@ -1,14 +1,26 @@
+## 0.3.10 (2026-12-29)
+
+This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
+
+## 0.3.9 (2026-12-22)
+
+This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
+
+## 0.3.8 (2026-12-22)
+
+This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
+
 ## 0.3.7 (2026-12-04)
 
 This was a version bump only for @journ/fitter-happier to align it with other projects, there were no code changes.
 
 ## 0.3.6 (2026-12-04)
 
-### 🚀 Features
+### Features
 
 - **lift-solid:** add Solid 2 state and DOM primitives ([#35](https://github.com/thommorais/kid-a/pull/35))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 
@@ -42,11 +54,11 @@ This was a version bump only for @journ/fitter-happier to align it with other pr
 
 ## 0.2.0 (2026-10-09)
 
-### 🚀 Features
+### Features
 
 - **fitter-happier:** add idle-queue, safe-return and try-catch ([70203f7](https://github.com/thommorais/kid-a/commit/70203f7))
 
-### ❤️ Thank You
+### Thank You
 
 - Thom Morais @thommorais
 

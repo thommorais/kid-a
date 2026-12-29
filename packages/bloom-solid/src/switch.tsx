@@ -15,7 +15,7 @@ const Control = (props: ComponentProps<typeof Nude.Control>): JSX.Element => (
 			{...props}
 			class={cn(
 				trackFill,
-				'peer absolute inset-0 h-6 w-11 appearance-none rounded-full outline-none transition-colors checked:bg-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky disabled:cursor-not-allowed motion-reduce:transition-none',
+				'peer absolute inset-0 h-6 w-11 appearance-none rounded-full outline-none transition-colors checked:bg-current focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-bloom-focus disabled:cursor-not-allowed motion-reduce:transition-none',
 				props.class,
 			)}
 		/>

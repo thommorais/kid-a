@@ -24,7 +24,7 @@ const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
 		class={cn(
 			pressReset,
 			displayHeading,
-			'group flex flex-1 cursor-default items-center justify-between gap-4 py-3 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky disabled:opacity-50',
+			'group flex flex-1 cursor-default items-center justify-between gap-4 py-3 text-left outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-journ-focus disabled:opacity-50',
 			props.class,
 		)}
 	>

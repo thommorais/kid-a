@@ -35,7 +35,13 @@ export default defineConfig({
 		conditions: ['@journ/source', ...defaultClientConditions],
 	},
 	optimizeDeps: {
-		exclude: ['@journ/nude-solid', '@journ/bloom-solid', '@journ/lotus-solid'],
+		exclude: [
+			'@journ/nude-solid',
+			'@journ/bloom-solid',
+			'@journ/lotus-solid',
+			'@journ/ok-computer-solid',
+			'@journ/reckoner-solid',
+		],
 		include: ['solid-js', '@solidjs/web'],
 		esbuildOptions: { jsx: 'preserve' },
 	},

@@ -1,6 +1,6 @@
 {
 	"name": "@journ/bloom",
-	"version": "0.3.8",
+	"version": "0.3.11",
 	"description": "Styled UI library A. Wraps nude primitives with a Tailwind style layer and ships precompiled, prefixed CSS. Sibling of lotus, web only.",
 	"license": "MIT",
 	"repository": {
@@ -45,6 +45,7 @@
 	"dependencies": {
 		"@journ/lift": "workspace:*",
 		"@journ/nude": "workspace:*",
+		"@journ/ok-computer": "workspace:*",
 		"animejs": "catalog:",
 		"lucide-react": "catalog:",
 		"tailwind-variants": "catalog:"

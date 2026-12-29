@@ -12,7 +12,7 @@ const insetLabel =
 const insetControl =
 	'[&_:is(input,textarea)]:w-full [&_:is(input,textarea)]:rounded-none [&_:is(input,textarea)]:bg-transparent [&_:is(input,textarea)]:p-0 [&_:is(input,textarea)]:text-[0.9375rem]/5 [&_:is(input,textarea)]:outline-none [&_:is(input,textarea)]:focus-visible:outline-none [&_:is(input,textarea)]:aria-invalid:outline-none'
 const fieldFrame = tv({
-	base: `has-focus-visible:outline-journ-sky has-[[aria-invalid=true]]:outline-journ-coral grid grid-cols-1 items-center gap-x-2.5 gap-y-0.5 rounded-3xl px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-[[aria-invalid=true]]:outline-2 has-[[data-slot=field-action]]:grid-cols-[1fr_auto] ${insetLabel} ${insetControl}`,
+	base: `has-focus-visible:outline-journ-focus has-[[aria-invalid=true]]:outline-journ-coral grid grid-cols-1 items-center gap-x-2.5 gap-y-0.5 rounded-3xl px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-[[aria-invalid=true]]:outline-2 has-[[data-slot=field-action]]:grid-cols-[1fr_auto] ${insetLabel} ${insetControl}`,
 	variants: { tone: surfaceTones },
 	defaultVariants: { tone: 'surface' },
 })

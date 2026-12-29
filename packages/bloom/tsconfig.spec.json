@@ -16,6 +16,9 @@
 		},
 		{
 			"path": "../nude/tsconfig.lib.json"
+		},
+		{
+			"path": "../ok-computer/tsconfig.lib.json"
 		}
 	]
 }

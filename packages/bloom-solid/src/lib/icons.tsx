@@ -54,6 +54,18 @@ const outline = {
 	'aria-hidden': 'true',
 } as const
 
+const ChevronLeft = (props: JSX.SvgSVGAttributes<SVGSVGElement>): JSX.Element => (
+	<svg {...outline} {...props}>
+		<path d='m15 18-6-6 6-6' />
+	</svg>
+)
+
+const ChevronRight = (props: JSX.SvgSVGAttributes<SVGSVGElement>): JSX.Element => (
+	<svg {...outline} {...props}>
+		<path d='m9 18 6-6-6-6' />
+	</svg>
+)
+
 const CircleCheck = (props: JSX.SvgSVGAttributes<SVGSVGElement>): JSX.Element => (
 	<svg {...outline} {...props}>
 		<circle cx='12' cy='12' r='10' />
@@ -82,4 +94,4 @@ const Info = (props: JSX.SvgSVGAttributes<SVGSVGElement>): JSX.Element => (
 	</svg>
 )
 
-export { Check, ChevronDown, CircleAlert, CircleCheck, Close, Info, TriangleAlert }
+export { Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Close, Info, TriangleAlert }

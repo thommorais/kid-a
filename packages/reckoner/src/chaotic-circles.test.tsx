@@ -138,6 +138,13 @@ describe('ChaoticCircles element', () => {
 		expect(canvas?.getAttribute('data-testid')).toBe('art')
 	})
 
+	it('forwards refs without replacing the renderer ref', () => {
+		const ref = { current: null }
+		const { container } = render(<ChaoticCircles ref={ref} />)
+		expect(ref.current).toBe(container.querySelector('canvas'))
+		expect(gl.drawArraysInstanced).toHaveBeenCalledOnce()
+	})
+
 	it('adds no inline style or class of its own', () => {
 		const { container } = render(<ChaoticCircles />)
 

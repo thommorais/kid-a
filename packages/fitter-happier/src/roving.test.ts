@@ -114,6 +114,27 @@ describe('rovingStop', () => {
 		expect(rovingStop([item('a', { disabled: true }), item('b', { disabled: true })])).toBe('a')
 	})
 
+	it('skips an item that cannot take focus', () => {
+		expect(rovingStop([{ ...item('a'), focusable: false }, item('b')])).toBe('b')
+	})
+
+	it('skips a remembered item that cannot take focus', () => {
+		expect(rovingStop([item('a'), { ...item('b'), focusable: false }], 'b')).toBe('a')
+	})
+
+	it('skips a preferred item that cannot take focus', () => {
+		expect(rovingStop([item('a'), { ...item('b', { preferred: true }), focusable: false }])).toBe('a')
+	})
+
+	it('ignores focusability when no item can take focus', () => {
+		expect(
+			rovingStop([
+				{ ...item('a'), focusable: false },
+				{ ...item('b', { preferred: true }), focusable: false },
+			]),
+		).toBe('b')
+	})
+
 	it('has no stop without items', () => {
 		expect(rovingStop([])).toBeNull()
 	})

@@ -39,6 +39,13 @@ const demoNames = [
 	'plan-cards',
 	'chat-demo-rail',
 	'phone-mock',
+	'drawer',
+	'calendar',
+	'date-picker',
+	'date-range-picker',
+	'date-input',
+	'month-picker',
+	'month-stepper',
 ] as const
 
 type DemoName = (typeof demoNames)[number]
