@@ -2,7 +2,7 @@ import { createEffect, createSignal, onSettled, type Accessor } from 'solid-js'
 import { makeEventListener } from './event-listener.js'
 import { createDismissLayer } from './dismiss.js'
 import { createPresence } from './presence.js'
-import { placeFloating, type Align, type FloatingPlacement, type Side } from './floating.js'
+import { placeFloating, type Align, type FloatingPlacement, type Side } from '@journ/fitter-happier/floating'
 
 type AnchoredOptions = {
 	side?: Side

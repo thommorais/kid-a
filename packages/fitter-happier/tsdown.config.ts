@@ -2,6 +2,9 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
 	entry: {
+		'slider-math': 'src/slider-math.ts',
+		roving: 'src/roving.ts',
+		floating: 'src/floating.ts',
 		clamp: 'src/clamp.ts',
 		debounce: 'src/debounce.ts',
 		month: 'src/month.ts',

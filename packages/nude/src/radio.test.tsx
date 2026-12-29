@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { Radio } from './radio'
 
@@ -84,4 +84,50 @@ describe('Radio', () => {
 
 		expect(screen.getByTestId('word-indicator').dataset.state).toBe('unchecked')
 	})
+})
+
+it('selects on arrow movement, submits the group value and resets to its default', () => {
+	const change = vi.fn()
+	render(
+		<form aria-label='Plan'>
+			<Radio.Group name='plan' required defaultValue='a' onValueChange={change} dir='rtl' loop={false}>
+				<Radio.Item value='a' aria-label='A' />
+				<Radio.Item value='b' aria-label='B' disabled />
+				<Radio.Card value='c'>C</Radio.Card>
+			</Radio.Group>
+		</form>,
+	)
+	const form = screen.getByRole<HTMLFormElement>('form')
+	const a = screen.getByRole('radio', { name: 'A' })
+	const c = screen.getByText('C')
+	expect(new FormData(form).getAll('plan')).toEqual(['a'])
+	expect(screen.getByRole('radiogroup').getAttribute('aria-required')).toBe('true')
+	a.focus()
+	fireEvent.keyDown(a, { key: 'ArrowLeft' })
+	expect(document.activeElement).toBe(c)
+	fireEvent.keyDown(c, { key: 'ArrowLeft' })
+	expect(document.activeElement).toBe(c)
+	expect(change).toHaveBeenCalledExactlyOnceWith('c')
+	expect(new FormData(form).getAll('plan')).toEqual(['c'])
+	act(() => form.reset())
+	expect(a.dataset.state).toBe('checked')
+	expect(new FormData(form).getAll('plan')).toEqual(['a'])
+})
+
+it('honors external form ownership and controlled selection', () => {
+	const change = vi.fn()
+	render(
+		<>
+			<form id='choice' aria-label='Choice' />
+			<Radio.Group form='choice' name='pick' value='a' onValueChange={change}>
+				<Radio.Item value='a' aria-label='A' />
+				<Radio.Card value='b' asChild>
+					<button>B</button>
+				</Radio.Card>
+			</Radio.Group>
+		</>,
+	)
+	fireEvent.click(screen.getByText('B'))
+	expect(change).toHaveBeenCalledExactlyOnceWith('b')
+	expect(new FormData(screen.getByRole<HTMLFormElement>('form')).getAll('pick')).toEqual(['a'])
 })

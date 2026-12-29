@@ -1,10 +1,16 @@
 'use client'
 
-import * as RadixSwitch from '@radix-ui/react-switch'
-import { part } from './lib/part'
-import type { Styled } from './styled'
+import type { ComponentPropsWithRef, JSX } from 'react'
+import { createCheckControl, type CheckProps } from './lib/check-control'
+import { Slot } from './lib/slot'
 
-const Root: Styled<typeof RadixSwitch.Root> = part(RadixSwitch.Root, 'switch')
-const Thumb: Styled<typeof RadixSwitch.Thumb> = part(RadixSwitch.Thumb, 'switch-thumb')
+const control = createCheckControl('switch')
+const Root: (props: CheckProps<boolean>) => JSX.Element = control.Root
+const useSwitch = control.useCheck
+
+const Thumb = ({ asChild, ...props }: ComponentPropsWithRef<'span'> & { asChild?: boolean }): JSX.Element => {
+	const Component = asChild ? Slot : 'span'
+	return <Component data-slot='switch-thumb' aria-hidden {...useSwitch()} {...props} />
+}
 
 export { Root, Thumb }

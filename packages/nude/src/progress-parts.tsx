@@ -1,31 +1,57 @@
 'use client'
 
+import { clamp } from '@journ/fitter-happier/clamp'
 import { createRequiredContext } from '@journ/lift/required-context'
-import * as RadixProgress from '@radix-ui/react-progress'
 import type { ComponentPropsWithRef, JSX } from 'react'
-import type { Styled } from './styled'
+import { Slot } from './lib/slot'
 
-const [PercentageContext, usePercentage] = createRequiredContext<number>('Progress.Root')
+type ProgressState = { value: number; max: number }
+const [ProgressContext, useProgress] = createRequiredContext<ProgressState>('Progress.Root')
 
-type RootProps = Omit<ComponentPropsWithRef<typeof RadixProgress.Root>, 'value'> & { value: number }
+type PartProps = ComponentPropsWithRef<'div'> & { asChild?: boolean }
+type ProgressProps = PartProps & {
+	value: number
+	max?: number
+	getValueLabel?: (value: number, max: number) => string
+}
 
-const Root = ({ value, max = 100, ...props }: RootProps): JSX.Element => {
-	const percentage = Math.min(100, Math.max(0, (value / max) * 100))
+const attributes = ({ value, max }: ProgressState) => ({
+	'data-state': value === max ? 'complete' : 'loading',
+	'data-value': value,
+	'data-max': max,
+})
+
+const Root = ({ asChild, value, max = 100, getValueLabel, ...props }: ProgressProps): JSX.Element => {
+	const Component = asChild ? Slot : 'div'
+	const limit = Number.isFinite(max) && max > 0 ? max : 100
+	const current = Number.isNaN(value) ? 0 : clamp(value, 0, limit)
+	const state = { value: current, max: limit }
 
 	return (
-		<PercentageContext value={percentage}>
-			<RadixProgress.Root data-slot='progress' value={value} max={max} {...props} />
-		</PercentageContext>
+		<ProgressContext value={state}>
+			<Component
+				data-slot='progress'
+				role='progressbar'
+				aria-valuemin={0}
+				aria-valuemax={limit}
+				aria-valuenow={current}
+				aria-valuetext={getValueLabel ? getValueLabel(current, limit) : `${Math.round((current / limit) * 100)}%`}
+				{...attributes(state)}
+				{...props}
+			/>
+		</ProgressContext>
 	)
 }
 
-/** Slides in from the left as the value grows. */
-const Indicator: Styled<typeof RadixProgress.Indicator> = ({ style, ...props }) => {
-	const percentage = usePercentage()
+const Indicator = ({ asChild, style, ...props }: PartProps): JSX.Element => {
+	const Component = asChild ? Slot : 'div'
+	const state = useProgress()
+	const percentage = (state.value / state.max) * 100
 
 	return (
-		<RadixProgress.Indicator
+		<Component
 			data-slot='progress-indicator'
+			{...attributes(state)}
 			{...props}
 			style={{ ...style, transform: `translateX(-${100 - percentage}%)` }}
 		/>
@@ -33,4 +59,4 @@ const Indicator: Styled<typeof RadixProgress.Indicator> = ({ style, ...props }) 
 }
 
 export { Root, Indicator }
-export type { RootProps as ProgressProps }
+export type { ProgressProps }

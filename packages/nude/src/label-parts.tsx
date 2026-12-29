@@ -1,7 +1,7 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
-import * as RadixLabel from '@radix-ui/react-label'
+import { Label as BaseLabel } from './lib/label'
 import {
 	useCallback,
 	useEffect,
@@ -125,13 +125,13 @@ const useControlState = (control: HTMLElement | null): ControlState => {
 
 const flag = (on: boolean) => (on ? '' : undefined)
 
-const Root = ({ htmlFor, ref, ...props }: ComponentPropsWithRef<typeof RadixLabel.Root>): JSX.Element => {
+const Root = ({ htmlFor, ref, ...props }: ComponentPropsWithRef<typeof BaseLabel>): JSX.Element => {
 	const [label, setLabel] = useState<HTMLLabelElement | null>(null)
 	const state = useControlState(useControl(label, htmlFor))
 
 	return (
 		<LabelContext value={{ state }}>
-			<RadixLabel.Root
+			<BaseLabel
 				data-slot='label'
 				htmlFor={htmlFor}
 				ref={useMergedRef(setLabel, ref)}

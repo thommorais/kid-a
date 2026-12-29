@@ -4,7 +4,7 @@ import { Button, type ButtonProps } from './button.jsx'
 import { createControllable } from './controllable.js'
 import { composeEventHandlers } from './events.js'
 import { mergeRefs } from './lib/refs.js'
-import { moveFocus, type Orientation } from './lib/roving.js'
+import { moveFocus, type Orientation } from '@journ/fitter-happier/roving'
 import { RovingContext, createRovingGroup, useRovingItem } from './lib/roving-group.js'
 
 type ToggleGroupContextValue = {

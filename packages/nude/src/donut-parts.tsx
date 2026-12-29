@@ -1,8 +1,7 @@
 'use client'
 
-import { clamp } from '@journ/fitter-happier/clamp'
 import { createRequiredContext } from '@journ/lift/required-context'
-import * as RadixProgress from '@radix-ui/react-progress'
+import { Root as ProgressRoot, type ProgressProps } from './progress-parts'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { part } from './lib/part'
 import { ratioOf } from './lib/ratio'
@@ -14,11 +13,11 @@ const CENTER = VIEW_BOX / 2
 const [PercentageContext, usePercentage] = createRequiredContext<number>('Donut.Root')
 const [ThicknessContext, useThickness] = createRequiredContext<number>('Donut.Ring')
 
-type RootProps = Omit<ComponentPropsWithRef<typeof RadixProgress.Root>, 'value'> & { value: number }
+type RootProps = ProgressProps
 
 const Root = ({ value, max = 100, ...props }: RootProps): JSX.Element => (
 	<PercentageContext value={Math.round(ratioOf(value, max) * 10_000) / 100}>
-		<RadixProgress.Root data-slot='donut' value={clamp(value, 0, max)} max={max} {...props} />
+		<ProgressRoot data-slot='donut' value={value} max={max} {...props} />
 	</PercentageContext>
 )
 

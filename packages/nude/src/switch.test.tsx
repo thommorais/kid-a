@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { Switch } from './switch'
 
@@ -36,4 +36,49 @@ describe('Switch', () => {
 
 		expect(onCheckedChange).not.toHaveBeenCalled()
 	})
+})
+
+it('resets the thumb and form value together', () => {
+	render(
+		<form aria-label='Preferences'>
+			<Switch.Root defaultChecked name='alerts'>
+				<Switch.Thumb data-testid='thumb' />
+			</Switch.Root>
+			<Switch.Root defaultChecked disabled name='ignored' />
+		</form>,
+	)
+	const form = screen.getByRole<HTMLFormElement>('form')
+	expect(new FormData(form).get('alerts')).toBe('on')
+	expect(new FormData(form).has('ignored')).toBe(false)
+	fireEvent.click(screen.getAllByRole('switch')[0]!)
+	expect(new FormData(form).has('alerts')).toBe(false)
+	act(() => form.reset())
+	expect(screen.getByTestId('thumb').dataset.state).toBe('checked')
+	expect(new FormData(form).get('alerts')).toBe('on')
+})
+
+it('leaves a controlled switch unchanged until its owner updates it', () => {
+	const change = vi.fn()
+	renderSwitch({ checked: false, onCheckedChange: change })
+	const control = screen.getByRole('switch')
+	fireEvent.click(control)
+	expect(change).toHaveBeenCalledExactlyOnceWith(true)
+	expect(control.dataset.state).toBe('unchecked')
+})
+
+it('avoids an extra input outside a form and honors an explicit form owner', () => {
+	const view = (form?: string) => (
+		<>
+			<form id='settings' aria-label='Settings' />
+			<Switch.Root form={form} name='theme' value='dark' />
+		</>
+	)
+	const { container, rerender } = render(view())
+	expect(container.querySelector('input')).toBeNull()
+	rerender(view('settings'))
+	fireEvent.click(screen.getByRole('switch'))
+	const form = screen.getByRole<HTMLFormElement>('form')
+	expect(new FormData(form).get('theme')).toBe('dark')
+	act(() => form.reset())
+	expect(screen.getByRole('switch').dataset.state).toBe('unchecked')
 })

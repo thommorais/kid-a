@@ -10,6 +10,7 @@
 		"isolatedDeclarations": false,
 		"removeComments": true
 	},
+	"references": [{ "path": "../fitter-happier/tsconfig.lib.json" }],
 	"include": ["src/**/*.ts", "src/**/*.tsx"],
 	"exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
 }

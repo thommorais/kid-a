@@ -2,7 +2,7 @@
 
 import { createRequiredContext } from '@journ/lift/required-context'
 import { useControllableState } from '@journ/lift/use-controllable-state'
-import { Slot } from '@radix-ui/react-slot'
+import { Slot } from './lib/slot'
 import type { ChangeEvent, JSX, ReactNode } from 'react'
 import type { Styled } from './styled'
 

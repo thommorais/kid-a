@@ -1,10 +1,23 @@
-import * as Separator from '@radix-ui/react-separator'
-import { part } from './lib/part'
-import type { Styled } from './styled'
+import type { ComponentPropsWithRef, JSX } from 'react'
+import { Slot } from './lib/slot'
 
-const Divider: Styled<typeof Separator.Root> = part(Separator.Root, 'divider', {
-	orientation: 'horizontal',
-	decorative: true,
-})
+type DividerProps = ComponentPropsWithRef<'div'> & {
+	asChild?: boolean
+	orientation?: 'horizontal' | 'vertical'
+	decorative?: boolean
+}
+
+const Divider = ({ asChild, orientation = 'horizontal', decorative = true, ...props }: DividerProps): JSX.Element => {
+	const Component = asChild ? Slot : 'div'
+	return (
+		<Component
+			data-slot='divider'
+			data-orientation={orientation}
+			role={decorative ? 'none' : 'separator'}
+			aria-orientation={!decorative && orientation === 'vertical' ? orientation : undefined}
+			{...props}
+		/>
+	)
+}
 
 export { Divider }

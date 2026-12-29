@@ -123,3 +123,18 @@ describe('Label', () => {
 		expect(() => render(<Label.Indicator when='required' />)).toThrow(/Label.Root/)
 	})
 })
+
+it('prevents double-click selection on the label but leaves nested inputs alone', () => {
+	render(
+		<Label.Root asChild>
+			<label data-testid='name'>
+				Name
+				<input />
+			</label>
+		</Label.Root>,
+	)
+	const label = screen.getByTestId('name')
+	expect(label.dataset.slot).toBe('label')
+	expect(fireEvent.mouseDown(label, { detail: 2 })).toBe(false)
+	expect(fireEvent.mouseDown(screen.getByRole('textbox'), { detail: 2 })).toBe(true)
+})
