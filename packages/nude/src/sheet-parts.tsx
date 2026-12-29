@@ -1,13 +1,12 @@
 'use client'
 
-import * as Native from './lib/dialog'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { Actions, Body, Close, Description, Root, Title, Trigger } from './dialog-parts'
 import { createDialogContent, type ModalContentPart } from './lib/modal-content'
 
 type Side = 'top' | 'right' | 'bottom' | 'left'
 
-const SheetContent: ModalContentPart<typeof Native> = createDialogContent('sheet')
+const SheetContent: ModalContentPart = createDialogContent('sheet')
 
 type ContentProps = ComponentPropsWithRef<typeof SheetContent> & { side?: Side }
 
