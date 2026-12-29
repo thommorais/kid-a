@@ -32,7 +32,7 @@ const styledTrigger = (Part: TriggerPart): TriggerPart => {
 	return Trigger
 }
 
-const styledContent = (Part: ContentPart): ContentPart => {
+const styledContent = (Part: typeof Nude.Content): ContentPart => {
 	const Content: ContentPart = ({ className, children, ...props }) => {
 		const element = useExpand<HTMLDivElement>()
 		return (
