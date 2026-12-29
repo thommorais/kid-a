@@ -4,7 +4,6 @@ import { libraries } from './index.ts'
 import { lucide } from './lucide.ts'
 import { material } from './material.ts'
 import { phosphor } from './phosphor.ts'
-import { radix } from './radix.ts'
 import { simpleIcons } from './simple-icons.ts'
 import { tabler } from './tabler.ts'
 
@@ -87,11 +86,5 @@ describe('simple-icons', () => {
 		expect(simpleIcons.prepare(svg)).toBe(
 			'<svg fill="currentColor" role="img" viewBox="0 0 24 24"><path d="M0 0"/></svg>',
 		)
-	})
-})
-
-describe('radix', () => {
-	it('reads the Iconify collection of Radix icons', () => {
-		expect(radix).toMatchObject({ kind: 'collection', packageName: '@iconify-json/radix-icons', file: 'icons.json' })
 	})
 })

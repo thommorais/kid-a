@@ -38,6 +38,7 @@ const optionalPath = (value: unknown, key: string, kind: string): Result<string 
 
 const parseConfig = (raw: unknown): Result<Config> => {
 	if (!isRecord(raw)) return fail('must hold a JSON object')
+	if ('radix' in raw) return fail('Replace the "radix" key with a supported library or a local SVG directory.')
 
 	const unknown = Object.keys(raw).filter(key => !KNOWN_KEYS.includes(key))
 	if (unknown.length > 0) return fail(`unknown key ${unknown.join(', ')}, expected ${KNOWN_KEYS.join(', ')}`)

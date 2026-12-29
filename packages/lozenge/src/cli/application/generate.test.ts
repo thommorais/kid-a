@@ -29,13 +29,13 @@ const phosphor: FileLibrary = {
 	prepare: icon => icon.replace('<svg ', '<svg data-prepared '),
 }
 
-const radix: CollectionLibrary = {
+const fixture: CollectionLibrary = {
 	kind: 'collection',
-	key: 'radix',
-	name: 'radix name',
-	prefix: 'radix',
-	packageName: 'radix-package',
-	credit: 'radix credit',
+	key: 'tabler',
+	name: 'fixture name',
+	prefix: 'fixture',
+	packageName: 'fixture-package',
+	credit: 'fixture credit',
 	file: 'icons.json',
 }
 
@@ -44,7 +44,7 @@ const installed = {
 	'/modules/lucide-package/icons/trash.svg': svg,
 	'/modules/phosphor-package/regular/trash.svg': svg,
 	'/modules/phosphor-package/bold/trash-bold.svg': svg,
-	'/modules/radix-package/icons.json': JSON.stringify({
+	'/modules/fixture-package/icons.json': JSON.stringify({
 		width: 15,
 		height: 15,
 		icons: { trash: { body: '<path d="M1 1"/>' } },
@@ -53,7 +53,7 @@ const installed = {
 
 const project = (icons: Partial<Project['icons']>, local?: string): Project => ({
 	root: '/app',
-	icons: { heroicons: [], lucide: [], material: [], phosphor: [], radix: [], 'simple-icons': [], tabler: [], ...icons },
+	icons: { heroicons: [], lucide: [], material: [], phosphor: [], 'simple-icons': [], tabler: [], ...icons },
 	local,
 	sprite: '/app/public/sprite.svg',
 	types: '/app/src/icons.gen.ts',
@@ -64,7 +64,7 @@ const setup = (files: Record<string, string> = {}, overrides: Partial<Ports> = {
 	const ports: Ports = {
 		fileSystem: memory.fileSystem,
 		locatePackage: packageName => `/modules/${packageName}`,
-		libraries: [lucide, phosphor, radix],
+		libraries: [lucide, phosphor, fixture],
 		...overrides,
 	}
 	return {
@@ -99,9 +99,9 @@ describe('generate', () => {
 	it('reads the icons of a collection library out of its file', async () => {
 		const { run, sprite } = setup()
 
-		await run(project({ radix: ['trash'] }))
+		await run(project({ tabler: ['trash'] }))
 
-		expect(sprite()).toContain('id="radix:trash"')
+		expect(sprite()).toContain('id="fixture:trash"')
 		expect(sprite()).toContain('viewBox="0 0 15 15"')
 		expect(sprite()).toContain('<path d="M1 1"')
 	})
@@ -110,11 +110,11 @@ describe('generate', () => {
 		['is not valid JSON', '{'],
 		['is not a collection', '{"width":15}'],
 	])('fails when the collection file %s, naming the file', async (_label, content) => {
-		const { run } = setup({ '/modules/radix-package/icons.json': content })
+		const { run } = setup({ '/modules/fixture-package/icons.json': content })
 
-		const result = await run(project({ radix: ['trash'] }))
+		const result = await run(project({ tabler: ['trash'] }))
 
-		expect(!result.ok && result.error).toContain('/modules/radix-package/icons.json')
+		expect(!result.ok && result.error).toContain('/modules/fixture-package/icons.json')
 	})
 
 	it('credits only the libraries in use', async () => {
@@ -148,9 +148,9 @@ describe('generate', () => {
 	it('names every unknown icon and writes nothing', async () => {
 		const { run, sprite } = setup()
 
-		const result = await run(project({ lucide: ['share', 'nope'], phosphor: ['missing'], radix: ['gone'] }))
+		const result = await run(project({ lucide: ['share', 'nope'], phosphor: ['missing'], tabler: ['gone'] }))
 
-		expect(result).toEqual(fail('Unknown icons: lucide:nope, ph:missing, radix:gone'))
+		expect(result).toEqual(fail('Unknown icons: lucide:nope, ph:missing, fixture:gone'))
 		expect(sprite()).toBe('')
 	})
 

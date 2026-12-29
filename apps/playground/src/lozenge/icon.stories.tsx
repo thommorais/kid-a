@@ -14,7 +14,6 @@ const libraries = {
 		'material:star',
 		'material:delete',
 	],
-	Radix: ['radix:bell', 'radix:calendar', 'radix:magnifying-glass', 'radix:gear', 'radix:star', 'radix:trash'],
 	Heroicons: ['hero:bell', 'hero:calendar', 'hero:magnifying-glass', 'hero:cog-6-tooth', 'hero:star', 'hero:trash'],
 	Tabler: ['tabler:bell', 'tabler:calendar', 'tabler:search', 'tabler:settings', 'tabler:star', 'tabler:trash'],
 	'Simple Icons': ['si:github', 'si:npm', 'si:pnpm', 'si:react', 'si:typescript', 'si:vite'],
@@ -93,7 +92,7 @@ export const Colors = () => (
 		<Icon name='lucide:bell' size={24} className='text-red-500' />
 		<Icon name='ph:bell' size={24} className='text-emerald-500' />
 		<Icon name='material:notifications' size={24} className='text-sky-500' />
-		<Icon name='radix:bell' size={24} className='text-amber-500' />
+		<Icon name='lucide:bell' size={24} className='text-amber-500' />
 		<Icon name='hero:bell' size={24} className='text-violet-500' />
 		<Icon name='tabler:bell' size={24} className='text-pink-500' />
 		<Icon name='si:github' size={24} className='text-lime-500' />

@@ -18,7 +18,6 @@ describe('parseConfig', () => {
 					lucide: ['share'],
 					material: [],
 					phosphor: [],
-					radix: [],
 					'simple-icons': [],
 					tabler: [],
 				},
@@ -35,7 +34,6 @@ describe('parseConfig', () => {
 			lucide: ['share'],
 			material: ['10k', 'delete-outlined'],
 			phosphor: ['trash-bold'],
-			radix: ['cross-1'],
 			'simple-icons': ['github'],
 			tabler: ['trash-filled'],
 		}
@@ -52,6 +50,7 @@ describe('parseConfig', () => {
 	})
 
 	it.each([
+		['the retired Radix collection', { ...valid, radix: ['trash'] }, 'local SVG'],
 		['a non object', [], 'JSON object'],
 		['a library list that is not an array', { ...valid, lucide: 'share' }, '"lucide"'],
 		['a non string icon name', { ...valid, lucide: [1] }, '"lucide"'],

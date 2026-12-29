@@ -1,7 +1,7 @@
 {
 	"name": "@journ/lozenge",
 	"version": "0.2.10",
-	"description": "SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of seven icon libraries and your own SVG files, and types the Icon component with their names.",
+	"description": "SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of six icon libraries and your own SVG files, and types the Icon component with their names.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -40,7 +40,6 @@
 		"react-inlinesvg": "catalog:"
 	},
 	"devDependencies": {
-		"@iconify-json/radix-icons": "catalog:",
 		"@material-design-icons/svg": "catalog:",
 		"@phosphor-icons/core": "catalog:",
 		"@tabler/icons": "catalog:",
@@ -49,7 +48,6 @@
 		"simple-icons": "catalog:"
 	},
 	"peerDependencies": {
-		"@iconify-json/radix-icons": "catalog:peer",
 		"@material-design-icons/svg": "catalog:peer",
 		"@phosphor-icons/core": "catalog:peer",
 		"@tabler/icons": "catalog:peer",
@@ -59,9 +57,6 @@
 		"simple-icons": "catalog:peer"
 	},
 	"peerDependenciesMeta": {
-		"@iconify-json/radix-icons": {
-			"optional": true
-		},
 		"@material-design-icons/svg": {
 			"optional": true
 		},
