@@ -87,3 +87,24 @@ it('opens navigation content inside the shared viewport and restores focus', () 
 	fireEvent.keyDown(screen.getByText('Home'), { key: 'Escape' })
 	expect(document.activeElement).toBe(screen.getByText('Explore'))
 })
+
+it('respects nonmodal menus and restores the background after a modal menu', () => {
+	const { container, rerender } = render(
+		<Menu.Root defaultOpen modal={false}>
+			<Menu.Content>
+				<Menu.Item>Save</Menu.Item>
+			</Menu.Content>
+		</Menu.Root>,
+	)
+	expect(container.hasAttribute('inert')).toBe(false)
+	rerender(
+		<Menu.Root defaultOpen modal>
+			<Menu.Content>
+				<Menu.Item>Save</Menu.Item>
+			</Menu.Content>
+		</Menu.Root>,
+	)
+	expect(container.hasAttribute('inert')).toBe(true)
+	fireEvent.keyDown(screen.getByText('Save'), { key: 'Escape' })
+	expect(container.hasAttribute('inert')).toBe(false)
+})

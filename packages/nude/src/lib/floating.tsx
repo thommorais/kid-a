@@ -14,7 +14,7 @@ import {
 	type RefObject,
 } from 'react'
 import { useAnchor, LayerPortal, type PositionProps } from './anchor'
-import { autoFocus, focusFirst, useLayer, type LayerProps } from './layer'
+import { autoFocus, focusFirst, useLayer, useIsolation, type LayerProps } from './layer'
 import { useMergedRef } from './merge-refs'
 import { usePresence } from './presence'
 import { Slot } from './slot'
@@ -202,6 +202,7 @@ const Panel = ({
 		collisionPadding,
 		avoidCollisions,
 	})
+	useIsolation(open && interactive && modal, panel)
 	useLayer(
 		open,
 		panel,
@@ -216,11 +217,15 @@ const Panel = ({
 	})
 	useLayoutEffect(() => {
 		const node = panel.current
+		if (open && interactive && node && autoFocus(callbacks.current.onOpenAutoFocus)) focusFirst(node)
+	}, [open, interactive])
+	useEffect(() => {
+		const node = panel.current
 		const opener = trigger.current
 		if (!open || !interactive || !node) return
-		if (autoFocus(callbacks.current.onOpenAutoFocus)) focusFirst(node)
 		return () => {
-			if (autoFocus(callbacks.current.onCloseAutoFocus) && node.contains(node.ownerDocument.activeElement))
+			const { activeElement, body } = node.ownerDocument
+			if (autoFocus(callbacks.current.onCloseAutoFocus) && (activeElement === body || node.contains(activeElement)))
 				opener?.focus()
 		}
 	}, [open, interactive, trigger])

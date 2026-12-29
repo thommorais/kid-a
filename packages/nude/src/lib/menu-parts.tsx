@@ -17,7 +17,7 @@ import {
 	type RefObject,
 } from 'react'
 import { LayerPortal, useAnchor, type PositionProps } from './anchor'
-import { autoFocus, useLayer, type LayerProps } from './layer'
+import { autoFocus, useLayer, useIsolation, type LayerProps } from './layer'
 import { useMergedRef } from './merge-refs'
 import { usePresence } from './presence'
 import { Slot } from './slot'
@@ -33,6 +33,7 @@ type RootProps = {
 type Kind = 'context-menu' | 'dropdown-menu' | 'select'
 type State = {
 	kind: Kind
+	modal: boolean
 	open: boolean
 	change: (next: boolean) => void
 	close: () => void
@@ -55,6 +56,7 @@ const MenuRoot = ({
 	defaultOpen = false,
 	onOpenChange,
 	dir = 'ltr',
+	modal = true,
 	parent,
 	children,
 }: RootProps & { kind: Kind; parent?: State }): JSX.Element => {
@@ -101,6 +103,7 @@ const MenuRoot = ({
 		<Context
 			value={{
 				open: !!value,
+				modal,
 				dir,
 				id,
 				kind,
@@ -238,7 +241,7 @@ const Panel = ({
 	onPointerEnter,
 	...props
 }: ContentProps): ReactNode => {
-	const { id, open, change, close, trigger, panel, point, kind, last, parent, dir, cancelLeave } = useMenu()
+	const { id, open, change, close, trigger, panel, point, kind, last, parent, dir, modal, cancelLeave } = useMenu()
 	const select = kind === 'select'
 	const merged = useMergedRef(panel, ref)
 	const { present, state } = usePresence(open, panel)
@@ -260,6 +263,7 @@ const Panel = ({
 		},
 		point,
 	)
+	useIsolation(open && modal && !parent, panel)
 	useLayer(
 		open,
 		panel,

@@ -68,3 +68,23 @@ it('shares the provider delay and skips it when moving to a second tooltip', () 
 		vi.useRealTimers()
 	}
 })
+
+it('isolates modal popovers and restores existing page state when closed', () => {
+	const { container } = render(
+		<Popover.Root modal>
+			<Popover.Trigger>Open modal</Popover.Trigger>
+			<Popover.Content>
+				<Popover.Close>Done</Popover.Close>
+			</Popover.Content>
+		</Popover.Root>,
+	)
+	const trigger = screen.getByText('Open modal')
+	trigger.focus()
+	fireEvent.click(trigger)
+	expect(container.hasAttribute('inert')).toBe(true)
+	expect(document.body.style.overflow).toBe('hidden')
+	fireEvent.click(screen.getByText('Done'))
+	expect(container.hasAttribute('inert')).toBe(false)
+	expect(document.body.style.overflow).toBe('')
+	expect(document.activeElement).toBe(trigger)
+})

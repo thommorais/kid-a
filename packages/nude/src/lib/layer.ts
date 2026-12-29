@@ -1,5 +1,5 @@
 import { useDismiss } from './dismiss'
-import type { RefObject } from 'react'
+import { useLayoutEffect, type RefObject } from 'react'
 
 type Outside<T> = CustomEvent<{ originalEvent: T }>
 type LayerProps = {
@@ -30,6 +30,51 @@ const focusFirst = (node: HTMLElement): void => {
 	node.focus()
 }
 
+const locks = new WeakMap<HTMLElement, { count: number; release: () => void }>()
+const acquire = (element: HTMLElement, apply: () => () => void) => {
+	let lock = locks.get(element)
+	if (!lock) {
+		lock = { count: 0, release: apply() }
+		locks.set(element, lock)
+	}
+	const entry = lock
+	entry.count++
+	return () => {
+		if (--entry.count > 0) return
+		entry.release()
+		locks.delete(element)
+	}
+}
+const lockScroll = (doc: Document): (() => void) =>
+	acquire(doc.body, () => {
+		const overflow = doc.body.style.overflow
+		doc.body.style.overflow = 'hidden'
+		return () => {
+			doc.body.style.overflow = overflow
+		}
+	})
+const useIsolation = (open: boolean, content: RefObject<HTMLElement | null>): void => {
+	useLayoutEffect(() => {
+		const node = content.current
+		if (!open || !node?.parentElement) return
+		const release = [lockScroll(node.ownerDocument)]
+		for (const sibling of node.parentElement.children) {
+			if (sibling === node || !(sibling instanceof HTMLElement) || sibling.matches('style,script,link')) continue
+			release.push(
+				acquire(sibling, () => {
+					const inert = sibling.hasAttribute('inert')
+					sibling.setAttribute('inert', '')
+					return () => {
+						if (!inert) sibling.removeAttribute('inert')
+					}
+				}),
+			)
+		}
+		return () => {
+			for (const restore of release) restore()
+		}
+	}, [open, content])
+}
 const useLayer = (
 	open: boolean,
 	content: RefObject<HTMLElement | null>,
@@ -66,5 +111,5 @@ const useLayer = (
 		},
 	})
 }
-export { autoFocus, focusFirst, useLayer }
+export { autoFocus, focusFirst, useLayer, useIsolation, lockScroll }
 export type { LayerProps }
