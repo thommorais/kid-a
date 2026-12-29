@@ -1,15 +1,7 @@
 'use client'
-
-import * as RadixHoverCard from '@radix-ui/react-hover-card'
-import type { Styled } from './styled'
-
-const Root: typeof RadixHoverCard.Root = RadixHoverCard.Root
-const Trigger: typeof RadixHoverCard.Trigger = RadixHoverCard.Trigger
-
-const Content: Styled<typeof RadixHoverCard.Content> = props => (
-	<RadixHoverCard.Portal>
-		<RadixHoverCard.Content data-slot='hover-card-content' {...props} />
-	</RadixHoverCard.Portal>
-)
-
-export { Root, Trigger, Content }
+import { createRoot, createTrigger, type RootProps, type TriggerProps } from './lib/floating'
+import type { JSX } from 'react'
+const Root: (props: RootProps) => JSX.Element = createRoot('hover-card')
+const Trigger: (props: TriggerProps<'a'>) => JSX.Element = createTrigger('a')
+export { Root, Trigger }
+export { Content } from './lib/floating'
