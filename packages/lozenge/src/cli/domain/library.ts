@@ -1,4 +1,4 @@
-const LIBRARY_KEYS = ['heroicons', 'lucide', 'material', 'phosphor', 'radix', 'simple-icons', 'tabler'] as const
+const LIBRARY_KEYS = ['heroicons', 'lucide', 'material', 'phosphor', 'simple-icons', 'tabler'] as const
 
 type LibraryKey = (typeof LIBRARY_KEYS)[number]
 

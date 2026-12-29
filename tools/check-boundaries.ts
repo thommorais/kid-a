@@ -21,6 +21,11 @@ type Manifest = Partial<Record<(typeof DEPENDENCY_FIELDS)[number], Record<string
 const graph = await createProjectGraphAsync()
 const errors: string[] = []
 
+const lockfile = readFileSync(join(workspaceRoot, 'pnpm-lock.yaml'), 'utf8')
+const radixPackages = lockfile.matchAll(/^  ['"]?(@radix-ui\/[^@\s]+|radix-ui|@iconify-json\/radix-icons)@/gm)
+for (const [, name] of radixPackages)
+	errors.push(`Remove ${name} from the dependency tree. Run pnpm why ${name} to find its owner.`)
+
 function scopeOf(project: string): string | undefined {
 	const [scope, ...rest] = (graph.nodes[project]?.data.tags ?? []).filter(tag => tag.startsWith(SCOPE_PREFIX))
 	if (!scope || rest.length > 0 || !(scope in ALLOWED)) {

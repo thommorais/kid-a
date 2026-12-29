@@ -71,7 +71,6 @@ describe('the installed icon libraries', () => {
 						'insert-chart-outlined',
 					],
 					phosphor: ['trash', 'trash-bold', 'trash-duotone', 'trash-fill', 'trash-light', 'trash-thin'],
-					radix: ['cross-1', 'dot-solid', 'hamburger-menu', 'trash'],
 					'simple-icons': ['github', 'hive-blockchain'],
 					tabler: ['trash', 'trash-filled'],
 				},
@@ -86,7 +85,7 @@ describe('the installed icon libraries', () => {
 				libraries,
 			})(project)
 
-			expect(result).toEqual({ ok: true, value: { icons: 27, spriteChanged: true, typesChanged: true } })
+			expect(result).toEqual({ ok: true, value: { icons: 23, spriteChanged: true, typesChanged: true } })
 		}),
 	)
 

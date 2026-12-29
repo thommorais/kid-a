@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { collectionIcon, parseCollection } from './collection.ts'
 
 const raw = {
-	prefix: 'radix-icons',
+	prefix: 'fixture-icons',
 	width: 15,
 	height: 15,
 	icons: {
