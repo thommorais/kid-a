@@ -1,14 +1,14 @@
 'use client'
 
-import * as RadixScrollArea from '@radix-ui/react-scroll-area'
+import * as Area from './lib/scroll-area'
 import type { ComponentPropsWithRef, JSX, ReactNode } from 'react'
 import { part } from './lib/part'
 import type { Styled } from './styled'
 
-const Root: Styled<typeof RadixScrollArea.Root> = part(RadixScrollArea.Root, 'scroll-area', { type: 'hover' })
-const Viewport: Styled<typeof RadixScrollArea.Viewport> = part(RadixScrollArea.Viewport, 'scroll-area-viewport')
+const Root: Styled<typeof Area.Root> = part(Area.Root, 'scroll-area', { type: 'hover' })
+const Viewport: Styled<typeof Area.Viewport> = part(Area.Viewport, 'scroll-area-viewport')
 
-type ScrollbarProps = Omit<ComponentPropsWithRef<typeof RadixScrollArea.Scrollbar>, 'children'> & {
+type ScrollbarProps = Omit<ComponentPropsWithRef<typeof Area.Scrollbar>, 'children'> & {
 	classNames?: { thumb?: string }
 	/** Rendered inside the thumb. */
 	children?: ReactNode
@@ -16,13 +16,13 @@ type ScrollbarProps = Omit<ComponentPropsWithRef<typeof RadixScrollArea.Scrollba
 
 /** Draws its own thumb. */
 const Scrollbar = ({ classNames, children, ...props }: ScrollbarProps): JSX.Element => (
-	<RadixScrollArea.Scrollbar data-slot='scroll-area-scrollbar' orientation='vertical' {...props}>
-		<RadixScrollArea.Thumb data-slot='scroll-area-thumb' className={classNames?.thumb}>
+	<Area.Scrollbar data-slot='scroll-area-scrollbar' orientation='vertical' {...props}>
+		<Area.Thumb data-slot='scroll-area-thumb' className={classNames?.thumb}>
 			{children}
-		</RadixScrollArea.Thumb>
-	</RadixScrollArea.Scrollbar>
+		</Area.Thumb>
+	</Area.Scrollbar>
 )
 
-const Corner: typeof RadixScrollArea.Corner = RadixScrollArea.Corner
+const Corner: typeof Area.Corner = Area.Corner
 
 export { Root, Viewport, Scrollbar, Corner }
