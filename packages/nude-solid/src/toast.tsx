@@ -16,7 +16,7 @@ import {
 	type SwipeDirection,
 	type SwipeOut,
 	type ToastHeight,
-} from './toast-layout.js'
+} from '@journ/fitter-happier/toast-layout'
 import {
 	isAction,
 	toastStore,
@@ -29,7 +29,7 @@ import {
 	type ToastType,
 } from './toast-store.js'
 import { makeEventListener } from './lib/event-listener.js'
-import { createToastTimer } from './toast-timer.js'
+import { createToastTimer } from '@journ/fitter-happier/toast-timer'
 
 const TOAST_LIFETIME = 4000
 const TOAST_WIDTH = 356
@@ -670,4 +670,4 @@ export type {
 	ToastType,
 } from './toast-store.js'
 export { createToastStore } from './toast-store.js'
-export type { Offset as ToastOffset, SwipeDirection } from './toast-layout.js'
+export type { Offset as ToastOffset, SwipeDirection } from '@journ/fitter-happier/toast-layout'

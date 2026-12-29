@@ -75,6 +75,21 @@
 			"types": "./dist/slider-math.d.ts",
 			"default": "./dist/slider-math.js"
 		},
+		"./toast-layout": {
+			"@journ/source": "./src/toast-layout.ts",
+			"types": "./dist/toast-layout.d.ts",
+			"default": "./dist/toast-layout.js"
+		},
+		"./toast-timer": {
+			"@journ/source": "./src/toast-timer.ts",
+			"types": "./dist/toast-timer.d.ts",
+			"default": "./dist/toast-timer.js"
+		},
+		"./toast-store": {
+			"@journ/source": "./src/toast-store.ts",
+			"types": "./dist/toast-store.d.ts",
+			"default": "./dist/toast-store.js"
+		},
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
