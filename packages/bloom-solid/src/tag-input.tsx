@@ -26,7 +26,7 @@ const Remove = (props: ComponentProps<typeof Nude.Remove>): JSX.Element => (
 		{...omit(props, 'class', 'children')}
 		class={cn(
 			pressReset,
-			'grid size-5 cursor-default place-items-center outline-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-bloom-sky disabled:opacity-50',
+			'grid size-5 cursor-default place-items-center outline-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-bloom-focus disabled:opacity-50',
 			props.class,
 		)}
 	>

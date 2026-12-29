@@ -6,4 +6,10 @@ const panel: MotionPreset = {
 	backdrop: 200,
 }
 
-export { panel }
+const sheet: MotionPreset = {
+	enter: () => ({ translateY: ['100%', '0%'], duration: 500, ease: 'cubic-bezier(0.32, 0.72, 0, 1)' }),
+	exit: () => ({ translateY: ['0%', '100%'], duration: 500, ease: 'cubic-bezier(0.32, 0.72, 0, 1)' }),
+	backdrop: 500,
+}
+
+export { panel, sheet }

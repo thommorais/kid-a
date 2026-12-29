@@ -6,7 +6,8 @@ import { pressReset } from './lib/interactive.js'
 import { controlSize, neutralWhenOn, selectedWhenOn } from './lib/text-styles.js'
 import { TouchTarget } from './touch-target.jsx'
 
-const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-sky'
+const focusRing =
+	'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-bloom-focus'
 
 const Root = (props: ComponentProps<typeof Nude.Root>): JSX.Element => (
 	<Nude.Root {...props} class={cn('inline-flex items-center bg-current/8 p-1', props.class)} />

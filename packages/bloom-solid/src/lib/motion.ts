@@ -6,5 +6,15 @@ const panel: MotionPreset = {
 	backdrop: 200,
 }
 
+const sheetEase = 'cubic-bezier(0.32, 0.72, 0, 1)'
+
+const offscreen = (element: HTMLElement) => (element.dataset.side === 'right' ? 'translateX' : 'translateY')
+
+const sheet: MotionPreset = {
+	enter: element => ({ [offscreen(element)]: ['100%', '0%'], duration: 500, ease: sheetEase }),
+	exit: element => ({ [offscreen(element)]: ['0%', '100%'], duration: 500, ease: sheetEase }),
+	backdrop: 500,
+}
+
 export { createMotion, expand, pop } from '@journ/nude-solid/motion'
-export { panel }
+export { panel, sheet }

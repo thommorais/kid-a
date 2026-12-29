@@ -1,6 +1,6 @@
 import { createEffect, onCleanup, untrack, type Accessor } from 'solid-js'
 import { makeEventListener } from './event-listener.js'
-import { closeDescendants, findLayer, pushLayer, type Layer } from './layers.js'
+import { closeDescendants, findLayer, pushLayer, refreshCloseWatcher, type Layer } from './layers.js'
 
 type DismissInput = {
 	open: Accessor<boolean>
@@ -20,6 +20,12 @@ const createDismissLayer = (input: DismissInput): void => {
 	let layer: Layer | undefined
 	let pop: (() => void) | undefined
 	const anchor = () => (input.anchor ? untrack(input.anchor) : undefined)
+
+	const dismissKeepingFocus = () => {
+		const active = document.activeElement
+		input.onDismiss()
+		if (!active || active === document.body) anchor()?.focus({ preventScroll: true })
+	}
 
 	const returnFocusAfterPress = () => {
 		const active = document.activeElement
@@ -50,10 +56,9 @@ const createDismissLayer = (input: DismissInput): void => {
 					: event => {
 							if (escape === 'native') return
 							event.preventDefault()
-							const active = document.activeElement
-							input.onDismiss()
-							if (!active || active === document.body) anchor()?.focus({ preventScroll: true })
+							dismissKeepingFocus()
 						},
+			onCloseRequest: escape === 'dismiss' ? dismissKeepingFocus : undefined,
 			onOutsidePress: input.outsidePress === false ? undefined : returnFocusAfterPress,
 			onReplace: input.replaceable === false ? undefined : () => queueMicrotask(input.onDismiss),
 			onParentClose: () => queueMicrotask(input.onDismiss),
@@ -63,10 +68,7 @@ const createDismissLayer = (input: DismissInput): void => {
 			input.syncNativeClose === false
 				? () => {}
 				: makeEventListener(element, 'toggle', event => {
-						if ((event as ToggleEvent).newState !== 'closed' || !untrack(input.open)) return
-						const active = document.activeElement
-						input.onDismiss()
-						if (!active || active === document.body) anchor()?.focus({ preventScroll: true })
+						if ((event as ToggleEvent).newState === 'closed' && untrack(input.open)) dismissKeepingFocus()
 					})
 		pop = () => {
 			stopToggle()
@@ -79,6 +81,7 @@ const createDismissLayer = (input: DismissInput): void => {
 		phase => {
 			if (phase === 'open') return push()
 			if (layer) closeDescendants(layer)
+			refreshCloseWatcher()
 			if (phase === 'gone') {
 				pop?.()
 				pop = undefined

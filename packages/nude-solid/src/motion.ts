@@ -15,15 +15,21 @@ const pop: MotionPreset = {
 }
 
 const expand: MotionPreset = {
-	enter: element => ({ height: [0, element.scrollHeight], opacity: [0, 1], duration: 200, ease: 'outQuad' }),
-	exit: element => ({ height: [element.offsetHeight, 0], opacity: [1, 0], duration: 150, ease: 'inQuad' }),
+	enter: () => ({ opacity: [0, 1], translateY: [-4, 0], duration: 120, ease: 'outQuad' }),
+	exit: () => ({ opacity: [1, 0], translateY: [0, -4], duration: 100, ease: 'inQuad' }),
 }
 
 const reducedMotion = (): boolean =>
 	typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const fadeBackdrop = (element: HTMLElement, duration: number, open: boolean): Animation =>
-	element.animate({ opacity: open ? [0, 1] : [1, 0] }, { duration, easing: 'ease-out', pseudoElement: '::backdrop' })
+const fadeBackdrop = (element: HTMLElement, duration: number, open: boolean): Animation | undefined => {
+	const animation = element.animate(
+		{ opacity: open ? [0, 1] : [1, 0] },
+		{ duration, easing: 'ease-out', pseudoElement: '::backdrop' },
+	) as Animation | undefined
+	Promise.resolve(animation?.finished).catch(() => undefined)
+	return animation
+}
 
 const stop = (animation: WAAPIAnimation | undefined): void => {
 	if (!animation) return

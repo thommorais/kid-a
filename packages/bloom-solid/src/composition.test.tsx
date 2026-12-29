@@ -1,6 +1,6 @@
 import { fireEvent, within } from '@testing-library/dom'
 import { render, type JSX } from '@solidjs/web'
-import { createSignal, flush } from 'solid-js'
+import { createSignal, flush, omit, type ComponentProps } from 'solid-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Accordion } from './accordion.jsx'
 import { Badge } from './badge.jsx'
@@ -8,6 +8,7 @@ import { Button, type ButtonTone } from './button.jsx'
 import { Card } from './card.jsx'
 import { Checkbox } from './checkbox.jsx'
 import { Dialog } from './dialog.jsx'
+import { Drawer } from './drawer.jsx'
 import { Field } from './field.jsx'
 import { Input } from './input.jsx'
 import { Radio } from './radio.jsx'
@@ -328,5 +329,34 @@ describe('compound interaction composition', () => {
 		await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
 		await Promise.resolve()
 		expect(ui.queryByRole('dialog')).toBeNull()
+	})
+})
+
+describe('wrapped overlay content', () => {
+	it('reads no props outside a tracking scope when a consumer wraps it with omit', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+		const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+		const MyDialog = (props: ComponentProps<typeof Dialog.Content>) => (
+			<Dialog.Content {...omit(props, 'class')} class='consumer-dialog' />
+		)
+		const MyDrawer = (props: ComponentProps<typeof Drawer.Content>) => (
+			<Drawer.Content {...omit(props, 'class')} side='right' class='consumer-drawer' />
+		)
+		mount(() => (
+			<>
+				<Dialog.Root defaultOpen>
+					<MyDialog>
+						<Dialog.Title>Dialog</Dialog.Title>
+					</MyDialog>
+				</Dialog.Root>
+				<Drawer.Root defaultOpen>
+					<MyDrawer>
+						<Drawer.Title>Drawer</Drawer.Title>
+					</MyDrawer>
+				</Drawer.Root>
+			</>
+		))
+
+		expect([...warn.mock.calls, ...error.mock.calls].map(call => String(call[0]).split('\n')[0])).toEqual([])
 	})
 })

@@ -13,7 +13,11 @@ type Layer = {
 	onOutsidePress?: (event: Event) => void
 	onReplace?: () => void
 	onParentClose?: () => void
+	onCloseRequest?: () => void
 }
+
+type CloseWatcherLike = { onclose: (() => void) | null; destroy: () => void }
+type CloseWatcherConstructor = new () => CloseWatcherLike
 
 type Point = { x: number; y: number }
 type Plan = { dismissed: Layer[]; consume: boolean }
@@ -21,6 +25,7 @@ type Plan = { dismissed: Layer[]; consume: boolean }
 const touchSlop = 10
 const stack: Layer[] = []
 let stopListening: (() => void) | undefined
+let escapeInTask = false
 
 const activeLayers = (): Layer[] => stack.filter(layer => layer.active())
 
@@ -125,7 +130,12 @@ const listen = (): (() => void) => {
 			const top = activeLayers()
 				.reverse()
 				.find(layer => layer.onEscape)
-			top?.onEscape?.(event)
+			if (!top) return
+			escapeInTask = true
+			setTimeout(() => {
+				escapeInTask = false
+			})
+			top.onEscape?.(event)
 		}),
 	]
 	return () => {
@@ -142,6 +152,30 @@ const closeDescendants = (layer: Layer): void => {
 	for (const other of activeLayers()) if (isAncestor(other, layer)) (other.onParentClose ?? other.onReplace)?.()
 }
 
+let watcher: CloseWatcherLike | undefined
+
+const wantsCloseRequests = (): boolean => !!activeLayers().at(-1)?.onCloseRequest
+
+const syncCloseWatcher = (renew = false): void => {
+	const Watcher = (globalThis as { CloseWatcher?: CloseWatcherConstructor }).CloseWatcher
+	if (!Watcher) return
+	if (!wantsCloseRequests() || renew) {
+		watcher?.destroy()
+		watcher = undefined
+	}
+	if (watcher || !wantsCloseRequests()) return
+	const next = new Watcher()
+	watcher = next
+	next.onclose = () => {
+		if (!escapeInTask) activeLayers().at(-1)?.onCloseRequest?.()
+		setTimeout(() => {
+			if (watcher !== next) return
+			watcher = undefined
+			syncCloseWatcher()
+		})
+	}
+}
+
 const pushLayer = (layer: Layer): (() => void) => {
 	if (layer.replaces) {
 		const replaced = activeLayers().filter(other => other.onReplace && !isAncestor(layer, other))
@@ -149,12 +183,14 @@ const pushLayer = (layer: Layer): (() => void) => {
 	}
 	stack.push(layer)
 	stopListening ??= listen()
+	syncCloseWatcher(!!layer.onCloseRequest)
 	let popped = false
 	return () => {
 		if (popped) return
 		popped = true
 		const index = stack.indexOf(layer)
 		if (index !== -1) stack.splice(index, 1)
+		syncCloseWatcher()
 		if (stack.length === 0) {
 			stopListening?.()
 			stopListening = undefined
@@ -167,5 +203,7 @@ const findLayer = (target: Node): Layer | undefined =>
 		.reverse()
 		.find(layer => layer.contains(target))
 
-export { closeDescendants, findLayer, pushLayer }
+const refreshCloseWatcher = (): void => syncCloseWatcher()
+
+export { closeDescendants, findLayer, pushLayer, refreshCloseWatcher }
 export type { Layer }

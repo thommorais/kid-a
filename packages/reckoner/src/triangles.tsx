@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { ArtProps } from './domain/art'
-import { triangles, type TrianglesSettings } from './domain/arts/triangles'
-import { createArtComponent } from './react/create-art-component'
+import { triangles, type TrianglesSettings } from '@journ/reckoner-core/arts/triangles'
+import { createArtComponent, type ArtProps } from './react/create-art-component'
 
 type TrianglesProps = ArtProps<TrianglesSettings>
 

@@ -51,7 +51,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - run: pnpm nx release ${VERSION:+"$VERSION"} ${PROJECTS:+--projects="$PROJECTS"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run}
+      # Nx prints emojis and has no option to stop it. `shell: bash` turns on pipefail, so a failed release still fails.
+      - shell: bash
+        run: |
+          pnpm nx release ${VERSION:+"$VERSION"} ${PROJECTS:+--projects="$PROJECTS"} --yes ${FIRST_RELEASE:+--first-release} ${DRY_RUN:+--dry-run} 2>&1 |
+            perl -CSD -pe 'BEGIN { $| = 1 } s/(?:\p{Emoji_Presentation}|\p{Emoji}\x{FE0F}) *//g'
         env:
           # The commit-msg hook needs cog, which the runner does not have.
           LEFTHOOK: 0

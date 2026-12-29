@@ -1,7 +1,7 @@
 import { fireEvent, within } from '@testing-library/dom'
 import { render, type JSX } from '@solidjs/web'
-import { Show, createSignal, flush } from 'solid-js'
-import { afterEach, describe, expect, it } from 'vitest'
+import { For, Show, createSignal, flush } from 'solid-js'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Tabs } from './tabs.jsx'
 import { ToggleGroup } from './toggle-group.jsx'
 
@@ -63,6 +63,168 @@ describe('ToggleGroup tab stop', () => {
 		italic.focus()
 		flush()
 		expect(stops(ui.getAllByRole('button')).map(item => item.textContent)).toEqual(['Italic'])
+	})
+})
+
+describe('tab stop updates', () => {
+	it('skips a toggle item that is hidden from the start', () => {
+		const ui = mount(() => (
+			<ToggleGroup.Root type='single' aria-label='Align'>
+				<ToggleGroup.Item value='left' style={{ display: 'none' }}>
+					Left
+				</ToggleGroup.Item>
+				<ToggleGroup.Item value='center'>Center</ToggleGroup.Item>
+			</ToggleGroup.Root>
+		))
+		expect(stops(ui.getAllByRole('radio', { hidden: true })).map(item => item.textContent)).toEqual(['Center'])
+	})
+
+	it('moves the stop when the item holding it is hidden later', async () => {
+		const ui = mount(() => (
+			<ToggleGroup.Root type='single' aria-label='Align'>
+				<ToggleGroup.Item value='left'>Left</ToggleGroup.Item>
+				<ToggleGroup.Item value='center'>Center</ToggleGroup.Item>
+			</ToggleGroup.Root>
+		))
+		const left = ui.getByRole('radio', { name: 'Left' })
+		left.hidden = true
+		await new Promise(resolve => setTimeout(resolve))
+		flush()
+		expect(stops(ui.getAllByRole('radio', { hidden: true })).map(item => item.textContent)).toEqual(['Center'])
+	})
+
+	it('keeps a tab stop for a group mounted inside a hidden region', async () => {
+		let reveal = () => undefined
+		const ui = mount(() => {
+			const [hidden, setHidden] = createSignal(true)
+			reveal = () => {
+				setHidden(false)
+			}
+			return (
+				<div hidden={hidden()}>
+					<ToggleGroup.Root type='single' aria-label='Align'>
+						<ToggleGroup.Item value='left'>Left</ToggleGroup.Item>
+						<ToggleGroup.Item value='center'>Center</ToggleGroup.Item>
+					</ToggleGroup.Root>
+				</div>
+			)
+		})
+		expect(stops(ui.getAllByRole('radio', { hidden: true })).map(item => item.textContent)).toEqual(['Left'])
+		reveal()
+		flush()
+		await new Promise(resolve => setTimeout(resolve))
+		flush()
+		expect(stops(ui.getAllByRole('radio')).map(item => item.textContent)).toEqual(['Left'])
+	})
+
+	it('moves the stop off a hidden item once its hidden region is shown', async () => {
+		const resizeCallbacks: (() => void)[] = []
+		vi.stubGlobal(
+			'ResizeObserver',
+			class {
+				constructor(callback: () => void) {
+					resizeCallbacks.push(callback)
+				}
+				observe() {}
+				disconnect() {}
+			},
+		)
+		let reveal = () => undefined
+		const ui = mount(() => {
+			const [hidden, setHidden] = createSignal(true)
+			reveal = () => {
+				setHidden(false)
+			}
+			return (
+				<div hidden={hidden()}>
+					<ToggleGroup.Root type='single' aria-label='Align'>
+						<ToggleGroup.Item value='left' style={{ display: 'none' }}>
+							Left
+						</ToggleGroup.Item>
+						<ToggleGroup.Item value='center'>Center</ToggleGroup.Item>
+					</ToggleGroup.Root>
+				</div>
+			)
+		})
+		reveal()
+		flush()
+		for (const callback of resizeCallbacks) callback()
+		flush()
+		expect(stops(ui.getAllByRole('radio', { hidden: true })).map(item => item.textContent)).toEqual(['Center'])
+	})
+
+	it('asks for visibility with both the current and the older option name', () => {
+		const spy = vi.spyOn(HTMLElement.prototype, 'checkVisibility')
+		mount(() => (
+			<ToggleGroup.Root type='single' aria-label='Align'>
+				<ToggleGroup.Item value='left'>Left</ToggleGroup.Item>
+			</ToggleGroup.Root>
+		))
+		expect(spy).toHaveBeenCalledWith({ visibilityProperty: true, checkVisibilityCSS: true })
+	})
+
+	it('skips an item with visibility hidden', () => {
+		const ui = mount(() => (
+			<ToggleGroup.Root type='single' aria-label='Align'>
+				<ToggleGroup.Item value='left' style={{ visibility: 'hidden' }}>
+					Left
+				</ToggleGroup.Item>
+				<ToggleGroup.Item value='center'>Center</ToggleGroup.Item>
+			</ToggleGroup.Root>
+		))
+		expect(stops(ui.getAllByRole('radio', { hidden: true })).map(item => item.textContent)).toEqual(['Center'])
+	})
+
+	it('follows a reorder of wrappers around the tabs', async () => {
+		let reverse = () => undefined
+		const ui = mount(() => {
+			const [order, setOrder] = createSignal(['a', 'b'])
+			reverse = () => {
+				setOrder(['b', 'a'])
+			}
+			return (
+				<Tabs.Root defaultValue=''>
+					<Tabs.List>
+						<For each={order()}>
+							{value => (
+								<span>
+									<Tabs.Trigger value={value}>{value.toUpperCase()}</Tabs.Trigger>
+								</span>
+							)}
+						</For>
+					</Tabs.List>
+				</Tabs.Root>
+			)
+		})
+		expect(stops(ui.getAllByRole('tab')).map(tab => tab.textContent)).toEqual(['A'])
+		reverse()
+		flush()
+		await new Promise(resolve => setTimeout(resolve))
+		flush()
+		expect(stops(ui.getAllByRole('tab')).map(tab => tab.textContent)).toEqual(['B'])
+	})
+
+	it('follows a keyed reorder of the tabs', async () => {
+		let reverse = () => undefined
+		const ui = mount(() => {
+			const [order, setOrder] = createSignal(['a', 'b'])
+			reverse = () => {
+				setOrder(['b', 'a'])
+			}
+			return (
+				<Tabs.Root defaultValue=''>
+					<Tabs.List>
+						<For each={order()}>{value => <Tabs.Trigger value={value}>{value.toUpperCase()}</Tabs.Trigger>}</For>
+					</Tabs.List>
+				</Tabs.Root>
+			)
+		})
+		expect(stops(ui.getAllByRole('tab')).map(tab => tab.textContent)).toEqual(['A'])
+		reverse()
+		flush()
+		await Promise.resolve()
+		flush()
+		expect(stops(ui.getAllByRole('tab')).map(tab => tab.textContent)).toEqual(['B'])
 	})
 })
 

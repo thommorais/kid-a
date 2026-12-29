@@ -24,7 +24,7 @@ const Trigger = (props: ComponentProps<typeof Nude.Trigger>): JSX.Element => (
 		class={cn(
 			pressReset,
 			controlSize,
-			'flex-1 cursor-default rounded-full px-4 font-medium outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-journ-sky disabled:pointer-events-none disabled:opacity-50',
+			'flex-1 cursor-default rounded-full px-4 font-medium outline-none transition-colors focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-journ-focus disabled:pointer-events-none disabled:opacity-50',
 			selectedWhenActive,
 			props.class,
 		)}
@@ -34,7 +34,7 @@ const Content = (props: ComponentProps<typeof Nude.Content>): JSX.Element => (
 	<Nude.Content
 		{...props}
 		class={cn(
-			'motion-safe:animate-journ-reveal outline-none focus-visible:outline-2 focus-visible:outline-journ-sky',
+			'motion-safe:animate-journ-reveal outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-journ-focus',
 			props.class,
 		)}
 	/>

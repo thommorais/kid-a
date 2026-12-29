@@ -6,7 +6,7 @@ import { fieldText } from './lib/text-styles.js'
 
 const composerRoot = (classes?: JSX.ClassValue): string =>
 	cn(
-		'flex items-center gap-2 border border-current/15 p-1 has-disabled:opacity-50 sm:focus-within:outline-2 sm:focus-within:outline-bloom-sky',
+		'flex items-center gap-2 border border-current/15 p-1 has-disabled:opacity-50 sm:focus-within:outline-2 sm:focus-within:outline-bloom-focus',
 		classes,
 	)
 const composerInput = (classes?: JSX.ClassValue): string =>

@@ -75,13 +75,20 @@ const mount = (fixture: Fixture) => {
 	return { element, animate, toggle }
 }
 
+const disclosure = (name: string) => name === 'accordion' || name === 'collapsible'
+
+const keyframeKeys = (animate: ReturnType<typeof vi.fn<HTMLElement['animate']>>) =>
+	animate.mock.calls.flatMap(([keyframes]) => Object.keys(keyframes ?? {}))
+
 it.each(Object.entries(fixtures))('animates %s content in both directions', async (name, fixture) => {
 	const { animate, toggle } = mount(fixture)
 	expect(animate).not.toHaveBeenCalled()
 	await toggle(true)
-	expect(animate).toHaveBeenCalledWith({ opacity: ['0', '1'] }, expect.objectContaining({ duration: 200 }))
-	if (name === 'accordion' || name === 'collapsible') {
-		expect(animate).toHaveBeenCalledWith({ height: ['0px', '80px'] }, expect.anything())
+	const enterDuration = disclosure(name) ? 120 : 200
+	expect(animate).toHaveBeenCalledWith({ opacity: ['0', '1'] }, expect.objectContaining({ duration: enterDuration }))
+	if (disclosure(name)) {
+		expect(keyframeKeys(animate)).not.toContain('height')
+		expect(animate).toHaveBeenCalledWith({ '--translateY': ['-4px', '0px'] }, expect.anything())
 	}
 	if (name === 'dialog') {
 		expect(animate).toHaveBeenCalledWith({ scale: ['0.85', '1'] }, expect.anything())
@@ -89,9 +96,11 @@ it.each(Object.entries(fixtures))('animates %s content in both directions', asyn
 	}
 	animate.mockClear()
 	await toggle(false)
-	expect(animate).toHaveBeenCalledWith({ opacity: ['1', '0'] }, expect.objectContaining({ duration: 150 }))
-	if (name === 'accordion' || name === 'collapsible') {
-		expect(animate).toHaveBeenCalledWith({ height: ['64px', '0px'] }, expect.anything())
+	const exitDuration = disclosure(name) ? 100 : 150
+	expect(animate).toHaveBeenCalledWith({ opacity: ['1', '0'] }, expect.objectContaining({ duration: exitDuration }))
+	if (disclosure(name)) {
+		expect(keyframeKeys(animate)).not.toContain('height')
+		expect(animate).toHaveBeenCalledWith({ '--translateY': ['0px', '-4px'] }, expect.anything())
 	}
 	if (name === 'dialog') {
 		expect(animate).toHaveBeenCalledWith({ opacity: [1, 0] }, expect.objectContaining({ pseudoElement: '::backdrop' }))

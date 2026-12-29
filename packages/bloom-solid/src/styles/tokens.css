@@ -45,6 +45,15 @@
 	}
 }
 
+/* Sky is too light for a focus ring on light surfaces, so light mode uses a darker shade of its hue. */
+@utility outline-bloom-focus {
+	outline-color: oklch(52% 0.15 245);
+
+	@variant dark {
+		outline-color: var(--color-bloom-sky);
+	}
+}
+
 @utility scrollbar-bloom {
 	scrollbar-width: thin;
 	scrollbar-color: color-mix(in oklab, currentColor 30%, transparent) transparent;

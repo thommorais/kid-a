@@ -54,7 +54,8 @@
 			"automaticFromRef": true,
 			"workspaceChangelog": false,
 			"projectChangelogs": {
-				"createRelease": "github"
+				"createRelease": "github",
+				"renderer": "{workspaceRoot}/tools/changelog-renderer.ts"
 			}
 		},
 		"git": {

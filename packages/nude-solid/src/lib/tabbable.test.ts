@@ -61,6 +61,14 @@ describe('tabbables', () => {
 	})
 })
 
+describe('older visibility option', () => {
+	it('asks for visibility with both the current and the older option name', () => {
+		const spy = vi.spyOn(HTMLElement.prototype, 'checkVisibility')
+		tabbables(html('<button>One</button>'))
+		expect(spy).toHaveBeenCalledWith({ visibilityProperty: true, checkVisibilityCSS: true })
+	})
+})
+
 describe('svg', () => {
 	beforeEach(() => {
 		vi.spyOn(Element.prototype, 'checkVisibility').mockImplementation(() => true)
