@@ -5,7 +5,6 @@ const STARTER_ICONS: Record<LibraryKey, string[]> = {
 	lucide: ['search', 'trash', 'x'],
 	material: ['delete', 'delete-outlined', 'search'],
 	phosphor: ['trash', 'trash-bold'],
-	radix: ['cross-1', 'magnifying-glass', 'trash'],
 	'simple-icons': ['github', 'npm'],
 	tabler: ['search', 'trash', 'trash-filled'],
 }
