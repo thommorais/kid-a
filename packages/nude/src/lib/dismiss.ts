@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useEffectEvent, type RefObject } from 'react'
+import { useLayoutEffect, useEffectEvent, type RefObject } from 'react'
 
 type DismissReason = 'escape' | 'pointer-outside' | 'focus-outside'
 
@@ -18,7 +18,7 @@ const useDismiss = ({ open, content, trigger, onEvent, onDismiss }: DismissOptio
 	const dismiss = useEffectEvent((reason: DismissReason, event: KeyboardEvent | PointerEvent | FocusEvent) => {
 		if (onEvent?.(event) !== false) onDismiss(reason)
 	})
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const element = content.current
 		if (!open || !element) return
 		const document = element.ownerDocument
@@ -26,6 +26,7 @@ const useDismiss = ({ open, content, trigger, onEvent, onDismiss }: DismissOptio
 		layers.set(document, stack)
 		const layer = Symbol()
 		stack.push(layer)
+
 		const isTop = () => stack.at(-1) === layer
 		const outside = (event: Event) => {
 			const path = event.composedPath()
@@ -45,6 +46,7 @@ const useDismiss = ({ open, content, trigger, onEvent, onDismiss }: DismissOptio
 		document.addEventListener('focusin', focusin)
 		return () => {
 			stack.splice(stack.indexOf(layer), 1)
+
 			document.removeEventListener('keydown', keydown)
 			document.removeEventListener('pointerdown', pointerdown)
 			document.removeEventListener('focusin', focusin)

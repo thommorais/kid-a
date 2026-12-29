@@ -1,13 +1,2 @@
-import { Content, Group, Item, Label, Root, Separator, Trigger } from './context-menu-parts'
-
-const ContextMenu: {
-	Root: typeof Root
-	Trigger: typeof Trigger
-	Content: typeof Content
-	Group: typeof Group
-	Label: typeof Label
-	Item: typeof Item
-	Separator: typeof Separator
-} = { Root, Trigger, Content, Group, Label, Item, Separator }
-
+import * as ContextMenu from './context-menu-parts'
 export { ContextMenu }

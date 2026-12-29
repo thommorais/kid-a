@@ -35,10 +35,6 @@
 	"dependencies": {
 		"@journ/fitter-happier": "workspace:*",
 		"@journ/lift": "workspace:*",
-		"@radix-ui/react-context-menu": "catalog:",
-		"@radix-ui/react-dropdown-menu": "catalog:",
-		"@radix-ui/react-navigation-menu": "catalog:",
-		"@radix-ui/react-select": "catalog:",
 		"@tanstack/react-table": "catalog:",
 		"animejs": "catalog:",
 		"cmdk": "catalog:",
