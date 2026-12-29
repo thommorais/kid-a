@@ -1,6 +1,10 @@
 # @journ/lozenge
 
-SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of seven icon libraries and your own SVG files, and types the `Icon` component with their names.
+SVG sprite icons for React. A CLI builds one sprite from the icons you list, out of six icon libraries and your own SVG files, and types the `Icon` component with their names.
+
+## Migrating Radix icons
+
+Remove the `radix` key from `lozenge.config.json`. Choose icons from a library you already use or place your SVG files in the directory configured by `local`. Update names such as `radix:bell` to `lucide:bell` or `local:bell`, then run `lozenge` to rebuild the sprite and types.
 
 ## Set up
 
@@ -21,7 +25,6 @@ It shows each install command and waits for a yes before running it. After that,
 | `lucide`       | `lucide-static`                         | `lucide:`   |
 | `phosphor`     | `@phosphor-icons/core`                  | `ph:`       |
 | `material`     | `@material-design-icons/svg`            | `material:` |
-| `radix`        | `@iconify-json/radix-icons`             | `radix:`    |
 | `heroicons`    | `heroicons`                             | `hero:`     |
 | `tabler`       | `@tabler/icons`                         | `tabler:`   |
 | `simple-icons` | `simple-icons`                          | `si:`       |
@@ -36,7 +39,6 @@ It shows each install command and waits for a yes before running it. After that,
 	"lucide": ["trash"],
 	"phosphor": ["trash", "trash-bold"],
 	"material": ["delete", "delete-outlined"],
-	"radix": ["trash"],
 	"heroicons": ["trash", "trash-solid"],
 	"tabler": ["trash", "trash-filled"],
 	"simple-icons": ["github"],
@@ -51,7 +53,6 @@ It shows each install command and waits for a yes before running it. After that,
 | `lucide`       | [Lucide](https://lucide.dev/icons) names                                                                                                                                                                   |
 | `phosphor`     | [Phosphor](https://phosphoricons.com) names. A `-bold`, `-duotone`, `-fill`, `-light` or `-thin` suffix picks the weight, none means regular                                                               |
 | `material`     | [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons) names, kebab-case (`delete-forever`). An `-outlined`, `-round`, `-sharp` or `-two-tone` suffix picks the style, none means filled |
-| `radix`        | [Radix Icons](https://www.radix-ui.com/icons) names, kebab-case (`hamburger-menu`, `cross-1`)                                                                                                              |
 | `heroicons`    | [Heroicons](https://heroicons.com) names. A `-solid`, `-mini` (20px) or `-micro` (16px) suffix picks the variant, none means the 24px outline                                                              |
 | `tabler`       | [Tabler](https://tabler.io/icons) names. A `-filled` suffix picks the filled variant, none means outline                                                                                                   |
 | `simple-icons` | [Simple Icons](https://simpleicons.org) brand slugs, kebab-case (`github`, `hive-blockchain`)                                                                                                              |
@@ -104,4 +105,4 @@ declare module '@journ/lozenge' {
 }
 ```
 
-Icons take the text color. Each keeps its library's own drawing: Lucide's stroke width, line caps and joins are fixed in the sprite, and Radix icons are drawn on a 15 by 15 grid.
+Icons take the text color. Each keeps its library's own drawing: Lucide's stroke width, line caps and joins are fixed in the sprite.
