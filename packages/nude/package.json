@@ -9,7 +9,8 @@
 		"directory": "packages/nude"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"THIRD_PARTY_NOTICES"
 	],
 	"type": "module",
 	"sideEffects": false,
@@ -40,11 +41,8 @@
 		"@radix-ui/react-dropdown-menu": "catalog:",
 		"@radix-ui/react-hover-card": "catalog:",
 		"@radix-ui/react-navigation-menu": "catalog:",
-		"@radix-ui/react-one-time-password-field": "catalog:",
 		"@radix-ui/react-popover": "catalog:",
-		"@radix-ui/react-scroll-area": "catalog:",
 		"@radix-ui/react-select": "catalog:",
-		"@radix-ui/react-slider": "catalog:",
 		"@radix-ui/react-tooltip": "catalog:",
 		"@tanstack/react-table": "catalog:",
 		"animejs": "catalog:",
