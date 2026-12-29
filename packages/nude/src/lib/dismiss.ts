@@ -8,13 +8,16 @@ type DismissOptions = {
 	open: boolean
 	content: RefObject<HTMLElement | null>
 	trigger?: RefObject<HTMLElement | null>
+	onEvent?: (event: KeyboardEvent | PointerEvent | FocusEvent) => boolean
 	onDismiss: (reason: DismissReason) => void
 }
 
 const layers = new WeakMap<Document, symbol[]>()
 
-const useDismiss = ({ open, content, trigger, onDismiss }: DismissOptions): void => {
-	const dismiss = useEffectEvent(onDismiss)
+const useDismiss = ({ open, content, trigger, onEvent, onDismiss }: DismissOptions): void => {
+	const dismiss = useEffectEvent((reason: DismissReason, event: KeyboardEvent | PointerEvent | FocusEvent) => {
+		if (onEvent?.(event) !== false) onDismiss(reason)
+	})
 	useEffect(() => {
 		const element = content.current
 		if (!open || !element) return
@@ -29,13 +32,13 @@ const useDismiss = ({ open, content, trigger, onDismiss }: DismissOptions): void
 			return !path.includes(element) && (!trigger?.current || !path.includes(trigger.current))
 		}
 		const keydown = (event: KeyboardEvent) => {
-			if (isTop() && !event.defaultPrevented && !event.isComposing && event.key === 'Escape') dismiss('escape')
+			if (isTop() && !event.defaultPrevented && !event.isComposing && event.key === 'Escape') dismiss('escape', event)
 		}
 		const pointerdown = (event: PointerEvent) => {
-			if (isTop() && !event.defaultPrevented && event.button === 0 && outside(event)) dismiss('pointer-outside')
+			if (isTop() && !event.defaultPrevented && event.button === 0 && outside(event)) dismiss('pointer-outside', event)
 		}
 		const focusin = (event: FocusEvent) => {
-			if (isTop() && outside(event)) dismiss('focus-outside')
+			if (isTop() && outside(event)) dismiss('focus-outside', event)
 		}
 		document.addEventListener('keydown', keydown)
 		document.addEventListener('pointerdown', pointerdown)

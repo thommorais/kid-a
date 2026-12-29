@@ -14,9 +14,7 @@ catalog:
   '@nx/devkit': 23.2.1
   '@nx/js': 23.2.1
   '@phosphor-icons/core': ^2.1.1
-  '@radix-ui/react-alert-dialog': ^1.1.23
   '@radix-ui/react-context-menu': ^2.3.7
-  '@radix-ui/react-dialog': ^1.1.23
   '@radix-ui/react-dropdown-menu': ^2.1.24
   '@radix-ui/react-hover-card': ^1.1.23
   '@radix-ui/react-navigation-menu': ^1.2.22
