@@ -35,7 +35,8 @@ type DialogState = {
 	trigger: RefObject<HTMLButtonElement | null>
 	alert: boolean
 }
-const [Context, useDialog] = createRequiredContext<DialogState>('Dialog.Root')
+const [Context, readDialog] = createRequiredContext<DialogState>('Dialog.Root')
+const useDialog = (): DialogState => readDialog()
 const LayerContainer: React.Context<RefObject<HTMLElement | null> | null> =
 	createContext<RefObject<HTMLElement | null> | null>(null)
 
@@ -211,5 +212,5 @@ const Content = ({
 		</dialog>
 	)
 }
-export { Root, Trigger, Close, Cancel, Portal, Content, Overlay, Title, Description, LayerContainer }
+export { Root, Trigger, Close, Cancel, Portal, Content, Overlay, Title, Description, LayerContainer, useDialog }
 export type { RootProps, ButtonProps, ContentProps }

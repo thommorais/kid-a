@@ -2,7 +2,7 @@
 
 Unstyled, accessible React primitives for the web. They own behavior, state, focus and ARIA, and leave every visual decision to you.
 
-Built on Radix UI, vaul, cmdk, sonner, Embla and TanStack Table. Nothing here sets a class, a color or a size. `@journ/lotus` and `@journ/bloom` are style layers over these parts.
+Built with React, native dialogs, sonner, Embla and TanStack Table. Nothing here sets a class, a color or a size. `@journ/lotus` and `@journ/bloom` are style layers over these parts.
 
 ## Install
 
@@ -64,7 +64,7 @@ Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, .
 
 For async search, control `Combobox.Input` with `value` and `onValueChange`, fetch results in the application, and set `shouldFilter={false}` on `Combobox.Frame` so the returned results are displayed directly. Debounce requests and discard stale responses when the query changes.
 
-For large lists, prefer server filtering or cap the displayed results. Normalization caching does not reduce the cost of mounting thousands of options. If adding virtualization, preserve cmdk's keyboard navigation and active option semantics, and verify that offscreen options remain reachable.
+For large lists, prefer server filtering or cap the displayed results. Normalization caching does not reduce the cost of mounting thousands of options. If adding virtualization, preserve keyboard navigation and active option semantics, and verify that offscreen options remain reachable.
 
 ## DataTable subscriptions
 

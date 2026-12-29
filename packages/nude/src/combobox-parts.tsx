@@ -1,7 +1,7 @@
 'use client'
 
 import { createRequiredContext } from '@journ/lift/required-context'
-import { Command, useCommandState } from 'cmdk'
+import * as Command from './lib/command'
 import { useMemo, type ComponentPropsWithRef, type JSX, type ReactNode } from 'react'
 import { part } from './lib/part'
 import { createPicker, type Picker, type PickerActions, type PickerContextValue, type PickerState } from './lib/picker'
@@ -63,12 +63,12 @@ const Root = ({ value, defaultValue = null, onValueChange, children }: RootProps
 }
 
 /** Matches without accents or case, against the item's keywords when it has any. */
-const Frame: Styled<typeof Command> = ({ children, ...props }) => {
+const Frame: Styled<typeof Command.Frame> = ({ children, ...props }) => {
 	const filter = useMemo(createFilter, [children])
 	return (
-		<Command data-slot='combobox' loop filter={filter} {...props}>
+		<Command.Frame data-slot='combobox' loop filter={filter} {...props}>
 			{children}
-		</Command>
+		</Command.Frame>
 	)
 }
 const Input: Styled<typeof Command.Input> = part(Command.Input, 'combobox-input')
@@ -118,8 +118,8 @@ const ItemIndicator = (props: ComponentPropsWithRef<'span'>): ReactNode => {
 type CreateProps = Omit<ItemProps, 'value' | 'onSelect'> & { onCreate: (value: string) => void }
 /** Only offered for a nonempty query without matching options. */
 const Create = ({ onCreate, ...props }: CreateProps): ReactNode => {
-	const query = useCommandState(state => state.search.trim())
-	const count = useCommandState(state => state.filtered.count)
+	const { search, count } = Command.useCommand()
+	const query = search.trim()
 	const { actions } = useCombobox()
 	if (!query || count > 0) return null
 	return (

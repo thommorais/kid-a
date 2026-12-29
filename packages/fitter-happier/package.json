@@ -65,6 +65,11 @@
 			"types": "./dist/roving.d.ts",
 			"default": "./dist/roving.js"
 		},
+		"./drawer-drag": {
+			"@journ/source": "./src/drawer-drag.ts",
+			"types": "./dist/drawer-drag.d.ts",
+			"default": "./dist/drawer-drag.js"
+		},
 		"./slider-math": {
 			"@journ/source": "./src/slider-math.ts",
 			"types": "./dist/slider-math.d.ts",
