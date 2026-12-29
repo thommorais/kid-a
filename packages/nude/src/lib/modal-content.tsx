@@ -1,3 +1,4 @@
+import * as Native from './dialog'
 import type { ComponentPropsWithRef, ElementType, JSX, Ref } from 'react'
 
 type ModalPrimitive = { Portal: ElementType; Overlay: ElementType; Content: ElementType }
@@ -23,5 +24,24 @@ const createModalContent = <P extends ModalPrimitive>(primitive: P, slot: string
 	return ModalContent
 }
 
-export { createModalContent }
+const createDialogContent = (slot: string): ModalContentPart<typeof Native> => {
+	const ModalContent: ModalContentPart<typeof Native> = ({ classNames, overlayRef, ...props }) => (
+		<Native.Portal>
+			<Native.Content
+				data-slot={slot}
+				{...props}
+				overlay={
+					<Native.Overlay
+						ref={overlayRef}
+						forceMount={props.forceMount}
+						data-slot={slot + '-overlay'}
+						className={classNames?.overlay}
+					/>
+				}
+			/>
+		</Native.Portal>
+	)
+	return ModalContent
+}
+export { createModalContent, createDialogContent }
 export type { ModalContentPart, ModalContentProps }

@@ -35,9 +35,7 @@
 	"dependencies": {
 		"@journ/fitter-happier": "workspace:*",
 		"@journ/lift": "workspace:*",
-		"@radix-ui/react-alert-dialog": "catalog:",
 		"@radix-ui/react-context-menu": "catalog:",
-		"@radix-ui/react-dialog": "catalog:",
 		"@radix-ui/react-dropdown-menu": "catalog:",
 		"@radix-ui/react-hover-card": "catalog:",
 		"@radix-ui/react-navigation-menu": "catalog:",

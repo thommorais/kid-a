@@ -1,13 +1,13 @@
 'use client'
 
-import * as RadixDialog from '@radix-ui/react-dialog'
+import * as Native from './lib/dialog'
 import type { ComponentPropsWithRef, JSX } from 'react'
 import { Actions, Body, Close, Description, Root, Title, Trigger } from './dialog-parts'
-import { createModalContent, type ModalContentPart } from './lib/modal-content'
+import { createDialogContent, type ModalContentPart } from './lib/modal-content'
 
 type Side = 'top' | 'right' | 'bottom' | 'left'
 
-const SheetContent: ModalContentPart<typeof RadixDialog> = createModalContent(RadixDialog, 'sheet')
+const SheetContent: ModalContentPart<typeof Native> = createDialogContent('sheet')
 
 type ContentProps = ComponentPropsWithRef<typeof SheetContent> & { side?: Side }
 
