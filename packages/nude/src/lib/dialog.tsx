@@ -12,7 +12,7 @@ import {
 	type RefObject,
 } from 'react'
 import { Portal as BodyPortal } from '../portal'
-import { autoFocus, focusFirst, useLayer, type LayerProps } from './layer'
+import { autoFocus, focusFirst, useLayer, lockScroll, type LayerProps } from './layer'
 import { useMergedRef } from './merge-refs'
 import { usePresence } from './presence'
 import { Slot } from './slot'
@@ -35,7 +35,8 @@ type DialogState = {
 	trigger: RefObject<HTMLButtonElement | null>
 	alert: boolean
 }
-const [Context, useDialog] = createRequiredContext<DialogState>('Dialog.Root')
+const [Context, readDialog] = createRequiredContext<DialogState>('Dialog.Root')
+const useDialog = (): DialogState => readDialog()
 const LayerContainer: React.Context<RefObject<HTMLElement | null> | null> =
 	createContext<RefObject<HTMLElement | null> | null>(null)
 
@@ -145,8 +146,7 @@ const Content = ({
 		if (modal && dialog.showModal) dialog.showModal()
 		else if (dialog.show) dialog.show()
 		else dialog.setAttribute('open', '')
-		const overflow = doc.body.style.overflow
-		if (modal) doc.body.style.overflow = 'hidden'
+		const unlock = modal ? lockScroll(doc) : undefined
 		if (autoFocus(callbacks.current.onOpenAutoFocus)) {
 			const target = node.querySelector<HTMLElement>(alert ? '[data-dialog-cancel]' : '[autofocus]')
 			if (target) target.focus()
@@ -159,7 +159,7 @@ const Content = ({
 				if (dialog.close) dialog.close()
 				else dialog.removeAttribute('open')
 			}
-			if (modal) doc.body.style.overflow = overflow
+			unlock?.()
 			if (autoFocus(callbacks.current.onCloseAutoFocus) && restore) opener?.focus()
 		}
 	}, [present, modal, alert, trigger])
@@ -212,5 +212,5 @@ const Content = ({
 		</dialog>
 	)
 }
-export { Root, Trigger, Close, Cancel, Portal, Content, Overlay, Title, Description, LayerContainer }
+export { Root, Trigger, Close, Cancel, Portal, Content, Overlay, Title, Description, LayerContainer, useDialog }
 export type { RootProps, ButtonProps, ContentProps }

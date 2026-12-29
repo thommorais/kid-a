@@ -1,17 +1,17 @@
 'use client'
-
-import * as RadixMenu from '@radix-ui/react-context-menu'
-import { createMenuParts } from './lib/menu-parts'
-import type { Styled } from './styled'
-
-const Root: typeof RadixMenu.Root = RadixMenu.Root
-const Trigger: typeof RadixMenu.Trigger = RadixMenu.Trigger
-const Group: typeof RadixMenu.Group = RadixMenu.Group
-
-const menu = createMenuParts(RadixMenu, 'context-menu')
-const Content: Styled<typeof RadixMenu.Content> = menu.Content
-const Item: Styled<typeof RadixMenu.Item> = menu.Item
-const Label: Styled<typeof RadixMenu.Label> = menu.Label
-const Separator: Styled<typeof RadixMenu.Separator> = menu.Separator
-
-export { Root, Trigger, Group, Content, Item, Label, Separator }
+export {
+	ContextRoot as Root,
+	ContextTrigger as Trigger,
+	Content,
+	Item,
+	Label,
+	Separator,
+	Group,
+	RadioGroup,
+	RadioItem,
+	ItemIndicator,
+	CheckboxItem,
+	Sub,
+	SubTrigger,
+	Content as SubContent,
+} from './lib/menu-parts'

@@ -45,7 +45,7 @@ const Group: Styled<typeof Nude.Group> = ({ className, ...props }) => (
 	<Nude.Group
 		{...props}
 		className={cn(
-			'**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:opacity-60',
+			'**:[[data-command-heading]]:px-2 **:[[data-command-heading]]:pt-2 **:[[data-command-heading]]:pb-1 **:[[data-command-heading]]:font-mono **:[[data-command-heading]]:text-xs **:[[data-command-heading]]:opacity-60',
 			className,
 		)}
 	/>

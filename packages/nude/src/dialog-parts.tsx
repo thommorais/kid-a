@@ -10,7 +10,7 @@ const Root: typeof Native.Root = Native.Root
 const Trigger: typeof Native.Trigger = Native.Trigger
 const Close: typeof Native.Close = Native.Close
 
-const Content: ModalContentPart<typeof Native> = createDialogContent('dialog')
+const Content: ModalContentPart = createDialogContent('dialog')
 const Title: Styled<typeof Native.Title> = part(Native.Title, 'dialog-title')
 const Description: Styled<typeof Native.Description> = part(Native.Description, 'dialog-description')
 

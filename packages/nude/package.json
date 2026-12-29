@@ -35,19 +35,13 @@
 	"dependencies": {
 		"@journ/fitter-happier": "workspace:*",
 		"@journ/lift": "workspace:*",
-		"@radix-ui/react-context-menu": "catalog:",
-		"@radix-ui/react-dropdown-menu": "catalog:",
-		"@radix-ui/react-navigation-menu": "catalog:",
-		"@radix-ui/react-select": "catalog:",
 		"@tanstack/react-table": "catalog:",
 		"animejs": "catalog:",
-		"cmdk": "catalog:",
 		"embla-carousel-react": "catalog:",
 		"react-hook-form": "^7.92.0",
 		"react-markdown": "catalog:",
 		"recharts": "^3.11.2",
-		"sonner": "catalog:",
-		"vaul": "catalog:"
+		"sonner": "catalog:"
 	},
 	"peerDependencies": {
 		"react": "catalog:peer",

@@ -11,7 +11,7 @@ const Trigger: typeof Native.Trigger = Native.Trigger
 const Cancel: typeof Native.Cancel = Native.Cancel
 const Action: typeof Native.Close = Native.Close
 
-const Content: ModalContentPart<typeof Native> = createDialogContent('alert-dialog')
+const Content: ModalContentPart = createDialogContent('alert-dialog')
 const Title: Styled<typeof Native.Title> = part(Native.Title, 'alert-dialog-title')
 const Description: Styled<typeof Native.Description> = part(Native.Description, 'alert-dialog-description')
 

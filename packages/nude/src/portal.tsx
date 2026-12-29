@@ -12,7 +12,6 @@ type PortalProps = {
 /**
  * Renders its children outside the current tree, so a sticky or clipped parent
  * cannot trap them. Waits for the client, so it renders nothing on the server.
- * Radix overlays already portal themselves; use this for your own floating UI.
  */
 const Portal = ({ children, container }: PortalProps): ReactNode => {
 	const [mounted, setMounted] = useState(false)

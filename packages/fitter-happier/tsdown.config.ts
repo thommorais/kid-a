@@ -2,6 +2,7 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
 	entry: {
+		'drawer-drag': 'src/drawer-drag.ts',
 		'slider-math': 'src/slider-math.ts',
 		roving: 'src/roving.ts',
 		floating: 'src/floating.ts',
