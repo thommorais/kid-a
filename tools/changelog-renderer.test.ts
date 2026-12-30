@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import type { ChangelogChange } from 'nx/release/changelog-renderer'
 import ChangelogRenderer, { withoutEmojis } from './changelog-renderer.ts'
 
 const change = (type: string, description: string, isBreaking = false) => ({
@@ -28,9 +29,9 @@ describe('withoutEmojis', () => {
 })
 
 describe('ChangelogRenderer', () => {
-	it('renders every section without emojis', async () => {
-		const renderer = new ChangelogRenderer({
-			changes: [change('feat', '✨ Add a part'), change('fix', 'Rename a prop', true)],
+	const render = (changes: ChangelogChange[]) =>
+		new ChangelogRenderer({
+			changes,
 			changelogEntryVersion: '1.1.0',
 			project: '@journ/nude',
 			entryWhenNoChanges: false,
@@ -39,9 +40,11 @@ describe('ChangelogRenderer', () => {
 			dependencyBumps: [{ dependencyName: '@journ/lift', newVersion: '1.0.1' }],
 			conventionalCommitsConfig: { types: { feat: title('🚀 Features'), fix: title('🩹 Fixes') } },
 			remoteReleaseClient: { getRemoteRepoData: () => null },
-		} as unknown as ConstructorParameters<typeof ChangelogRenderer>[0])
+		} as unknown as ConstructorParameters<typeof ChangelogRenderer>[0]).render()
+
+	it('renders every section without emojis', async () => {
 		assert.equal(
-			await renderer.render(),
+			await render([change('feat', '✨ Add a part'), change('fix', 'Rename a prop', true)]),
 			[
 				'## 1.1.0',
 				'### Features',
@@ -56,5 +59,40 @@ describe('ChangelogRenderer', () => {
 				'- Ada',
 			].join('\n\n'),
 		)
+	})
+
+	it('keeps the breaking explanation without the repository file list', async () => {
+		const notes = await render([
+			{
+				...change('fix', 'Rename a prop', true),
+				affectedProjects: '*',
+				body: 'BREAKING CHANGE: Use "open" instead.\nUpdate handlers."\n\nM\tREADME.md\nM\tpackages/nude/src/index.ts',
+			},
+		])
+		assert.match(notes, /Use "open" instead\.\n\s*Update handlers\./)
+		assert.doesNotMatch(notes, /handlers\."|README|packages\//)
+	})
+
+	it('excludes sibling packages even when a lockfile marks the commit as global', async () => {
+		const notes = await render([
+			{
+				...change('feat', 'Solid only'),
+				affectedProjects: '*',
+				body: '"\n\nM\tpackages/nude-solid/index.ts\nM\tpnpm-lock.yaml',
+			},
+		])
+		assert.doesNotMatch(notes, /Solid only|Features|Ada/)
+		assert.match(notes, /Updated @journ\/lift/)
+	})
+
+	it('includes a file moved out of the package even when Nx no longer maps it', async () => {
+		const notes = await render([
+			{
+				...change('fix', 'Move helper'),
+				affectedProjects: ['@journ/lift'],
+				body: '"\n\nR100\tpackages/nude/helper.ts\tpackages/lift/helper.ts',
+			},
+		])
+		assert.match(notes, /Move helper/)
 	})
 })
