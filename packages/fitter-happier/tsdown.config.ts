@@ -2,6 +2,7 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
 	entry: {
+		tailwind: 'src/tailwind.ts',
 		'toast-store': 'src/toast-store.ts',
 		'toast-timer': 'src/toast-timer.ts',
 		'toast-layout': 'src/toast-layout.ts',

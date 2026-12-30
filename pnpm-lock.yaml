@@ -383,15 +383,15 @@ importers:
 
   packages/bloom-solid:
     dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
       '@journ/nude-solid':
         specifier: workspace:*
         version: link:../nude-solid
       '@journ/ok-computer-solid':
         specifier: workspace:*
         version: link:../ok-computer-solid
-      tailwind-variants:
-        specifier: 'catalog:'
-        version: 3.3.1(tailwindcss@4.3.3)
     devDependencies:
       '@solidjs/vite-plugin':
         specifier: ^3.0.1
@@ -505,15 +505,15 @@ importers:
 
   packages/lotus-solid:
     dependencies:
+      '@journ/fitter-happier':
+        specifier: workspace:*
+        version: link:../fitter-happier
       '@journ/nude-solid':
         specifier: workspace:*
         version: link:../nude-solid
       '@journ/ok-computer-solid':
         specifier: workspace:*
         version: link:../ok-computer-solid
-      tailwind-variants:
-        specifier: 'catalog:'
-        version: 3.3.1(tailwindcss@4.3.3)
     devDependencies:
       '@solidjs/vite-plugin':
         specifier: ^3.0.1

@@ -41,3 +41,16 @@ save.cancel()
 | `@journ/fitter-happier/toast-store`  | `createToastStore`                                                                        |
 | `@journ/fitter-happier/toast-timer`  | `createToastTimer`                                                                        |
 | `@journ/fitter-happier/toast-layout` | `listStyle`, `toastStyle`, `stackOffset`, `viewportOffsets`, swipe helpers                |
+| `@journ/fitter-happier/tailwind`     | `mergeClasses`, `recipe`                                                                  |
+
+### Tailwind classes
+
+Bloom Solid and Lotus Solid share `recipe` for typed variants and `mergeClasses` for caller overrides.
+The helpers support the utility groups used by these themes. They preserve unrecognized classes and do not read Tailwind configuration or plugin rules.
+When adding a utility family, cover its conflicts and the classes it should coexist with in `tailwind.test.ts`.
+
+```ts
+import { mergeClasses } from '@journ/fitter-happier/tailwind'
+
+mergeClasses('px-3 sm:px-4', ['px-6', { 'sm:px-8': true }]) // 'px-6 sm:px-8'
+```

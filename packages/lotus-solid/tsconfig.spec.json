@@ -13,6 +13,9 @@
 			"path": "./tsconfig.lib.json"
 		},
 		{
+			"path": "../fitter-happier/tsconfig.lib.json"
+		},
+		{
 			"path": "../nude-solid/tsconfig.lib.json"
 		},
 		{

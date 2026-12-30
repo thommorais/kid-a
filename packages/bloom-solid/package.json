@@ -537,9 +537,9 @@
 		"test:package": "node verify-package.ts"
 	},
 	"dependencies": {
+		"@journ/fitter-happier": "workspace:*",
 		"@journ/nude-solid": "workspace:*",
-		"@journ/ok-computer-solid": "workspace:*",
-		"tailwind-variants": "catalog:"
+		"@journ/ok-computer-solid": "workspace:*"
 	},
 	"devDependencies": {
 		"@solidjs/vite-plugin": "^3.0.1",
