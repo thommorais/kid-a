@@ -539,13 +539,13 @@
 	"dependencies": {
 		"@journ/nude-solid": "workspace:*",
 		"@journ/ok-computer-solid": "workspace:*",
-		"animejs": "catalog:",
 		"tailwind-variants": "catalog:"
 	},
 	"devDependencies": {
 		"@solidjs/vite-plugin": "^3.0.1",
 		"@solidjs/web": "^2.0.4",
 		"@tailwindcss/cli": "catalog:",
+		"animejs": "catalog:",
 		"solid-js": "^2.0.4",
 		"tailwindcss": "catalog:",
 		"vite": "8.3.2"

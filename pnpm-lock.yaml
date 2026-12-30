@@ -60,9 +60,6 @@ catalogs:
     '@types/hast':
       specifier: ^3.0.5
       version: 3.0.5
-    '@types/mdast':
-      specifier: ^4.0.4
-      version: 4.0.4
     '@types/node':
       specifier: ^24.0.0
       version: 24.19.0
@@ -392,9 +389,6 @@ importers:
       '@journ/ok-computer-solid':
         specifier: workspace:*
         version: link:../ok-computer-solid
-      animejs:
-        specifier: 'catalog:'
-        version: 5.0.1
       tailwind-variants:
         specifier: 'catalog:'
         version: 3.3.1(tailwindcss@4.3.3)
@@ -408,6 +402,9 @@ importers:
       '@tailwindcss/cli':
         specifier: 'catalog:'
         version: 4.3.3
+      animejs:
+        specifier: 'catalog:'
+        version: 5.0.1
       solid-js:
         specifier: ^2.0.4
         version: 2.0.4
@@ -615,9 +612,6 @@ importers:
       '@types/hast':
         specifier: 'catalog:'
         version: 3.0.5
-      '@types/mdast':
-        specifier: 'catalog:'
-        version: 4.0.4
       animejs:
         specifier: 'catalog:'
         version: 5.0.1

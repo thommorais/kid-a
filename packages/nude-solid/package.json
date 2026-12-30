@@ -403,7 +403,6 @@
 	"dependencies": {
 		"@journ/fitter-happier": "workspace:*",
 		"@types/hast": "catalog:",
-		"@types/mdast": "catalog:",
 		"animejs": "catalog:",
 		"comma-separated-tokens": "catalog:",
 		"html-url-attributes": "catalog:",
