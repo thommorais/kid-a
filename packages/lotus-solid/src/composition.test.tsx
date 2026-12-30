@@ -95,17 +95,26 @@ describe('styled composition', () => {
 				<Input
 					aria-label='Email'
 					type='email'
-					class={{ 'px-6': invalid() }}
+					class={['sm:px-3', [{ 'px-6 sm:px-6': invalid() }]]}
 					aria-invalid={invalid() ? 'true' : 'false'}
 				/>
 			)
 		})
 		const input = ui.getByRole('textbox')
+		expect(input.classList.contains('px-4')).toBe(true)
+		expect(input.classList.contains('sm:px-3')).toBe(true)
 		update(true)
 		flush()
 		expect(input.classList.contains('px-6')).toBe(true)
-		expect(input.classList.contains('px-3')).toBe(false)
+		expect(input.classList.contains('px-4')).toBe(false)
+		expect(input.classList.contains('sm:px-6')).toBe(true)
+		expect(input.classList.contains('sm:px-3')).toBe(false)
 		expect(input.getAttribute('aria-invalid')).toBe('true')
+		update(false)
+		flush()
+		expect(input.classList.contains('px-4')).toBe(true)
+		expect(input.classList.contains('sm:px-3')).toBe(true)
+		expect(input.classList.contains('px-6')).toBe(false)
 	})
 
 	it('renders pending feedback while blocking presses', () => {

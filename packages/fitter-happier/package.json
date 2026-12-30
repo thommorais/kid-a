@@ -75,6 +75,11 @@
 			"types": "./dist/slider-math.d.ts",
 			"default": "./dist/slider-math.js"
 		},
+		"./tailwind": {
+			"@journ/source": "./src/tailwind.ts",
+			"types": "./dist/tailwind.d.ts",
+			"default": "./dist/tailwind.js"
+		},
 		"./toast-layout": {
 			"@journ/source": "./src/toast-layout.ts",
 			"types": "./dist/toast-layout.d.ts",
