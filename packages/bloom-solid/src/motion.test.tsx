@@ -5,11 +5,9 @@ import { Accordion } from './accordion.jsx'
 import { Collapsible } from './collapsible.jsx'
 import { ComboboxDropdown } from './combobox-dropdown.jsx'
 import { Dialog } from './dialog.jsx'
+import { Drawer } from './drawer.jsx'
 import { DropdownMenu } from './dropdown-menu.jsx'
 import { Popover } from './popover.jsx'
-
-const animate = vi.hoisted(() => vi.fn())
-vi.mock('animejs', () => ({ waapi: { animate } }))
 
 type Fixture = (open: () => boolean, ref: (element: HTMLElement) => void) => JSX.Element
 
@@ -35,6 +33,11 @@ const fixtures = {
 		<Dialog.Root open={open()}>
 			<Dialog.Content ref={ref} />
 		</Dialog.Root>
+	),
+	drawer: (open, ref) => (
+		<Drawer.Root open={open()}>
+			<Drawer.Content side='right' ref={ref} />
+		</Drawer.Root>
 	),
 	menu: (open, ref) => (
 		<DropdownMenu.Root open={open()}>
@@ -63,10 +66,10 @@ const mount = (fixture: Fixture) => {
 	const element = ref.mock.calls[0]![0]
 	element.showPopover = vi.fn()
 	element.hidePopover = vi.fn()
-	const backdrop = vi.fn<HTMLElement['animate']>(
+	const animate = vi.fn<HTMLElement['animate']>(
 		() => ({ finished: new Promise<Animation>(() => undefined), cancel: vi.fn() }) as unknown as Animation,
 	)
-	element.animate = backdrop
+	element.animate = animate
 	const toggle = async (next: boolean) => {
 		// Wait for delivery of the state mutation to the component's observer.
 		const observed = new Promise<void>(resolve => {
@@ -80,45 +83,51 @@ const mount = (fixture: Fixture) => {
 		flush()
 		await observed
 	}
-	return { element, toggle, backdrop }
+	return { element, toggle, animate }
 }
 
-const pendingAnimation = () => {
-	let finish!: () => void
-	const done = new Promise<void>(resolve => {
-		finish = resolve
-	})
-	return { animations: [], revert: vi.fn(), then: done.then.bind(done), finish }
+const reveal = {
+	frames: { opacity: [0, 1], transform: ['translate(0px, -4px)', 'translate(0px, 0px)'] },
+	enter: 120,
+	exit: 100,
 }
+const scale = (from: number, enter: number, exit: number) => ({
+	frames: { opacity: [0, 1], scale: [from, 1] },
+	enter,
+	exit,
+})
+const pop = scale(0.96, 200, 150)
+const expected = {
+	accordion: reveal,
+	collapsible: reveal,
+	combobox: pop,
+	dialog: scale(0.97, 100, 100),
+	drawer: { frames: { transform: ['translate(100%, 0px)', 'translate(0%, 0px)'] }, enter: 500, exit: 500 },
+	menu: pop,
+	popover: pop,
+} satisfies Record<keyof typeof fixtures, unknown>
 
-it.each(Object.entries(fixtures))('animates the forwarded %s content on open and close', async (name, fixture) => {
-	const enter = pendingAnimation()
-	const exit = pendingAnimation()
-	animate.mockReset().mockReturnValueOnce(enter).mockReturnValueOnce(exit)
-	const { element, toggle, backdrop } = mount(fixture)
-	Object.defineProperty(element, 'scrollHeight', { value: 80 })
-	Object.defineProperty(element, 'offsetHeight', { value: 64 })
+it.each(Object.keys(fixtures) as (keyof typeof fixtures)[])('animates %s content in both directions', async name => {
+	const { animate, toggle } = mount(fixtures[name])
+	const { frames, enter, exit } = expected[name]
+	const reverse = Object.fromEntries(Object.entries(frames).map(([key, values]) => [key, [...values].reverse()]))
 	expect(animate).not.toHaveBeenCalled()
 	await toggle(true)
-	expect(animate).toHaveBeenNthCalledWith(1, element, expect.objectContaining({ opacity: [0, 1] }))
-	await toggle(false)
-	expect(enter.revert).toHaveBeenCalledOnce()
-	expect(animate).toHaveBeenNthCalledWith(2, element, expect.objectContaining({ opacity: [1, 0] }))
-	enter.finish()
-	await Promise.resolve()
-	expect(exit.revert).not.toHaveBeenCalled()
-	if (name === 'accordion' || name === 'collapsible') {
-		expect(animate.mock.calls[0]?.[1]).not.toHaveProperty('height')
-		expect(animate.mock.calls[0]?.[1].translateY).toEqual([-4, 0])
-		expect(animate.mock.calls[1]?.[1].translateY).toEqual([0, -4])
-	}
-	if (name === 'dialog') {
-		expect(backdrop).toHaveBeenNthCalledWith(
-			1,
+	expect(animate).toHaveBeenNthCalledWith(1, frames, expect.objectContaining({ duration: enter }))
+	if (name === 'dialog' || name === 'drawer') {
+		expect(animate).toHaveBeenNthCalledWith(
+			2,
 			{ opacity: [0, 1] },
-			expect.objectContaining({ pseudoElement: '::backdrop' }),
+			expect.objectContaining({ pseudoElement: '::backdrop', duration: name === 'drawer' ? 500 : 200 }),
 		)
-		expect(backdrop).toHaveBeenNthCalledWith(
+	}
+	const running = animate.mock.results.map(result => result.value)
+	animate.mockClear()
+	await toggle(false)
+	for (const motion of running) expect(motion.cancel).toHaveBeenCalledOnce()
+	expect(animate).toHaveBeenNthCalledWith(1, reverse, expect.objectContaining({ duration: exit, fill: 'both' }))
+	if (name === 'dialog' || name === 'drawer') {
+		expect(animate).toHaveBeenNthCalledWith(
 			2,
 			{ opacity: [1, 0] },
 			expect.objectContaining({ pseudoElement: '::backdrop' }),
@@ -129,15 +138,12 @@ it.each(Object.entries(fixtures))('animates the forwarded %s content on open and
 it('respects a change to reduced motion while the dialog is open', async () => {
 	let reduce = false
 	vi.stubGlobal('matchMedia', (query: string) => ({ matches: reduce && query === '(prefers-reduced-motion: reduce)' }))
-	const enter = pendingAnimation()
-	animate.mockReset().mockReturnValue(enter)
-	const { toggle, backdrop, element } = mount(fixtures.dialog)
+	const { toggle, animate, element } = mount(fixtures.dialog)
 	await toggle(true)
-	expect(animate).toHaveBeenCalledOnce()
+	expect(animate).toHaveBeenCalledTimes(2)
 	reduce = true
 	await toggle(false)
 	expect(element.dataset.state).toBe('closed')
-	expect(enter.revert).toHaveBeenCalledOnce()
-	expect(animate).toHaveBeenCalledOnce()
-	expect(backdrop).toHaveBeenCalledOnce()
+	for (const result of animate.mock.results) expect(result.value.cancel).toHaveBeenCalledOnce()
+	expect(animate).toHaveBeenCalledTimes(2)
 })

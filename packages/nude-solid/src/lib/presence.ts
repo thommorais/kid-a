@@ -28,6 +28,7 @@ const pendingAnimations = (element: AnimationHost): Animation[] =>
 		.filter(
 			animation =>
 				animation.effect?.getComputedTiming().endTime !== Infinity &&
+				animation.playState !== 'finished' &&
 				animation.playState !== 'paused' &&
 				animation.playbackRate !== 0,
 		)

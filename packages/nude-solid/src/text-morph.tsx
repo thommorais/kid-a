@@ -1,6 +1,6 @@
 import { Dynamic, type JSX, type ValidComponent } from '@solidjs/web'
-import { animate } from 'animejs'
 import { For, createEffect, omit } from 'solid-js'
+import { outQuad, play, reducedMotion } from './lib/animation.js'
 
 type TextMorphProps = Omit<JSX.HTMLAttributes<HTMLSpanElement>, 'children' | 'style'> & {
 	children: string
@@ -21,23 +21,29 @@ const visuallyHidden: JSX.CSSProperties = {
 	border: '0',
 }
 
-const prefersReducedMotion = (): boolean =>
-	typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
-
 const TextMorph = (props: TextMorphProps): JSX.Element => {
 	let root: HTMLElement | undefined
 
 	createEffect(
 		() => props.children,
 		(text, previous) => {
-			if (previous === undefined || !root || prefersReducedMotion()) return
+			if (previous === undefined || !root || reducedMotion()) return
 			const before = [...previous]
 			const letters = root.querySelectorAll<HTMLElement>('[data-char]')
-			let order = 0
+			const running: Animation[] = []
 			for (const [index, char] of [...text].entries()) {
 				const element = letters[index]
-				if (!element || char === before[index]) continue
-				animate(element, { opacity: [0, 1], translateY: [6, 0], duration: 220, delay: order++ * 18, ease: 'outQuad' })
+				if (!element?.animate || char === before[index]) continue
+				running.push(
+					play(
+						element,
+						{ opacity: [0, 1], transform: ['translateY(6px)', 'translateY(0px)'] },
+						{ duration: 220, delay: running.length * 18, easing: outQuad, fill: 'backwards' },
+					),
+				)
+			}
+			return () => {
+				for (const animation of running) animation.cancel()
 			}
 		},
 	)

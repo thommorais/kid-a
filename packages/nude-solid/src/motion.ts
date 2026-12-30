@@ -1,11 +1,19 @@
-import { waapi, type WAAPIAnimation } from 'animejs'
 import { onCleanup } from 'solid-js'
+import { outQuad, play, reducedMotion } from './lib/animation.js'
 
-type Params = Parameters<typeof waapi.animate>[1]
+type MotionStep = {
+	opacity?: number[]
+	scale?: number[]
+	translateX?: (number | string)[]
+	translateY?: (number | string)[]
+	duration?: number
+	delay?: number
+	ease?: string
+}
 
 type MotionPreset = {
-	enter: (element: HTMLElement) => Params
-	exit: (element: HTMLElement) => Params
+	enter: (element: HTMLElement) => MotionStep
+	exit: (element: HTMLElement) => MotionStep
 	backdrop?: number
 }
 
@@ -19,61 +27,92 @@ const expand: MotionPreset = {
 	exit: () => ({ opacity: [1, 0], translateY: [0, -4], duration: 100, ease: 'inQuad' }),
 }
 
-const reducedMotion = (): boolean =>
-	typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const sheetEase = 'cubic-bezier(0.32, 0.72, 0, 1)'
+const slide = (element: HTMLElement, from: string, to: string): MotionStep => ({
+	...(element.dataset.side === 'right' ? { translateX: [from, to] } : { translateY: [from, to] }),
+	duration: 500,
+	ease: sheetEase,
+})
 
-const fadeBackdrop = (element: HTMLElement, duration: number, open: boolean): Animation | undefined => {
-	const animation = element.animate(
-		{ opacity: open ? [0, 1] : [1, 0] },
-		{ duration, easing: 'ease-out', pseudoElement: '::backdrop' },
-	) as Animation | undefined
-	Promise.resolve(animation?.finished).catch(() => undefined)
-	return animation
+const sheet: MotionPreset = {
+	enter: element => slide(element, '100%', '0%'),
+	exit: element => slide(element, '0%', '100%'),
+	backdrop: 500,
 }
 
-const stop = (animation: WAAPIAnimation | undefined): void => {
-	if (!animation) return
-	for (const native of animation.animations) native.finished.catch(() => undefined)
-	animation.revert()
+const easing = (ease = 'outQuad') => {
+	if (ease === 'outQuad') return outQuad
+	if (ease === 'inQuad') return 'cubic-bezier(0.333333, 0, 0.666667, 0.333333)'
+	if (ease === 'outExpo') return 'cubic-bezier(0.16, 1, 0.3, 1)'
+	return ease
+}
+
+const length = (value: number | string = 0) => (typeof value === 'number' ? `${value}px` : value)
+
+const keyframes = ({ opacity, scale, translateX, translateY }: MotionStep): PropertyIndexedKeyframes => {
+	const frames: PropertyIndexedKeyframes = {}
+	if (opacity) frames.opacity = opacity
+	if (scale) frames.scale = scale
+	// The drawer owns the independent CSS translate property during a drag.
+	if (translateX || translateY) {
+		frames.transform = Array.from(
+			{ length: Math.max(translateX?.length ?? 0, translateY?.length ?? 0) },
+			(_, i) => `translate(${length(translateX?.[i])}, ${length(translateY?.[i])})`,
+		)
+	}
+	return frames
 }
 
 const createMotion = (preset: MotionPreset): ((element: HTMLElement) => void) => {
 	let observer: MutationObserver | undefined
-	let current: WAAPIAnimation | undefined
+	let current: Animation | undefined
 	let backdrop: Animation | undefined
+	const stop = () => {
+		current?.cancel()
+		backdrop?.cancel()
+		current = undefined
+		backdrop = undefined
+	}
 	onCleanup(() => {
 		observer?.disconnect()
-		stop(current)
-		backdrop?.cancel()
+		stop()
 	})
 	return element => {
 		observer?.disconnect()
+		stop()
 		if (typeof MutationObserver === 'undefined') return
 		let open = element.dataset.state === 'open'
 		observer = new MutationObserver(() => {
 			const next = element.dataset.state === 'open'
 			if (next === open) return
 			open = next
-			stop(current)
-			current = undefined
-			backdrop?.cancel()
-			backdrop = undefined
+			stop()
 			if (reducedMotion() || typeof element.animate !== 'function') return
-			const animation = waapi.animate(element, open ? preset.enter(element) : preset.exit(element))
-			current = animation
-			if (preset.backdrop) backdrop = fadeBackdrop(element, preset.backdrop, open)
-			if (open)
-				animation
-					.then(() => {
-						if (current !== animation) return
-						stop(animation)
-						current = undefined
-					})
-					.catch(() => undefined)
+			const step = open ? preset.enter(element) : preset.exit(element)
+			// Hold the exit pose until presence hides the element, including longer backdrop fades.
+			const fill = open ? 'backwards' : 'both'
+			current = play(element, keyframes(step), {
+				duration: step.duration ?? 1000,
+				delay: step.delay ?? 0,
+				easing: easing(step.ease),
+				fill,
+			})
+			if (preset.backdrop) {
+				backdrop = play(
+					element,
+					{ opacity: open ? [0, 1] : [1, 0] },
+					{
+						duration: preset.backdrop,
+						easing: 'ease-out',
+						pseudoElement: '::backdrop',
+						fill,
+					},
+				)
+			}
 		})
 		observer.observe(element, { attributes: true, attributeFilter: ['data-state'] })
 	}
 }
 
-export { createMotion, expand, pop }
+export { createMotion, expand, pop, sheet }
 export type { MotionPreset }
