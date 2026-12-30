@@ -97,9 +97,10 @@ Conventional commits, verified by `cog verify` in the commit-msg hook (Lefthook)
 
 `nx release` with conventional commits, independent versions per package and a `CHANGELOG.md` per package.
 
-- Automatic: every push to `main` runs `.github/workflows/release.yml`. It bumps the packages whose commits require it, writes changelogs, tags (`@journ/<name>@<version>`), pushes, creates GitHub releases and publishes to npm. Provenance is off because npm only accepts it from public repositories; to turn it on, add `id-token: write` and `NPM_CONFIG_PROVENANCE: true` back to the workflow.
-- Manual: run the Release workflow from the Actions tab. Tick `first-release` for the very first publish, `dry-run` to preview. `version` sets an explicit version or bump (`0.1.0`, `minor`) for every package instead of deriving it from the commits.
+Run the Release workflow manually from the Actions tab. Pushes to `main` only run CI. The release workflow writes changelogs, tags each package (`@journ/<name>@<version>`), pushes the changes, creates GitHub releases and publishes to npm.
+
+- Select `dry-run` to preview. Use `first-release` for the first workspace publish. Set `version` to override the commit-derived version or bump (`0.1.0`, `minor`) for every selected package.
 - A package with no release tag yet starts from the version in its `package.json` (`fallbackCurrentVersionResolver` in `nx.json`), and its first changelog covers its whole history (`automaticFromRef`). No `first-release` run is needed for it.
 - Local preview: `pnpm nx release --dry-run`.
 
-The workflow needs an `NPM_TOKEN` repository secret.
+The workflow uses `NPM_TOKEN` to publish and `RELEASE_DEPLOY_KEY` to push commits and tags. It uses the built-in `GITHUB_TOKEN` to create GitHub releases.

@@ -37,7 +37,14 @@ jobs:
       - uses: nrwl/nx-set-shas@v5
 
       - id: affected
-        run: echo "projects=$(pnpm --silent nx show projects --affected --json)" >> "$GITHUB_OUTPUT"
+        shell: bash
+        run: |
+          projects=$(pnpm --silent nx show projects --affected --json |
+            jq -ces '
+              select(length == 1) | .[0] |
+              select(type == "array" and all(.[]; type == "string" and length > 0))
+            ')
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
 
   project:
     needs: plan
@@ -67,7 +74,9 @@ jobs:
           key: nx-${{ runner.os }}-${{ matrix.project }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-${{ matrix.project }}-
 
-      - run: pnpm nx run-many -t lint format:check typecheck test build --projects=${{ matrix.project }} --outputStyle=stream
+      - run: pnpm nx run-many -t lint format:check typecheck test build --projects="$PROJECT" --outputStyle=stream
+        env:
+          PROJECT: ${{ matrix.project }}
 
   workspace:
     if: github.event.pull_request.draft != true
@@ -102,6 +111,7 @@ jobs:
         run: |
           pnpm nx build @journ/lozenge
           bun packages/lozenge/dist/cli.js --config apps/playground/lozenge.config.json
+          git diff --exit-code apps/playground
           deno run -A packages/lozenge/dist/cli.js --config apps/playground/lozenge.config.json
           git diff --exit-code apps/playground
 
@@ -114,9 +124,13 @@ jobs:
 
   ci:
     needs: [plan, project, workspace]
-    if: always() && github.event.pull_request.draft != true
+    if: ${{ !cancelled() && github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     steps:
-      - name: Fail unless every job passed or was skipped
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+      - name: Require all checks except an empty project matrix
+        if: >-
+          needs.plan.result != 'success' ||
+          needs.workspace.result != 'success' ||
+          (needs.project.result != 'success' &&
+           (needs.project.result != 'skipped' || needs.plan.outputs.projects != '[]'))
         run: exit 1
