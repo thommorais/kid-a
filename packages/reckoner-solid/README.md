@@ -50,4 +50,15 @@ Import any component and its props type from the package root or the correspondi
 | `@journ/reckoner-solid/topographic`          | `Topographic`         | `TopographicProps`         |
 | `@journ/reckoner-solid/triangles`            | `Triangles`           | `TrianglesProps`           |
 
+## Your own art
+
+`@journ/reckoner-solid/create-art-component` turns any `Art` from `@journ/reckoner-core` into a component with the same behavior as the built-in ones.
+
+```tsx
+import type { Art } from '@journ/reckoner-core'
+import { createArtComponent } from '@journ/reckoner-solid/create-art-component'
+
+const Fire = createArtComponent(fireArt satisfies Art<FireSettings>)
+```
+
 The [animation settings and defaults](../reckoner/README.md#art-components) are shared with React. For imperative updates, an optional `store` can supply `getState()` and `subscribe(listener)`. The subscription must return a cleanup function. Store values take priority over props, followed by defaults.
