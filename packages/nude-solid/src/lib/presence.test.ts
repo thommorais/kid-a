@@ -119,12 +119,14 @@ describe('createPresence', () => {
 		expect(snapshot(presence)).toEqual({ present: true, exiting: false, state: 'open' })
 	})
 
-	it('does not wait for paused or infinite animations', async () => {
+	it('does not wait for finished, paused or infinite animations', async () => {
+		const held = running()
+		Object.assign(held.animation, { playState: 'finished' })
 		const paused = running()
 		const infinite = running()
 		Object.assign(paused.animation, { playState: 'paused' })
 		Object.assign(infinite.animation, { effect: { getComputedTiming: () => ({ endTime: Infinity }) } })
-		const { presence, setOpen } = setup(true, () => [paused.animation, infinite.animation])
+		const { presence, setOpen } = setup(true, () => [held.animation, paused.animation, infinite.animation])
 		setOpen(false)
 		await settle()
 		expect(presence.present()).toBe(false)

@@ -5,6 +5,7 @@ import { Accordion } from './accordion.jsx'
 import { Collapsible } from './collapsible.jsx'
 import { ComboboxDropdown } from './combobox-dropdown.jsx'
 import { Dialog } from './dialog.jsx'
+import { Drawer } from './drawer.jsx'
 
 type Fixture = (open: () => boolean, ref: (node: HTMLElement) => void) => JSX.Element
 
@@ -26,6 +27,11 @@ const fixtures = {
 			<ComboboxDropdown.Content ref={ref} />
 		</ComboboxDropdown.Root>
 	),
+	drawer: (open, ref) => (
+		<Drawer.Root open={open()}>
+			<Drawer.Content ref={ref} />
+		</Drawer.Root>
+	),
 	dialog: (open, ref) => (
 		<Dialog.Root open={open()}>
 			<Dialog.Content ref={ref} />
@@ -39,7 +45,6 @@ const mount = (fixture: Fixture) => {
 			({
 				finished: Promise.resolve(),
 				cancel: vi.fn(),
-				commitStyles: vi.fn(),
 			}) as unknown as Animation,
 	)
 	const [open, setOpen] = createSignal(false)
@@ -75,35 +80,50 @@ const mount = (fixture: Fixture) => {
 	return { element, animate, toggle }
 }
 
-const disclosure = (name: string) => name === 'accordion' || name === 'collapsible'
+const reveal = {
+	frames: { opacity: [0, 1], transform: ['translate(0px, -4px)', 'translate(0px, 0px)'] },
+	enter: 120,
+	exit: 100,
+}
+const scale = (from: number, enter: number, exit: number) => ({
+	frames: { opacity: [0, 1], scale: [from, 1] },
+	enter,
+	exit,
+})
+const pop = scale(0.96, 200, 150)
+const expected = {
+	accordion: reveal,
+	collapsible: reveal,
+	combobox: pop,
+	dialog: scale(0.85, 200, 150),
+	drawer: { frames: { transform: ['translate(0px, 100%)', 'translate(0px, 0%)'] }, enter: 500, exit: 500 },
+} satisfies Record<keyof typeof fixtures, unknown>
 
-const keyframeKeys = (animate: ReturnType<typeof vi.fn<HTMLElement['animate']>>) =>
-	animate.mock.calls.flatMap(([keyframes]) => Object.keys(keyframes ?? {}))
-
-it.each(Object.entries(fixtures))('animates %s content in both directions', async (name, fixture) => {
-	const { animate, toggle } = mount(fixture)
+it.each(Object.keys(fixtures) as (keyof typeof fixtures)[])('animates %s content in both directions', async name => {
+	const { animate, toggle } = mount(fixtures[name])
+	const { frames, enter, exit } = expected[name]
+	const reverse = Object.fromEntries(Object.entries(frames).map(([key, values]) => [key, [...values].reverse()]))
 	expect(animate).not.toHaveBeenCalled()
 	await toggle(true)
-	const enterDuration = disclosure(name) ? 120 : 200
-	expect(animate).toHaveBeenCalledWith({ opacity: ['0', '1'] }, expect.objectContaining({ duration: enterDuration }))
-	if (disclosure(name)) {
-		expect(keyframeKeys(animate)).not.toContain('height')
-		expect(animate).toHaveBeenCalledWith({ '--translateY': ['-4px', '0px'] }, expect.anything())
+	expect(animate).toHaveBeenNthCalledWith(1, frames, expect.objectContaining({ duration: enter }))
+	if (name === 'dialog' || name === 'drawer') {
+		expect(animate).toHaveBeenNthCalledWith(
+			2,
+			{ opacity: [0, 1] },
+			expect.objectContaining({ pseudoElement: '::backdrop', duration: name === 'drawer' ? 500 : 200 }),
+		)
 	}
-	if (name === 'dialog') {
-		expect(animate).toHaveBeenCalledWith({ scale: ['0.85', '1'] }, expect.anything())
-		expect(animate).toHaveBeenCalledWith({ opacity: [0, 1] }, expect.objectContaining({ pseudoElement: '::backdrop' }))
-	}
+	const running = animate.mock.results.map(result => result.value)
 	animate.mockClear()
 	await toggle(false)
-	const exitDuration = disclosure(name) ? 100 : 150
-	expect(animate).toHaveBeenCalledWith({ opacity: ['1', '0'] }, expect.objectContaining({ duration: exitDuration }))
-	if (disclosure(name)) {
-		expect(keyframeKeys(animate)).not.toContain('height')
-		expect(animate).toHaveBeenCalledWith({ '--translateY': ['0px', '-4px'] }, expect.anything())
-	}
-	if (name === 'dialog') {
-		expect(animate).toHaveBeenCalledWith({ opacity: [1, 0] }, expect.objectContaining({ pseudoElement: '::backdrop' }))
+	for (const motion of running) expect(motion.cancel).toHaveBeenCalledOnce()
+	expect(animate).toHaveBeenNthCalledWith(1, reverse, expect.objectContaining({ duration: exit, fill: 'both' }))
+	if (name === 'dialog' || name === 'drawer') {
+		expect(animate).toHaveBeenNthCalledWith(
+			2,
+			{ opacity: [1, 0] },
+			expect.objectContaining({ pseudoElement: '::backdrop' }),
+		)
 	}
 })
 

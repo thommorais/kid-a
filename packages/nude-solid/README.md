@@ -43,6 +43,31 @@ const Settings = () => (
 
 Tabs support arrow keys, Home, End, disabled items, vertical orientation, right-to-left navigation, and manual activation. Inactive panels stay mounted and hidden.
 
+## Motion
+
+`createMotion` watches the content element's `data-state` and plays native Web Animations on open and close. The built-in presets are `pop`, `expand`, and `sheet`. The sheet slides from the bottom by default and from the right for `data-side="right"`. Motion and `TextMorph` skip animation when the user prefers reduced motion or the browser lacks `Element.animate`.
+
+```tsx
+import { Collapsible } from '@journ/nude-solid/collapsible'
+import { createMotion, expand } from '@journ/nude-solid/motion'
+
+const Details = () => {
+	const motion = createMotion(expand)
+	return (
+		<Collapsible.Root>
+			<Collapsible.Trigger>Details</Collapsible.Trigger>
+			<Collapsible.Content ref={motion}>Additional details</Collapsible.Content>
+		</Collapsible.Root>
+	)
+}
+```
+
+### Migrating custom presets
+
+`MotionPreset` keeps its `enter(element)`, `exit(element)`, and optional `backdrop` duration. Each callback returns keyframe arrays for `opacity`, `scale`, `translateX`, or `translateY`. Numeric translations use pixels. Strings accept CSS lengths and percentages. Set `duration` and `delay` in milliseconds and use a CSS easing function or `inQuad`, `outQuad`, or `outExpo` for `ease`.
+
+Custom presets that used other Anime.js options need to move those effects to a separate `element.animate()` call. The `outExpo` preset now uses a cubic Bézier approximation.
+
 ## Own the state
 
 Contexts expose reactive `state`, callable `actions`, and stable or reactive `meta`. Read reactive properties through their object. Preserve their getters when supplying an external provider.
