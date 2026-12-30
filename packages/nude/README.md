@@ -2,7 +2,7 @@
 
 Unstyled, accessible React primitives for the web. They own behavior, state, focus and ARIA, and leave every visual decision to you.
 
-Built with React, native dialogs, sonner, Embla and TanStack Table. Nothing here sets a class, a color or a size. `@journ/lotus` and `@journ/bloom` are style layers over these parts.
+Built with React, native dialogs, Embla and TanStack Table. Nothing here sets a class, a color or a size. `@journ/lotus` and `@journ/bloom` are style layers over these parts.
 
 ## Install
 
@@ -34,6 +34,14 @@ function Example() {
 
 Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, ...). The individual parts behind a namespace live in `@journ/nude/<name>-parts`.
 
+## Toasts
+
+Mount `<Toast.Provider />` once and call `Toast.show(message, options)` from an event handler. Use `Toast.show.dismiss(id)` for one toast or `Toast.show.dismiss()` for all. Alt+T focuses notifications and Escape returns focus.
+
+`Toast.show.promise(task, options)` returns `{ id, unwrap }`. Pass a loading message to get a toast ID and call `unwrap()` to await the original result.
+
+The provider uses local markup. Style it with `toastOptions.classNames` or the `toast-list` and `toast-item` data slots. Supply status icons through `icons`.
+
 ## Styling contract
 
 - Every part sets a `data-slot` and passes `className`, `style` and `ref` to its element. State is exposed as `data-*` and `aria-*` attributes (`data-state`, `data-active`, `data-status`, `aria-pressed`, ...).
@@ -45,7 +53,7 @@ Every component has its own entry (`@journ/nude/button`, `@journ/nude/dialog`, .
 
 - A composite that renders other components takes `components` and defaults to the nude ones. `DataTable.Root` takes `components`, `classNames` and `icons` once for all of its parts; `MultipleSelector.Tags` and `TagInput.Tags` take `components={{ Tag }}`.
 - Nude renders no icons. Parts that usually hold one (`Select.Trigger`, `Select.Item`, step buttons, indicators) take it as `icon`, `indicator` or `children`.
-- The only inline styles are the ones a behavior needs: clipping in `AnimatedSize`, the transform in `Progress.Indicator`, the bar height (`block-size`) in `BarChart.Bar` and `Waveform.Bar`, `order` and `z-index` in `Stack.Item`, and visually hidden labels.
+- The only inline styles are the ones a behavior needs: clipping in `AnimatedSize`, toast positioning and swipe gestures, the transform in `Progress.Indicator`, the bar height (`block-size`) in `BarChart.Bar` and `Waveform.Bar`, `order` and `z-index` in `Stack.Item`, and visually hidden labels.
 
 ## Composition rules
 

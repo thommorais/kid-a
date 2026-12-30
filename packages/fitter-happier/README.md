@@ -28,13 +28,16 @@ save('b') // logs "b" once, 300ms later
 save.cancel()
 ```
 
-| Entry                               | Exports                                                                                   |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| `@journ/fitter-happier/clamp`       | `clamp`                                                                                   |
-| `@journ/fitter-happier/debounce`    | `debounce`                                                                                |
-| `@journ/fitter-happier/number`      | `parseNumber`, `parseLocalizedNumber`, `formatPlain`                                      |
-| `@journ/fitter-happier/parse-date`  | `parseDate`, `formatDate`, `datePlaceholder`, `dateOrder`                                 |
-| `@journ/fitter-happier/month`       | `startOfMonth`, `addMonths`, `formatMonthYear`                                            |
-| `@journ/fitter-happier/time`        | `minutesBetween`, `formatDuration`                                                        |
-| `@journ/fitter-happier/safe-return` | `ok`, `err`, `errorToSafe`, `safeSync`, `safeAsync`, `safe`, `map`, `flatMap`, `unwrapOr` |
-| `@journ/fitter-happier/try-catch`   | `tryCatch`, `tryCatchSync`, `errorToResponse`                                             |
+| Entry                                | Exports                                                                                   |
+| ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `@journ/fitter-happier/clamp`        | `clamp`                                                                                   |
+| `@journ/fitter-happier/debounce`     | `debounce`                                                                                |
+| `@journ/fitter-happier/number`       | `parseNumber`, `parseLocalizedNumber`, `formatPlain`                                      |
+| `@journ/fitter-happier/parse-date`   | `parseDate`, `formatDate`, `datePlaceholder`, `dateOrder`                                 |
+| `@journ/fitter-happier/month`        | `startOfMonth`, `addMonths`, `formatMonthYear`                                            |
+| `@journ/fitter-happier/time`         | `minutesBetween`, `formatDuration`                                                        |
+| `@journ/fitter-happier/safe-return`  | `ok`, `err`, `errorToSafe`, `safeSync`, `safeAsync`, `safe`, `map`, `flatMap`, `unwrapOr` |
+| `@journ/fitter-happier/try-catch`    | `tryCatch`, `tryCatchSync`, `errorToResponse`                                             |
+| `@journ/fitter-happier/toast-store`  | `createToastStore`                                                                        |
+| `@journ/fitter-happier/toast-timer`  | `createToastTimer`                                                                        |
+| `@journ/fitter-happier/toast-layout` | `listStyle`, `toastStyle`, `stackOffset`, `viewportOffsets`, swipe helpers                |

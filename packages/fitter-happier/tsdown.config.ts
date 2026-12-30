@@ -2,6 +2,9 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
 	entry: {
+		'toast-store': 'src/toast-store.ts',
+		'toast-timer': 'src/toast-timer.ts',
+		'toast-layout': 'src/toast-layout.ts',
 		'drawer-drag': 'src/drawer-drag.ts',
 		'slider-math': 'src/slider-math.ts',
 		roving: 'src/roving.ts',

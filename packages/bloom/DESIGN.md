@@ -270,7 +270,7 @@ Import per file (`@journ/bloom/card`). The library named in parentheses is what 
 | `TextMorph` (animejs)           | single element, `as`. Only changed characters animate                                                                                                                                            |
 | `TextShimmer`                   | single element, `as`. Loading text, CSS only                                                                                                                                                     |
 | `TimeRange`                     | `Root` (`value` as `{ start, stop }`), `Start`, `Stop`, `Duration`                                                                                                                               |
-| `Toast` (sonner)                | `Provider`, `show`, `Root`, `Title`, `Description`, `Action`                                                                                                                                     |
+| `Toast`                         | `Provider`, `show`, `Root`, `Title`, `Description`, `Action`                                                                                                                                     |
 | `Tooltip`                       | `Root` (includes its provider), `Trigger`, `Content`, `Provider`                                                                                                                                 |
 
 Card tones: `surface` (default, follows the theme), `coral`, `yellow`, `indigo`, `mint`, `sky`.

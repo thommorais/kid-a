@@ -32,7 +32,7 @@ const follow = (
 	before: SwipeDirection,
 	after: SwipeDirection,
 	directions: readonly SwipeDirection[],
-) => {
+): number => {
 	if (!directions.includes(before) && !directions.includes(after)) return 0
 	const allowed = (directions.includes(before) && delta < 0) || (directions.includes(after) && delta > 0)
 	return allowed ? delta : dampen(delta)
