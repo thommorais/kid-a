@@ -99,7 +99,9 @@ Conventional commits, verified by `cog verify` in the commit-msg hook (Lefthook)
 
 Run the Release workflow manually from the Actions tab. Pushes to `main` only run CI. The release workflow writes changelogs, tags each package (`@journ/<name>@<version>`), pushes the changes, creates GitHub releases and publishes to npm.
 
-- Select `dry-run` to preview. Use `first-release` for the first workspace publish. Set `version` to override the commit-derived version or bump (`0.1.0`, `minor`) for every selected package.
+- Select `dry-run` to preview. Use `first-release` for the first workspace publish.
+- Set `projects` to release specific packages (`@journ/lozenge,@journ/bloom`). Leave it empty to release every package with changes.
+- Set `version` to override the commit-derived version or bump (`0.1.0`, `minor`) for every selected package.
 - A package with no release tag yet starts from the version in its `package.json` (`fallbackCurrentVersionResolver` in `nx.json`), and its first changelog covers its whole history (`automaticFromRef`). No `first-release` run is needed for it.
 - Local preview: `pnpm nx release --dry-run`.
 
