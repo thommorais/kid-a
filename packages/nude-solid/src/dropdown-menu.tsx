@@ -283,7 +283,19 @@ const ITEM_PROPS = [
 	'onPointerLeave',
 ] as const
 
-const createItemHandlers = (props: ItemProps, role: 'menuitem' | 'menuitemradio', select: () => void) => {
+type ItemHandlerProps = Pick<ItemProps, 'disabled' | 'onSelect'> & {
+	onClick?: unknown
+	onKeyDown?: unknown
+	onPointerMove?: unknown
+	onPointerLeave?: unknown
+}
+
+const createItemHandlers = (
+	props: ItemHandlerProps,
+	role: 'menuitem' | 'menuitemradio',
+	select: () => void,
+	link = false,
+) => {
 	const context = useDropdownMenu()
 	const choose = (target: HTMLElement) => {
 		if (props.disabled) return
@@ -297,22 +309,29 @@ const createItemHandlers = (props: ItemProps, role: 'menuitem' | 'menuitemradio'
 		role,
 		tabindex: -1,
 		'data-menu-item': '',
-		onClick: (event: MouseEvent & { currentTarget: HTMLDivElement }) =>
-			composeEventHandlers(props.onClick as ((event: MouseEvent) => void) | undefined, () =>
-				choose(event.currentTarget),
-			)(event),
-		onKeyDown: (event: KeyboardEvent & { currentTarget: HTMLDivElement }) =>
+		onClick: (event: MouseEvent & { currentTarget: HTMLElement }) => {
+			const cancelledBefore = event.defaultPrevented
+			;(props.onClick as ((event: MouseEvent) => void) | undefined)?.(event)
+			if (props.disabled) {
+				event.preventDefault()
+				return
+			}
+			const cancelledByConsumer = !cancelledBefore && event.defaultPrevented
+			if (link ? !cancelledByConsumer : !event.defaultPrevented) choose(event.currentTarget)
+		},
+		onKeyDown: (event: KeyboardEvent & { currentTarget: HTMLElement }) =>
 			composeEventHandlers(props.onKeyDown as ((event: KeyboardEvent) => void) | undefined, () => {
 				if (event.key !== 'Enter' && event.key !== ' ') return
 				event.preventDefault()
-				choose(event.currentTarget)
+				if (link && !props.disabled) event.currentTarget.click()
+				else choose(event.currentTarget)
 			})(event),
-		onPointerMove: (event: PointerEvent & { currentTarget: HTMLDivElement }) =>
+		onPointerMove: (event: PointerEvent & { currentTarget: HTMLElement }) =>
 			composeEventHandlers(props.onPointerMove as ((event: PointerEvent) => void) | undefined, () => {
 				if (!props.disabled && document.activeElement !== event.currentTarget)
 					event.currentTarget.focus({ preventScroll: true })
 			})(event),
-		onPointerLeave: (event: PointerEvent & { currentTarget: HTMLDivElement }) =>
+		onPointerLeave: (event: PointerEvent & { currentTarget: HTMLElement }) =>
 			composeEventHandlers(props.onPointerLeave as ((event: PointerEvent) => void) | undefined, () => {
 				const content = event.currentTarget.closest<HTMLElement>('[role=menu]')
 				if (document.activeElement === event.currentTarget) content?.focus({ preventScroll: true })
@@ -337,6 +356,26 @@ const Item = (props: ItemProps): JSX.Element => {
 type RadioGroupContextValue = {
 	state: { readonly value: string | undefined }
 	actions: { select: (value: string) => void }
+}
+
+type LinkItemProps = Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'onSelect'> & {
+	disabled?: boolean
+	textValue?: string
+	onSelect?: (event: Event) => void
+}
+
+const LinkItem = (props: LinkItemProps): JSX.Element => {
+	const handlers = createItemHandlers(props, 'menuitem', () => undefined, true)
+	return (
+		<a
+			{...omit(props, ...ITEM_PROPS)}
+			{...handlers}
+			data-slot='dropdown-menu-link-item'
+			data-text-value={props.textValue}
+			aria-disabled={props.disabled ? 'true' : undefined}
+			data-disabled={props.disabled ? '' : undefined}
+		/>
+	)
 }
 
 const RadioContext = createContext<RadioGroupContextValue>()
@@ -424,6 +463,7 @@ const DropdownMenu = {
 	Trigger,
 	Content,
 	Item,
+	LinkItem,
 	Group,
 	Label,
 	Separator,
@@ -438,6 +478,7 @@ export type {
 	DropdownMenuContextValue,
 	DropdownMenuProps,
 	ItemProps as DropdownMenuItemProps,
+	LinkItemProps as DropdownMenuLinkItemProps,
 	RadioGroupProps as DropdownMenuRadioGroupProps,
 	RadioItemProps as DropdownMenuRadioItemProps,
 }
