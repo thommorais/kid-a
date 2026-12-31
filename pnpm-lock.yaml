@@ -186,6 +186,9 @@ importers:
 
   .:
     devDependencies:
+      '@babel/parser':
+        specifier: ^7.29.9
+        version: 7.29.9
       '@nx/devkit':
         specifier: 'catalog:'
         version: 23.2.1(nx@23.2.1(@swc/core@1.16.13))

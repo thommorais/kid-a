@@ -4,37 +4,10 @@ import { part } from '@journ/nude-solid/part'
 import type { JSX } from '@solidjs/web'
 import { omit, Show, type Component } from 'solid-js'
 import { CodeBlock, CopyButton, type CopyButtonProps } from './code-block.jsx'
-import { createPartContext } from './lib/part-context.jsx'
+import { markdownCode } from './lib/markdown-code.jsx'
+import { Provider, useMessage, type MessageRole } from './lib/message-context.js'
 
-type MessageRole = 'user' | 'assistant' | 'system'
-type MessageContextValue = { state: { readonly role: MessageRole; readonly text: string | undefined } }
 type MessageProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'role'> & { role: MessageRole; text?: string }
-type CodeParts = Pick<typeof CodeBlock, 'Root' | 'Header' | 'Language' | 'Copy' | 'Code'>
-
-const { Provider, use: useMessage } = createPartContext<MessageContextValue>()
-
-/** A markdown `pre` override that draws fenced code with the given code block parts. */
-const markdownCode = (parts: CodeParts = CodeBlock, copyLabel?: () => JSX.Element): MarkdownComponents['pre'] => {
-	const Pre: NonNullable<MarkdownComponents['pre']> = props => {
-		const element = props.node.children[0]
-		if (element?.type !== 'element' || element.tagName !== 'code') return <pre>{props.children}</pre>
-		const code = element.children
-			.map(child => (child.type === 'text' ? child.value : ''))
-			.join('')
-			.replace(/\n$/, '')
-		const language = String(element.properties.className ?? '').match(/language-([\w+#.-]+)/)?.[1]
-		return (
-			<parts.Root code={code} language={language}>
-				<parts.Header>
-					<parts.Language />
-					<parts.Copy>{copyLabel?.()}</parts.Copy>
-				</parts.Header>
-				<parts.Code />
-			</parts.Root>
-		)
-	}
-	return Pre
-}
 
 const defaultPre = markdownCode(CodeBlock, () => 'Copy')
 
@@ -92,4 +65,6 @@ const Action = (props: ButtonProps): JSX.Element => <Button {...props} data-slot
 const Message = { Root, Provider, Content, Actions: part('div', 'message-actions'), Copy, Action }
 
 export { markdownCode, Message, useMessage }
-export type { CodeParts, MessageContextValue, MessageProps, MessageRole }
+export type { MessageProps, MessageRole }
+export type { CodeParts } from './lib/markdown-code.jsx'
+export type { MessageContextValue } from './lib/message-context.js'

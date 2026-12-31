@@ -1,6 +1,14 @@
-import { createStatusDisclosure } from './lib/status-disclosure.jsx'
+import { Trace } from './trace.jsx'
+import { createStatusContext, statusRoot, statusTrigger, statusContent } from './lib/status-disclosure.jsx'
 
-const { compound: ChainOfThought, use: useChainOfThought } = createStatusDisclosure()
+const { Provider, use: useChainOfThought } = createStatusContext()
+const ChainOfThought = {
+	Root: statusRoot(Provider),
+	Provider,
+	Frame: Trace.Frame,
+	Trigger: statusTrigger(useChainOfThought),
+	Content: statusContent(useChainOfThought),
+}
 
 export { ChainOfThought, useChainOfThought }
 export type {

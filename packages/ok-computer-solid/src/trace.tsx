@@ -9,7 +9,7 @@ const visuallyHidden =
 
 type TraceLineContextValue = { state: { readonly status: TraceStatus | undefined } }
 const LineContext = createContext<TraceLineContextValue>({ state: { status: undefined } })
-export const useTraceLine = (): TraceLineContextValue => useContext(LineContext)
+const useTraceLine = (): TraceLineContextValue => useContext(LineContext)
 
 type LineProps = JSX.HTMLAttributes<HTMLDivElement> & { status?: TraceStatus }
 const Line = (props: LineProps): JSX.Element => (
@@ -53,7 +53,7 @@ const Disclosure = (props: DisclosureRootProps): JSX.Element => {
 	)
 }
 
-export const Trace = {
+const Trace = {
 	Root: part('div', 'trace'),
 	Line,
 	Mark: part('span', 'trace-mark', { 'aria-hidden': 'true' }),
@@ -64,5 +64,6 @@ export const Trace = {
 	Trigger: Collapsible.Trigger,
 	Content: Collapsible.Content,
 }
+export { Trace, useTraceLine }
 export type { TraceStatus }
 export type { DisclosureRootProps as TraceDisclosureProps, LineProps as TraceLineRootProps, TraceLineContextValue }

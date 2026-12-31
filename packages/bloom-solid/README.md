@@ -40,6 +40,12 @@ const Project = () => (
 
 Every component has a subpath export. The package also exports its components from the root.
 
+## Tree shaking
+
+Published components support static access such as `<Card.Root>` and `<Card.Title>` through both root and subpath imports. Treat each group as a read-only module namespace. Spreading a group or looking up parts with a runtime key can retain every part.
+
+JavaScript tree shaking leaves the precompiled `styles.css` intact. Import it once if your app uses the full stylesheet.
+
 ## State and providers
 
 Behavior and state belong to `nude-solid`. Stateful compounds preserve its `Root`, `Provider`, and `useX` APIs. A provider can receive state from a signal, store, or application service.

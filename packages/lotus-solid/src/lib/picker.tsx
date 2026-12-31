@@ -7,25 +7,20 @@ import { cn } from './cn.js'
 
 type PickerTriggerProps = NudeButtonProps & { tone?: ButtonTone }
 
-const stylePicker = <V extends { class?: JSX.ClassValue }>(parts: {
-	Trigger: Component<NudeButtonProps>
-	Value: Component<V>
-}): { Trigger: Component<PickerTriggerProps>; Value: Component<V> } => {
-	const Trigger = (props: PickerTriggerProps): JSX.Element => (
-		<parts.Trigger
+const pickerTrigger =
+	(Part: Component<NudeButtonProps>) =>
+	(props: PickerTriggerProps): JSX.Element => (
+		<Part
 			{...omit(props, 'tone', 'class', 'children')}
 			class={button({ tone: props.tone ?? 'field', class: cn('justify-start', props.class) })}
 		>
 			<TouchTarget>{props.children}</TouchTarget>
-		</parts.Trigger>
+		</Part>
 	)
 
-	const Value = (props: V): JSX.Element => (
-		<parts.Value {...props} class={cn('truncate data-[placeholder=true]:opacity-70', props.class)} />
-	)
+const pickerValue =
+	<V extends { class?: JSX.ClassValue }>(Part: Component<V>) =>
+	(props: V): JSX.Element => <Part {...props} class={cn('truncate data-[placeholder=true]:opacity-70', props.class)} />
 
-	return { Trigger, Value }
-}
-
-export { stylePicker }
+export { pickerTrigger, pickerValue }
 export type { PickerTriggerProps }

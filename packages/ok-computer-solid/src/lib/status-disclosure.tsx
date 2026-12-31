@@ -12,22 +12,29 @@ export type StatusDisclosureProps = ParentProps<{
 }>
 
 /** Trigger and Content parts that mark themselves with the status a compound derives. */
-export const createStatusParts = (use: () => { state: { readonly status: TraceStatus | undefined } }) => {
-	const Trigger = (props: ComponentProps<typeof Trace.Trigger>): JSX.Element => {
+type UseStatus = () => { state: { readonly status: TraceStatus | undefined } }
+
+export const statusTrigger =
+	(use: UseStatus) =>
+	(props: ComponentProps<typeof Trace.Trigger>): JSX.Element => {
 		const context = use()
 		return <Trace.Trigger {...props} data-status={context.state.status} />
 	}
-	const Content = (props: ComponentProps<typeof Trace.Content>): JSX.Element => {
+
+export const statusContent =
+	(use: UseStatus) =>
+	(props: ComponentProps<typeof Trace.Content>): JSX.Element => {
 		const context = use()
 		return <Trace.Content {...props} data-status={context.state.status} />
 	}
-	return { Trigger, Content }
-}
 
 /** A disclosure that opens while its status is running. Each call owns its context, so nested ones stay apart. */
-export const createStatusDisclosure = () => {
-	const { Provider, use } = createPartContext<StatusDisclosureContextValue>({ state: { status: undefined } })
-	const Root = (props: StatusDisclosureProps): JSX.Element => (
+export const createStatusContext = () =>
+	createPartContext<StatusDisclosureContextValue>({ state: { status: undefined } })
+
+export const statusRoot =
+	(Provider: ReturnType<typeof createStatusContext>['Provider']) =>
+	(props: StatusDisclosureProps): JSX.Element => (
 		<Provider
 			state={{
 				get status() {
@@ -45,5 +52,3 @@ export const createStatusDisclosure = () => {
 			</Trace.Disclosure>
 		</Provider>
 	)
-	return { compound: { Root, Provider, Frame: Trace.Frame, ...createStatusParts(use) }, use }
-}

@@ -2,7 +2,7 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { Show, type ParentProps } from 'solid-js'
 import { CodeBlock } from './code-block.jsx'
 import { createPartContext } from './lib/part-context.jsx'
-import { createStatusParts } from './lib/status-disclosure.jsx'
+import { statusTrigger, statusContent } from './lib/status-disclosure.jsx'
 import { Trace, type TraceStatus } from './trace.jsx'
 
 type TerminalContextValue = {
@@ -65,7 +65,9 @@ const Output = (props: Omit<ComponentProps<typeof CodeBlock.Root>, 'code'>): JSX
 	)
 }
 
-const Terminal = { Root, Provider, Frame: Trace.Frame, ...createStatusParts(useTerminal), Output }
+const Trigger = statusTrigger(useTerminal)
+const Content = statusContent(useTerminal)
+const Terminal = { Root, Provider, Frame: Trace.Frame, Trigger, Content, Output }
 
 export { Terminal, useTerminal }
 export type { TerminalContextValue, TerminalProps }

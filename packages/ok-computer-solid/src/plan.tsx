@@ -2,7 +2,7 @@ import { part } from '@journ/nude-solid/part'
 import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, type ParentProps } from 'solid-js'
 import { createPartContext } from './lib/part-context.jsx'
-import { createStatusParts } from './lib/status-disclosure.jsx'
+import { statusTrigger, statusContent } from './lib/status-disclosure.jsx'
 import { Trace, type TraceStatus } from './trace.jsx'
 
 type PlanStep = { title: string; status: 'pending' | 'running' | 'done' | 'error'; description?: string }
@@ -59,11 +59,14 @@ const Step = (props: Omit<ComponentProps<typeof Trace.Line>, 'status'> & { step:
 	<Trace.Line {...omit(props, 'step')} status={props.step.status} />
 )
 
+const Trigger = statusTrigger(usePlan)
+const Content = statusContent(usePlan)
 const Plan = {
 	Root,
 	Provider,
 	Frame: Trace.Frame,
-	...createStatusParts(usePlan),
+	Trigger,
+	Content,
 	Description: part('div', 'plan-description'),
 	Step,
 }

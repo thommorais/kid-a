@@ -10,7 +10,7 @@ import type { ComponentProps, JSX } from '@solidjs/web'
 import { omit, Show, type ParentProps } from 'solid-js'
 import { CodeBlock } from './code-block.jsx'
 import { createPartContext } from './lib/part-context.jsx'
-import { createStatusParts } from './lib/status-disclosure.jsx'
+import { statusTrigger, statusContent } from './lib/status-disclosure.jsx'
 import { Trace } from './trace.jsx'
 
 type DisclosureProps = { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }
@@ -96,16 +96,18 @@ const Failure = (props: Omit<ComponentProps<typeof CodeBlock.Root>, 'code'> & { 
 	</Show>
 )
 
-const suiteParts = createStatusParts(useTestSuite)
+const Trigger = statusTrigger(useTestResults)
+const Content = statusContent(useTestResults)
 const TestResults = {
 	Root,
 	Provider,
 	Frame: Trace.Frame,
-	...createStatusParts(useTestResults),
+	Trigger,
+	Content,
 	Suite,
 	SuiteProvider,
-	SuiteTrigger: suiteParts.Trigger,
-	SuiteContent: suiteParts.Content,
+	SuiteTrigger: statusTrigger(useTestSuite),
+	SuiteContent: statusContent(useTestSuite),
 	Case,
 	Failure,
 }

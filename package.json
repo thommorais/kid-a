@@ -24,6 +24,7 @@
 		"prepare": "lefthook install"
 	},
 	"devDependencies": {
+		"@babel/parser": "^7.29.9",
 		"@nx/devkit": "catalog:",
 		"@nx/js": "catalog:",
 		"@testing-library/dom": "catalog:",

@@ -1,21 +1,31 @@
-import { createModal, type ModalContentProps, type ModalContextValue, type ModalProps } from './modal.jsx'
+import { part } from './part.jsx'
+import {
+	createModalContext,
+	modalRoot,
+	modalTrigger,
+	modalClose,
+	modalContent,
+	modalTitle,
+	modalDescription,
+} from './lib/modal.jsx'
+import type { ModalContextValue, ModalContentProps, ModalProps } from './modal.jsx'
 
 type DialogContextValue = ModalContextValue
 type DialogProps = ModalProps
 type DialogContentProps = ModalContentProps
 
-const modal = createModal('dialog')
+const modal = createModalContext('dialog')
 const useDialog = modal.useModal
 const Dialog = {
-	Root: modal.Root,
+	Root: modalRoot(modal),
 	Provider: modal.Provider,
-	Trigger: modal.Trigger,
-	Close: modal.Close,
-	Content: modal.Content,
-	Title: modal.Title,
-	Description: modal.Description,
-	Body: modal.Body,
-	Actions: modal.Actions,
+	Trigger: modalTrigger(modal),
+	Close: modalClose(modal),
+	Content: modalContent(modal),
+	Title: modalTitle(modal),
+	Description: modalDescription(modal),
+	Body: part('div', 'dialog-body'),
+	Actions: part('div', 'dialog-actions'),
 }
 
 export { Dialog, useDialog }

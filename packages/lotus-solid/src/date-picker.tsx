@@ -1,13 +1,12 @@
 import { DatePicker as Nude, useDatePicker } from '@journ/nude-solid/date-picker'
 import { Drawer } from './drawer.jsx'
-import { stylePicker } from './lib/picker.jsx'
+import { pickerTrigger, pickerValue } from './lib/picker.jsx'
 
-const picker = stylePicker(Nude)
 const DatePicker = {
 	Provider: Nude.Provider,
 	Root: Nude.Root,
-	Trigger: picker.Trigger,
-	Value: picker.Value,
+	Trigger: pickerTrigger(Nude.Trigger),
+	Value: pickerValue(Nude.Value),
 	Content: Drawer.Content,
 	Title: Drawer.Title,
 	Description: Drawer.Description,

@@ -30,13 +30,20 @@ type ToggleControlProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'onCha
 	onChange?: JSX.EventHandler<HTMLInputElement, Event>
 }
 
-const createToggle = (slot: 'checkbox' | 'switch') => {
+const createToggleContext = (slot: 'checkbox' | 'switch') => {
 	const Context = createContext<ToggleContextValue>()
 	const useToggle = (): ToggleContextValue => useContext(Context)
 	const Provider = (props: ParentProps<ToggleContextValue>): JSX.Element => (
 		<Context value={props}>{props.children}</Context>
 	)
-	const Root = (props: ToggleProps): JSX.Element => {
+	return { slot, Provider, useToggle }
+}
+
+type ToggleContext = ReturnType<typeof createToggleContext>
+
+const toggleRoot =
+	({ slot, Provider }: ToggleContext) =>
+	(props: ToggleProps): JSX.Element => {
 		const id = createUniqueId()
 		const [checked, setChecked] = createControllable({
 			value: () => props.checked,
@@ -76,7 +83,10 @@ const createToggle = (slot: 'checkbox' | 'switch') => {
 			</Provider>
 		)
 	}
-	const Control = (props: ToggleControlProps): JSX.Element => {
+
+const toggleControl =
+	({ slot, useToggle }: ToggleContext) =>
+	(props: ToggleControlProps): JSX.Element => {
 		const context = useToggle()
 		let element: HTMLInputElement | undefined
 		createFormReset(
@@ -113,7 +123,10 @@ const createToggle = (slot: 'checkbox' | 'switch') => {
 			/>
 		)
 	}
-	const Indicator = (props: JSX.HTMLAttributes<HTMLSpanElement>): JSX.Element => {
+
+const toggleIndicator =
+	({ slot, useToggle }: ToggleContext) =>
+	(props: JSX.HTMLAttributes<HTMLSpanElement>): JSX.Element => {
 		const context = useToggle()
 		return (
 			<Show when={context.state.checked}>
@@ -121,7 +134,10 @@ const createToggle = (slot: 'checkbox' | 'switch') => {
 			</Show>
 		)
 	}
-	const Thumb = (props: JSX.HTMLAttributes<HTMLSpanElement>): JSX.Element => {
+
+const toggleThumb =
+	({ slot, useToggle }: ToggleContext) =>
+	(props: JSX.HTMLAttributes<HTMLSpanElement>): JSX.Element => {
 		const context = useToggle()
 		return (
 			<span
@@ -132,8 +148,6 @@ const createToggle = (slot: 'checkbox' | 'switch') => {
 			/>
 		)
 	}
-	return { Root, Provider, Control, Indicator, Thumb, useToggle }
-}
 
-export { createToggle }
+export { createToggleContext, toggleRoot, toggleControl, toggleIndicator, toggleThumb }
 export type { ToggleContextValue, ToggleControlProps, ToggleProps }

@@ -393,7 +393,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json",
+		"build": "tsc -p tsconfig.build.json && node ../../tools/solid-parts.ts",
 		"test": "vitest run",
 		"typecheck": "tsc -b",
 		"lint": "oxlint",
@@ -430,7 +430,19 @@
 			"scope:primitives"
 		],
 		"targets": {
+			"build": {
+				"inputs": [
+					"production",
+					"^production",
+					"{workspaceRoot}/tools/solid-parts.ts"
+				]
+			},
 			"test:package": {
+				"inputs": [
+					"default",
+					"^production",
+					"{workspaceRoot}/tools/solid-parts.ts"
+				],
 				"dependsOn": [
 					"build"
 				],
