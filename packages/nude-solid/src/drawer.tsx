@@ -1,14 +1,25 @@
 import type { JSX } from '@solidjs/web'
 import { createEffect, createSignal, omit } from 'solid-js'
 import { canDrag, dragIntent, dragOffset, releaseOutcome } from './lib/drawer-drag.js'
-import { createModal, type ModalContentProps, type ModalContextValue, type ModalProps } from './modal.jsx'
+import { part } from './part.jsx'
+import {
+	createModalContext,
+	modalRoot,
+	modalTrigger,
+	modalClose,
+	modalContent,
+	modalTitle,
+	modalDescription,
+} from './lib/modal.jsx'
+import type { ModalContextValue, ModalContentProps, ModalProps } from './modal.jsx'
 
 type DrawerContextValue = ModalContextValue
 type DrawerProps = ModalProps
 type DrawerSide = 'bottom' | 'right'
 type DrawerContentProps = ModalContentProps & { side?: DrawerSide }
 
-const modal = createModal('drawer')
+const modal = createModalContext('drawer')
+const ModalContent = modalContent(modal)
 const useDrawer = modal.useModal
 
 type Gesture = {
@@ -129,7 +140,7 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 	}
 
 	return (
-		<modal.Content
+		<ModalContent
 			{...omit(props, 'side')}
 			ref={[props.ref, attach]}
 			data-side={side()}
@@ -139,15 +150,15 @@ const Content = (props: DrawerContentProps): JSX.Element => {
 }
 
 const Drawer = {
-	Root: modal.Root,
+	Root: modalRoot(modal),
 	Provider: modal.Provider,
-	Trigger: modal.Trigger,
-	Close: modal.Close,
+	Trigger: modalTrigger(modal),
+	Close: modalClose(modal),
 	Content,
-	Title: modal.Title,
-	Description: modal.Description,
-	Body: modal.Body,
-	Actions: modal.Actions,
+	Title: modalTitle(modal),
+	Description: modalDescription(modal),
+	Body: part('div', 'drawer-body'),
+	Actions: part('div', 'drawer-actions'),
 }
 
 export { Drawer, useDrawer }

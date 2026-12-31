@@ -22,6 +22,10 @@ export default defineConfig({ plugins: [solid()] })
 
 Use `"jsx": "preserve"` and `"jsxImportSource": "@solidjs/web"` in your TypeScript configuration.
 
+## Tree shaking
+
+Published components support static access such as `<Card.Root>` and `<Card.Title>` through both root and subpath imports. Treat each group as a read-only module namespace. Spreading a group or looking up parts with a runtime key can retain every part.
+
 ## Compose parts
 
 Stateful compounds expose a `Root` for local or controlled state, a `Provider` for external state, and individual DOM parts. Roots for Accordion, Collapsible, Dialog, Tabs, and TagInput render no DOM.

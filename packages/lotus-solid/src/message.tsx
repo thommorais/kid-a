@@ -8,7 +8,10 @@ import { dim } from './lib/theme.js'
 import { TouchTarget } from './touch-target.jsx'
 
 const codeParts = {
-	...CodeBlock,
+	Header: CodeBlock.Header,
+	Language: CodeBlock.Language,
+	Copy: CodeBlock.Copy,
+	Code: CodeBlock.Code,
 	Root: (props: ComponentProps<typeof CodeBlock.Root>): JSX.Element => (
 		<CodeBlock.Root {...omit(props, 'class')} class={cn('my-3', props.class)} />
 	),

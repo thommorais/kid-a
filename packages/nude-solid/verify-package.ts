@@ -15,6 +15,21 @@ for (const [name, entry] of Object.entries(manifest.exports)) {
 	assert.equal(paths.solid, paths.default, `JSX output missing for ${name}`)
 }
 
+// Compile a minimal consumer separately so the full example cannot hide retained siblings.
+await build({
+	configFile: false,
+	plugins: [solid({ ssr: true })],
+	build: {
+		outDir: 'build/verify/parts',
+		lib: { entry: 'fixtures/tree-shaking.tsx', formats: ['es'], fileName: 'entry' },
+		rolldownOptions: { external: ['solid-js', '@solidjs/web'] },
+	},
+})
+const parts = await readFile(new URL('./build/verify/parts/entry.js', import.meta.url), 'utf8')
+assert.match(parts, /card/)
+assert.match(parts, /-title/)
+assert.doesNotMatch(parts, /card-footer|card-icon|showModal|message-content|markdown-tree|remark-parse/)
+
 await build({
 	configFile: false,
 	plugins: [solid({ ssr: true })],

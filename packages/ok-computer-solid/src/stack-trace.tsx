@@ -2,7 +2,7 @@ import { isExternalFrame, parseStack, safeUrl, type StackFrame, type TraceStatus
 import type { JSX } from '@solidjs/web'
 import { omit, Show, type ParentProps } from 'solid-js'
 import { createPartContext } from './lib/part-context.jsx'
-import { createStatusParts } from './lib/status-disclosure.jsx'
+import { statusTrigger, statusContent } from './lib/status-disclosure.jsx'
 import { Trace } from './trace.jsx'
 
 type StackTraceContextValue = {
@@ -77,7 +77,9 @@ const Frame = (props: JSX.HTMLAttributes<HTMLDivElement> & { frame: StackFrame }
 	</div>
 )
 
-const StackTrace = { Root, Provider, Details, Frame, ...createStatusParts(useStackTrace) }
+const Trigger = statusTrigger(useStackTrace)
+const Content = statusContent(useStackTrace)
+const StackTrace = { Root, Provider, Details, Frame, Trigger, Content }
 
 export { StackTrace, useStackTrace }
 export type { StackFrame, StackTraceContextValue, StackTraceProps }

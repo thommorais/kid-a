@@ -481,7 +481,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/index.css -o dist/styles.css --minify && cp src/styles/tokens.css dist/tokens.css",
+		"build": "tsc -p tsconfig.build.json && node ../../tools/solid-parts.ts && tailwindcss -i src/styles/index.css -o dist/styles.css --minify && cp src/styles/tokens.css dist/tokens.css",
 		"test": "vitest run",
 		"typecheck": "tsc -b",
 		"lint": "oxlint && node ../../tools/check-design.ts src",
@@ -510,7 +510,19 @@
 			"scope:ui"
 		],
 		"targets": {
+			"build": {
+				"inputs": [
+					"production",
+					"^production",
+					"{workspaceRoot}/tools/solid-parts.ts"
+				]
+			},
 			"test:package": {
+				"inputs": [
+					"default",
+					"^production",
+					"{workspaceRoot}/tools/solid-parts.ts"
+				],
 				"dependsOn": [
 					"build"
 				],
