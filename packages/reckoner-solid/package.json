@@ -1,6 +1,6 @@
 {
 	"name": "@journ/reckoner-solid",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "WebGPU shader art for SolidJS 2 with a WebGL2 fallback.",
 	"license": "MIT",
 	"repository": {

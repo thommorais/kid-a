@@ -1,3 +1,10 @@
+## 0.4.0 (2026-12-31)
+
+### Updated Dependencies
+
+- Updated @journ/reckoner-core to 0.2.0
+- Updated @journ/lift to 0.4.0
+
 ## 0.3.0 (2026-12-29)
 
 ### Features

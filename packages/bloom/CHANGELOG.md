@@ -1,3 +1,11 @@
+## 0.4.0 (2026-12-31)
+
+### Updated Dependencies
+
+- Updated @journ/ok-computer to 0.2.0
+- Updated @journ/lift to 0.4.0
+- Updated @journ/nude to 0.4.0
+
 ## 0.3.11 (2026-12-29)
 
 ### Updated Dependencies

@@ -1,3 +1,19 @@
+## 0.2.0 (2026-12-31)
+
+### Performance
+
+- **solid:** enable tree shaking for individual compound parts ([#72](https://github.com/thommorais/kid-a/pull/72))
+
+### Updated Dependencies
+
+- Updated @journ/ok-computer-solid to 0.2.0
+- Updated @journ/fitter-happier to 0.4.0
+- Updated @journ/nude-solid to 0.2.0
+
+### Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.12 (2026-12-29)
 
 ### Updated Dependencies

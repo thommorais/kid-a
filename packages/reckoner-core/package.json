@@ -1,6 +1,6 @@
 {
 	"name": "@journ/reckoner-core",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "Shared WebGPU and WebGL2 shaders and canvas playback for Reckoner.",
 	"license": "MIT",
 	"repository": {

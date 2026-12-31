@@ -1,6 +1,6 @@
 {
 	"name": "@journ/ok-computer",
-	"version": "0.1.2",
+	"version": "0.2.0",
 	"description": "Unstyled chat and agent parts for React.",
 	"license": "MIT",
 	"repository": {

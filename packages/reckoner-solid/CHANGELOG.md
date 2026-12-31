@@ -1,3 +1,18 @@
+## 0.2.0 (2026-12-31)
+
+### Features
+
+- **reckoner-solid:** export createArtComponent ([#69](https://github.com/thommorais/kid-a/pull/69))
+
+### Updated Dependencies
+
+- Updated @journ/reckoner-core to 0.2.0
+- Updated @journ/lift-solid to 0.2.0
+
+### Thank You
+
+- Thom Morais @thommorais
+
 ## 0.1.1 (2026-12-29)
 
 ### Features
